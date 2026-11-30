@@ -14,7 +14,7 @@ import { Surface } from '../../../components/ui/Surface';
 import { supabase } from '../../../lib/supabase';
 import { useAppState } from '../../../lib/appState';
 import { MEDICAL_DISCLAIMER_ACK_LABEL, MEDICAL_DISCLAIMER_BODY } from '../../../lib/medicalDisclaimer';
-import { HEALTH_CONSENT_LABEL, canEnter } from '../../../lib/consent';
+import { HEALTH_CONSENT_LABEL, canEnter, isMissingColumn } from '../../../lib/consent';
 import { track, AnalyticsEvent } from '../../../lib/analytics';
 import { invalidateProfile } from '../../../lib/profileStore';
 
@@ -64,9 +64,7 @@ export default function OnboardingReveal() {
           },
           nutritionDefaults: null,
         };
-        const { error } = await supabase
-          .from('profiles')
-          .update({
+        const row = {
             name: name ?? '',
             age: age ? Number(age) : null,
             gender: gender ?? null,
@@ -75,8 +73,13 @@ export default function OnboardingReveal() {
             personalization_profile: personalizationProfile,
             medical_disclaimer_acknowledged_at: new Date().toISOString(),
             health_data_consent_at: new Date().toISOString(),
-          })
-          .eq('id', user.id);
+        };
+        let { error } = await supabase.from('profiles').update(row).eq('id', user.id);
+        // v2 plan 1: before docs/v2-pending-1.sql is applied the consent column doesn't exist; never lose the profile over it.
+        if (error && isMissingColumn(error.code)) {
+          const { health_data_consent_at: _consent, ...rest } = row;
+          ({ error } = await supabase.from('profiles').update(rest).eq('id', user.id));
+        }
         invalidateProfile();
         if (error) console.warn('[Claww] Failed to save onboarding profile:', error.message);
       } else {

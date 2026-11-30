@@ -5,6 +5,8 @@ export interface TeardownDeps {
   cancelAllReminders(): Promise<void>;
   clearLiveSession(): Promise<void>;
   hideSessionNotification(): void;
+  /** Forget the Google account picked on this phone, so the next sign-in shows the picker again. */
+  signOutGoogle?(): Promise<void>;
 }
 
 /** Runs every step; one failing never stops the others. */
@@ -14,7 +16,7 @@ export async function teardownLocalAccount(deps: TeardownDeps): Promise<void> {
   } catch {
     // the native module may be missing on web or an old build
   }
-  await Promise.allSettled([deps.cancelAllReminders(), deps.clearLiveSession()]);
+  await Promise.allSettled([deps.cancelAllReminders(), deps.clearLiveSession(), deps.signOutGoogle?.() ?? Promise.resolve()]);
 }
 
 /** True when a signed-in account is replaced by another account or by none. */

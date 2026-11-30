@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BODY_LIMITS, checkBodyStat, parseBodyNumber } from './bodyStats';
+import { BODY_LIMITS, checkBodyStat, cleanBodyInput, parseBodyNumber } from './bodyStats';
 
 describe('parseBodyNumber', () => {
   it('reads a decimal comma as a decimal point', () => expect(parseBodyNumber('70,5')).toBe(70.5));
@@ -20,4 +20,10 @@ describe('checkBodyStat', () => {
   it('keeps the limits the plan pins', () => {
     expect(BODY_LIMITS).toEqual({ heightCm: [120, 230], weightKg: [30, 250], age: [18, 80] });
   });
+});
+
+describe('review fixes', () => {
+  it('keeps a decimal comma while typing (review 1)', () => expect(cleanBodyInput('70,5')).toBe('70,5'));
+  it('drops letters while typing', () => expect(cleanBodyInput('7a0.5kg')).toBe('70.5'));
+  it('needs a whole-number age (profiles.age is INT)', () => expect(checkBodyStat('age', 25.5)).toBe('Enter your age in whole years'));
 });

@@ -42,3 +42,16 @@ describe('shouldResetSession', () => {
   it('does not reset on first sign-in', () => expect(shouldResetSession(null, 'a')).toBe(false));
   it('does not reset for the same account', () => expect(shouldResetSession('a', 'a')).toBe(false));
 });
+
+describe('Google account (review 4)', () => {
+  it('signs out of Google too, and tolerates its failure', async () => {
+    const calls: string[] = [];
+    await teardownLocalAccount({
+      cancelAllReminders: async () => { calls.push('r'); },
+      clearLiveSession: async () => { calls.push('s'); },
+      hideSessionNotification: () => { calls.push('n'); },
+      signOutGoogle: async () => { calls.push('g'); throw new Error('no module'); },
+    });
+    expect(calls.sort()).toEqual(['g', 'n', 'r', 's']);
+  });
+});

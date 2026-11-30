@@ -22,6 +22,17 @@ export function googleFlowHere(): GoogleFlow {
   return chooseGoogleFlow(Platform.OS, hasModule, WEB_CLIENT_ID);
 }
 
+/** Forgets the Google account chosen on this phone so the next sign-in shows the picker. Never throws. */
+export async function signOutGoogle(): Promise<void> {
+  if (googleFlowHere() !== 'native') return;
+  try {
+    const { GoogleSignin } = require('@react-native-google-signin/google-signin') as typeof import('@react-native-google-signin/google-signin');
+    await GoogleSignin.signOut();
+  } catch {
+    // nothing to forget
+  }
+}
+
 /** Opens the account picker. A user cancel is `cancelled: true` with no error. */
 export async function getGoogleIdToken(): Promise<{ idToken: string | null; cancelled: boolean; error: Error | null }> {
   try {

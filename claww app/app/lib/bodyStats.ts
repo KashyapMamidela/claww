@@ -21,8 +21,14 @@ const EMPTY: Record<BodyField, string> = { heightCm: 'Enter your height', weight
 /** null when the value is inside its limits, else the message to show under the input. */
 export function checkBodyStat(field: BodyField, value: number | null): string | null {
   if (value === null) return EMPTY[field];
+  if (field === 'age' && !Number.isInteger(value)) return 'Enter your age in whole years'; // profiles.age is INT
   const [min, max] = BODY_LIMITS[field];
   if (value >= min && value <= max) return null;
   if (field === 'age') return value < min ? 'CLAWW is for 18 and over' : `Age must be between ${min} and ${max}`;
   return field === 'heightCm' ? `Height must be between ${min} and ${max} cm` : `Weight must be between ${min} and ${max} kg`;
+}
+
+/** While typing: keep digits, commas and points (parseBodyNumber rejects two marks), at most 5 characters. */
+export function cleanBodyInput(text: string): string {
+  return text.replace(/[^0-9.,]/g, '').slice(0, 5);
 }

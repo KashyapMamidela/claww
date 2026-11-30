@@ -8,11 +8,11 @@ import { cancelAllReminders } from './notifications';
 import { clearProfileCache } from './profileStore';
 import { clearLiveSession } from './liveSessionStore';
 import { teardownLocalAccount } from './accountTeardown';
-import { getGoogleIdToken, googleFlowHere } from './googleSignIn';
+import { getGoogleIdToken, googleFlowHere, signOutGoogle } from './googleSignIn';
 import { hideSessionNotification } from '../modules/claww-session-notification';
 
 // v2 plan 1 (R71, R68): everything this phone must forget when an account leaves it.
-const forgetThisAccount = () => teardownLocalAccount({ cancelAllReminders, clearLiveSession, hideSessionNotification });
+const forgetThisAccount = () => teardownLocalAccount({ cancelAllReminders, clearLiveSession, hideSessionNotification, signOutGoogle });
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -102,9 +102,12 @@ export async function signInWithGoogle(): Promise<AuthResult> {
   if (googleFlowHere() === 'native') {
     const { idToken, cancelled, error } = await getGoogleIdToken();
     if (cancelled) return { user: null, error: null };
-    if (error || !idToken) return { user: null, error: error ?? new Error('Google sign-in failed.') };
-    const { data, error: tokenError } = await supabase.auth.signInWithIdToken({ provider: 'google', token: idToken });
-    return { user: data.user ?? null, error: tokenError };
+    if (idToken) {
+      const { data, error: tokenError } = await supabase.auth.signInWithIdToken({ provider: 'google', token: idToken });
+      return { user: data.user ?? null, error: tokenError };
+    }
+    // The picker itself failed (no Play Services, a client not set up yet): fall back to the browser flow below.
+    console.warn('[Claww] Google account picker failed, using the browser:', error?.message);
   }
 
   const redirectTo = Linking.createURL('auth/callback');
@@ -178,7 +181,8 @@ export async function signOut(): Promise<{ error: AuthError | null }> {
   // Must run while still signed in — RLS only lets the owner delete their token.
   await unregisterPushToken();
   await forgetThisAccount();
-  const { error } = await supabase.auth.signOut();
+  // Local scope: signing out must work offline too (a global sign-out can fail on the network and leave you signed in).
+  const { error } = await supabase.auth.signOut({ scope: 'local' });
   clearProfileCache(); // NG PHASE 2: the next account never sees this one's profile
   return { error };
 }
@@ -202,7 +206,7 @@ export async function deleteAccount(): Promise<{ error: string | null }> {
   }
   // Only after the server deleted the account: an offline failure above leaves everything in place.
   await forgetThisAccount();
-  await supabase.auth.signOut();
+  await supabase.auth.signOut({ scope: 'local' }); // the account is already gone on the server
   clearProfileCache();
   return { error: null };
 }

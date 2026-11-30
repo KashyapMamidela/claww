@@ -20,3 +20,10 @@ describe('profileBasics', () => {
     expect(basicsSummary(profileBasics({ height: 175, weight: null, age: 28, gender: null }), ['heightCm', 'weightKg', 'age'])).toBe('175 cm · 28 yrs');
   });
 });
+
+describe('out-of-range values (v2 plan 1 review 2)', () => {
+  it('treats impossible stats as unknown so setup asks again', () => {
+    const b = profileBasics({ height: 1780, weight: 720, age: 15, gender: null });
+    expect([b.heightCm, b.weightKg, b.age]).toEqual([null, null, null]);
+  });
+});

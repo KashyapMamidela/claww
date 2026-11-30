@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { cleanBodyInput } from '../../lib/bodyStats';
 import { Text, TextInput, View } from 'react-native';
 import { COLORS, FONT, BG, bg } from '../../lib/theme';
 import { Surface } from '../ui/Surface';
@@ -19,7 +20,7 @@ function Field({ label, unit, value, onChangeText, onEnd }: { label: string; uni
         <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14 }}>
           <TextInput
             value={value}
-            onChangeText={(t) => onChangeText(t.replace(/[^0-9.]/g, '').slice(0, 5))}
+            onChangeText={(t) => onChangeText(cleanBodyInput(t))}
             onEndEditing={onEnd}
             keyboardType="numeric"
             placeholder="0"

@@ -41,6 +41,12 @@ ALTER TABLE profiles ADD COLUMN IF NOT EXISTS health_data_consent_at TIMESTAMPTZ
 
 -- v2 plan 1: body-stat limits (R53, C7), mirroring app/lib/bodyStats.ts BODY_LIMITS.
 -- NOT VALID: checks new writes only, so old test rows (e.g. 720 kg) don't block this.
+-- v2 plan 1 review: clear stored values outside the limits first. NOT VALID constraints are still checked on every
+-- UPDATE of a row, so a row holding 720 kg (audit test data) or an age from the old 13+ picker could never be saved
+-- again. Setting them to NULL makes setup ask again. Re-running this changes nothing.
+UPDATE profiles SET height = NULL WHERE height IS NOT NULL AND height NOT BETWEEN 120 AND 230;
+UPDATE profiles SET weight = NULL WHERE weight IS NOT NULL AND weight NOT BETWEEN 30 AND 250;
+UPDATE profiles SET age = NULL WHERE age IS NOT NULL AND age NOT BETWEEN 18 AND 80;
 DO $$ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'profiles_height_range') THEN
     ALTER TABLE profiles ADD CONSTRAINT profiles_height_range CHECK (height IS NULL OR height BETWEEN 120 AND 230) NOT VALID;
