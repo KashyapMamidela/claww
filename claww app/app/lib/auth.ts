@@ -8,6 +8,7 @@ import { cancelAllReminders } from './notifications';
 import { clearProfileCache } from './profileStore';
 import { clearLiveSession } from './liveSessionStore';
 import { teardownLocalAccount } from './accountTeardown';
+import { getGoogleIdToken, googleFlowHere } from './googleSignIn';
 import { hideSessionNotification } from '../modules/claww-session-notification';
 
 // v2 plan 1 (R71, R68): everything this phone must forget when an account leaves it.
@@ -97,6 +98,15 @@ export async function establishSessionFromUrl(url: string): Promise<{ handled: b
  * plain web app.
  */
 export async function signInWithGoogle(): Promise<AuthResult> {
+  // v2 plan 1, Task 8: the phone's own Google account picker when this build has it; the browser otherwise.
+  if (googleFlowHere() === 'native') {
+    const { idToken, cancelled, error } = await getGoogleIdToken();
+    if (cancelled) return { user: null, error: null };
+    if (error || !idToken) return { user: null, error: error ?? new Error('Google sign-in failed.') };
+    const { data, error: tokenError } = await supabase.auth.signInWithIdToken({ provider: 'google', token: idToken });
+    return { user: data.user ?? null, error: tokenError };
+  }
+
   const redirectTo = Linking.createURL('auth/callback');
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: 'google',
