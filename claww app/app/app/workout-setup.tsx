@@ -9,6 +9,7 @@ import { basicsSummary, hasBasics, profileBasics, useProfile } from '../lib/prof
 import { saveWorkoutIntake, type Equipment, type Goal, type SplitPreference, type WorkoutIntensity } from '../lib/data';
 import { INJURY_PARTS, SEVERITIES, SPLIT_BLURBS, SPLIT_DAYS, SPLIT_IDS, SPLIT_LABELS, cleanTrainStyles, type Injury, type InjuryPart, type Severity, type Split } from '../lib/engine';
 import { planCard } from '../lib/planCard';
+import { checkBodyStat, parseBodyNumber } from '../lib/bodyStats';
 import { trainingDaysPerWeek } from '../lib/trainingWeek';
 import { Button } from '../components/ui/Button';
 import { CardCarousel } from '../components/ui/CardCarousel';
@@ -143,7 +144,8 @@ export default function WorkoutSetup() {
   );
 
   const showInputs = !known && !loading ? true : editing;
-  const basicsOk = known ? !editing || (Number(height) > 0 && Number(weight) > 0) : Number(height) > 0 && Number(weight) > 0;
+  const [showBasicsError, setShowBasicsError] = useState(false);
+  const basicsError = showInputs ? checkBodyStat('heightCm', parseBodyNumber(height)) ?? checkBodyStat('weightKg', parseBodyNumber(weight)) : null;
 
   const setSeverity = (part: InjuryPart, severity: Severity | null) => {
     setInjuries((prev) => {
@@ -155,12 +157,13 @@ export default function WorkoutSetup() {
   const injuryOf = (part: InjuryPart) => injuries.find((i) => i.part === part);
 
   const submit = async () => {
-    if (!userId || saving || !basicsOk) return;
+    if (basicsError) { setShowBasicsError(true); return; }
+    if (!userId || saving) return;
     setSaving(true);
     setError(null);
     const ok = await saveWorkoutIntake(userId, {
-      height: showInputs ? Number(height) : undefined,
-      weight: showInputs ? Number(weight) : undefined,
+      height: showInputs ? parseBodyNumber(height) ?? undefined : undefined,
+      weight: showInputs ? parseBodyNumber(weight) ?? undefined : undefined,
       goal,
       equipment: place,
       daysPerWeek: days,
@@ -199,7 +202,10 @@ export default function WorkoutSetup() {
           {known && !editing ? (
             <ProfileBasicsCard summary={basicsSummary(basics, ['heightCm', 'weightKg'])} accent={A} onEdit={() => setEditing(true)} />
           ) : showInputs ? (
-            <BasicsInputs initialHeight={height} initialWeight={weight} onChange={(h, w) => { setHeight(h); setWeight(w); }} />
+            <View style={{ gap: 8 }}>
+              <BasicsInputs initialHeight={height} initialWeight={weight} onChange={(h, w) => { setHeight(h); setWeight(w); setShowBasicsError(false); }} />
+              {showBasicsError && basicsError ? <Text accessibilityLiveRegion="polite" style={{ color: COLORS.danger, fontSize: 13, fontFamily: BG[500] }}>{basicsError}</Text> : null}
+            </View>
           ) : null}
 
           {(() => {
@@ -394,7 +400,7 @@ export default function WorkoutSetup() {
 
           {error ? <ErrorCard message={error} onRetry={submit} retrying={saving} /> : null}
 
-          <Button variant="primary" accent={A} accentDeep={COLORS.blueDeep} size="lg" fullWidth saving={saving} disabled={!basicsOk || !userId} onPress={submit}>
+          <Button variant="primary" accent={A} accentDeep={COLORS.blueDeep} size="lg" fullWidth saving={saving} disabled={!userId} onPress={submit}>
             Use this plan
           </Button>
         </ScrollView>

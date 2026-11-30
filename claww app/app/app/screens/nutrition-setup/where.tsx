@@ -18,6 +18,7 @@ import { SectionLabel } from '../../../components/ui/SectionLabel';
 import { SectionHeader } from '../../../components/ui/SectionHeader';
 import { Segmented } from '../../../components/ui/Segmented';
 import { FOOD_GOALS } from '../../../lib/mealPlanReset';
+import { checkBodyStat, parseBodyNumber } from '../../../lib/bodyStats';
 
 const G = COLORS.green;
 
@@ -52,12 +53,16 @@ export default function MealSetupWhere() {
 
   const update = (patch: Partial<MealSetupDraft>) => setDraft(patchDraft(patch));
   const showInputs = (!known && !loading) || editing;
-  const basicsOk = !showInputs || (Number(height) > 0 && Number(weight) > 0 && Number(age) > 0);
-  const ready = step1Complete(draft) && basicsOk;
+  const [showBasicsError, setShowBasicsError] = useState(false);
+  const basicsError = showInputs
+    ? checkBodyStat('heightCm', parseBodyNumber(height)) ?? checkBodyStat('weightKg', parseBodyNumber(weight)) ?? checkBodyStat('age', parseBodyNumber(age))
+    : null;
+  const ready = step1Complete(draft);
 
   const next = () => {
     if (!ready) return;
-    patchDraft({ basics: showInputs ? { height: Number(height), weight: Number(weight), age: Number(age) } : undefined });
+    if (basicsError) { setShowBasicsError(true); return; }
+    patchDraft({ basics: showInputs ? { height: parseBodyNumber(height)!, weight: parseBodyNumber(weight)!, age: parseBodyNumber(age)! } : undefined });
     router.push('/screens/nutrition-setup/foods');
   };
 
@@ -77,7 +82,7 @@ export default function MealSetupWhere() {
                   </Text>
                   <TextInput
                     value={value as string}
-                    onChangeText={set as (v: string) => void}
+                    onChangeText={(v) => { (set as (v: string) => void)(v); setShowBasicsError(false); }}
                     placeholder={label as string}
                     placeholderTextColor={COLORS.textFaint}
                     keyboardType="numeric"
@@ -89,6 +94,9 @@ export default function MealSetupWhere() {
             </View>
           ) : null
   );
+  const basicsErrorText = showBasicsError && basicsError
+    ? <Text accessibilityLiveRegion="polite" style={{ color: COLORS.danger, fontSize: 13, fontFamily: BG[500] }}>{basicsError}</Text>
+    : null;
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.bg }}>
@@ -112,6 +120,7 @@ export default function MealSetupWhere() {
             </View>
           ) : null}
           {draft.fresh ? basicsBlock : null}
+          {draft.fresh ? basicsErrorText : null}
           <Text style={{ color: COLORS.fg, fontSize: draft.fresh ? 22 : 28, fontVariant: ['tabular-nums'], letterSpacing: -0.6, lineHeight: draft.fresh ? 28 : 32, marginTop: draft.fresh ? 8 : 0, fontFamily: BG[800] }}>Where does your food come from?</Text>
           {draft.fresh ? null : (
             <Text style={{ color: COLORS.textMuted, fontSize: 15, lineHeight: 21, fontFamily: BG[400] }}>
@@ -119,6 +128,7 @@ export default function MealSetupWhere() {
             </Text>
           )}
           {draft.fresh ? null : basicsBlock}
+          {draft.fresh ? null : basicsErrorText}
 
 
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
