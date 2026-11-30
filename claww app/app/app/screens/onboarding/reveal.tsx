@@ -14,6 +14,7 @@ import { Surface } from '../../../components/ui/Surface';
 import { supabase } from '../../../lib/supabase';
 import { useAppState } from '../../../lib/appState';
 import { MEDICAL_DISCLAIMER_ACK_LABEL, MEDICAL_DISCLAIMER_BODY } from '../../../lib/medicalDisclaimer';
+import { HEALTH_CONSENT_LABEL, canEnter } from '../../../lib/consent';
 import { track, AnalyticsEvent } from '../../../lib/analytics';
 import { invalidateProfile } from '../../../lib/profileStore';
 
@@ -24,6 +25,7 @@ export default function OnboardingReveal() {
   const { setUserName } = useAppState();
   const [saving, setSaving] = useState(false);
   const [disclaimerAcked, setDisclaimerAcked] = useState(false);
+  const [consentAcked, setConsentAcked] = useState(false);
 
   const tileScale = useRef(new Animated.Value(0.6)).current;
 
@@ -32,7 +34,7 @@ export default function OnboardingReveal() {
   }, []);
 
   const handleEnter = async () => {
-    if (saving || !disclaimerAcked) return;
+    if (saving || !canEnter({ disclaimerChecked: disclaimerAcked, consentChecked: consentAcked })) return;
     setSaving(true);
 
     setUserName((name ?? '').trim());
@@ -72,6 +74,7 @@ export default function OnboardingReveal() {
             equipment: equipmentFromStyles(trainStyles),
             personalization_profile: personalizationProfile,
             medical_disclaimer_acknowledged_at: new Date().toISOString(),
+            health_data_consent_at: new Date().toISOString(),
           })
           .eq('id', user.id);
         invalidateProfile();
@@ -119,31 +122,38 @@ export default function OnboardingReveal() {
 
         <Surface padding={16} style={{ width: '100%', marginBottom: 18 }}>
           <Text style={{ color: COLORS.textMuted, fontSize: 13, lineHeight: 19, fontFamily: BG[400], marginBottom: 14 }}>{MEDICAL_DISCLAIMER_BODY}</Text>
-          <PressScale onPress={() => setDisclaimerAcked((v) => !v)} accessibilityRole="checkbox" accessibilityState={{ checked: disclaimerAcked }} accessibilityLabel={MEDICAL_DISCLAIMER_ACK_LABEL}>
-            <View style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-              <View
-                style={{
-                  width: 24,
-                  height: 24,
-                  borderRadius: 7,
-                  borderWidth: 1.5,
-                  borderColor: disclaimerAcked ? COLORS.blue : 'rgba(255,255,255,0.25)',
-                  backgroundColor: disclaimerAcked ? COLORS.blue : 'transparent',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                {disclaimerAcked ? <Icon name="check" size={14} color="#fff" strokeWidth={3} /> : null}
-              </View>
-              <Text style={{ flex: 1, color: COLORS.fg, fontSize: 15, fontFamily: BG[600] }}>{MEDICAL_DISCLAIMER_ACK_LABEL}</Text>
-            </View>
-          </PressScale>
+          <CheckRow checked={disclaimerAcked} label={MEDICAL_DISCLAIMER_ACK_LABEL} onToggle={() => setDisclaimerAcked((v) => !v)} />
+          <CheckRow checked={consentAcked} label={HEALTH_CONSENT_LABEL} onToggle={() => setConsentAcked((v) => !v)} />
         </Surface>
 
-        <Button variant="primary" size="lg" fullWidth onPress={handleEnter} disabled={saving || !disclaimerAcked}>
+        <Button variant="primary" size="lg" fullWidth onPress={handleEnter} disabled={saving || !canEnter({ disclaimerChecked: disclaimerAcked, consentChecked: consentAcked })}>
           Enter CLAWW
         </Button>
       </View>
     </SafeAreaView>
+  );
+}
+
+function CheckRow({ checked, label, onToggle }: { checked: boolean; label: string; onToggle: () => void }) {
+  return (
+    <PressScale onPress={onToggle} accessibilityRole="checkbox" accessibilityState={{ checked }} accessibilityLabel={label}>
+      <View style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 4 }}>
+        <View
+          style={{
+            width: 24,
+            height: 24,
+            borderRadius: 7,
+            borderWidth: 1.5,
+            borderColor: checked ? COLORS.blue : 'rgba(255,255,255,0.25)',
+            backgroundColor: checked ? COLORS.blue : 'transparent',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          {checked ? <Icon name="check" size={14} color="#fff" strokeWidth={3} /> : null}
+        </View>
+        <Text style={{ flex: 1, color: COLORS.fg, fontSize: 15, fontFamily: BG[600] }}>{label}</Text>
+      </View>
+    </PressScale>
   );
 }

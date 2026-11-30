@@ -36,6 +36,8 @@ ALTER TABLE profiles ADD COLUMN IF NOT EXISTS personalization_profile JSONB;
 -- timestamp, not a boolean, so "when" is auditable and re-prompting after a
 -- wording change is possible later without a schema change.
 ALTER TABLE profiles ADD COLUMN IF NOT EXISTS medical_disclaimer_acknowledged_at TIMESTAMPTZ;
+-- v2 plan 1: when the user gave the separate health-data consent at the end of onboarding.
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS health_data_consent_at TIMESTAMPTZ;
 
 -- v2 plan 1: body-stat limits (R53, C7), mirroring app/lib/bodyStats.ts BODY_LIMITS.
 -- NOT VALID: checks new writes only, so old test rows (e.g. 720 kg) don't block this.

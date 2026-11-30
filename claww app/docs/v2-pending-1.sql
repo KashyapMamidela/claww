@@ -12,3 +12,6 @@ DO $$ BEGIN
     ALTER TABLE profiles ADD CONSTRAINT profiles_age_range CHECK (age IS NULL OR age BETWEEN 18 AND 80) NOT VALID;
   END IF;
 END $$;
+
+-- v2 plan 1: when the user gave the separate health-data consent at the end of onboarding.
+ALTER TABLE profiles ADD COLUMN IF NOT EXISTS health_data_consent_at TIMESTAMPTZ;

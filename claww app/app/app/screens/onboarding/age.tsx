@@ -9,10 +9,10 @@ import { Chip } from '../../../components/ui/Chip';
 import { Icon } from '../../../components/ui/Icon';
 import { PressScale } from '../../../components/ui/PressScale';
 import { Surface } from '../../../components/ui/Surface';
+import { BODY_LIMITS } from '../../../lib/bodyStats';
 
 const A = COLORS.blue;
-const MIN_AGE = 13;
-const MAX_AGE = 80;
+const [MIN_AGE, MAX_AGE] = BODY_LIMITS.age; // 18+ at launch (v2 spec 11)
 const PRESETS = [18, 25, 35, 45];
 
 export default function OnboardingAge() {
@@ -64,6 +64,10 @@ export default function OnboardingAge() {
               </Chip>
             ))}
           </View>
+
+          <PressScale accessibilityRole="link" hitSlop={8} onPress={() => router.push('/screens/onboarding/under-18')}>
+            <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[500], textDecorationLine: 'underline', paddingVertical: 10 }}>I'm under 18</Text>
+          </PressScale>
         </View>
 
         <Button variant="primary" size="lg" fullWidth onPress={next}>
