@@ -30,6 +30,8 @@ import { MedicalDisclaimerModal } from '../components/MedicalDisclaimerModal';
 import { PrivacyDataModal } from '../components/PrivacyDataModal';
 import { openStoreListing, openSupportEmail } from '../lib/support';
 import { StatusBarShield } from '../components/ui/StatusBarShield';
+import { BottomSheet } from '../components/ui/BottomSheet';
+import { Button } from '../components/ui/Button';
 
 const P = COLORS.amber;
 
@@ -60,6 +62,7 @@ export default function ProfileScreen() {
   const { userId, userName, xp, streak } = useAppState();
 
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [confirmSignOut, setConfirmSignOut] = useState(false); // v2 plan 1 (R37): sign out asks first
   const [workoutCount, setWorkoutCount] = useState(0);
   const [volume, setVolume] = useState(0);
   const [achievements, setAchievements] = useState<Achievement[]>([]);
@@ -352,7 +355,7 @@ export default function ProfileScreen() {
           </TouchableOpacity>
           <TouchableOpacity
             activeOpacity={0.8}
-            onPress={signOut}
+            onPress={() => setConfirmSignOut(true)}
             style={{
               flexDirection: 'row',
               alignItems: 'center',
@@ -393,6 +396,18 @@ export default function ProfileScreen() {
         {exportError ? <ErrorCard message={exportError} onRetry={handleExportData} retrying={exporting} /> : null}
       </View>
       <DeleteAccountModal visible={deleteModalVisible} onClose={() => setDeleteModalVisible(false)} />
+      <BottomSheet visible={confirmSignOut} onClose={() => setConfirmSignOut(false)}>
+        <View style={{ padding: 20, gap: 12 }}>
+          <Text accessibilityRole="header" style={{ color: COLORS.fg, fontSize: 20, fontFamily: BG[700] }}>Sign out of CLAWW?</Text>
+          <Text style={{ color: COLORS.textMuted, fontSize: 15, lineHeight: 21, fontFamily: BG[400] }}>Your logged data stays in your account.</Text>
+          <Button variant="primary" size="lg" fullWidth onPress={() => { setConfirmSignOut(false); signOut(); }}>
+            Sign out
+          </Button>
+          <Button variant="ghost" size="lg" fullWidth onPress={() => setConfirmSignOut(false)}>
+            Cancel
+          </Button>
+        </View>
+      </BottomSheet>
       <MedicalDisclaimerModal visible={disclaimerModalVisible} onClose={() => setDisclaimerModalVisible(false)} />
       <PrivacyDataModal
         visible={privacyModalVisible}

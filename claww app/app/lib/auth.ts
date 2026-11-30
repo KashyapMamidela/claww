@@ -6,6 +6,12 @@ import { extractInvokeErrorMessage } from './data';
 import { unregisterPushToken } from './pushTokens';
 import { cancelAllReminders } from './notifications';
 import { clearProfileCache } from './profileStore';
+import { clearLiveSession } from './liveSessionStore';
+import { teardownLocalAccount } from './accountTeardown';
+import { hideSessionNotification } from '../modules/claww-session-notification';
+
+// v2 plan 1 (R71, R68): everything this phone must forget when an account leaves it.
+const forgetThisAccount = () => teardownLocalAccount({ cancelAllReminders, clearLiveSession, hideSessionNotification });
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types
@@ -161,7 +167,7 @@ export async function getCurrentUser(): Promise<User | null> {
 export async function signOut(): Promise<{ error: AuthError | null }> {
   // Must run while still signed in — RLS only lets the owner delete their token.
   await unregisterPushToken();
-  await cancelAllReminders().catch(() => {});
+  await forgetThisAccount();
   const { error } = await supabase.auth.signOut();
   clearProfileCache(); // NG PHASE 2: the next account never sees this one's profile
   return { error };
@@ -184,7 +190,10 @@ export async function deleteAccount(): Promise<{ error: string | null }> {
     const message = await extractInvokeErrorMessage(error);
     return { error: message ?? error.message ?? 'Failed to delete account.' };
   }
+  // Only after the server deleted the account: an offline failure above leaves everything in place.
+  await forgetThisAccount();
   await supabase.auth.signOut();
+  clearProfileCache();
   return { error: null };
 }
 
