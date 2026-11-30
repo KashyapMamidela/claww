@@ -42,3 +42,6 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Gradle caches inside local native modules (C11)
+modules/*/android/.gradle/
