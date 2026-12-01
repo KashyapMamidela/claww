@@ -12,13 +12,13 @@ describe('parseBodyNumber', () => {
 describe('checkBodyStat', () => {
   it('rejects 720 kg (R53)', () => expect(checkBodyStat('weightKg', 720)).toBe('Weight must be between 30 and 250 kg'));
   it('rejects 1780 cm (R53)', () => expect(checkBodyStat('heightCm', 1780)).toBe('Height must be between 120 and 230 cm'));
-  it('rejects 17 years', () => expect(checkBodyStat('age', 17)).toBe('CLAWW is for 18 and over'));
-  it('accepts 18 years', () => expect(checkBodyStat('age', 18)).toBeNull());
-  it('gives the range, not the 18+ line, above the top age', () => expect(checkBodyStat('age', 81)).toBe('Age must be between 18 and 80'));
+  it('accepts 13 years (age gate removed, owner 2026-12-01)', () => expect(checkBodyStat('age', 13)).toBeNull());
+  it('rejects 12 years with the range', () => expect(checkBodyStat('age', 12)).toBe('Age must be between 13 and 80'));
+  it('rejects 81 years with the range', () => expect(checkBodyStat('age', 81)).toBe('Age must be between 13 and 80'));
   it('asks for a missing weight', () => expect(checkBodyStat('weightKg', null)).toBe('Enter your weight'));
   it('accepts the upper height limit', () => expect(checkBodyStat('heightCm', 230)).toBeNull());
   it('keeps the limits the plan pins', () => {
-    expect(BODY_LIMITS).toEqual({ heightCm: [120, 230], weightKg: [30, 250], age: [18, 80] });
+    expect(BODY_LIMITS).toEqual({ heightCm: [120, 230], weightKg: [30, 250], age: [13, 80] });
   });
 });
 

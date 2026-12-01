@@ -81,7 +81,8 @@ Reminders switch is off (allow notifications in Android, then switch on). Test d
 ## v2 plan 1 (branch v2/plan-1-safety, 2026-12-01)
 - [ ] Owner: apply `docs/v2-pending-1.sql` before installing a build of this branch.
 - [ ] Owner: revoke and replace the Google API key found by secret scanning.
-- [ ] Owner: Supabase Auth leaked-password protection on; Play Console target audience 18+.
+- [ ] Owner: Supabase Auth leaked-password protection on.
 - [ ] Owner: Google sign-in pop-up setup (branding name CLAWW, Android OAuth client with SHA-1, Supabase authorized client ids, EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID), then a new dev build.
 - [ ] Phone check of plan 1 (Task 7 step 2 in the plan).
-- [ ] Deferred: iOS Google sign-in needs "Skip nonce check" and iosUrlScheme; under-18 copy before sign-up.
+- [ ] Deferred: iOS Google sign-in needs "Skip nonce check" and iosUrlScheme.
+- [ ] Owner: decide the minimum age (18+ gate on hold since 2026-12-01).

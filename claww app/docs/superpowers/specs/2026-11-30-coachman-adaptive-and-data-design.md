@@ -205,3 +205,7 @@ Every screen also passes a design review against section 3 (skills: ui-design-re
 ## 15. Sources
 
 INDB paper https://pmc.ncbi.nlm.nih.gov/articles/PMC11277795 · IFCT 2017 https://www.fao.org/food-composition/tables-and-databases/detail/(country--date)-title-9/en · free-exercise-db https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/README.md and https://github.com/yuhonas/free-exercise-db/issues/12 · react-native-body-highlighter https://classic.yarnpkg.com/en/package/react-native-body-highlighter · MacroFactor https://macrofactor.com/macrofactors-algorithms-and-core-philosophy/ · DPDP Act https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf · KPMG on DPDP in health https://kpmg.com/in/en/insights/2025/12/the-privacy-prescription-impact-of-dpdp-act-and-rules-in-healthcare-and-life-sciences-sector.html
+
+## 16. Owner update (2026-12-01)
+
+The 18+ age gate is **on hold**: the owner will decide the minimum age later. Until then onboarding keeps its old 13-80 age range, and the under-18 screen is removed. Everything else in section 11 (consent, Something hurts, privacy) stands.

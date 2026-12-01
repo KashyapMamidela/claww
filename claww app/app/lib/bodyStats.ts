@@ -4,7 +4,7 @@
 export const BODY_LIMITS = {
   heightCm: [120, 230],
   weightKg: [30, 250],
-  age: [18, 80],
+  age: [13, 80], // the old picker's range; an 18+ gate is on hold (owner, 2026-12-01)
 } as const;
 
 export type BodyField = keyof typeof BODY_LIMITS;
@@ -24,7 +24,7 @@ export function checkBodyStat(field: BodyField, value: number | null): string | 
   if (field === 'age' && !Number.isInteger(value)) return 'Enter your age in whole years'; // profiles.age is INT
   const [min, max] = BODY_LIMITS[field];
   if (value >= min && value <= max) return null;
-  if (field === 'age') return value < min ? 'CLAWW is for 18 and over' : `Age must be between ${min} and ${max}`;
+  if (field === 'age') return `Age must be between ${min} and ${max}`;
   return field === 'heightCm' ? `Height must be between ${min} and ${max} cm` : `Weight must be between ${min} and ${max} kg`;
 }
 

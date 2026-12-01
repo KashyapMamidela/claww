@@ -23,7 +23,7 @@ describe('profileBasics', () => {
 
 describe('out-of-range values (v2 plan 1 review 2)', () => {
   it('treats impossible stats as unknown so setup asks again', () => {
-    const b = profileBasics({ height: 1780, weight: 720, age: 15, gender: null });
+    const b = profileBasics({ height: 1780, weight: 720, age: 5, gender: null });
     expect([b.heightCm, b.weightKg, b.age]).toEqual([null, null, null]);
   });
 });

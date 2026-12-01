@@ -144,9 +144,9 @@ actual backup retention window]` of deletion.
 
 ## Children
 
-CLAWW is for people aged 18 and over. Onboarding asks your age and anyone
-under 18 is asked to leave, and their account is removed. We do not knowingly
-collect data from anyone under 18.
+CLAWW is not directed at children under `[FILL IN — 13 or 16 depending on
+your target markets/COPPA-GDPR-DPDP posture]`, and we do not knowingly
+collect data from them.
 
 ## Security
 
