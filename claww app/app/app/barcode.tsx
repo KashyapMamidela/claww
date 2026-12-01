@@ -10,6 +10,8 @@ import { useAppState, type MealType } from '../lib/appState';
 import { ean13Valid, lookupBarcode, portion, type BarcodeProduct } from '../lib/barcode';
 import { getCustomBarcode, saveCustomBarcode } from '../lib/customBarcodesRuntime';
 import { success } from '../lib/haptics';
+import { bannerOffset } from '../lib/bannerOffset';
+import { useOfflineStatus } from '../lib/writeQueueRuntime';
 import { BackTile } from '../components/ui/BackTile';
 import { BottomSheet } from '../components/ui/BottomSheet';
 import { Button } from '../components/ui/Button';
@@ -55,6 +57,7 @@ export default function BarcodeScreen() {
   const [fields, setFields] = useState({ name: '', kcal: '', protein: '', carbs: '', fat: '' });
   const [labelError, setLabelError] = useState<string | null>(null);
   const [trouble, setTrouble] = useState(false);
+  const { offline, pending } = useOfflineStatus();
 
   const showProduct = (p: BarcodeProduct) => {
     success();
@@ -187,7 +190,7 @@ export default function BarcodeScreen() {
           </Button>
         </View>
       )}
-      <View style={{ position: 'absolute', top: insets.top + 10, left: 16 }}>
+      <View style={{ position: 'absolute', top: insets.top + 10 + bannerOffset({ offline, pending }), left: 16 }}>
         <BackTile onPress={() => router.back()} />
       </View>
       {permission.granted ? (
@@ -205,17 +208,14 @@ export default function BarcodeScreen() {
       {permission.granted && trouble && !sheetsOpen ? (
         <View style={{ position: 'absolute', bottom: insets.bottom + 110, left: 16, right: 16, borderRadius: 18, padding: 12, gap: 8, backgroundColor: 'rgba(0,0,0,0.78)' }}>
           <Text style={{ color: COLORS.fg, fontSize: 15, fontFamily: BG[700] }}>Having trouble?</Text>
-          <View style={{ flexDirection: 'row', gap: 10 }}>
-            <View style={{ flex: 1 }}>
-              <Button variant="secondary" size="lg" fullWidth accent={G} accentDeep={COLORS.greenDeep} onPress={() => { setTyped(''); setTyping(true); }}>
-                Type the number
-              </Button>
-            </View>
-            <View style={{ flex: 1 }}>
-              <Button variant="secondary" size="lg" fullWidth accent={G} accentDeep={COLORS.greenDeep} onPress={searchByName}>
-                Search by name
-              </Button>
-            </View>
+          {/* Stacked, full width: side by side the labels were cut off ("Type the nu…"). */}
+          <View style={{ gap: 10 }}>
+            <Button variant="secondary" size="lg" fullWidth accent={G} accentDeep={COLORS.greenDeep} onPress={() => { setTyped(''); setTyping(true); }}>
+              Type the number
+            </Button>
+            <Button variant="secondary" size="lg" fullWidth accent={G} accentDeep={COLORS.greenDeep} onPress={searchByName}>
+              Search by name
+            </Button>
           </View>
         </View>
       ) : null}
