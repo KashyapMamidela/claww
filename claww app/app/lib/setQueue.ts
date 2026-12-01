@@ -64,10 +64,14 @@ export function createSetQueue<P = SetPayload>(
   storage: QueueStorage<P>,
   send: (item: QueuedItem<P>) => Promise<SendResult>,
   onInserted?: (item: QueuedItem<P>) => void,
-  onDropped?: (item: QueuedItem<P>) => void
+  onDropped?: (item: QueuedItem<P>) => void,
+  /** v2 plan 3 (R83): after a pass that ended on a failed send, try again by itself after this long. */
+  retryMs?: number
 ): SetQueue<P> {
   let items: QueuedItem<P>[] | null = null;
   let flushing: Promise<void> | null = null;
+  let retryTimer: ReturnType<typeof setTimeout> | null = null;
+  let wantRetry = false;
   // Writes go through one chain so a slow save can't overwrite a newer one.
   let writes: Promise<void> = Promise.resolve();
 
@@ -90,6 +94,7 @@ export function createSetQueue<P = SetPayload>(
   }
 
   async function runFlush(): Promise<void> {
+    wantRetry = false;
     const list = await load();
     let i = 0;
     while (i < list.length) {
@@ -109,7 +114,10 @@ export function createSetQueue<P = SetPayload>(
       }
       item.attempts += 1;
       await persist();
-      if (result === 'retry') return;
+      if (result === 'retry') {
+        wantRetry = true;
+        return;
+      }
       i += 1; // skip: leave it queued, move on
     }
   }
@@ -126,8 +134,14 @@ export function createSetQueue<P = SetPayload>(
     },
     flush() {
       if (!flushing) {
+        if (retryTimer) {
+          clearTimeout(retryTimer);
+          retryTimer = null;
+        }
         flushing = runFlush().finally(() => {
           flushing = null;
+          // A failed send used to wait for the next network or foreground event; a missed one meant a stuck banner.
+          if (retryMs && wantRetry) retryTimer = setTimeout(() => void this.flush(), retryMs);
         });
       }
       return flushing;
