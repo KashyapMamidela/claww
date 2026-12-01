@@ -255,3 +255,40 @@ describe('createSetQueue, retry backstop (v2 plan 3, R83)', () => {
     }
   });
 });
+
+describe('createSetQueue, a hung send (bug found by the Plan 3 verifier)', () => {
+  it('a send that hangs is given up after the send timeout, so the next attempt can go out', async () => {
+    vi.useFakeTimers();
+    try {
+      let calls = 0;
+      const sent: string[] = [];
+      const q = createSetQueue(
+        memoryStorage(),
+        async (it) => {
+          calls++;
+          if (calls === 1) return new Promise<SendResult>(() => {}); // the network came back but the request never answers
+          sent.push(it.clientId);
+          return 'inserted';
+        },
+        undefined,
+        undefined,
+        5_000,
+        8_000
+      );
+      void q.enqueue('a', payload(1));
+      await vi.advanceTimersByTimeAsync(8_000); // the hung send is abandoned
+      await vi.advanceTimersByTimeAsync(5_000); // the retry goes out
+      expect(sent).toEqual(['a']);
+      expect(await q.pending()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('without a send timeout nothing changes: a fast send is sent once', async () => {
+    const sent: string[] = [];
+    const q = createSetQueue(memoryStorage(), async (it) => (sent.push(it.clientId), 'inserted' as SendResult));
+    await q.enqueue('a', payload(1));
+    expect(sent).toEqual(['a']);
+  });
+});

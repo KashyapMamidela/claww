@@ -66,7 +66,9 @@ export function createSetQueue<P = SetPayload>(
   onInserted?: (item: QueuedItem<P>) => void,
   onDropped?: (item: QueuedItem<P>) => void,
   /** v2 plan 3 (R83): after a pass that ended on a failed send, try again by itself after this long. */
-  retryMs?: number
+  retryMs?: number,
+  /** A send that has not answered after this long is given up as a failed attempt (React Native's fetch has no timeout of its own). */
+  sendTimeoutMs?: number
 ): SetQueue<P> {
   let items: QueuedItem<P>[] | null = null;
   let flushing: Promise<void> | null = null;
@@ -93,6 +95,25 @@ export function createSetQueue<P = SetPayload>(
     return writes;
   }
 
+  // A request started the moment the network comes back can hang for a long time (about 25 s on the test phone); every
+  // later flush would wait behind it, so a hung send is abandoned. The writes are idempotent (client id), so a late answer is harmless.
+  function sendWithTimeout(item: QueuedItem<P>): Promise<SendResult> {
+    if (!sendTimeoutMs) return send(item);
+    return new Promise<SendResult>((resolve, reject) => {
+      const timer = setTimeout(() => resolve('retry'), sendTimeoutMs);
+      send(item).then(
+        (r) => {
+          clearTimeout(timer);
+          resolve(r);
+        },
+        (e) => {
+          clearTimeout(timer);
+          reject(e);
+        }
+      );
+    });
+  }
+
   async function runFlush(): Promise<void> {
     wantRetry = false;
     const list = await load();
@@ -101,7 +122,7 @@ export function createSetQueue<P = SetPayload>(
       const item = list[i];
       let result: SendResult;
       try {
-        result = await send(item);
+        result = await sendWithTimeout(item);
       } catch {
         result = 'retry';
       }

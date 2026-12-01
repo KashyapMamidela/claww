@@ -9,7 +9,9 @@ import { classifyInsertError, createSetQueue, type QueuedSet, type SendResult, t
 
 const STORAGE_KEY = 'claww.pendingSets.v1';
 /** v2 plan 3 (R83): a waiting set is tried again by itself this often, so a missed network event can't leave it stuck. */
-const RETRY_MS = 30_000;
+const RETRY_MS = 5_000;
+/** v2 plan 3 fixes: a send that hangs after the network returns is abandoned after this long, so the next try goes out within about 13 s. */
+const SEND_TIMEOUT_MS = 8_000;
 
 const storage = {
   async load(): Promise<QueuedSet[]> {
@@ -52,7 +54,7 @@ function onInserted(item: QueuedSet) {
     });
 }
 
-const queue = createSetQueue(storage, send, onInserted, undefined, RETRY_MS);
+const queue = createSetQueue(storage, send, onInserted, undefined, RETRY_MS, SEND_TIMEOUT_MS);
 
 export function newClientId(): string {
   return Crypto.randomUUID();
