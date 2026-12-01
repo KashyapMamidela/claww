@@ -11,3 +11,6 @@ claww app/showreel/node_modules/
 claww app/node_modules/
 claww app/showreel/.claude/
 claww app/showreel/.agents/
+
+# Session handoff lives outside the repo (C:\College\claww), never commit a copy
+SESSION-HANDOFF.md
