@@ -645,6 +645,14 @@ function HomePopulated() {
     setSearchOpen(true);
   };
 
+  // v2 plan 2 (R11, B3): on a cold open, Home appears once, complete, instead of filling in piece by piece and
+  // jumping. Only the first paint waits; later reloads (a new day, a write) update in place.
+  const firstPaintDone = useRef(false);
+  if (!firstPaintDone.current) {
+    if (!sessionKnown || kcalPending) return <HomeLoadingSkeleton />;
+    firstPaintDone.current = true;
+  }
+
   return (
     <View
       style={{

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { clock24, dayLabel, grams, hoursText, kcal, kg, litres, steps, timeLabel } from './format';
+import { mealCardHeader, clock24, dayLabel, grams, hoursText, kcal, kg, litres, steps, timeLabel } from './format';
 
 describe('format', () => {
   it('writes the day as Sunday 8 Nov', () => {
@@ -22,4 +22,10 @@ describe('format', () => {
     expect(litres(1250)).toBe('1.25 L');
     expect(hoursText(7.5)).toBe('7.5 h');
   });
+});
+
+describe('mealCardHeader (v2 plan 2: B5)', () => {
+  it('a skipped meal has no time (it was never eaten)', () => expect(mealCardHeader('Breakfast', '11:27 pm', 'skipped')).toBe('Breakfast · skipped'));
+  it('an eaten meal keeps its time and status', () => expect(mealCardHeader('Lunch', '1:10 pm', 'as planned')).toBe('Lunch · 1:10 pm · as planned'));
+  it('falls back to Meal without a type', () => expect(mealCardHeader(null, '9:00 am', null)).toBe('Meal · 9:00 am'));
 });

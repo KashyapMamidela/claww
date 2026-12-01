@@ -1,4 +1,5 @@
 import React from 'react';
+import { mealCardHeader } from '../../lib/format';
 import { Surface } from '../ui/Surface';
 import { Pressable, Text, View } from 'react-native';
 import { COLORS, FONT, BG, bg } from '../../lib/theme';
@@ -59,8 +60,7 @@ export function MealCard({ mealType, time, planStatus, name, macros, photoPath, 
         <MealThumb photoPath={photoPath} mealType={mealType} size={52} />
         <View style={{ flex: 1 }}>
           <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[400] }}>
-            {mealType ?? 'Meal'} · {time}
-            {status ? ` · ${status}` : ''}
+            {mealCardHeader(mealType, time, status)}
           </Text>
           <Text style={{ color: COLORS.fg, fontSize: 17, fontFamily: BG[800] }} numberOfLines={2}>
             {name}
