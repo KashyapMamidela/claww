@@ -46,17 +46,53 @@ export function portion(p: BarcodeProduct, grams: number) {
   };
 }
 
-const cache = new Map<string, BarcodeProduct | null>();
+// v2 plan 3 (BC1, BC3, R82): every scan ends in one of five answers, so the screen can always say what happened.
+export type BarcodeResult =
+  | { status: 'found'; product: BarcodeProduct }
+  | { status: 'no_nutrition'; name: string }
+  | { status: 'not_found' }
+  | { status: 'offline' }
+  | { status: 'invalid' };
 
-export async function lookupBarcode(code: string): Promise<BarcodeProduct | null> {
-  if (cache.has(code)) return cache.get(code) ?? null;
+/** EAN-13, EAN-8 and UPC-A each end in a check digit: weights 3 and 1 from the right, the total must be a multiple of 10. */
+export function ean13Valid(code: string): boolean {
+  if (!/^\d+$/.test(code) || ![8, 12, 13].includes(code.length)) return false;
+  const digits = code.split('').map(Number);
+  const check = digits.pop() as number;
+  const sum = digits.reverse().reduce((s, d, i) => s + d * (i % 2 === 0 ? 3 : 1), 0);
+  return (10 - (sum % 10)) % 10 === check;
+}
+
+/** Open Food Facts' answer to a status: found, a name with no nutrition, or nothing. */
+export function classifyOff(code: string, json: any): BarcodeResult {
+  const product = parseOffProduct(code, json);
+  if (product) return { status: 'found', product };
+  const name = String(json?.product?.product_name || json?.product?.generic_name || '').trim();
+  if (json?.status !== 0 && name) return { status: 'no_nutrition', name };
+  return { status: 'not_found' };
+}
+
+const cache = new Map<string, BarcodeResult>();
+
+export async function lookupBarcode(code: string, fetchImpl: typeof fetch = fetch, timeoutMs = 8000): Promise<BarcodeResult> {
+  if (!ean13Valid(code)) return { status: 'invalid' };
+  const hit = cache.get(code);
+  if (hit) return hit;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,generic_name,brands,nutriments,serving_quantity`);
-    if (!res.ok) return null;
-    const out = parseOffProduct(code, await res.json());
+    const res = await fetchImpl(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,generic_name,brands,nutriments,serving_quantity`, { signal: controller.signal });
+    if (res.status === 404) {
+      cache.set(code, { status: 'not_found' });
+      return { status: 'not_found' };
+    }
+    if (!res.ok) return { status: 'offline' }; // the database is unreachable or failing: same next steps as no signal
+    const out = classifyOff(code, await res.json());
     cache.set(code, out);
     return out;
   } catch {
-    return null;
+    return { status: 'offline' };
+  } finally {
+    clearTimeout(timer);
   }
 }

@@ -37,7 +37,8 @@ export default function BarcodeScreen() {
     if (busy.current || product) return;
     busy.current = true;
     setMessage('Looking it up…');
-    const p = await lookupBarcode(data);
+    const found = await lookupBarcode(data);
+    const p = found.status === 'found' ? found.product : null; // Task 5 answers every other status
     if (!p) {
       setMessage('Not found. Try another packet, or log it by name.');
       setTimeout(() => {
