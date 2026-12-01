@@ -4,6 +4,8 @@
 // the app behaves exactly as it did before the engine existed.
 
 import { supabase } from './supabase';
+import { TTL, cachedQuery } from './requestCache';
+import { namesKey, protein24hKey, tableKey } from './cacheKeys';
 import { getProfile, getLastNightSleep } from './data';
 import { initialState, proteinShare, type Command, type ExerciseState as EngineState, type Readiness } from './engine';
 import { catalogKey, type Catalog, type CatalogEntry, type Checkin, type LoggedSet } from './muscleRecovery';
@@ -58,7 +60,8 @@ function toEntry(r: CatalogRow, namesById: Record<string, string>): CatalogEntry
 /** Catalog metadata for these exercise names (and, for the variation links, their names), keyed by lowercase name. */
 export async function getCatalog(names: string[]): Promise<Catalog> {
   if (names.length === 0) return {};
-  const { data, error } = await supabase.from('exercises').select(CATALOG_COLUMNS).in('name', names);
+  // The catalog only changes with a seed, so it keeps for the profile TTL.
+  const { data, error } = await cachedQuery(tableKey('exercises', 'catalog', 'meta', namesKey(names)), TTL.profile, () => supabase.from('exercises').select(CATALOG_COLUMNS).in('name', names));
   if (error) {
     warn('Failed to load the exercise catalog', error);
     return {};
@@ -94,7 +97,7 @@ export async function getSwapPool(primaryMuscle: string, movementPattern: string
 /** Modality (strength, cardio, mobility, yoga) of each exercise name, so the player knows which ones are done against a clock. */
 export async function getModalities(names: string[]): Promise<Record<string, string>> {
   if (names.length === 0) return {};
-  const { data, error } = await supabase.from('exercises').select('name, modality').in('name', names);
+  const { data, error } = await cachedQuery(tableKey('exercises', 'catalog', 'modality', namesKey(names)), TTL.profile, () => supabase.from('exercises').select('name, modality').in('name', names));
   if (error) {
     warn('Failed to load exercise modalities', error);
     return {};
@@ -191,11 +194,12 @@ export async function saveExerciseProgress(userId: string, name: string, exercis
 /** Sets logged in the last `hours`, for the per-muscle fatigue and time parts. */
 export async function getRecentLoggedSets(userId: string, hours = 96): Promise<LoggedSet[]> {
   const since = new Date(Date.now() - hours * 3_600_000).toISOString();
-  const { data, error } = await supabase.from('workout_logs').select('exercise_name, completed_at, rir').eq('user_id', userId).gte('completed_at', since);
+  const key = tableKey('workout_logs', userId, 'recent-sets', hours);
+  const { data, error } = await cachedQuery(key, TTL.day, () => supabase.from('workout_logs').select('exercise_name, completed_at, rir').eq('user_id', userId).gte('completed_at', since));
   if (error) {
     // `rir` does not exist until the V2 PHASE 6 schema is applied: retry without it.
     if (error.code === '42703') {
-      const retry = await supabase.from('workout_logs').select('exercise_name, completed_at').eq('user_id', userId).gte('completed_at', since);
+      const retry = await cachedQuery(`${key}:no-rir`, TTL.day, () => supabase.from('workout_logs').select('exercise_name, completed_at').eq('user_id', userId).gte('completed_at', since));
       return (retry.data ?? []).map((r) => ({ exerciseName: r.exercise_name, completedAt: r.completed_at, rir: null }));
     }
     warn('Failed to load recent sets', error);
@@ -207,13 +211,15 @@ export async function getRecentLoggedSets(userId: string, hours = 96): Promise<L
 /** Heaviest weight used in each exercise's most recent logged session. */
 export async function getLastWeights(userId: string, names: string[]): Promise<Record<string, number>> {
   if (names.length === 0) return {};
-  const { data, error } = await supabase
-    .from('workout_logs')
-    .select('exercise_name, weight_achieved, weight_prescribed, completed_at')
-    .eq('user_id', userId)
-    .in('exercise_name', names)
-    .order('completed_at', { ascending: false })
-    .limit(300);
+  const { data, error } = await cachedQuery(tableKey('workout_logs', userId, 'last-weights', namesKey(names)), TTL.day, () =>
+    supabase
+      .from('workout_logs')
+      .select('exercise_name, weight_achieved, weight_prescribed, completed_at')
+      .eq('user_id', userId)
+      .in('exercise_name', names)
+      .order('completed_at', { ascending: false })
+      .limit(300)
+  );
   if (error) {
     warn('Failed to load last weights', error);
     return {};
@@ -243,7 +249,7 @@ export async function getRecoveryInputs(userId: string): Promise<{ sleepHours: n
   let proteinPct: number | null = null;
   if (target && target > 0) {
     const since = new Date(Date.now() - 24 * 3_600_000).toISOString();
-    const { data, error } = await supabase.from('meal_logs').select('protein_g').eq('user_id', userId).gte('logged_at', since);
+    const { data, error } = await cachedQuery(protein24hKey(userId), TTL.day, () => supabase.from('meal_logs').select('protein_g').eq('user_id', userId).gte('logged_at', since));
     if (!error) proteinPct = proteinShare(data, target);
   }
   return { sleepHours: sleep?.hours ?? null, proteinPct };

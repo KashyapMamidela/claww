@@ -3,6 +3,8 @@
 // range never refetches.
 
 import { supabase } from './supabase';
+import { TTL, cachedQuery } from './requestCache';
+import { localDay, tableKey } from './cacheKeys';
 import { getProfile } from './data';
 import { getCatalog, getRecentLoggedSets } from './adaptiveData';
 import { MAJOR_MUSCLES, muscleScores, type Catalog, type MuscleScore } from './muscleRecovery';
@@ -26,15 +28,17 @@ const YEAR_MS = 365 * 24 * 3_600_000;
 export async function loadTrackerData(userId: string): Promise<TrackerData> {
   const since = new Date(Date.now() - YEAR_MS).toISOString();
   const [setsRes, mealsRes, sleepRes, profile, recentSets] = await Promise.all([
-    supabase
-      .from('workout_logs')
-      .select('exercise_name, reps_achieved, reps_prescribed, weight_achieved, weight_prescribed, completed_at')
-      .eq('user_id', userId)
-      .gte('completed_at', since)
-      .order('completed_at', { ascending: false })
-      .limit(5000),
-    supabase.from('meal_logs').select('calories, protein_g, logged_at').eq('user_id', userId).gte('logged_at', since).limit(4000),
-    supabase.from('sleep_logs').select('hours, logged_at').eq('user_id', userId).gte('logged_at', since).limit(1000),
+    cachedQuery(tableKey('workout_logs', userId, 'tracker-year', localDay()), TTL.day, () =>
+      supabase
+        .from('workout_logs')
+        .select('exercise_name, reps_achieved, reps_prescribed, weight_achieved, weight_prescribed, completed_at')
+        .eq('user_id', userId)
+        .gte('completed_at', since)
+        .order('completed_at', { ascending: false })
+        .limit(5000)
+    ),
+    cachedQuery(tableKey('meal_logs', userId, 'tracker-year', localDay()), TTL.day, () => supabase.from('meal_logs').select('calories, protein_g, logged_at').eq('user_id', userId).gte('logged_at', since).limit(4000)),
+    cachedQuery(tableKey('sleep_logs', userId, 'tracker-year', localDay()), TTL.day, () => supabase.from('sleep_logs').select('hours, logged_at').eq('user_id', userId).gte('logged_at', since).limit(1000)),
     getProfile(userId),
     getRecentLoggedSets(userId),
   ]);

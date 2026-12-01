@@ -2,7 +2,8 @@
 // turns findings into marks within the daily limits, applies a mark's change to the plan, and puts the exact old value
 // back on undo. The table may not exist yet on an old database: every read then returns nothing and every write is a no-op.
 
-import { invalidate } from './requestCache';
+import { TTL, cachedQuery, invalidate } from './requestCache';
+import { localDay, tableKey } from './cacheKeys';
 import { makeFreeWeekday, moveSessionDay } from './penDays';
 import { supabase } from './supabase';
 import { getLatestWorkout, getMealLogsBetween, getProfile, getSuggestedDayIndex, getWeightLogs, getWorkoutDayEvents, saveNutritionTargets, type WorkoutPlan } from './data';
@@ -40,7 +41,7 @@ const COLUMNS = 'id, area, kind, target, old_value, new_value, note, reason, evi
 /** Marks from the last `days` days, newest first. */
 export async function getMarks(userId: string, days = 35): Promise<PenMark[]> {
   const since = new Date(Date.now() - days * 86_400_000).toISOString();
-  const { data, error } = await supabase.from('pen_marks').select(COLUMNS).eq('user_id', userId).gte('created_at', since).order('created_at', { ascending: false });
+  const { data, error } = await cachedQuery(tableKey('pen_marks', userId, 'since', days, localDay()), TTL.day, () => supabase.from('pen_marks').select(COLUMNS).eq('user_id', userId).gte('created_at', since).order('created_at', { ascending: false }));
   if (error) return [];
   return ((data ?? []) as Row[]).map(toMark);
 }
@@ -53,6 +54,7 @@ async function insertMarks(userId: string, marks: NewMark[]): Promise<PenMark[]>
     console.warn('[Claww] Could not save pen marks:', error.message);
     return [];
   }
+  invalidate('pen_marks:'); // v2 plan 2b: the cached mark list now misses these
   return ((data ?? []) as Row[]).map(toMark);
 }
 
@@ -181,8 +183,8 @@ const goalOf = (g: string | null | undefined): TrendInput['goal'] => {
 async function buildTrendInput(userId: string, today: string): Promise<{ input: TrendInput; plan: WorkoutPlan | null; workoutId: string | null }> {
   const since28 = new Date(Date.now() - 28 * 86_400_000);
   const [setsRes, sleepRes, meals, weights, profile, workout] = await Promise.all([
-    supabase.from('workout_logs').select('exercise_name, reps_achieved, reps_prescribed, weight_achieved, weight_prescribed, completed_at').eq('user_id', userId).gte('completed_at', since28.toISOString()).limit(3000),
-    supabase.from('sleep_logs').select('hours, logged_at').eq('user_id', userId).gte('logged_at', new Date(Date.now() - 7 * 86_400_000).toISOString()),
+    cachedQuery(tableKey('workout_logs', userId, 'trend-28d', today), TTL.day, () => supabase.from('workout_logs').select('exercise_name, reps_achieved, reps_prescribed, weight_achieved, weight_prescribed, completed_at').eq('user_id', userId).gte('completed_at', since28.toISOString()).limit(3000)),
+    cachedQuery(tableKey('sleep_logs', userId, 'trend-7d', today), TTL.day, () => supabase.from('sleep_logs').select('hours, logged_at').eq('user_id', userId).gte('logged_at', new Date(Date.now() - 7 * 86_400_000).toISOString())),
     getMealLogsBetween(userId, since28.toISOString(), new Date(Date.now() + 86_400_000).toISOString()),
     getWeightLogs(userId, 28),
     getProfile(userId),

@@ -10,6 +10,8 @@ import { BG, COLORS, FONT_HAND, tint } from '../lib/theme';
 import { useAppState } from '../lib/appState';
 import { getLatestWorkout, getMealLogsBetween, getProfile, getWorkoutDayEvents } from '../lib/data';
 import { supabase } from '../lib/supabase';
+import { TTL, cachedQuery } from '../lib/requestCache';
+import { localDay, tableKey } from '../lib/cacheKeys';
 import { weekStart } from '../lib/weekReview';
 import { buildRecap, recapShareText, type RecapFacts } from '../lib/recapStory';
 import { tick } from '../lib/haptics';
@@ -41,7 +43,7 @@ export default function RecapScreen() {
           getLatestWorkout(userId),
           getMealLogsBetween(userId, start.toISOString(), new Date(Date.now() + 86_400_000).toISOString()),
           getProfile(userId),
-          supabase.from('workout_logs').select('exercise_name, weight_achieved, reps_achieved').eq('user_id', userId).gte('completed_at', start.toISOString()),
+          cachedQuery(tableKey('workout_logs', userId, 'recap-week', localDay(start)), TTL.day, () => supabase.from('workout_logs').select('exercise_name, weight_achieved, reps_achieved').eq('user_id', userId).gte('completed_at', start.toISOString())),
         ]);
         const events = workout ? await getWorkoutDayEvents(userId, workout.id) : [];
         if (cancelled) return;
