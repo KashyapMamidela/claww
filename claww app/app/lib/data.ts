@@ -1,4 +1,5 @@
 import { lastNightSleep } from './sleepTarget';
+import { recoveryKnown } from './dailyGoal';
 import type { FoodProfile } from './foodProfile';
 import { suggestedWeekdayIndex } from './trainingWeek';
 import { computeRecoveryScore, proteinShare } from './engine';
@@ -8,6 +9,7 @@ import { supabase } from './supabase';
 import type { Injury } from './engine';
 import { dateKey } from './planStreak';
 import { activityKcal, activityMet, OTHER_ACTIVITY_MET } from './activities';
+import { setsKcal, type KcalRow } from './setsKcal';
 import { computeNutritionSample, type ActivityLevel, type Goal, type NutritionDefaults } from './nutrition';
 import { showMoment } from './moments';
 import { track, AnalyticsEvent } from './analytics';
@@ -484,8 +486,9 @@ export async function getRecoveryScore(userId: string): Promise<RecoveryResult |
     supabase.from('meal_logs').select('protein_g').eq('user_id', userId).gte('logged_at', last24h),
     getProfile(userId),
   ]);
-  if (!sleepLog) return null;
   const pct = proteinShare(mealsResult.data, profile?.personalization_profile?.nutritionDefaults?.protein_g ?? null);
+  // v2 plan 2 (R51): no score from one sleep log alone.
+  if (!sleepLog || !recoveryKnown({ sleep: true, trainedBefore: !!workoutLogResult.data, proteinKnown: pct !== null })) return null;
   return computeRecoveryScore(sleepLog, workoutLogResult.data, pct === null ? null : { proteinPct: pct });
 }
 
@@ -1250,10 +1253,8 @@ export interface TodayWorkoutStats {
  * "weight lifting, general") — used only when a set's exercise has no
  * met_value in the catalog, same fallback posture as
  * estimateCaloriesFromSteps' weight default. */
-const DEFAULT_STRENGTH_MET = 5.0;
 /** No prior set to measure a real gap from — a single flat estimate for
  * just that first set, not compounded into every later set's real delta. */
-const FIRST_SET_ASSUMED_SECONDS = 60;
 
 /**
  * Today's volume, set count, and a real calorie-burn estimate — for the
@@ -1267,6 +1268,22 @@ const FIRST_SET_ASSUMED_SECONDS = 60;
  * set) — matches the "no fake precision" standard the rest of the app
  * holds itself to (see getTotalVolume's fix above, in the same spirit).
  */
+function toKcalRow(row: { exercise_name: string; duration_minutes: number | null; completed_at: string }): KcalRow {
+  return { ...row, met: (row as unknown as { exercises: { met_value: number | null } | null }).exercises?.met_value ?? null };
+}
+
+/** v2 plan 2 (R62): calories for one session's logged sets, by the same formula as Home's Burned. Null when unknown. */
+export async function getSessionKcal(userId: string, sinceIso: string, weightKg: number | null): Promise<number | null> {
+  const { data, error } = await supabase
+    .from('workout_logs')
+    .select('exercise_name, duration_minutes, completed_at, exercises(met_value)')
+    .eq('user_id', userId)
+    .gte('completed_at', sinceIso)
+    .order('completed_at', { ascending: true });
+  if (error || !data || data.length === 0) return null;
+  return setsKcal(data.map(toKcalRow), weightKg);
+}
+
 export async function getTodayWorkoutStats(userId: string, weightKg: number | null): Promise<TodayWorkoutStats> {
   const startOfDay = new Date();
   startOfDay.setHours(0, 0, 0, 0);
@@ -1281,30 +1298,15 @@ export async function getTodayWorkoutStats(userId: string, weightKg: number | nu
     return { volume: 0, setsCompleted: 0, calorieBurn: 0 };
   }
   const rows = data ?? [];
-  const weight = weightKg ?? 70; // same population-average fallback as estimateCaloriesFromSteps
-
   let volume = 0;
-  let calorieBurn = 0;
-  let prevTime: number | null = null;
   for (const row of rows) {
     const reps = row.reps_achieved ?? row.reps_prescribed ?? 0;
     const w = row.weight_achieved ?? row.weight_prescribed ?? 0;
     volume += reps * w;
-
-    const catalogMet = (row as unknown as { exercises: { met_value: number | null } | null }).exercises?.met_value ?? null;
-    // A timed row (a logged activity, a cardio block) burns by its duration, not by the gap between sets.
-    if (row.duration_minutes) {
-      calorieBurn += activityKcal(catalogMet ?? activityMet(row.exercise_name) ?? OTHER_ACTIVITY_MET, row.duration_minutes, weight);
-      continue;
-    }
-    const met = catalogMet ?? DEFAULT_STRENGTH_MET;
-    const thisTime = new Date(row.completed_at).getTime();
-    const seconds = prevTime === null ? FIRST_SET_ASSUMED_SECONDS : Math.min(600, (thisTime - prevTime) / 1000); // cap at 10min so a paused/abandoned session doesn't blow up the estimate
-    calorieBurn += met * weight * (seconds / 3600);
-    prevTime = thisTime;
   }
-
-  return { volume, setsCompleted: rows.length, calorieBurn: Math.round(calorieBurn) };
+  // v2 plan 2 (R62): the same formula as the Done card.
+  const calorieBurn = setsKcal(rows.map(toKcalRow), weightKg);
+  return { volume, setsCompleted: rows.length, calorieBurn };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

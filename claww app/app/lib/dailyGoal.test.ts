@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   dailyGoalPct,
+  recoveryKnown,
   isSessionPlannedToday,
   nutritionNote,
   nutritionRingPct,
@@ -111,4 +112,11 @@ describe('row text', () => {
     expect(nutritionNote(['Breakfast', 'Lunch', 'Snack'])).toBe('2 of 3 meals logged');
     expect(nutritionNote(['Snack', 'Snack'])).toBe('snack logged');
   });
+});
+
+describe('recoveryKnown (v2 plan 2: R51)', () => {
+  it('one sleep log alone is not enough for a score', () => expect(recoveryKnown({ sleep: true, trainedBefore: false, proteinKnown: false })).toBe(false));
+  it('sleep plus an earlier session is enough', () => expect(recoveryKnown({ sleep: true, trainedBefore: true, proteinKnown: false })).toBe(true));
+  it('sleep plus protein against a target is enough', () => expect(recoveryKnown({ sleep: true, trainedBefore: false, proteinKnown: true })).toBe(true));
+  it('no sleep, no score', () => expect(recoveryKnown({ sleep: false, trainedBefore: true, proteinKnown: true })).toBe(false));
 });

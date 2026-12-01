@@ -86,3 +86,11 @@ export function nutritionNote(mealTypesLogged: string[]): string {
   const main = unique.filter((m) => m === 'breakfast' || m === 'lunch' || m === 'dinner').length;
   return main > 0 ? `${main} of 3 meals logged` : `${unique.length} logged`;
 }
+
+/**
+ * v2 plan 2 (R51, spec 7 "two signals"): Recovery shows a score only with sleep plus one more input (an earlier
+ * session or protein against a target). One sleep log alone used to lift it to 100 and the daily goal from 18 to 46 %.
+ */
+export function recoveryKnown(i: { sleep: boolean; trainedBefore: boolean; proteinKnown: boolean }): boolean {
+  return i.sleep && (i.trainedBefore || i.proteinKnown);
+}
