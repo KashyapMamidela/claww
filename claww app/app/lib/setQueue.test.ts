@@ -292,3 +292,64 @@ describe('createSetQueue, a hung send (bug found by the Plan 3 verifier)', () =>
     expect(sent).toEqual(['a']);
   });
 });
+
+describe('createSetQueue, a send that answers after its timeout (plan 3b task 2)', () => {
+  it('awards the XP once when the abandoned send later says inserted, and the retry then sees a duplicate', async () => {
+    vi.useFakeTimers();
+    try {
+      let calls = 0;
+      let answerFirst: (r: SendResult) => void = () => {};
+      const inserted: string[] = [];
+      const q = createSetQueue(
+        memoryStorage(),
+        (it) => {
+          calls++;
+          if (calls === 1) return new Promise<SendResult>((res) => (answerFirst = res));
+          return Promise.resolve('duplicate' as SendResult); // the retry: the row is already there
+        },
+        (it) => inserted.push(it.clientId),
+        undefined,
+        5_000,
+        8_000
+      );
+      void q.enqueue('a', payload(1));
+      await vi.advanceTimersByTimeAsync(8_000); // the first send is abandoned
+      answerFirst('inserted'); // ...but it had reached the server
+      await vi.advanceTimersByTimeAsync(5_000); // the retry runs
+      await vi.advanceTimersByTimeAsync(1_000);
+      expect(inserted).toEqual(['a']);
+      expect(await q.pending()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('does not award it twice when the retry inserted first and the abandoned send answers inserted afterwards', async () => {
+    vi.useFakeTimers();
+    try {
+      let calls = 0;
+      let answerFirst: (r: SendResult) => void = () => {};
+      const inserted: string[] = [];
+      const q = createSetQueue(
+        memoryStorage(),
+        () => {
+          calls++;
+          if (calls === 1) return new Promise<SendResult>((res) => (answerFirst = res));
+          return Promise.resolve('inserted' as SendResult);
+        },
+        (it) => inserted.push(it.clientId),
+        undefined,
+        5_000,
+        8_000
+      );
+      void q.enqueue('a', payload(1));
+      await vi.advanceTimersByTimeAsync(8_000);
+      await vi.advanceTimersByTimeAsync(5_000); // the retry inserts and awards
+      answerFirst('inserted'); // the abandoned one finally answers
+      await vi.advanceTimersByTimeAsync(1_000);
+      expect(inserted).toEqual(['a']);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});

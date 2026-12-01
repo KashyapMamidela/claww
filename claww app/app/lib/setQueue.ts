@@ -74,6 +74,17 @@ export function createSetQueue<P = SetPayload>(
   let flushing: Promise<void> | null = null;
   let retryTimer: ReturnType<typeof setTimeout> | null = null;
   let wantRetry = false;
+  // Items whose XP was already awarded this session: a send that answers after its timeout must not award it a second time.
+  const awarded = new Set<string>();
+  function awardOnce(item: QueuedItem<P>): void {
+    if (awarded.has(item.clientId)) return;
+    awarded.add(item.clientId);
+    onInserted?.(item);
+  }
+  function dropFromList(item: QueuedItem<P>): void {
+    const at = (items ?? []).indexOf(item);
+    if (at >= 0) (items as QueuedItem<P>[]).splice(at, 1);
+  }
   // Writes go through one chain so a slow save can't overwrite a newer one.
   let writes: Promise<void> = Promise.resolve();
 
@@ -100,10 +111,23 @@ export function createSetQueue<P = SetPayload>(
   function sendWithTimeout(item: QueuedItem<P>): Promise<SendResult> {
     if (!sendTimeoutMs) return send(item);
     return new Promise<SendResult>((resolve, reject) => {
-      const timer = setTimeout(() => resolve('retry'), sendTimeoutMs);
+      let timedOut = false;
+      const timer = setTimeout(() => {
+        timedOut = true;
+        resolve('retry');
+      }, sendTimeoutMs);
       send(item).then(
         (r) => {
           clearTimeout(timer);
+          if (timedOut) {
+            // Abandoned, but it did reach the server: the retry would only see a duplicate and award nothing.
+            if (r === 'inserted') {
+              dropFromList(item);
+              void persist();
+              awardOnce(item);
+            }
+            return;
+          }
           resolve(r);
         },
         (e) => {
@@ -127,9 +151,10 @@ export function createSetQueue<P = SetPayload>(
         result = 'retry';
       }
       if (result === 'inserted' || result === 'duplicate' || result === 'drop') {
-        list.splice(i, 1);
+        const at = list.indexOf(item);
+        if (at >= 0) list.splice(at, 1);
         await persist();
-        if (result === 'inserted') onInserted?.(item);
+        if (result === 'inserted') awardOnce(item);
         if (result === 'drop') onDropped?.(item);
         continue;
       }
