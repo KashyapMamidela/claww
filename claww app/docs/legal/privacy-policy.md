@@ -135,6 +135,10 @@ actual backup retention window]` of deletion.
 - **Export your data.** `[FILL IN once SHIP PHASE 7.5 ships an in-app export
   — until then: email privacy@claww.me and we'll send you a copy of
   everything tied to your account.]`
+- **Withdraw consent.** At sign-up you agree, separately from the terms, that
+  CLAWW uses your body, workout, food and sleep data to build and adapt your
+  plan. You can withdraw it at any time by deleting your account (a separate
+  switch in Settings is planned).
 - **Correct your data.** Most profile fields (weight, height, goals, etc.)
   can be edited directly in the app.
 

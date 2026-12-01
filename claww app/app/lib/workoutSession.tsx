@@ -11,6 +11,7 @@ import { newClientId, useSetQueueFlusher } from './setQueueRuntime';
 import { getLastWeights, getModalities, saveSessionOutcomes, saveSwap } from './adaptiveData';
 import { catalogKey, type CatalogEntry } from './muscleRecovery';
 import { clearLiveSession, loadLiveSession, markResumed, saveLiveSession } from './liveSessionStore';
+import { shouldResetSession } from './accountTeardown';
 import { commandPill, localDateKey, prescribeDay, reasonLine, sessionOutcomes, type PrescribedExercise } from './sessionPrescription';
 import { refreshReminders } from './reminderSync';
 import {
@@ -584,6 +585,25 @@ export function WorkoutSessionProvider({ children }: { children: React.ReactNode
     setPlan([]);
     setClock(null);
   }, [setPlan]);
+
+  // v2 plan 1 (R71): a session started by one account never survives into the next account on this phone.
+  const prevUserId = useRef<string | null>(userId ?? null);
+  useEffect(() => {
+    const next = userId ?? null;
+    if (shouldResetSession(prevUserId.current, next)) {
+      endSession();
+      setExerciseIndex(0);
+      setLastSummary(null);
+      setLastCompletedSet(null);
+      setSessionId(null);
+      sessionIdRef.current = null;
+      lastRunRef.current = null;
+      prescribedRef.current = [];
+      setPrescribed([]);
+      hideSessionNotification();
+    }
+    prevUserId.current = next;
+  }, [userId, endSession]);
 
   const closeSession = useCallback(() => {
     const snap = { status, workout, dayIndex, exerciseIndex, plan: planRef.current, clock, prescribed: prescribedRef.current };

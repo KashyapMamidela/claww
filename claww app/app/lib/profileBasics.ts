@@ -1,4 +1,5 @@
 // NG PHASE 2: pure helpers over a profile row's basic details (no Supabase import, so they're testable).
+import { checkBodyStat, type BodyField } from './bodyStats';
 
 interface BasicsRow {
   height: number | null;
@@ -15,8 +16,9 @@ export interface ProfileBasics {
 }
 
 export function profileBasics(p: BasicsRow | null): ProfileBasics {
-  const pos = (v: number | null | undefined) => (typeof v === 'number' && v > 0 ? v : null);
-  return { heightCm: pos(p?.height), weightKg: pos(p?.weight), age: pos(p?.age), gender: p?.gender ?? null };
+  // v2 plan 1: a stored value outside BODY_LIMITS (old test data, the old 13+ picker) counts as unknown, so setup asks again.
+  const ok = (field: BodyField, v: number | null | undefined) => (typeof v === 'number' && checkBodyStat(field, v) === null ? v : null);
+  return { heightCm: ok('heightCm', p?.height), weightKg: ok('weightKg', p?.weight), age: ok('age', p?.age), gender: p?.gender ?? null };
 }
 
 /** Whether the profile already holds every field a setup step needs, so it can skip asking. */

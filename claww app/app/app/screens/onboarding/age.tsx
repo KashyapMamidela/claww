@@ -9,10 +9,10 @@ import { Chip } from '../../../components/ui/Chip';
 import { Icon } from '../../../components/ui/Icon';
 import { PressScale } from '../../../components/ui/PressScale';
 import { Surface } from '../../../components/ui/Surface';
+import { BODY_LIMITS } from '../../../lib/bodyStats';
 
 const A = COLORS.blue;
-const MIN_AGE = 13;
-const MAX_AGE = 80;
+const [MIN_AGE, MAX_AGE] = BODY_LIMITS.age;
 const PRESETS = [18, 25, 35, 45];
 
 export default function OnboardingAge() {
@@ -64,6 +64,7 @@ export default function OnboardingAge() {
               </Chip>
             ))}
           </View>
+
         </View>
 
         <Button variant="primary" size="lg" fullWidth onPress={next}>
