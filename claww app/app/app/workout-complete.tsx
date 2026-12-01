@@ -1,4 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { getSessionKcal } from '../lib/data';
+import { toFinished } from '../lib/finishedSessionMath';
+import { saveFinishedSession } from '../lib/finishedSessions';
 import { PrMoment } from '../components/PrMoment';
 import { Pressable, ScrollView, Share, Switch, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -59,6 +62,26 @@ export default function WorkoutCompleteScreen() {
   const cardRef = useRef<View>(null);
   const now = useMemo(() => new Date(), []);
   const today = dateKey(now);
+
+  // v2 plan 2 (R62): the same per-set formula as Home's Burned, from this session's logged sets.
+  const [sessionBurn, setSessionBurn] = useState<number | null>(null);
+  useEffect(() => {
+    if (!userId || !summary?.startedAtIso) return;
+    let cancelled = false;
+    getSessionKcal(userId, summary.startedAtIso, bodyKg).then((k) => {
+      if (!cancelled) setSessionBurn(k);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [userId, summary, bodyKg]);
+
+  // v2 plan 2 (B2, R35, R36): Home and Train show exactly these numbers for this session.
+  useEffect(() => {
+    if (userId && summary?.startedAtIso) {
+      saveFinishedSession(userId, toFinished({ startedAt: summary.startedAtIso, focus: summary.focus, elapsedSeconds: summary.elapsedSeconds, setsCompleted: summary.setsCompleted, totalSetsPlanned: summary.totalSetsPlanned })).catch(() => {});
+    }
+  }, [userId, summary]);
 
   // NG PHASE 11: the trend reader runs after each session (the limits keep it to 3 new marks a day).
   useEffect(() => {
@@ -128,7 +151,9 @@ export default function WorkoutCompleteScreen() {
   const delta = byReps ? null : volumeDelta(volume, volumePrev);
   const best = summary ? newBest(summary.doneSets, bests) : null;
   const bestNext = best && targets[best.name]?.weightKg ? targets[best.name].weightKg : null;
-  const kcal = summary ? sessionKcal(summary.elapsedSeconds * 1000, bodyKg) : 0;
+  const estimate = summary ? sessionKcal(summary.elapsedSeconds * 1000, bodyKg) : 0;
+  // Sets still in the offline queue aren't on the server yet: never show less than the estimate.
+  const kcal = sessionBurn !== null ? Math.max(sessionBurn, estimate) : estimate;
   const minutes = summary ? Math.max(1, Math.round(summary.elapsedSeconds / 60)) : 0;
   const localStreak = planStreak({ today, plannedWeekdays, completedDates, examWeek });
   // The shared streak (the same number Home and the Tracker show) once it has loaded; the local read until then.

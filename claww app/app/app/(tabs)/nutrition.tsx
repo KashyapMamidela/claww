@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useDataVersion } from '../../lib/dataVersion';
 import { Rise } from '../../components/ui/Rise';
 import { usePullToRefresh } from '../../lib/usePullToRefresh';
 import { mealTitle } from '../../lib/mealPlanMeal';
@@ -15,7 +16,7 @@ import { useAppState, type MealLogRow, type MealType } from '../../lib/appState'
 import { getProfile, getRecentMeals, saveFoodProfile, type NutritionDefaults } from '../../lib/data';
 import { normalizeFoodProfile, shouldAskFoodProfile } from '../../lib/foodProfile';
 import { nextMealFor } from '../../lib/homeMoment';
-import { dayLine, proteinGapNote, rateMeal, usualsFrom, type Usual } from '../../lib/nutritionLogic';
+import { dailyTargets, dayLine, leftTodayLine, proteinGapNote, rateMeal, usualsFrom, type Usual } from '../../lib/nutritionLogic';
 import { MealDetailModal } from '../../components/MealDetailModal';
 import { SlotPenMark } from '../../components/nutrition/SlotPenMark';
 import { usePenMarks } from '../../lib/usePenMarks';
@@ -45,7 +46,6 @@ import type { PlannedMeal } from '../../lib/engine';
 // (NG PHASE 7) the up-next card asks what you are having instead of offering "Ate as planned".
 
 const G = COLORS.green;
-const DEFAULT_GOALS: NutritionDefaults = { calories: 2000, protein_g: 140, carbs_g: 220, fats_g: 65 };
 const SLOTS: MealType[] = ['Breakfast', 'Lunch', 'Dinner'];
 
 const timeText = (iso: string) => new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -88,6 +88,7 @@ export default function NutritionTab() {
   const [confirmStartOver, setConfirmStartOver] = useState(false);
   // A plan rebuilt after this tab is back in view (the setup saves after closing) reloads it right away.
   const [reloadKey, setReloadKey] = useState(0);
+  const dataVersion = useDataVersion(['profile:', 'meal_logs:', 'water_logs:']);
   useEffect(() => onMealPlansReset(() => setReloadKey((k) => k + 1)), []);
   // Profile's "Meal plan" row opens this tab with the sheet up.
   useEffect(() => {
@@ -131,15 +132,14 @@ export default function NutritionTab() {
       return () => {
         cancelled = true;
       };
-    }, [userId, reloadKey])
+    }, [userId, reloadKey, dataVersion])
   );
 
   useEffect(() => () => {
   }, []);
 
-  const goals = targets
-    ? { kcal: targets.calories, protein: targets.protein_g, carbs: targets.carbs_g, fats: targets.fats_g }
-    : { kcal: DEFAULT_GOALS.calories, protein: DEFAULT_GOALS.protein_g, carbs: DEFAULT_GOALS.carbs_g, fats: DEFAULT_GOALS.fats_g };
+  // v2 plan 2 (B4, R52): the same targets as Home; with none saved, nothing is invented.
+  const goals = dailyTargets(targets);
 
   const consumed = Math.round(meals.reduce((s, m) => s + (m.calories ?? 0), 0));
   const protein = Math.round(meals.reduce((s, m) => s + (m.protein_g ?? 0), 0));
@@ -157,10 +157,14 @@ export default function NutritionTab() {
     let proteinBefore = 0;
     return sorted.map((m, i) => {
       const later = nextMealFor(sorted.slice(0, i + 1).map((x) => x.meal_type ?? ''), new Date(m.logged_at).getHours());
-      const r = rateMeal(
-        { kcal: m.calories ?? 0, protein: m.protein_g ?? 0, fats: m.fats_g ?? 0, sodiumMg: m.nutrients?.sodiumMg ?? null, mealType: m.meal_type },
-        { kcalTarget: goals.kcal, proteinTarget: goals.protein, kcalBefore, proteinBefore, nextMeal: later }
-      );
+      // With no target saved there is nothing to rate against: no verdict rather than "far over" on every meal.
+      const r =
+        goals.source === 'none'
+          ? { rating: undefined, reason: undefined }
+          : rateMeal(
+              { kcal: m.calories ?? 0, protein: m.protein_g ?? 0, fats: m.fats_g ?? 0, sodiumMg: m.nutrients?.sodiumMg ?? null, mealType: m.meal_type },
+              { kcalTarget: goals.kcal, proteinTarget: goals.protein, kcalBefore, proteinBefore, nextMeal: later }
+            );
       kcalBefore += m.calories ?? 0;
       proteinBefore += m.protein_g ?? 0;
       return { meal: m, ...r };
@@ -360,7 +364,7 @@ export default function NutritionTab() {
                 <ProgressRing size={size} rings={[{ r: (size - sw) / 2, strokeWidth: sw, color: goals.kcal > 0 && consumed > goals.kcal ? COLORS.amber : G, pct: consumed === 0 ? 0 : pct }]} trackColor="rgba(255,255,255,0.055)">
                   <Text style={{ color: '#fff', fontSize: 28, fontVariant: ['tabular-nums'], fontFamily: BG[800] }}>{consumed.toLocaleString('en-IN')}</Text>
                   {/* Over the target is stated plainly in amber, never red and never as a full green ring that reads as success. */}
-                  <Text style={{ color: goals.kcal > 0 && consumed > goals.kcal ? COLORS.amber : COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>{goals.kcal > 0 && consumed > goals.kcal ? `${(consumed - goals.kcal).toLocaleString('en-IN')} over` : `of ${goals.kcal.toLocaleString('en-IN')} kcal`}</Text>
+                  <Text style={{ color: goals.kcal > 0 && consumed > goals.kcal ? COLORS.amber : COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>{goals.kcal > 0 && consumed > goals.kcal ? `${(consumed - goals.kcal).toLocaleString('en-IN')} over` : (goals.source === 'none' ? 'Set your target' : `of ${goals.kcal.toLocaleString('en-IN')} kcal`)}</Text>
                 </ProgressRing>
                 <View style={{ flex: 1, gap: 12 }}>
                   {[
@@ -376,7 +380,7 @@ export default function NutritionTab() {
                         </View>
                         <Text style={{ fontFamily: BG[400], fontVariant: ['tabular-nums'] }}>
                           <Text style={{ color: '#fff', fontSize: 15, fontWeight: '800' }}>{m.cur}</Text>
-                          <Text style={{ color: m.goal > 0 && m.cur > m.goal ? COLORS.amber : COLORS.textMuted, fontSize: 13 }}>{m.goal > 0 && m.cur > m.goal ? ` · ${m.cur - m.goal} g over` : ` / ${m.goal} g`}</Text>
+                          <Text style={{ color: m.goal > 0 && m.cur > m.goal ? COLORS.amber : COLORS.textMuted, fontSize: 13 }}>{m.goal > 0 && m.cur > m.goal ? ` · ${m.cur - m.goal} g over` : (m.goal > 0 ? ` / ${m.goal} g` : ' g')}</Text>
                         </Text>
                       </View>
                       <ProgressBar pct={m.goal > 0 ? (m.cur / m.goal) * 100 : 0} color={m.goal > 0 && m.cur > m.goal ? COLORS.amber : m.color} height={6} />
@@ -547,7 +551,7 @@ export default function NutritionTab() {
                       <>
                         <Text style={{ color: COLORS.fg, fontSize: 22, fontFamily: BG[800] }}>What are you having?</Text>
                         <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[400] }}>
-                          {Math.max(0, goals.kcal - consumed).toLocaleString('en-IN')} kcal and {Math.max(0, goals.protein - protein)} g protein left today
+                          {leftTodayLine(goals, consumed, protein)}
                         </Text>
                         <View style={{ flexDirection: 'row', gap: 10 }}>
                           <View style={{ flex: 1.2 }}>

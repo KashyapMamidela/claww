@@ -124,7 +124,7 @@ const clockShort = (m: number) => {
 
 /** The Session tile under the rings: when it is, "Done", or "Rest" on a day with nothing planned. */
 export function sessionTile(i: { planned: boolean; done: boolean; usualMinutes: number | null; name: string }): { value: string; sub: string } {
-  if (!i.planned) return { value: 'Rest', sub: 'no session today' };
   if (i.done) return { value: 'Done', sub: i.name };
+  if (!i.planned) return { value: 'Rest', sub: 'no session today' };
   return { value: clockShort(i.usualMinutes ?? DEFAULT_SESSION_MINUTES), sub: i.name };
 }

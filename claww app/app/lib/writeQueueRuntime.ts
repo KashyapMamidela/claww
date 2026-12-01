@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { invalidate } from './requestCache';
 import { AppState } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import NetInfo from '@react-native-community/netinfo';
@@ -32,6 +33,7 @@ async function send(item: QueuedItem<WritePayload>): Promise<SendResult> {
   if (p.op === 'update') {
     const { data, error } = await supabase.from(p.table).update(p.patch).eq('id', p.id).eq('user_id', p.userId).select('id');
     if (error) return classifyInsertError(error);
+    invalidate(`${p.table}:`); // v2 plan 2 review: the server list now has it
     return data && data.length > 0 ? 'inserted' : 'duplicate';
   }
 
@@ -44,6 +46,7 @@ async function send(item: QueuedItem<WritePayload>): Promise<SendResult> {
       if (result === 'drop') console.warn(`[Claww] ${p.table} write rejected by the server, dropping it:`, error.message);
       return result;
     }
+    invalidate(`${p.table}:`); // v2 plan 2 review: the server list now has it
     return data && data.length > 0 ? 'inserted' : 'duplicate';
   }
   return 'drop';
@@ -75,6 +78,7 @@ export type WriteOutcome = 'saved' | 'queued' | 'failed';
  */
 export async function writeOrQueue(clientId: string, payload: WritePayload): Promise<WriteOutcome> {
   await queue.enqueue(clientId, payload);
+  invalidate(`${payload.table}:`); // v2 plan 2: screens showing this table reload
   notify();
   if (dropped.delete(clientId)) return 'failed';
   return (await queue.has(clientId)) ? 'queued' : 'saved';

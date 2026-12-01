@@ -46,3 +46,9 @@ export function sessionName(focus: string | null | undefined): string {
 export function num(n: number | null | undefined): string {
   return Math.round(n ?? 0).toLocaleString('en-IN');
 }
+
+/** v2 plan 2 (B5): "Breakfast · skipped" (no time: it was never eaten), else "Lunch · 1:10 pm · as planned". */
+export function mealCardHeader(mealType: string | null | undefined, time: string, status: string | null): string {
+  const type = mealType ?? 'Meal';
+  return status === 'skipped' ? `${type} · skipped` : `${type} · ${time}${status ? ` · ${status}` : ''}`;
+}

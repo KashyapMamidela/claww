@@ -1,4 +1,6 @@
 import React, { useCallback, useMemo, useState } from 'react';
+import { weekSessionCount } from '../../lib/weekReview';
+import { useDataVersion } from '../../lib/dataVersion';
 import { Rise } from '../../components/ui/Rise';
 import { usePullToRefresh } from '../../lib/usePullToRefresh';
 import { useHideBarOnScroll } from '../../lib/tabBarVisibility';
@@ -8,7 +10,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AREA_COLORS, COLORS, FONT, HEADER_CONTENT_HEIGHT, TAB_BAR_CONTENT_HEIGHT, BG, bg } from '../../lib/theme';
 import { useAppState } from '../../lib/appState';
-import { getCompletedWorkoutDays, getLevelInfo, getTotalVolume } from '../../lib/data';
+import { getCompletedWorkoutDays, getLatestWorkout, getLevelInfo, getTotalVolume, getWorkoutDayEvents } from '../../lib/data';
 import { loadTrackerData, type TrackerData } from '../../lib/trackerData';
 import { dailyRanges } from '../../lib/activityMath';
 import { getStepsInRanges } from '../../lib/steps';
@@ -96,6 +98,8 @@ export default function TrackerTab() {
   const [data, setData] = useState<TrackerData>(EmptyData());
   const [steps, setSteps] = useState<number[] | null>(null);
   const [chart, setChart] = useState<ChartKind | null>(null);
+  const [sessionsThisWeek, setSessionsThisWeek] = useState<number | undefined>(undefined);
+  const dataVersion = useDataVersion(['plan:', 'profile:', 'meal_logs:', 'water_logs:', 'sleep_logs:', 'workout_day_events:', 'workout_logs:']);
 
   // xp/streak come from AppState (live); the rest is loaded each time this tab gains focus.
   useFocusEffect(
@@ -107,8 +111,10 @@ export default function TrackerTab() {
         getTotalVolume(userId),
         loadTrackerData(userId),
         getStepsInRanges(dailyRanges(new Date(), 7)),
-      ]).then(([count, v, tracker, stepsWeek]) => {
+        getLatestWorkout(userId).then(async (w) => (w ? weekSessionCount(await getWorkoutDayEvents(userId, w.id), w.plan.days.length) : 0)),
+      ]).then(([count, v, tracker, stepsWeek, weekSessions]) => {
         if (cancelled) return;
+        setSessionsThisWeek(weekSessions);
         setWorkoutsCompleted(count);
         setVolume(v);
         setData(tracker);
@@ -118,7 +124,7 @@ export default function TrackerTab() {
       return () => {
         cancelled = true;
       };
-    }, [userId])
+    }, [userId, dataVersion])
   );
 
   const locked = workoutsCompleted < UNLOCK_AT;
@@ -202,7 +208,7 @@ export default function TrackerTab() {
 
           <Title2 style={{ marginTop: 6 }}>Training</Title2>
           <View style={locked ? { opacity: 0.28 } : undefined} pointerEvents={locked ? 'none' : 'auto'} accessibilityElementsHidden={locked} importantForAccessibility={locked ? 'no-hide-descendants' : 'auto'}>
-            <TrackerBody data={data} steps={steps} stepsGoal={data.stepsGoal} onOpen={setChart} />
+            <TrackerBody data={data} steps={steps} stepsGoal={data.stepsGoal} onOpen={setChart} sessionsThisWeek={sessionsThisWeek} />
           </View>
 
           <View style={{ flexDirection: 'row', gap: 8 }}>

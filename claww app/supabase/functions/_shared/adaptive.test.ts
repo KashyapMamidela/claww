@@ -341,6 +341,15 @@ describe('prescription under recovery', () => {
     expect(p).toMatchObject({ weightKg: 60, reps: 10, sets: 3 });
     expect(p.commands).toContain('BLOCK_PROGRESSION');
   });
+  it('a moderate hold names what caused it and never claims a whole-body recovery band', () => {
+    // v2 plan 2b: Train read "Recovery is moderate today" with no sleep logged; only the chest score was moderate.
+    const muscleOnly = prescribe(state(), barbell, { muscleScore: 65 });
+    expect(muscleOnly.reason).not.toMatch(/recovery is/i);
+    expect(muscleOnly.reason).toMatch(/chest/i);
+    const sleepOnly = prescribe(state(), barbell, { sleepHours: 6.5, proteinPct: 1, muscleScore: 90 });
+    expect(sleepOnly.reason).not.toMatch(/recovery is/i);
+    expect(sleepOnly.reason).toMatch(/6\.5 h/);
+  });
   it('poor recovery reduces by a set and blocks progression', () => {
     const p = prescribe(state(), barbell, { sleepHours: 5.5, proteinPct: 1, muscleScore: 90 });
     expect(p).toMatchObject({ weightKg: 60, reps: 10, sets: 2, commands: ['BLOCK_PROGRESSION', 'REDUCE_SETS_TODAY'] });

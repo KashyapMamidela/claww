@@ -1,4 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react';
+import { weekSessionCount } from '../lib/weekReview';
 import { Pressable, Share, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useFocusEffect } from '@react-navigation/native';
@@ -9,6 +10,8 @@ import { BG, COLORS, FONT_HAND, tint } from '../lib/theme';
 import { useAppState } from '../lib/appState';
 import { getLatestWorkout, getMealLogsBetween, getProfile, getWorkoutDayEvents } from '../lib/data';
 import { supabase } from '../lib/supabase';
+import { TTL, cachedQuery } from '../lib/requestCache';
+import { localDay, tableKey } from '../lib/cacheKeys';
 import { weekStart } from '../lib/weekReview';
 import { buildRecap, recapShareText, type RecapFacts } from '../lib/recapStory';
 import { tick } from '../lib/haptics';
@@ -40,7 +43,7 @@ export default function RecapScreen() {
           getLatestWorkout(userId),
           getMealLogsBetween(userId, start.toISOString(), new Date(Date.now() + 86_400_000).toISOString()),
           getProfile(userId),
-          supabase.from('workout_logs').select('exercise_name, weight_achieved, reps_achieved').eq('user_id', userId).gte('completed_at', start.toISOString()),
+          cachedQuery(tableKey('workout_logs', userId, 'recap-week', localDay(start)), TTL.day, () => supabase.from('workout_logs').select('exercise_name, weight_achieved, reps_achieved').eq('user_id', userId).gte('completed_at', start.toISOString())),
         ]);
         const events = workout ? await getWorkoutDayEvents(userId, workout.id) : [];
         if (cancelled) return;
@@ -53,7 +56,7 @@ export default function RecapScreen() {
           if (w > 0 && (!best || w > best.weightKg)) best = { name: r.exercise_name, weightKg: w, reps: r.reps_achieved ?? 0 };
         }
         setFacts({
-          sessionsDone: events.filter((e) => e.status === 'completed' && new Date(e.createdAt) >= start).length,
+          sessionsDone: weekSessionCount(events, workout?.plan.days.length ?? 0),
           sessionsPlanned: workout?.plan.days.length ?? 0,
           proteinDays: proteinTarget > 0 ? [...perDay.values()].filter((p) => p >= proteinTarget * 0.9).length : 0,
           mealDays: perDay.size,

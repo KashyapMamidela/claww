@@ -28,6 +28,43 @@ const payload = (n: number): SetPayload => ({
   completed_at: '2026-10-11T10:00:00.000Z',
 });
 
+describe('createSetQueue, one write per tap (v2 plan 2b)', () => {
+  it('flush called twice at once sends each item once', async () => {
+    const sent: string[] = [];
+    const q = createSetQueue(memoryStorage([{ clientId: 'a', payload: payload(1), attempts: 0 }]), async (it) => {
+      sent.push(it.clientId);
+      await new Promise((r) => setTimeout(r, 5));
+      return 'inserted';
+    });
+    await Promise.all([q.flush(), q.flush()]);
+    expect(sent).toEqual(['a']);
+  });
+
+  it('a tap while a flush is finishing is sent by the time its own enqueue returns', async () => {
+    const sent: string[] = [];
+    const q = createSetQueue(memoryStorage([{ clientId: 'a', payload: payload(1), attempts: 0 }]), async (it) => {
+      sent.push(it.clientId);
+      return 'inserted';
+    });
+    const first = q.flush();
+    await Promise.resolve(); // the running flush is mid-way when the tap arrives
+    await q.enqueue('b', payload(2));
+    await first;
+    expect(sent.sort()).toEqual(['a', 'b']);
+    expect(await q.pending()).toBe(0);
+  });
+
+  it('two taps are two rows and the same tap twice is one', async () => {
+    const sent: string[] = [];
+    const q = createSetQueue(memoryStorage(), async (it) => {
+      sent.push(it.clientId);
+      return 'inserted';
+    });
+    await Promise.all([q.enqueue('t1', payload(1)), q.enqueue('t2', payload(2)), q.enqueue('t1', payload(1))]);
+    expect(sent.sort()).toEqual(['t1', 't2']);
+  });
+});
+
 describe('createSetQueue', () => {
   it('sends immediately when online and leaves nothing queued', async () => {
     const storage = memoryStorage();

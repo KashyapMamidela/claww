@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { syncPenMarks } from './penData';
 import { useWriteQueueFlusher } from './writeQueueRuntime';
-import { useDayKey } from './dayKey';
+import { useDataVersion } from './dataVersion';
 import { supabase } from './supabase';
 import { refreshReminders } from './reminderSync';
 import { loadPlanStreak } from './streakData';
@@ -101,7 +101,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
 
   // A new day (midnight, or the app reopened on a later date) reloads everything that is "today's":
   // without this an app left open overnight showed yesterday's meals as done on the new day.
-  const dayKey = useDayKey();
+  // v2 plan 2 (R31): also when meals, sleep or sessions change, so Home and Progress never disagree about them.
+  const dayKey = useDataVersion(['sleep_logs:', 'meal_logs:', 'workout_day_events:']);
   const firstDay = React.useRef(dayKey);
   useEffect(() => {
     if (!userId || dayKey === firstDay.current) return;

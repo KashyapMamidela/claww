@@ -1,4 +1,7 @@
 import { moveDayItemLabel } from '../../lib/penDays';
+import { dailyTargets } from '../../lib/nutritionLogic';
+import { getFinishedSession } from '../../lib/finishedSessions';
+import { useDataVersion } from '../../lib/dataVersion';
 import { onSessionSaved } from '../../lib/sessionEvents';
 import { usePullToRefresh } from '../../lib/usePullToRefresh';
 import { riseIn } from '../../lib/motion';
@@ -19,7 +22,7 @@ import { useHideBarOnScroll } from '../../lib/tabBarVisibility';
 import { greetingName } from '../../lib/greeting';
 import { useTabBottomPad } from '../../lib/useTabBottomPad';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { plannedSetsOf } from '../../lib/sessionPrescription';
+import { localDateKey, plannedSetsOf } from '../../lib/sessionPrescription';
 import { AppState, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
@@ -222,7 +225,7 @@ function HomeEmptyState() {
           Welcome,{'\n'}{greetingName(userName)}.
         </Display>
         <Text style={{ color: COLORS.textMuted, fontSize: 13, marginTop: 6, lineHeight: 18, fontFamily: BG[400] }}>
-          No recovery score yet — <Text style={{ color: COLORS.indigo, fontWeight: '700' }}>log tonight's sleep</Text> to unlock one.
+          No recovery score yet — <Text style={{ color: COLORS.indigo, fontWeight: '700' }}>log your sleep and a first session</Text> to unlock one.
         </Text>
       </View>
 
@@ -368,7 +371,8 @@ function HomePopulated() {
   // Polish step 1: the calorie target comes from the cached profile (already loaded elsewhere), never a fallback number.
   // Until it is known the Nutrition row is a skeleton; with no target set it says so instead of guessing.
   const { profile: targetProfile, loading: targetLoading } = useProfile(userId);
-  const targetKcal: number | null = targetProfile?.personalization_profile?.nutritionDefaults?.calories ?? null;
+  const dayTargets = dailyTargets(targetProfile?.personalization_profile?.nutritionDefaults); // v2 plan 2: same as Food
+  const targetKcal: number | null = dayTargets.source === 'saved' ? dayTargets.kcal : null;
   const kcalPending = targetLoading && !targetProfile;
   // The lowest per-muscle recovery score among today's muscles, when it is worth a mention (V2 PHASE 7.5).
   const [tiredMuscle, setTiredMuscle] = useState<{ muscle: string; band: string } | null>(null);
@@ -404,6 +408,8 @@ function HomePopulated() {
   // of only refreshing whenever this screen happens to regain focus.
   // A session finished just before Home was shown may not have been saved yet: reload once it is.
   const [savedKey, setSavedKey] = useState(0);
+  const [finishedMinutes, setFinishedMinutes] = useState<number | null>(null);
+  const dataVersion = useDataVersion(['plan:', 'profile:', 'meal_logs:', 'water_logs:', 'sleep_logs:', 'workout_day_events:', 'workout_logs:']);
   // The local day the session states describe. When the day has changed (midnight with the app open) the old
   // "Done · 2 of 14 sets" must not show under the new day's session while the load runs.
   const sessionDayRef = useRef(cached ? cached.day : '');
@@ -445,6 +451,14 @@ function HomePopulated() {
             setsDone: sets.filter((x) => sameDay(x.completedAt) && names.includes(x.exerciseName)).length,
             setsPlanned: plannedSetsOf(day?.exercises ?? [], prescription),
           };
+          // v2 plan 2 (R35, R36): a finished session keeps the numbers its Done card showed.
+          const finished = wt.completed ? await getFinishedSession(userId, localDateKey(now), day?.focus) : null;
+          if (cancelled) return;
+          if (finished) {
+            wt.setsDone = finished.setsDone;
+            wt.setsPlanned = finished.setsPlanned;
+          }
+          setFinishedMinutes(finished?.minutes ?? null);
           setLatestWorkout(w);
           setSuggestedDayIndex(dayIdx);
           setWorkoutToday(wt);
@@ -486,11 +500,13 @@ function HomePopulated() {
           usualTime: profile?.personalization_profile?.workoutDefaults?.usualTrainingTime ?? null,
           proteinTarget: targets?.protein_g ?? null,
         };
+      }).catch(() => {
+        if (!cancelled) setSessionKnown(true); // v2 plan 2 review: never stuck on the skeleton
       });
       return () => {
         cancelled = true;
       };
-    }, [userId, savedKey])
+    }, [userId, savedKey, dataVersion])
   );
 
   // Nutrition-today, derived from real meal logs against the user's real
@@ -630,6 +646,14 @@ function HomePopulated() {
     setSearchFor(typeOf(slot));
     setSearchOpen(true);
   };
+
+  // v2 plan 2 (R11, B3): on a cold open, Home appears once, complete, instead of filling in piece by piece and
+  // jumping. Only the first paint waits; later reloads (a new day, a write) update in place.
+  const firstPaintDone = useRef(false);
+  if (!firstPaintDone.current) {
+    if (!sessionKnown || kcalPending) return <HomeLoadingSkeleton />;
+    firstPaintDone.current = true;
+  }
 
   return (
     <View
@@ -777,7 +801,7 @@ function HomePopulated() {
         name={sessionName(today?.focus)}
         timeLabel={sessionTimeLabel}
         exercises={today?.exercises.length}
-        minutes={today ? dayMinutes(today) : undefined}
+        minutes={workoutToday.completed && finishedMinutes ? finishedMinutes : today ? dayMinutes(today) : undefined}
         sets={workoutToday.setsPlanned || undefined}
         setsDone={workoutToday.setsDone}
         progression={marks[0] ? { name: marks[0].name, oldText: marks[0].oldText, newText: marks[0].newText } : null}

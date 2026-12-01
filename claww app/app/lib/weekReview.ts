@@ -72,3 +72,8 @@ export function dateLine(now: Date, blockWeek: number | null, blockWeeks: number
   const d = now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' });
   return blockWeek ? `${d} · week ${blockWeek} of ${blockWeeks}` : d;
 }
+
+/** v2 plan 2 (B1, C3, R32): the one number every screen shows for "sessions this week". */
+export function weekSessionCount(events: { status: string; dayLabel: string; createdAt: string }[], plannedDays: number, now: Date = new Date()): number {
+  return sessionsDoneThisWeek(events, weekStart(now), plannedDays);
+}

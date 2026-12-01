@@ -72,8 +72,8 @@ export function sessionTimeNote(sessionName: string, usualTime?: string | null):
 
 /** The Workout row: value, unit and the note under the bar, as on screens 01 and 02. */
 export function workoutRow(w: WorkoutToday, sessionName: string, usualTime?: string | null): { value: string; unit: string; note: string } {
-  if (!w.planned) return { value: 'Rest', unit: 'day', note: 'Nothing planned today' };
   if (w.completed) return { value: 'Done', unit: '', note: `${sessionName} · ${w.setsDone} ${w.setsDone === 1 ? 'set' : 'sets'}` };
+  if (!w.planned) return { value: 'Rest', unit: 'day', note: 'Nothing planned today' };
   if (w.setsDone > 0) return { value: `${w.setsDone} / ${w.setsPlanned}`, unit: 'sets', note: `${sessionName}, in progress` };
   return { value: '0 / 1', unit: 'session', note: sessionTimeNote(sessionName, usualTime) };
 }
@@ -85,4 +85,12 @@ export function nutritionNote(mealTypesLogged: string[]): string {
   if (unique.length === 1) return `${unique[0]} logged`;
   const main = unique.filter((m) => m === 'breakfast' || m === 'lunch' || m === 'dinner').length;
   return main > 0 ? `${main} of 3 meals logged` : `${unique.length} logged`;
+}
+
+/**
+ * v2 plan 2 (R51, spec 7 "two signals"): Recovery shows a score only with sleep plus one more input (an earlier
+ * session or protein against a target). One sleep log alone used to lift it to 100 and the daily goal from 18 to 46 %.
+ */
+export function recoveryKnown(i: { sleep: boolean; trainedBefore: boolean; proteinKnown: boolean }): boolean {
+  return i.sleep && (i.trainedBefore || i.proteinKnown);
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   dailyGoalPct,
+  recoveryKnown,
   isSessionPlannedToday,
   nutritionNote,
   nutritionRingPct,
@@ -103,6 +104,8 @@ describe('row text', () => {
     expect(workoutRow({ ...planned, setsDone: 5 }, 'Push day')).toEqual({ value: '5 / 16', unit: 'sets', note: 'Push day, in progress' });
     expect(workoutRow({ ...planned, completed: true, setsDone: 14 }, 'Push day').note).toBe('Push day · 14 sets');
     expect(workoutRow({ planned: false, completed: false, setsDone: 0, setsPlanned: 0 }, 'Push day').value).toBe('Rest');
+    // v2 plan 2b: a session finished on a day with nothing planned is Done, not Rest
+    expect(workoutRow({ planned: false, completed: true, setsDone: 3, setsPlanned: 19 }, 'Legs').value).toBe('Done');
   });
 
   it('nutrition note counts main meals', () => {
@@ -111,4 +114,11 @@ describe('row text', () => {
     expect(nutritionNote(['Breakfast', 'Lunch', 'Snack'])).toBe('2 of 3 meals logged');
     expect(nutritionNote(['Snack', 'Snack'])).toBe('snack logged');
   });
+});
+
+describe('recoveryKnown (v2 plan 2: R51)', () => {
+  it('one sleep log alone is not enough for a score', () => expect(recoveryKnown({ sleep: true, trainedBefore: false, proteinKnown: false })).toBe(false));
+  it('sleep plus an earlier session is enough', () => expect(recoveryKnown({ sleep: true, trainedBefore: true, proteinKnown: false })).toBe(true));
+  it('sleep plus protein against a target is enough', () => expect(recoveryKnown({ sleep: true, trainedBefore: false, proteinKnown: true })).toBe(true));
+  it('no sleep, no score', () => expect(recoveryKnown({ sleep: false, trainedBefore: true, proteinKnown: true })).toBe(false));
 });

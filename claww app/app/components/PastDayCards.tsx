@@ -1,4 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import { localDateKey } from '../lib/sessionPrescription';
+import { sessionNumbers, type FinishedSession } from '../lib/finishedSessionMath';
+import { getFinishedSession } from '../lib/finishedSessions';
 import { sessionName } from '../lib/format';
 import { Surface } from './ui/Surface';
 import { Text, TouchableOpacity, View } from 'react-native';
@@ -67,6 +70,18 @@ export function CompletedDayCard({ userId, day, event, plannedSets: plannedOverr
 
   const summary = rows ? summarizeSession(rows) : null;
   const plannedSets = plannedOverride ?? day.exercises.reduce((s, ex) => s + ex.sets, 0);
+  // v2 plan 2 (B2, R35, R36): the Done card's recorded numbers win over ones computed from today's plan.
+  const [finished, setFinished] = useState<FinishedSession | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    getFinishedSession(userId, localDateKey(new Date(event.createdAt)), day.focus).then((f) => {
+      if (!cancelled) setFinished(f);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [userId, event.createdAt, day.focus]);
+  const nums = summary ? sessionNumbers(finished, { minutes: summary.durationMinutes, setsDone: summary.setsDone, setsPlanned: plannedSets }) : null;
   const marks = summary
     ? decisions.flatMap((d) => {
         const m = nextTimeMark(d, summary.exercises.find((ex) => ex.name === d.exerciseName)?.sets ?? []);
@@ -94,12 +109,12 @@ export function CompletedDayCard({ userId, day, event, plannedSets: plannedOverr
         <>
           <View style={{ flexDirection: 'row', gap: 8 }}>
             {[
-              { label: 'SETS', value: `${summary.setsDone}`, sub: `of ${plannedSets} planned` },
+              { label: 'SETS', value: `${nums!.setsDone}`, sub: `of ${nums!.setsPlanned} planned` },
               { label: 'VOLUME', value: formatVolume(summary.totalVolumeKg), sub: 'kg' },
               {
                 label: 'DURATION',
-                value: summary.durationMinutes !== null ? `${summary.durationMinutes}` : '—',
-                sub: summary.durationMinutes !== null ? 'min, first to last set' : 'not enough sets',
+                value: nums!.minutes !== null ? `${nums!.minutes}` : '—',
+                sub: nums!.minutes === null ? 'not enough sets' : finished ? 'min' : 'min, first to last set',
               },
             ].map((s) => (
               <View key={s.label} style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.04)', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 9 }}>

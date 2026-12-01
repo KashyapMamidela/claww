@@ -1,4 +1,5 @@
 import { Surface } from '../../components/ui/Surface';
+import { useDataVersion } from '../../lib/dataVersion';
 import { SectionHeader } from '../../components/ui/SectionHeader';
 import { sessionName } from '../../lib/format';
 import { Rise } from '../../components/ui/Rise';
@@ -237,6 +238,7 @@ export default function WorkoutsTab() {
   // Bumped each time Train is shown: today's numbers depend on sleep and food logged elsewhere, so they are worked
   // out again on every visit (the last result shows meanwhile).
   const [focusCount, setFocusCount] = useState(0);
+  const dataVersion = useDataVersion(['plan:', 'profile:', 'workout_day_events:', 'workout_logs:']);
   useFocusEffect(
     useCallback(() => {
       setFocusCount((n) => n + 1);
@@ -272,7 +274,7 @@ export default function WorkoutsTab() {
       return () => {
         cancelled = true;
       };
-    }, [userId, router])
+    }, [userId, router, dataVersion])
   );
 
   // Re-suggest whenever a session finishes (status flips through 'completed'
