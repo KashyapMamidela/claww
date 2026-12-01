@@ -2,6 +2,8 @@
 // lib/data.ts can invalidate it after every write without a circular import; the
 // `useProfile()` hook in lib/profile.ts reads through it.
 
+import { invalidate } from './requestCache';
+
 type Listener = () => void;
 
 let cached: { userId: string; value: unknown; at: number } | null = null;
@@ -24,6 +26,7 @@ export function writeProfileCache(userId: string, value: unknown, now = Date.now
 
 /** Call after any write to `profiles`: every `useProfile()` reloads. */
 export function invalidateProfile(): void {
+  invalidate('profile:'); // v2 plan 2: the shared read cache too
   if (cached) cached = { ...cached, at: Number.NEGATIVE_INFINITY };
   version += 1;
   listeners.forEach((l) => l());

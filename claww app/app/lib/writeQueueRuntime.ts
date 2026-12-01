@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { invalidate } from './requestCache';
 import { AppState } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import NetInfo from '@react-native-community/netinfo';
@@ -75,6 +76,7 @@ export type WriteOutcome = 'saved' | 'queued' | 'failed';
  */
 export async function writeOrQueue(clientId: string, payload: WritePayload): Promise<WriteOutcome> {
   await queue.enqueue(clientId, payload);
+  invalidate(`${payload.table}:`); // v2 plan 2: screens showing this table reload
   notify();
   if (dropped.delete(clientId)) return 'failed';
   return (await queue.has(clientId)) ? 'queued' : 'saved';

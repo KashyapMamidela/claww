@@ -52,3 +52,21 @@ export function subscribeRequestCache(listener: (prefix: string) => void): () =>
     listeners.delete(listener);
   };
 }
+
+class Uncached<R> {
+  constructor(readonly result: R) {}
+}
+
+/** cachedRead for Supabase-style `{ data, error }` results: an error result is returned to the caller but never cached. */
+export async function cachedQuery<R extends { error: unknown }>(key: string, ttlMs: number, run: () => PromiseLike<R>, now: number = Date.now()): Promise<R> {
+  try {
+    return await cachedRead(key, ttlMs, async () => {
+      const r = await run();
+      if (r.error) throw new Uncached(r);
+      return r;
+    }, now);
+  } catch (e) {
+    if (e instanceof Uncached) return e.result as R;
+    throw e;
+  }
+}

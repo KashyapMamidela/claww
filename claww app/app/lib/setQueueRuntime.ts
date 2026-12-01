@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { invalidate } from './requestCache';
 import { AppState } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import NetInfo from '@react-native-community/netinfo';
@@ -69,6 +70,7 @@ export function pendingSetCount(): Promise<number> {
 }
 
 export function enqueueSet(clientId: string, payload: SetPayload): Promise<void> {
+  invalidate('workout_logs:'); // v2 plan 2: screens showing today's sets reload
   return queue.enqueue(clientId, payload).then(changed);
 }
 

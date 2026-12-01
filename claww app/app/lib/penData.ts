@@ -2,6 +2,7 @@
 // turns findings into marks within the daily limits, applies a mark's change to the plan, and puts the exact old value
 // back on undo. The table may not exist yet on an old database: every read then returns nothing and every write is a no-op.
 
+import { invalidate } from './requestCache';
 import { makeFreeWeekday, moveSessionDay } from './penDays';
 import { supabase } from './supabase';
 import { getLatestWorkout, getMealLogsBetween, getProfile, getSuggestedDayIndex, getWeightLogs, getWorkoutDayEvents, saveNutritionTargets, type WorkoutPlan } from './data';
@@ -109,6 +110,7 @@ async function relabelDay(userId: string, from: string, to: string): Promise<voi
   const days = moveSessionDay(workout.plan.days, from, to);
   if (!days) return;
   await supabase.from('workouts').update({ plan: { ...workout.plan, days } }).eq('id', workout.id);
+  invalidate('plan:');
 }
 
 /** The user's decision on a mark: Keep leaves the change in place, Undo puts the old value back. One tap, no questions. */

@@ -8,11 +8,15 @@ import { cancelAllReminders } from './notifications';
 import { clearProfileCache } from './profileStore';
 import { clearLiveSession } from './liveSessionStore';
 import { teardownLocalAccount } from './accountTeardown';
+import { clearRequestCache } from './requestCache';
 import { getGoogleIdToken, googleFlowHere, signOutGoogle } from './googleSignIn';
 import { hideSessionNotification } from '../modules/claww-session-notification';
 
 // v2 plan 1 (R71, R68): everything this phone must forget when an account leaves it.
-const forgetThisAccount = () => teardownLocalAccount({ cancelAllReminders, clearLiveSession, hideSessionNotification, signOutGoogle });
+const forgetThisAccount = () => {
+  clearRequestCache(); // v2 plan 2: the next account never sees this one's cached rows
+  return teardownLocalAccount({ cancelAllReminders, clearLiveSession, hideSessionNotification, signOutGoogle });
+};
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Types

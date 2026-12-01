@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { cachedRead, clearRequestCache, invalidate, subscribeRequestCache } from './requestCache';
+import { cachedQuery, cachedRead, clearRequestCache, invalidate, subscribeRequestCache } from './requestCache';
 
 beforeEach(() => clearRequestCache());
 
@@ -70,5 +70,24 @@ describe('invalidate and clear', () => {
     stop();
     invalidate('plan:');
     expect(seen).toEqual(['day:']);
+  });
+});
+
+describe('cachedQuery (Supabase-style results)', () => {
+  it('caches a result without an error', async () => {
+    const run = vi.fn(async () => ({ data: [1], error: null }));
+    await cachedQuery('t:a', 1000, run, 0);
+    const r = await cachedQuery('t:a', 1000, run, 1);
+    expect(r.data).toEqual([1]);
+    expect(run).toHaveBeenCalledTimes(1);
+  });
+
+  it('returns an error result but never caches it', async () => {
+    const run = vi.fn<() => Promise<{ data: number[] | null; error: { message: string } | null }>>()
+      .mockResolvedValueOnce({ data: null, error: { message: 'offline' } })
+      .mockResolvedValueOnce({ data: [2], error: null });
+    expect((await cachedQuery('t:b', 1000, run, 0)).error).toEqual({ message: 'offline' });
+    expect((await cachedQuery('t:b', 1000, run, 1)).data).toEqual([2]);
+    expect(run).toHaveBeenCalledTimes(2);
   });
 });

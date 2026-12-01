@@ -15,6 +15,7 @@ import type { LoggedSetRow } from './workoutDayState';
 import { lastSessionSets, type LastTimeMap } from './sessionPlan';
 import { enqueueSet, newClientId } from './setQueueRuntime';
 import { mergeById, queuedRowsFor, writeOrQueue } from './writeQueueRuntime';
+import { TTL, cachedQuery, invalidate } from './requestCache';
 import { queuePhoto } from './photoQueue';
 import { toExerciseForm, type ExerciseForm, type ExerciseFormRow } from './exerciseForm';
 import type { ReminderSettings } from './reminderPlan';
@@ -124,7 +125,8 @@ const PROFILE_COLUMNS =
   'id, name, email, age, gender, height, weight, goal, experience_level, equipment, personalization_profile, notifications_enabled, notification_prompt_shown_at, rating_prompt_shown_at, bar_weight_kg, training_months, session_minutes, injuries';
 
 export async function getProfile(userId: string): Promise<Profile | null> {
-  const { data, error } = await supabase.from('profiles').select(PROFILE_COLUMNS).eq('id', userId).maybeSingle();
+  // v2 plan 2 (R12): one shared, short-lived copy instead of a request per caller (it had 46 callers).
+  const { data, error } = await cachedQuery(`profile:${userId}`, TTL.profile, () => supabase.from('profiles').select(PROFILE_COLUMNS).eq('id', userId).maybeSingle());
   if (error) {
     console.warn('[Claww] Failed to load profile:', error.message);
     return null;
@@ -403,12 +405,14 @@ export async function getLatestSleepLog(userId: string): Promise<SleepLogRow | n
  */
 export async function getLastNightSleep(userId: string): Promise<SleepLogRow | null> {
   const since = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000);
-  const { data, error } = await supabase
-    .from('sleep_logs')
-    .select('hours, bedtime, wake_time, logged_at')
-    .eq('user_id', userId)
-    .gte('logged_at', since.toISOString())
-    .order('logged_at', { ascending: false });
+  const { data, error } = await cachedQuery(`sleep_logs:${userId}:lastNight`, TTL.day, () =>
+    supabase
+      .from('sleep_logs')
+      .select('hours, bedtime, wake_time, logged_at')
+      .eq('user_id', userId)
+      .gte('logged_at', since.toISOString())
+      .order('logged_at', { ascending: false })
+  );
   if (error) {
     console.warn("[Claww] Failed to load last night's sleep:", error.message);
     return null;
@@ -525,7 +529,9 @@ export async function getTodaysMealLogs(userId: string): Promise<MealLogRow[]> {
   const startOfDay = new Date();
   startOfDay.setHours(0, 0, 0, 0);
   const base = 'id, description, calories, protein_g, carbs_g, fats_g, estimated, meal_type, logged_at, photo_url';
-  let res = await supabase.from('meal_logs').select(`${base}, plan_status, items, nutrients`).eq('user_id', userId).gte('logged_at', startOfDay.toISOString()).order('logged_at', { ascending: true });
+  let res = await cachedQuery(`meal_logs:${userId}:${startOfDay.toISOString()}`, TTL.day, () =>
+    supabase.from('meal_logs').select(`${base}, plan_status, items, nutrients`).eq('user_id', userId).gte('logged_at', startOfDay.toISOString()).order('logged_at', { ascending: true })
+  );
   if (res.error) {
     // The NG PHASE 8 columns may not exist yet (docs/ng-pending-2.sql): read the old set.
     res = (await supabase.from('meal_logs').select(base).eq('user_id', userId).gte('logged_at', startOfDay.toISOString()).order('logged_at', { ascending: true })) as unknown as typeof res;
@@ -830,6 +836,7 @@ export async function saveMeal(userId: string, mealType: MealType, meal: Estimat
 /** Deletes one meal log (the one-tap Undo after logging a usual). */
 export async function deleteMealLog(userId: string, id: string): Promise<boolean> {
   const { error } = await supabase.from('meal_logs').delete().eq('id', id).eq('user_id', userId);
+  invalidate('meal_logs:');
   if (error) {
     console.warn('[Claww] Failed to delete meal log:', error.message);
     return false;
@@ -1115,6 +1122,7 @@ export async function addExerciseToDay(workoutId: string, dayIndex: number, exer
   day.exercises = [...day.exercises, exercise];
 
   const { error } = await supabase.from('workouts').update({ plan }).eq('id', workoutId);
+  invalidate('plan:');
   if (error) {
     console.warn('[Claww] Failed to save manually added exercise:', error.message);
     return false;
@@ -1332,13 +1340,15 @@ export interface WorkoutRow {
 }
 
 export async function getLatestWorkout(userId: string): Promise<WorkoutRow | null> {
-  let res = await supabase
-    .from('workouts')
-    .select('id, plan, created_at, blueprint_id, block_number, block_week')
-    .eq('user_id', userId)
-    .order('created_at', { ascending: false })
-    .limit(1)
-    .maybeSingle();
+  let res = await cachedQuery(`plan:${userId}`, TTL.plan, () =>
+    supabase
+      .from('workouts')
+      .select('id, plan, created_at, blueprint_id, block_number, block_week')
+      .eq('user_id', userId)
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle()
+  );
   if (res.error) {
     // The block columns may not exist yet (database/schema.sql, NG PHASE 5): ask for the old set.
     res = (await supabase.from('workouts').select('id, plan, created_at').eq('user_id', userId).order('created_at', { ascending: false }).limit(1).maybeSingle()) as typeof res;
@@ -1381,6 +1391,7 @@ export interface GeneratePlanResult {
 
 export async function generateWorkoutPlan(userId: string, reason?: RegenerationReason): Promise<GeneratePlanResult> {
   const { data, error } = await supabase.functions.invoke('generate-plan', { body: reason ? { reason } : {} });
+  invalidate('plan:');
   if (error) {
     const message = await extractInvokeErrorMessage(error);
     console.warn('[Claww] Failed to generate workout plan:', message ?? error.message);
@@ -1449,6 +1460,7 @@ export async function logWorkoutDayEvent(
     status,
     ...(at ? { created_at: at.toISOString(), event_date: at.toISOString().slice(0, 10) } : {}),
   });
+  invalidate('workout_day_events:');
   if (error) {
     console.warn('[Claww] Failed to log workout day event:', error.message);
     return false;
@@ -1458,12 +1470,14 @@ export async function logWorkoutDayEvent(
 
 /** Events for a specific workout plan, most recent first — used to compute the next suggested day. */
 export async function getWorkoutDayEvents(userId: string, workoutId: string): Promise<WorkoutDayEvent[]> {
-  const { data, error } = await supabase
-    .from('workout_day_events')
-    .select('id, workout_id, day_label, day_focus, status, event_date, created_at')
-    .eq('user_id', userId)
-    .eq('workout_id', workoutId)
-    .order('created_at', { ascending: false });
+  const { data, error } = await cachedQuery(`workout_day_events:${userId}:${workoutId}`, TTL.day, () =>
+    supabase
+      .from('workout_day_events')
+      .select('id, workout_id, day_label, day_focus, status, event_date, created_at')
+      .eq('user_id', userId)
+      .eq('workout_id', workoutId)
+      .order('created_at', { ascending: false })
+  );
   if (error) {
     console.warn('[Claww] Failed to load workout day events:', error.message);
     return [];
@@ -1473,13 +1487,15 @@ export async function getWorkoutDayEvents(userId: string, workoutId: string): Pr
 
 /** All events in an inclusive date range (across any plan) — feeds the completed/skipped calendar. */
 export async function getWorkoutDayEventsInRange(userId: string, startDate: string, endDate: string): Promise<WorkoutDayEvent[]> {
-  const { data, error } = await supabase
-    .from('workout_day_events')
-    .select('id, workout_id, day_label, day_focus, status, event_date, created_at')
-    .eq('user_id', userId)
-    .gte('event_date', startDate)
-    .lte('event_date', endDate)
-    .order('event_date', { ascending: true });
+  const { data, error } = await cachedQuery(`workout_day_events:${userId}:${startDate}:${endDate}`, TTL.day, () =>
+    supabase
+      .from('workout_day_events')
+      .select('id, workout_id, day_label, day_focus, status, event_date, created_at')
+      .eq('user_id', userId)
+      .gte('event_date', startDate)
+      .lte('event_date', endDate)
+      .order('event_date', { ascending: true })
+  );
   if (error) {
     console.warn('[Claww] Failed to load workout calendar:', error.message);
     return [];
@@ -1619,18 +1635,8 @@ export async function getActivityStreak(userId: string): Promise<number> {
 // ─────────────────────────────────────────────────────────────────────────────
 
 export async function getTodaysWaterMl(userId: string): Promise<number> {
-  const startOfDay = new Date();
-  startOfDay.setHours(0, 0, 0, 0);
-  const { data, error } = await supabase
-    .from('water_logs')
-    .select('ml')
-    .eq('user_id', userId)
-    .gte('logged_at', startOfDay.toISOString());
-  if (error) {
-    console.warn('[Claww] Failed to load water logs:', error.message);
-  }
-  const queued = (await queuedRowsFor('water_logs', userId)).filter((r) => String(r.logged_at) >= startOfDay.toISOString());
-  return [...(error ? [] : (data ?? [])), ...queued].reduce((sum: number, row) => sum + Number((row as { ml: number }).ml), 0);
+  // v2 plan 2: the total comes from the same (cached) entries as the list, so the two can never disagree.
+  return (await getTodaysWaterLogs(userId)).reduce((sum, row) => sum + Number(row.ml), 0);
 }
 
 export async function logWater(userId: string, ml: number): Promise<boolean> {
@@ -1656,12 +1662,14 @@ export interface WaterLogRow {
 export async function getTodaysWaterLogs(userId: string): Promise<WaterLogRow[]> {
   const startOfDay = new Date();
   startOfDay.setHours(0, 0, 0, 0);
-  const { data, error } = await supabase
-    .from('water_logs')
-    .select('id, ml, logged_at')
-    .eq('user_id', userId)
-    .gte('logged_at', startOfDay.toISOString())
-    .order('logged_at', { ascending: false });
+  const { data, error } = await cachedQuery(`water_logs:${userId}:${startOfDay.toISOString()}`, TTL.day, () =>
+    supabase
+      .from('water_logs')
+      .select('id, ml, logged_at')
+      .eq('user_id', userId)
+      .gte('logged_at', startOfDay.toISOString())
+      .order('logged_at', { ascending: false })
+  );
   if (error) {
     console.warn('[Claww] Failed to load water entries:', error.message);
   }
@@ -1672,6 +1680,7 @@ export async function getTodaysWaterLogs(userId: string): Promise<WaterLogRow[]>
 /** Undo one water entry. RLS limits it to the user's own rows. */
 export async function deleteWaterLog(id: string): Promise<boolean> {
   const { error } = await supabase.from('water_logs').delete().eq('id', id);
+  invalidate('water_logs:');
   if (error) {
     console.warn('[Claww] Failed to undo water entry:', error.message);
     return false;
