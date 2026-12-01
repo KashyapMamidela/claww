@@ -78,3 +78,36 @@ describe('barcode status (v2 plan 3: BC1, BC3, R82)', () => {
     expect(await lookupBarcode('96385074', fetchImpl)).toEqual({ status: 'not_found' });
   });
 });
+
+describe('UPC-E (Plan 3 verifier bug 2)', () => {
+  it('reads a real UPC-E code by its expanded UPC-A (04252614 is 042100005264)', () => {
+    expect(ean13Valid('042100005264')).toBe(true); // the UPC-A it expands to
+    expect(ean13Valid('04252614')).toBe(true);
+  });
+  it('still refuses a UPC-E code with a wrong check digit', () => {
+    expect(ean13Valid('04252615')).toBe(false);
+  });
+  it('expands every UPC-E ending pattern (codes built from valid UPC-A codes)', () => {
+    expect(ean13Valid(upcAToUpcE('012300000451'))).toBe(true); // last digit 3
+    expect(ean13Valid(upcAToUpcE('012340000053'))).toBe(true); // last digit 4
+    expect(ean13Valid(upcAToUpcE('012345000058'))).toBe(true); // last digit 5
+    expect(ean13Valid(upcAToUpcE('012345000065'))).toBe(true); // last digit 6
+    expect(upcAToUpcE('012300000451')).toHaveLength(8); // the helper really compressed it
+  });
+  it('EAN-8 still works', () => {
+    expect(ean13Valid('96385074')).toBe(true);
+  });
+});
+
+/** Test helper: compress a valid UPC-A to UPC-E by the standard rules. */
+function upcAToUpcE(a: string): string {
+  const n = a[0];
+  const m = a.slice(1, 6);
+  const p = a.slice(6, 11);
+  const c = a[11];
+  if (/^\d\d[012]00$/.test(m) && /^00\d{3}$/.test(p)) return `${n}${m[0]}${m[1]}${p.slice(2)}${m[2]}${c}`;
+  if (/^\d{3}00$/.test(m) && /^000\d\d$/.test(p)) return `${n}${m.slice(0, 3)}${p.slice(3)}3${c}`;
+  if (/^\d{4}0$/.test(m) && /^0000\d$/.test(p)) return `${n}${m.slice(0, 4)}${p[4]}4${c}`;
+  if (/^0000[5-9]$/.test(p)) return `${n}${m}${p[4]}${c}`;
+  return a;
+}

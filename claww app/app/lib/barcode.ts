@@ -54,13 +54,30 @@ export type BarcodeResult =
   | { status: 'offline' }
   | { status: 'invalid' };
 
-/** EAN-13, EAN-8 and UPC-A each end in a check digit: weights 3 and 1 from the right, the total must be a multiple of 10. */
-export function ean13Valid(code: string): boolean {
-  if (!/^\d+$/.test(code) || ![8, 12, 13].includes(code.length)) return false;
+/** Weights 3 and 1 from the right (the check digit excluded); the total plus the check digit must be a multiple of 10. */
+function checkDigitOk(code: string): boolean {
   const digits = code.split('').map(Number);
   const check = digits.pop() as number;
   const sum = digits.reverse().reduce((s, d, i) => s + d * (i % 2 === 0 ? 3 : 1), 0);
   return (10 - (sum % 10)) % 10 === check;
+}
+
+/** UPC-E is a compressed UPC-A (number system 0 or 1); its check digit belongs to the expanded 12-digit code. */
+function expandUpcE(code: string): string | null {
+  if (!/^[01]\d{7}$/.test(code)) return null;
+  const [n, d1, d2, d3, d4, d5, d6, c] = code.split('');
+  if (d6 === '0' || d6 === '1' || d6 === '2') return `${n}${d1}${d2}${d6}0000${d3}${d4}${d5}${c}`;
+  if (d6 === '3') return `${n}${d1}${d2}${d3}00000${d4}${d5}${c}`;
+  if (d6 === '4') return `${n}${d1}${d2}${d3}${d4}00000${d5}${c}`;
+  return `${n}${d1}${d2}${d3}${d4}${d5}0000${d6}${c}`;
+}
+
+/** EAN-13, EAN-8, UPC-A and UPC-E each end in a check digit. An 8-digit code is right if it is a valid EAN-8 or a valid UPC-E. */
+export function ean13Valid(code: string): boolean {
+  if (!/^\d+$/.test(code) || ![8, 12, 13].includes(code.length)) return false;
+  if (checkDigitOk(code)) return true;
+  const expanded = code.length === 8 ? expandUpcE(code) : null;
+  return expanded !== null && checkDigitOk(expanded);
 }
 
 /** Open Food Facts' answer to a status: found, a name with no nutrition, or nothing. */
