@@ -72,8 +72,8 @@ export function sessionTimeNote(sessionName: string, usualTime?: string | null):
 
 /** The Workout row: value, unit and the note under the bar, as on screens 01 and 02. */
 export function workoutRow(w: WorkoutToday, sessionName: string, usualTime?: string | null): { value: string; unit: string; note: string } {
-  if (!w.planned) return { value: 'Rest', unit: 'day', note: 'Nothing planned today' };
   if (w.completed) return { value: 'Done', unit: '', note: `${sessionName} · ${w.setsDone} ${w.setsDone === 1 ? 'set' : 'sets'}` };
+  if (!w.planned) return { value: 'Rest', unit: 'day', note: 'Nothing planned today' };
   if (w.setsDone > 0) return { value: `${w.setsDone} / ${w.setsPlanned}`, unit: 'sets', note: `${sessionName}, in progress` };
   return { value: '0 / 1', unit: 'session', note: sessionTimeNote(sessionName, usualTime) };
 }

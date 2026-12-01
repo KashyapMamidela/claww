@@ -52,6 +52,10 @@ describe('session tile', () => {
     expect(sessionTile({ planned: true, done: false, usualMinutes: 6 * 60 + 30, name: 'Pull' })).toEqual({ value: '6:30 am', sub: 'Pull' });
     expect(sessionTile({ planned: true, done: true, usualMinutes: null, name: 'Push' })).toEqual({ value: 'Done', sub: 'Push' });
     expect(sessionTile({ planned: false, done: false, usualMinutes: null, name: 'x' })).toEqual({ value: 'Rest', sub: 'no session today' });
+  });
+
+  it('a session finished on a day with nothing planned reads Done, never Rest', () => {
+    expect(sessionTile({ planned: false, done: true, usualMinutes: null, name: 'Legs' })).toEqual({ value: 'Done', sub: 'Legs' });
     expect(sessionTile({ planned: true, done: false, usualMinutes: null, name: 'Legs' }).value).toBe('6 pm');
   });
 });
