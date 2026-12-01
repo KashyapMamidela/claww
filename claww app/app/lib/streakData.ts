@@ -2,6 +2,7 @@
 // its sheet, the Tracker and the session-complete card all read this, so they can never disagree.
 
 import { supabase } from './supabase';
+import { settleSaved } from './lastGoodRuntime';
 import { getCompletedSessionDates, getLatestWorkout, getProfile } from './data';
 import { dateKey, planStreakStats, type PlanStreakStats } from './planStreak';
 import { weekdayIndex } from './trainingWeek';
@@ -22,7 +23,9 @@ export async function loadPlanStreak(userId: string): Promise<LoadedStreak> {
   const idx = labels.map((l) => weekdayIndex(l));
   const plannedWeekdays = labels.length > 0 && idx.every((i) => i !== null) ? (idx as number[]) : null;
   const examWeek = profile?.personalization_profile?.examWeek ?? null;
-  const planStart = first.data?.created_at ? dateKey(new Date(first.data.created_at as string)) : undefined;
+  // v2 plan 3 fixes: the plan's first day is saved too, so an offline start still counts days from it.
+  const firstCreated = await settleSaved<string | null>('plan-start', userId, null, first.error ? { ok: false } : { ok: true, value: (first.data?.created_at as string | undefined) ?? null });
+  const planStart = firstCreated.value ? dateKey(new Date(firstCreated.value)) : undefined;
   const frozenDates = profile?.personalization_profile?.frozenDates ?? [];
   const stats = planStreakStats({ today: dateKey(new Date()), plannedWeekdays, completedDates: new Set(dates), examWeek, planStart, frozenDates });
   return { stats, inputs: { plannedWeekdays, examWeek, planStart, frozenDates } };

@@ -1917,11 +1917,15 @@ export async function getCompletedSessionDates(userId: string, days = 120): Prom
     .eq('user_id', userId)
     .eq('status', 'completed')
     .gte('created_at', since);
-  if (error) {
-    console.warn('[Claww] Failed to load completed session dates:', error.message);
-    return [];
-  }
-  return Array.from(new Set((data ?? []).map((r) => dateKey(new Date(r.created_at as string)))));
+  if (error) console.warn('[Claww] Failed to load completed session dates:', error.message);
+  // v2 plan 3 fixes: offline, the last good list answers; an empty list made the streak read "1 day".
+  const settled = await settleSaved<string[]>(
+    `session-dates-${days}`,
+    userId,
+    null,
+    error ? { ok: false } : { ok: true, value: Array.from(new Set((data ?? []).map((r) => dateKey(new Date(r.created_at as string))))) }
+  );
+  return settled.value ?? [];
 }
 
 export async function saveFrozenDates(userId: string, dates: string[]): Promise<boolean> {
