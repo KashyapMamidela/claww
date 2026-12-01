@@ -13,7 +13,7 @@ import { useAppState } from '../lib/appState';
 import { getLatestWorkout, getMealLogsBetween, getProfile, getWorkoutDayEvents } from '../lib/data';
 import { BLOCK_WEEKS, reviewCounts, type PenMark } from '../lib/engine';
 import { usePenMarks } from '../lib/usePenMarks';
-import { dateLine, isClimb, marksForReview, reviewLine, sessionsDoneThisWeek, weekStart, type WeekFacts } from '../lib/weekReview';
+import { dateLine, isClimb, marksForReview, reviewLine, weekSessionCount, weekStart, type WeekFacts } from '../lib/weekReview';
 import { Hero } from '../components/ui/Hero';
 import { LetterCard } from '../components/LetterCard';
 import { letterChanges, letterFileName, letterNumbers } from '../lib/letter';
@@ -106,7 +106,7 @@ export default function WeekReviewScreen() {
         setBlockWeek(workout?.block_week ?? null);
         setPlanDays(workout?.plan.days ?? []);
         setFacts({
-          sessionsDone: sessionsDoneThisWeek(events, start, workout?.plan.days.length ?? 0),
+          sessionsDone: weekSessionCount(events, workout?.plan.days.length ?? 0),
           sessionsPlanned: workout?.plan.days.length ?? 0,
           proteinDays: proteinTarget > 0 ? [...perDay.values()].filter((p) => p >= proteinTarget * 0.9).length : 0,
           mealDays: perDay.size,

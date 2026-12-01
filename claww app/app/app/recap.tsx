@@ -1,4 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react';
+import { weekSessionCount } from '../lib/weekReview';
 import { Pressable, Share, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useFocusEffect } from '@react-navigation/native';
@@ -53,7 +54,7 @@ export default function RecapScreen() {
           if (w > 0 && (!best || w > best.weightKg)) best = { name: r.exercise_name, weightKg: w, reps: r.reps_achieved ?? 0 };
         }
         setFacts({
-          sessionsDone: events.filter((e) => e.status === 'completed' && new Date(e.createdAt) >= start).length,
+          sessionsDone: weekSessionCount(events, workout?.plan.days.length ?? 0),
           sessionsPlanned: workout?.plan.days.length ?? 0,
           proteinDays: proteinTarget > 0 ? [...perDay.values()].filter((p) => p >= proteinTarget * 0.9).length : 0,
           mealDays: perDay.size,

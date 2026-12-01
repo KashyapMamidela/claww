@@ -67,6 +67,8 @@ function weekLine(sessions: number): string {
 }
 
 export interface TrackerBodyProps {
+  /** Sessions this week from weekSessionCount (shared with the week review and recap). */
+  sessionsThisWeek?: number;
   data: TrackerData;
   /** Steps for the last 7 days (oldest first), or null when step counting isn't available. */
   steps: number[] | null;
@@ -80,7 +82,7 @@ export interface TrackerBodyProps {
  * area's stamp, big numbers that count up, bars that grow in, and a week hero first. Colour goes on data and glow; every
  * number and the insight line come from lib/trackerMath.ts.
  */
-export function TrackerBody({ data, steps, stepsGoal, onOpen, now = new Date() }: TrackerBodyProps) {
+export function TrackerBody({ data, steps, stepsGoal, onOpen, now = new Date(), sessionsThisWeek }: TrackerBodyProps) {
   const v = useMemo(() => {
     const weeks8 = makeBuckets('week', 8, now);
     const lifts = pickMainLifts(data.logs, data.catalog);
@@ -124,7 +126,8 @@ export function TrackerBody({ data, steps, stepsGoal, onOpen, now = new Date() }
   // The week hero: this week's trained days (Monday first), sessions and sets.
   const weekDays = v.grid.weeks[v.grid.weeks.length - 1] ?? [];
   const todayIdx = (now.getDay() + 6) % 7;
-  const weekSessions = weekDays.filter(Boolean).length;
+  // v2 plan 2 (R32): the same count as the week review and recap; the dots below still show training days.
+  const weekSessions = sessionsThisWeek ?? weekDays.filter(Boolean).length;
   const weekSets = MAJOR_MUSCLES.reduce((s, m) => s + (v.thisWeekSets[m] ?? 0), 0);
   const loggedDays = v.nutrition.filter((d) => d.logged).length;
   const avgKcal = averageCalories(v.nutrition);
