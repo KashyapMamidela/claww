@@ -71,15 +71,16 @@ export function createSetQueue<P = SetPayload>(
   // Writes go through one chain so a slow save can't overwrite a newer one.
   let writes: Promise<void> = Promise.resolve();
 
-  async function load(): Promise<QueuedItem<P>[]> {
-    if (items === null) {
-      try {
-        items = await storage.load();
-      } catch {
-        items = [];
-      }
-    }
-    return items;
+  // One read of the stored queue, shared by every caller that arrives before it finishes. Two callers each reading it
+  // gave two separate lists, and the later one replaced the earlier, dropping a tap that had just been added to it.
+  let loading: Promise<QueuedItem<P>[]> | null = null;
+  function load(): Promise<QueuedItem<P>[]> {
+    if (items !== null) return Promise.resolve(items);
+    loading ??= storage.load().then(
+      (loaded) => (items = loaded),
+      () => (items = [])
+    );
+    return loading;
   }
 
   function persist(): Promise<void> {
