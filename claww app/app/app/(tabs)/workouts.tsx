@@ -40,6 +40,7 @@ import { Button } from '../../components/ui/Button';
 import { Badge } from '../../components/ui/Badge';
 import { ErrorCard } from '../../components/ui/ErrorCard';
 import { Skeleton } from '../../components/ui/Skeleton';
+import { StateView } from '../../components/ui/StateView';
 import { Display, LargeTitle } from '../../components/ui/Typography';
 import { ExercisePickerModal } from '../../components/ExercisePickerModal';
 import { LogSessionModal } from '../../components/LogSessionModal';
@@ -154,7 +155,7 @@ const prescriptionCache = new Map<string, PrescribedExercise[]>();
 
 export default function WorkoutsTab() {
   useRenderCount('WorkoutsTab');
-  const { userId, bumpXp } = useAppState();
+  const { userId, bumpXp, planUnknown, reloadPlan } = useAppState();
   const toast = useToast();
   const insets = useSafeAreaInsets();
   const tabPad100 = useTabBottomPad(100);
@@ -353,7 +354,25 @@ export default function WorkoutsTab() {
   if (!workout) {
     return (
       <ScrollView style={{ flex: 1, backgroundColor: '#050505' }} showsVerticalScrollIndicator={false}>
-        <WorkoutsEmptyState />
+        {planUnknown ? (
+          // v2 plan 3 fixes: a plan that could not be loaded is not "no plan": the same state Home shows, never "Generate my first plan".
+          <View style={{ padding: 20, paddingTop: insets.top + HEADER_CONTENT_HEIGHT + 28 }}>
+            <StateView
+              variant="error"
+              title="Couldn't load your plan"
+              body="No connection. Your plan shows here once you're back online."
+              primary={{
+                label: 'Try again',
+                onPress: () => {
+                  reloadPlan();
+                  if (userId) getLatestWorkout(userId).then((w) => w && setWorkout(w));
+                },
+              }}
+            />
+          </View>
+        ) : (
+          <WorkoutsEmptyState />
+        )}
       </ScrollView>
     );
   }
