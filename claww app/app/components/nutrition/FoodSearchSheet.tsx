@@ -297,6 +297,16 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
               {query.trim().length >= 2 && !searching && results.length === 0 ? (
                 <View style={{ paddingVertical: 14, gap: 10 }}>
                   <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[400] }}>Nothing found for "{query.trim()}". Try one word, or describe it instead.</Text>
+                  {/* v2 plan 3 (X1): a search with no result always has a next step */}
+                  {onPickFood ? (
+                    <Button variant="primary" accent={G} size="lg" fullWidth onPress={close}>
+                      Back
+                    </Button>
+                  ) : (
+                    <Button variant="primary" accent={G} size="lg" fullWidth onPress={() => { close(); router.push({ pathname: '/meal-log', params: { mealType } }); }}>
+                      Describe it
+                    </Button>
+                  )}
                   {asked === query.trim() ? (
                     <Text style={{ color: G, fontSize: 15, fontFamily: BG[700] }}>Thanks, we will check it and add it.</Text>
                   ) : (

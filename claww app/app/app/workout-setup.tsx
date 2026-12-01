@@ -22,6 +22,8 @@ import { SectionHeader } from '../components/ui/SectionHeader';
 import { Surface } from '../components/ui/Surface';
 import { BottomSheet } from '../components/ui/BottomSheet';
 import { ErrorCard } from '../components/ui/ErrorCard';
+import { Skeleton } from '../components/ui/Skeleton';
+import { SETUP_LOAD_TIMEOUT_MS, setupGate } from '../lib/setupGate';
 import { ProfileBasicsCard } from '../components/ProfileBasicsCard';
 import { PressScale } from '../components/ui/PressScale';
 import { BasicsInputs } from '../components/workouts/BasicsInputs';
@@ -94,7 +96,16 @@ export default function WorkoutSetup() {
   const { onboarding } = useLocalSearchParams<{ onboarding?: string }>();
   const inOnboarding = onboarding === '1';
   const { userId } = useAppState();
-  const { profile, loading } = useProfile(userId);
+  const { profile, loading, refresh } = useProfile(userId);
+  // v2 plan 3 (R49): never a blank screen while the details load.
+  const [waitedMs, setWaitedMs] = useState(0);
+  useEffect(() => {
+    setWaitedMs(0);
+    if (!loading) return;
+    const t = setTimeout(() => setWaitedMs(SETUP_LOAD_TIMEOUT_MS), SETUP_LOAD_TIMEOUT_MS);
+    return () => clearTimeout(t);
+  }, [loading]);
+  const gate = setupGate({ loading, waitedMs });
   const basics = profileBasics(profile);
   const known = hasBasics(basics, ['heightCm', 'weightKg']);
 
@@ -197,6 +208,19 @@ export default function WorkoutSetup() {
         </View>
       </View>
 
+      {gate !== 'ready' ? (
+        <View style={{ paddingHorizontal: 20, gap: 12 }}>
+          {gate === 'failed' ? (
+            <ErrorCard message="Couldn't load your details." onRetry={() => { setWaitedMs(0); refresh(); }} />
+          ) : (
+            <>
+              <Skeleton height={96} borderRadius={18} />
+              <Skeleton height={160} borderRadius={18} />
+              <Skeleton height={160} borderRadius={18} />
+            </>
+          )}
+        </View>
+      ) : (
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32, gap: 14 }} keyboardShouldPersistTaps="handled" scrollEnabled={!qTouched}>
           {known && !editing ? (
@@ -405,6 +429,7 @@ export default function WorkoutSetup() {
           </Button>
         </ScrollView>
       </KeyboardAvoidingView>
+      )}
 
       <BottomSheet visible={sheetPart !== null} onClose={() => setSheetPart(null)}>
         {sheetPart ? (
