@@ -26,3 +26,11 @@ describe('offlineFetch (v2 plan 3 fixes: no 25 s wait when the phone is offline)
     await expect(f('u')).resolves.toBeTruthy();
   });
 });
+
+describe('offlineFetch errors are not retried by the Supabase library', () => {
+  it('rejects with an AbortError, which postgrest-js never retries (a plain network error cost 1 + 2 + 4 s on every read)', async () => {
+    const f = offlineFetch(vi.fn() as unknown as typeof fetch, () => true);
+    await expect(f('u')).rejects.toMatchObject({ name: 'AbortError' });
+    await expect(f('u')).rejects.toThrow(/Network request failed/);
+  });
+});
