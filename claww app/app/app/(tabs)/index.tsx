@@ -1,4 +1,5 @@
 import { moveDayItemLabel } from '../../lib/penDays';
+import { getFinishedSession } from '../../lib/finishedSessions';
 import { useDataVersion } from '../../lib/dataVersion';
 import { onSessionSaved } from '../../lib/sessionEvents';
 import { usePullToRefresh } from '../../lib/usePullToRefresh';
@@ -20,7 +21,7 @@ import { useHideBarOnScroll } from '../../lib/tabBarVisibility';
 import { greetingName } from '../../lib/greeting';
 import { useTabBottomPad } from '../../lib/useTabBottomPad';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { plannedSetsOf } from '../../lib/sessionPrescription';
+import { localDateKey, plannedSetsOf } from '../../lib/sessionPrescription';
 import { AppState, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
@@ -405,6 +406,7 @@ function HomePopulated() {
   // of only refreshing whenever this screen happens to regain focus.
   // A session finished just before Home was shown may not have been saved yet: reload once it is.
   const [savedKey, setSavedKey] = useState(0);
+  const [finishedMinutes, setFinishedMinutes] = useState<number | null>(null);
   const dataVersion = useDataVersion(['plan:', 'profile:', 'meal_logs:', 'water_logs:', 'sleep_logs:', 'workout_day_events:', 'workout_logs:']);
   // The local day the session states describe. When the day has changed (midnight with the app open) the old
   // "Done · 2 of 14 sets" must not show under the new day's session while the load runs.
@@ -447,6 +449,14 @@ function HomePopulated() {
             setsDone: sets.filter((x) => sameDay(x.completedAt) && names.includes(x.exerciseName)).length,
             setsPlanned: plannedSetsOf(day?.exercises ?? [], prescription),
           };
+          // v2 plan 2 (R35, R36): a finished session keeps the numbers its Done card showed.
+          const finished = wt.completed ? await getFinishedSession(userId, localDateKey(now), day?.focus) : null;
+          if (cancelled) return;
+          if (finished) {
+            wt.setsDone = finished.setsDone;
+            wt.setsPlanned = finished.setsPlanned;
+          }
+          setFinishedMinutes(finished?.minutes ?? null);
           setLatestWorkout(w);
           setSuggestedDayIndex(dayIdx);
           setWorkoutToday(wt);
@@ -779,7 +789,7 @@ function HomePopulated() {
         name={sessionName(today?.focus)}
         timeLabel={sessionTimeLabel}
         exercises={today?.exercises.length}
-        minutes={today ? dayMinutes(today) : undefined}
+        minutes={workoutToday.completed && finishedMinutes ? finishedMinutes : today ? dayMinutes(today) : undefined}
         sets={workoutToday.setsPlanned || undefined}
         setsDone={workoutToday.setsDone}
         progression={marks[0] ? { name: marks[0].name, oldText: marks[0].oldText, newText: marks[0].newText } : null}

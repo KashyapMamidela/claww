@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { toFinished } from '../lib/finishedSessionMath';
+import { saveFinishedSession } from '../lib/finishedSessions';
 import { PrMoment } from '../components/PrMoment';
 import { Pressable, ScrollView, Share, Switch, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -59,6 +61,13 @@ export default function WorkoutCompleteScreen() {
   const cardRef = useRef<View>(null);
   const now = useMemo(() => new Date(), []);
   const today = dateKey(now);
+
+  // v2 plan 2 (B2, R35, R36): Home and Train show exactly these numbers for this session.
+  useEffect(() => {
+    if (userId && summary?.startedAtIso) {
+      saveFinishedSession(userId, toFinished({ startedAt: summary.startedAtIso, focus: summary.focus, elapsedSeconds: summary.elapsedSeconds, setsCompleted: summary.setsCompleted, totalSetsPlanned: summary.totalSetsPlanned })).catch(() => {});
+    }
+  }, [userId, summary]);
 
   // NG PHASE 11: the trend reader runs after each session (the limits keep it to 3 new marks a day).
   useEffect(() => {
