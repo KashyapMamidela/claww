@@ -4,12 +4,11 @@
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from './supabase';
-import { pickCacheSet, resolveFood, searchFoods, type Food, type Resolved } from './foodLookup';
+import { chooseFoodList, pickCacheSet, resolveFood, searchFoods, type Food, type Resolved } from './foodLookup';
 
 const CACHE_KEY = 'claww.foodCache.v1';
 const USE_KEY = 'claww.foodUses.v1';
 const CACHE_SIZE = 200;
-const CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 
 interface CacheShape {
   at: number;
@@ -77,33 +76,34 @@ async function readCache(): Promise<CacheShape | null> {
 }
 
 /**
- * All foods when online (and the on-phone set is refreshed once a day), the cached 200 when offline.
+ * v2 plan 3 (R55): every food when online, fetched fresh whenever the in-memory list is empty (the table is small). The 200
+ * most-used foods kept on the phone are only the offline fallback; using them while online hid everything else after a restart.
  * An empty table is a normal answer until the seed is applied, not an error.
  */
+let fallback: { foods: Food[]; at: number } | null = null;
+const RETRY_AFTER_MS = 30_000;
+
 export async function loadFoods(): Promise<Food[]> {
   if (memory) return memory;
-  const cached = await readCache();
-  if (cached && Date.now() - cached.at < CACHE_MAX_AGE_MS) {
-    memory = cached.foods;
-    return memory;
-  }
+  // Offline: don't hammer the network on every keystroke; try the full list again after a short pause.
+  if (fallback && Date.now() - fallback.at < RETRY_AFTER_MS) return fallback.foods;
   const { data, error } = await supabase.from('foods').select(COLUMNS).order('name').limit(2000);
-  if (error || !data) {
-    if (cached) {
-      memory = cached.foods;
-      return memory;
-    }
-    return [];
+  const online = !error && data ? (data as unknown as FoodRow[]).map(toFood) : null;
+  const cached = online ? null : (await readCache())?.foods ?? null;
+  const foods = chooseFoodList({ online, cached });
+  if (!online) {
+    fallback = { foods, at: Date.now() };
+    return foods;
   }
-  const foods = (data as unknown as FoodRow[]).map(toFood);
-  memory = foods;
+  fallback = null;
+  memory = online;
   try {
-    const keep = pickCacheSet(foods, await readUses(), CACHE_SIZE);
+    const keep = pickCacheSet(online, await readUses(), CACHE_SIZE);
     await AsyncStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), foods: keep } satisfies CacheShape));
   } catch {
     // No cache is fine; the next start fetches again.
   }
-  return foods;
+  return online;
 }
 
 export async function searchFoodDb(query: string, limit = 8): Promise<Food[]> {
@@ -117,4 +117,5 @@ export async function resolveFoodDb(input: string): Promise<Resolved | null> {
 /** Forget the in-memory copy (sign-out, or after a seed change in development). */
 export function clearFoodMemory(): void {
   memory = null;
+  fallback = null;
 }

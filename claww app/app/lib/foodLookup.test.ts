@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  defaultUnit, gramsFor, matchScore, normalise, nutrientsFor, parseQuery, pickCacheSet, resolveFood, searchFoods, unitsFor,
+  chooseFoodList, defaultUnit, gramsFor, matchScore, normalise, nutrientsFor, parseQuery, pickCacheSet, resolveFood, searchFoods, unitsFor,
   type Food,
 } from './foodLookup';
 
@@ -118,5 +118,19 @@ describe('pickCacheSet', () => {
     const picked = pickCacheSet(all, { 3: 9, 1: 4 }, 3).map((f) => f.id);
     expect(picked.slice(0, 2)).toEqual([3, 1]);
     expect(picked).toHaveLength(3);
+  });
+});
+
+describe('chooseFoodList (v2 plan 3, R55)', () => {
+  const many = (n: number) => Array.from({ length: n }, (_, i) => food({ id: i + 1, name: `Food ${i + 1}` }));
+  it('uses every food when the fetch worked, not the saved 200', () => {
+    expect(chooseFoodList({ online: many(362), cached: many(200) })).toHaveLength(362);
+  });
+  it('falls back to the saved foods when the fetch failed', () => {
+    expect(chooseFoodList({ online: null, cached: many(200) })).toHaveLength(200);
+  });
+  it('is empty with neither, and an empty online table is a real answer', () => {
+    expect(chooseFoodList({ online: null, cached: null })).toEqual([]);
+    expect(chooseFoodList({ online: [], cached: many(200) })).toEqual([]);
   });
 });
