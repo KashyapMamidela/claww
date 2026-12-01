@@ -234,15 +234,16 @@ export async function ensureProfileRow(user: User): Promise<void> {
  * Onboarding is considered complete once personalization_profile has been
  * written (the last step of the onboarding flow).
  */
-export async function isOnboardingComplete(userId: string): Promise<boolean> {
+export async function isOnboardingComplete(userId: string): Promise<boolean | null> {
   const { data, error } = await supabase
     .from('profiles')
     .select('personalization_profile')
     .eq('id', userId)
     .maybeSingle();
   if (error) {
+    // v2 plan 3 (R79): "could not ask" is not "not onboarded".
     console.warn('[Claww] Failed to check onboarding status:', error.message);
-    return false;
+    return null;
   }
   return !!data?.personalization_profile;
 }

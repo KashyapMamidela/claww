@@ -21,6 +21,8 @@ import { WorkoutSessionProvider } from '../lib/workoutSession';
 import { ActivitySessionProvider } from '../lib/activitySession';
 import { supabase } from '../lib/supabase';
 import { ensureProfileRow, isOnboardingComplete } from '../lib/auth';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { onboardedKey, startRoute } from '../lib/startRoute';
 import { notificationsSupported, type ReminderType } from '../lib/notifications';
 import { refreshReminders } from '../lib/reminderSync';
 import { isLockAction, runLockAction } from '../lib/lockActionRunner';
@@ -55,7 +57,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 // on web, where it dismisses the popup) — must run once at module scope.
 WebBrowser.maybeCompleteAuthSession();
 
-type AuthState = 'loading' | 'auth' | 'onboarding' | 'app';
+type AuthState = 'loading' | 'auth' | 'onboarding' | 'app' | 'offline';
 
 export default Sentry.wrap(RootLayout);
 
@@ -93,8 +95,12 @@ function RootLayout() {
     // Put reminders back on every start (V2 PHASE 3.1) — fire-and-forget,
     // never blocks getting into the app.
     refreshReminders(session.user.id).catch(() => {});
-    const complete = await isOnboardingComplete(session.user.id);
-    setAuthState(complete ? 'app' : 'onboarding');
+    // v2 plan 3 (R79): the server decides when it answers; offline, the last known answer does. Never onboarding by mistake.
+    const fetched = await isOnboardingComplete(session.user.id);
+    const saved = await AsyncStorage.getItem(onboardedKey(session.user.id)).catch(() => null);
+    const route = startRoute({ fetched, cachedComplete: saved === null ? null : saved === '1' });
+    if (fetched === true) AsyncStorage.setItem(onboardedKey(session.user.id), '1').catch(() => {});
+    setAuthState(route);
   }, []);
 
   useEffect(() => {
@@ -142,6 +148,8 @@ function RootLayout() {
       router.replace('/screens/onboarding/name');
     } else if (authState === 'app') {
       router.replace('/(tabs)');
+    } else if (authState === 'offline') {
+      router.replace('/offline');
     }
   }, [authState]);
 
