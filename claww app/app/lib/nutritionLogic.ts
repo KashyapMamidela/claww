@@ -258,3 +258,9 @@ export function dailyTargets(saved: { calories: number; protein_g: number; carbs
     ? { kcal: saved.calories, protein: saved.protein_g, carbs: saved.carbs_g, fats: saved.fats_g, source: 'saved' }
     : { kcal: 0, protein: 0, carbs: 0, fats: 0, source: 'none' };
 }
+
+/** v2 plan 2 review: "1,500 kcal and 100 g protein left today", or a prompt when no target is saved. */
+export function leftTodayLine(goals: DailyTargets, consumedKcal: number, proteinG: number): string {
+  if (goals.source === 'none') return 'Set your target to see what is left today';
+  return `${Math.max(0, goals.kcal - consumedKcal).toLocaleString('en-IN')} kcal and ${Math.max(0, goals.protein - proteinG)} g protein left today`;
+}

@@ -407,7 +407,7 @@ export async function getLatestSleepLog(userId: string): Promise<SleepLogRow | n
  */
 export async function getLastNightSleep(userId: string): Promise<SleepLogRow | null> {
   const since = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000);
-  const { data, error } = await cachedQuery(`sleep_logs:${userId}:lastNight`, TTL.day, () =>
+  const { data, error } = await cachedQuery(`sleep_logs:${userId}:${new Date().toDateString()}`, TTL.day, () =>
     supabase
       .from('sleep_logs')
       .select('hours, bedtime, wake_time, logged_at')
@@ -867,6 +867,7 @@ export async function updateMealLog(userId: string, id: string, mealType: MealTy
   let res = await supabase.from('meal_logs').update({ ...core, ...extras }).eq('id', id).eq('user_id', userId).select('id');
   // An older database without the items and nutrients columns: change the rest.
   if (res.error && Object.keys(extras).length > 0) res = await supabase.from('meal_logs').update(core).eq('id', id).eq('user_id', userId).select('id');
+  invalidate('meal_logs:'); // v2 plan 2 review: the edit replaces the cached list
   if (res.error || !res.data || res.data.length === 0) {
     console.warn('[Claww] Failed to change the meal log:', res.error?.message ?? 'no row matched');
     return null;

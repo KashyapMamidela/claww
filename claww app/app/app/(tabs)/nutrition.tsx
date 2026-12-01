@@ -16,7 +16,7 @@ import { useAppState, type MealLogRow, type MealType } from '../../lib/appState'
 import { getProfile, getRecentMeals, saveFoodProfile, type NutritionDefaults } from '../../lib/data';
 import { normalizeFoodProfile, shouldAskFoodProfile } from '../../lib/foodProfile';
 import { nextMealFor } from '../../lib/homeMoment';
-import { dailyTargets, dayLine, proteinGapNote, rateMeal, usualsFrom, type Usual } from '../../lib/nutritionLogic';
+import { dailyTargets, dayLine, leftTodayLine, proteinGapNote, rateMeal, usualsFrom, type Usual } from '../../lib/nutritionLogic';
 import { MealDetailModal } from '../../components/MealDetailModal';
 import { SlotPenMark } from '../../components/nutrition/SlotPenMark';
 import { usePenMarks } from '../../lib/usePenMarks';
@@ -157,10 +157,14 @@ export default function NutritionTab() {
     let proteinBefore = 0;
     return sorted.map((m, i) => {
       const later = nextMealFor(sorted.slice(0, i + 1).map((x) => x.meal_type ?? ''), new Date(m.logged_at).getHours());
-      const r = rateMeal(
-        { kcal: m.calories ?? 0, protein: m.protein_g ?? 0, fats: m.fats_g ?? 0, sodiumMg: m.nutrients?.sodiumMg ?? null, mealType: m.meal_type },
-        { kcalTarget: goals.kcal, proteinTarget: goals.protein, kcalBefore, proteinBefore, nextMeal: later }
-      );
+      // With no target saved there is nothing to rate against: no verdict rather than "far over" on every meal.
+      const r =
+        goals.source === 'none'
+          ? { rating: undefined, reason: undefined }
+          : rateMeal(
+              { kcal: m.calories ?? 0, protein: m.protein_g ?? 0, fats: m.fats_g ?? 0, sodiumMg: m.nutrients?.sodiumMg ?? null, mealType: m.meal_type },
+              { kcalTarget: goals.kcal, proteinTarget: goals.protein, kcalBefore, proteinBefore, nextMeal: later }
+            );
       kcalBefore += m.calories ?? 0;
       proteinBefore += m.protein_g ?? 0;
       return { meal: m, ...r };
@@ -547,7 +551,7 @@ export default function NutritionTab() {
                       <>
                         <Text style={{ color: COLORS.fg, fontSize: 22, fontFamily: BG[800] }}>What are you having?</Text>
                         <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[400] }}>
-                          {Math.max(0, goals.kcal - consumed).toLocaleString('en-IN')} kcal and {Math.max(0, goals.protein - protein)} g protein left today
+                          {leftTodayLine(goals, consumed, protein)}
                         </Text>
                         <View style={{ flexDirection: 'row', gap: 10 }}>
                           <View style={{ flex: 1.2 }}>

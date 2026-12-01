@@ -225,7 +225,7 @@ function HomeEmptyState() {
           Welcome,{'\n'}{greetingName(userName)}.
         </Display>
         <Text style={{ color: COLORS.textMuted, fontSize: 13, marginTop: 6, lineHeight: 18, fontFamily: BG[400] }}>
-          No recovery score yet — <Text style={{ color: COLORS.indigo, fontWeight: '700' }}>log tonight's sleep</Text> to unlock one.
+          No recovery score yet — <Text style={{ color: COLORS.indigo, fontWeight: '700' }}>log your sleep and a first session</Text> to unlock one.
         </Text>
       </View>
 
@@ -500,6 +500,8 @@ function HomePopulated() {
           usualTime: profile?.personalization_profile?.workoutDefaults?.usualTrainingTime ?? null,
           proteinTarget: targets?.protein_g ?? null,
         };
+      }).catch(() => {
+        if (!cancelled) setSessionKnown(true); // v2 plan 2 review: never stuck on the skeleton
       });
       return () => {
         cancelled = true;

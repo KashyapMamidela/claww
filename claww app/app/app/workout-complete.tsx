@@ -151,7 +151,9 @@ export default function WorkoutCompleteScreen() {
   const delta = byReps ? null : volumeDelta(volume, volumePrev);
   const best = summary ? newBest(summary.doneSets, bests) : null;
   const bestNext = best && targets[best.name]?.weightKg ? targets[best.name].weightKg : null;
-  const kcal = sessionBurn ?? (summary ? sessionKcal(summary.elapsedSeconds * 1000, bodyKg) : 0);
+  const estimate = summary ? sessionKcal(summary.elapsedSeconds * 1000, bodyKg) : 0;
+  // Sets still in the offline queue aren't on the server yet: never show less than the estimate.
+  const kcal = sessionBurn !== null ? Math.max(sessionBurn, estimate) : estimate;
   const minutes = summary ? Math.max(1, Math.round(summary.elapsedSeconds / 60)) : 0;
   const localStreak = planStreak({ today, plannedWeekdays, completedDates, examWeek });
   // The shared streak (the same number Home and the Tracker show) once it has loaded; the local read until then.

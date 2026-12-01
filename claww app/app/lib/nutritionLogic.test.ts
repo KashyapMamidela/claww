@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  dailyTargets, dayLine, mealsLoggedCount, microTargets, proteinGapNote, rateMeal, sodiumOver, sumMicros, usualsFrom,
+  dailyTargets, dayLine, leftTodayLine, mealsLoggedCount, microTargets, proteinGapNote, rateMeal, sodiumOver, sumMicros, usualsFrom,
   type DayNeeds, type LoggedMeal,
 } from './nutritionLogic';
 
@@ -115,5 +115,12 @@ describe('dailyTargets (v2 plan 2: B4, R52)', () => {
   });
   it('invents nothing when no target is saved (Food showed 2,000 kcal while Home said none)', () => {
     expect(dailyTargets(null)).toEqual({ kcal: 0, protein: 0, carbs: 0, fats: 0, source: 'none' });
+  });
+});
+
+describe('leftTodayLine (v2 plan 2 review I3)', () => {
+  it('asks for a target instead of saying 0 kcal left', () => expect(leftTodayLine(dailyTargets(null), 300, 12)).toBe('Set your target to see what is left today'));
+  it('shows what is left against a saved target', () => {
+    expect(leftTodayLine(dailyTargets({ calories: 2000, protein_g: 120, carbs_g: 0, fats_g: 0 }), 500, 20)).toBe('1,500 kcal and 100 g protein left today');
   });
 });

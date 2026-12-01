@@ -33,6 +33,7 @@ async function send(item: QueuedItem<WritePayload>): Promise<SendResult> {
   if (p.op === 'update') {
     const { data, error } = await supabase.from(p.table).update(p.patch).eq('id', p.id).eq('user_id', p.userId).select('id');
     if (error) return classifyInsertError(error);
+    invalidate(`${p.table}:`); // v2 plan 2 review: the server list now has it
     return data && data.length > 0 ? 'inserted' : 'duplicate';
   }
 
@@ -45,6 +46,7 @@ async function send(item: QueuedItem<WritePayload>): Promise<SendResult> {
       if (result === 'drop') console.warn(`[Claww] ${p.table} write rejected by the server, dropping it:`, error.message);
       return result;
     }
+    invalidate(`${p.table}:`); // v2 plan 2 review: the server list now has it
     return data && data.length > 0 ? 'inserted' : 'duplicate';
   }
   return 'drop';
