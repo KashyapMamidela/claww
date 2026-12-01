@@ -602,12 +602,18 @@ export function prescribe(
       reason: `Progression blocked and one set fewer today (${reasonFor()}): ${fmtKg(base.weightKg)} x ${base.repTarget}.`,
     };
   }
+  // v2 plan 2b: say what is moderate (sleep, protein or this muscle), never a whole-body band the user cannot see.
+  const moderate: string[] = [];
+  if (wb.sleep === 'moderate') moderate.push(`slept ${recovery.sleepHours} h`);
+  if (wb.protein === 'moderate') moderate.push(`protein at ${Math.round((recovery.proteinPct ?? 0) * 100)}% of target`);
+  if (wb.fatigue === 'moderate') moderate.push(`${meta.primaryMuscle} still recovering (${recovery.muscleScore})`);
+  const cause = moderate.length ? moderate.join(', ') : 'a light day';
   return {
     weightKg: base.weightKg,
     reps: base.repTarget,
     sets: base.sets,
     commands: ['HOLD', 'BLOCK_PROGRESSION'],
-    reason: `Recovery is moderate today, so no progression: ${fmtKg(base.weightKg)} x ${base.repTarget} x ${base.sets} again.`,
+    reason: `${cause.charAt(0).toUpperCase()}${cause.slice(1)}, so no progression: ${fmtKg(base.weightKg)} x ${base.repTarget} x ${base.sets} again.`,
   };
 }
 
