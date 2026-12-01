@@ -70,3 +70,8 @@ export async function cachedQuery<R extends { error: unknown }>(key: string, ttl
     throw e;
   }
 }
+
+/** Whether an invalidated prefix touches any watched table prefix ('' is a full clear). */
+export function affects(prefix: string, watched: string[]): boolean {
+  return prefix === '' || watched.some((w) => prefix.startsWith(w) || w.startsWith(prefix));
+}

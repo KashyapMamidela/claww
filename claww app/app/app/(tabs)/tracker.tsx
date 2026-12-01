@@ -1,4 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react';
+import { useDataVersion } from '../../lib/dataVersion';
 import { Rise } from '../../components/ui/Rise';
 import { usePullToRefresh } from '../../lib/usePullToRefresh';
 import { useHideBarOnScroll } from '../../lib/tabBarVisibility';
@@ -96,6 +97,7 @@ export default function TrackerTab() {
   const [data, setData] = useState<TrackerData>(EmptyData());
   const [steps, setSteps] = useState<number[] | null>(null);
   const [chart, setChart] = useState<ChartKind | null>(null);
+  const dataVersion = useDataVersion(['plan:', 'profile:', 'meal_logs:', 'water_logs:', 'sleep_logs:', 'workout_day_events:', 'workout_logs:']);
 
   // xp/streak come from AppState (live); the rest is loaded each time this tab gains focus.
   useFocusEffect(
@@ -118,7 +120,7 @@ export default function TrackerTab() {
       return () => {
         cancelled = true;
       };
-    }, [userId])
+    }, [userId, dataVersion])
   );
 
   const locked = workoutsCompleted < UNLOCK_AT;

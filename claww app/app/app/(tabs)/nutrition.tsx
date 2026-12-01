@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useDataVersion } from '../../lib/dataVersion';
 import { Rise } from '../../components/ui/Rise';
 import { usePullToRefresh } from '../../lib/usePullToRefresh';
 import { mealTitle } from '../../lib/mealPlanMeal';
@@ -88,6 +89,7 @@ export default function NutritionTab() {
   const [confirmStartOver, setConfirmStartOver] = useState(false);
   // A plan rebuilt after this tab is back in view (the setup saves after closing) reloads it right away.
   const [reloadKey, setReloadKey] = useState(0);
+  const dataVersion = useDataVersion(['profile:', 'meal_logs:', 'water_logs:']);
   useEffect(() => onMealPlansReset(() => setReloadKey((k) => k + 1)), []);
   // Profile's "Meal plan" row opens this tab with the sheet up.
   useEffect(() => {
@@ -131,7 +133,7 @@ export default function NutritionTab() {
       return () => {
         cancelled = true;
       };
-    }, [userId, reloadKey])
+    }, [userId, reloadKey, dataVersion])
   );
 
   useEffect(() => () => {

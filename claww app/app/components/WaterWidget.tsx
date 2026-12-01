@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useDataVersion } from '../lib/dataVersion';
 import { Animated, Easing, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -86,6 +87,7 @@ export function WaterWidget({ compact = false, onOpenFull, onAdded }: WaterWidge
   const scaleAnim = useRef(new Animated.Value(1)).current;
   const popAnim = useRef(new Animated.Value(0)).current;
   const [popLabel, setPopLabel] = useState('');
+  const waterVersion = useDataVersion(['water_logs:']);
 
   useFocusEffect(
     useCallback(() => {
@@ -97,7 +99,7 @@ export function WaterWidget({ compact = false, onOpenFull, onAdded }: WaterWidge
       return () => {
         cancelled = true;
       };
-    }, [userId])
+    }, [userId, waterVersion])
   );
 
   const pct = Math.min(waterMl / WATER_TARGET_ML, 1);

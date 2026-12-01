@@ -1,4 +1,5 @@
 import { moveDayItemLabel } from '../../lib/penDays';
+import { useDataVersion } from '../../lib/dataVersion';
 import { onSessionSaved } from '../../lib/sessionEvents';
 import { usePullToRefresh } from '../../lib/usePullToRefresh';
 import { riseIn } from '../../lib/motion';
@@ -404,6 +405,7 @@ function HomePopulated() {
   // of only refreshing whenever this screen happens to regain focus.
   // A session finished just before Home was shown may not have been saved yet: reload once it is.
   const [savedKey, setSavedKey] = useState(0);
+  const dataVersion = useDataVersion(['plan:', 'profile:', 'meal_logs:', 'water_logs:', 'sleep_logs:', 'workout_day_events:', 'workout_logs:']);
   // The local day the session states describe. When the day has changed (midnight with the app open) the old
   // "Done · 2 of 14 sets" must not show under the new day's session while the load runs.
   const sessionDayRef = useRef(cached ? cached.day : '');
@@ -490,7 +492,7 @@ function HomePopulated() {
       return () => {
         cancelled = true;
       };
-    }, [userId, savedKey])
+    }, [userId, savedKey, dataVersion])
   );
 
   // Nutrition-today, derived from real meal logs against the user's real

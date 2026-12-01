@@ -1,4 +1,5 @@
 import { syncWidget } from '../lib/widgetSync';
+import { useDataVersion } from '../lib/dataVersion';
 import { dayKey } from '../lib/widgetSnapshot';
 import React, { useCallback, useEffect, useState } from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -39,10 +40,11 @@ export function WaterRow({ userId }: { userId: string | null }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [custom, setCustom] = useState('');
 
+  const waterVersion = useDataVersion(['water_logs:']);
   const reload = useCallback(() => {
     if (!userId) return;
     getTodaysWaterLogs(userId).then(setEntries);
-  }, [userId]);
+  }, [userId, waterVersion]);
 
   useFocusEffect(
     useCallback(() => {
