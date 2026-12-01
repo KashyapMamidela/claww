@@ -241,3 +241,20 @@ export function proteinGapNote(proteinG: number, proteinTarget: number | null, n
   if (left < 10) return null;
   return nextMeal ? `${left} g protein to go, ${nextMeal.toLowerCase()} closes it` : `${left} g protein short today`;
 }
+
+// ─── The day's targets: one definition for every screen (v2 plan 2: B4, R52) ────────────────────────────────
+
+export interface DailyTargets {
+  kcal: number;
+  protein: number;
+  carbs: number;
+  fats: number;
+  /** 'none' means no target is saved yet: screens say "Set your target", never an invented default. */
+  source: 'saved' | 'none';
+}
+
+export function dailyTargets(saved: { calories: number; protein_g: number; carbs_g: number; fats_g: number } | null | undefined): DailyTargets {
+  return saved
+    ? { kcal: saved.calories, protein: saved.protein_g, carbs: saved.carbs_g, fats: saved.fats_g, source: 'saved' }
+    : { kcal: 0, protein: 0, carbs: 0, fats: 0, source: 'none' };
+}

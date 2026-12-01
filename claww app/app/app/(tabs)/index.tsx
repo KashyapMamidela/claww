@@ -1,4 +1,5 @@
 import { moveDayItemLabel } from '../../lib/penDays';
+import { dailyTargets } from '../../lib/nutritionLogic';
 import { getFinishedSession } from '../../lib/finishedSessions';
 import { useDataVersion } from '../../lib/dataVersion';
 import { onSessionSaved } from '../../lib/sessionEvents';
@@ -370,7 +371,8 @@ function HomePopulated() {
   // Polish step 1: the calorie target comes from the cached profile (already loaded elsewhere), never a fallback number.
   // Until it is known the Nutrition row is a skeleton; with no target set it says so instead of guessing.
   const { profile: targetProfile, loading: targetLoading } = useProfile(userId);
-  const targetKcal: number | null = targetProfile?.personalization_profile?.nutritionDefaults?.calories ?? null;
+  const dayTargets = dailyTargets(targetProfile?.personalization_profile?.nutritionDefaults); // v2 plan 2: same as Food
+  const targetKcal: number | null = dayTargets.source === 'saved' ? dayTargets.kcal : null;
   const kcalPending = targetLoading && !targetProfile;
   // The lowest per-muscle recovery score among today's muscles, when it is worth a mention (V2 PHASE 7.5).
   const [tiredMuscle, setTiredMuscle] = useState<{ muscle: string; band: string } | null>(null);

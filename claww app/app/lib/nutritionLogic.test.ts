@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  dayLine, mealsLoggedCount, microTargets, proteinGapNote, rateMeal, sodiumOver, sumMicros, usualsFrom,
+  dailyTargets, dayLine, mealsLoggedCount, microTargets, proteinGapNote, rateMeal, sodiumOver, sumMicros, usualsFrom,
   type DayNeeds, type LoggedMeal,
 } from './nutritionLogic';
 
@@ -106,5 +106,14 @@ describe('sex from the profile', () => {
     expect(normaliseSex(' female ')).toBe('female');
     expect(normaliseSex('Prefer not to say')).toBeNull();
     expect(normaliseSex(null)).toBeNull();
+  });
+});
+
+describe('dailyTargets (v2 plan 2: B4, R52)', () => {
+  it('uses the saved target', () => {
+    expect(dailyTargets({ calories: 2758, protein_g: 150, carbs_g: 300, fats_g: 80 })).toEqual({ kcal: 2758, protein: 150, carbs: 300, fats: 80, source: 'saved' });
+  });
+  it('invents nothing when no target is saved (Food showed 2,000 kcal while Home said none)', () => {
+    expect(dailyTargets(null)).toEqual({ kcal: 0, protein: 0, carbs: 0, fats: 0, source: 'none' });
   });
 });
