@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS, FONT, BG, bg } from '../lib/theme';
@@ -11,8 +11,23 @@ import { Icon } from './ui/Icon';
 export function OfflineBanner() {
   const { offline, pending } = useOfflineStatus();
   const insets = useSafeAreaInsets();
-  if (!offline && pending === 0) return null;
-  const text = offline
+  // v2 plan 3 (R83): when the last waiting item goes out, say "Sent" for 2 seconds instead of vanishing.
+  const [sent, setSent] = useState(false);
+  const before = useRef(0);
+  useEffect(() => {
+    const wasWaiting = before.current > 0;
+    before.current = pending;
+    if (wasWaiting && pending === 0 && !offline) {
+      setSent(true);
+      const t = setTimeout(() => setSent(false), 2000);
+      return () => clearTimeout(t);
+    }
+    return undefined;
+  }, [pending, offline]);
+  if (!offline && pending === 0 && !sent) return null;
+  const text = sent && pending === 0 && !offline
+    ? 'Sent.'
+    : offline
     ? pending > 0
       ? `Offline. ${pending} saved on this phone, they send when you are back.`
       : 'Offline. What you log is saved on this phone and sent when you are back.'

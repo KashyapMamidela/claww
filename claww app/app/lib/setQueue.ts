@@ -64,10 +64,16 @@ export function createSetQueue<P = SetPayload>(
   storage: QueueStorage<P>,
   send: (item: QueuedItem<P>) => Promise<SendResult>,
   onInserted?: (item: QueuedItem<P>) => void,
-  onDropped?: (item: QueuedItem<P>) => void
+  onDropped?: (item: QueuedItem<P>) => void,
+  /** v2 plan 3 (R83): after a pass that ended on a failed send, try again by itself after this long. */
+  retryMs?: number,
+  /** A send that has not answered after this long is given up as a failed attempt (React Native's fetch has no timeout of its own). */
+  sendTimeoutMs?: number
 ): SetQueue<P> {
   let items: QueuedItem<P>[] | null = null;
   let flushing: Promise<void> | null = null;
+  let retryTimer: ReturnType<typeof setTimeout> | null = null;
+  let wantRetry = false;
   // Writes go through one chain so a slow save can't overwrite a newer one.
   let writes: Promise<void> = Promise.resolve();
 
@@ -89,14 +95,34 @@ export function createSetQueue<P = SetPayload>(
     return writes;
   }
 
+  // A request started the moment the network comes back can hang for a long time (about 25 s on the test phone); every
+  // later flush would wait behind it, so a hung send is abandoned. The writes are idempotent (client id), so a late answer is harmless.
+  function sendWithTimeout(item: QueuedItem<P>): Promise<SendResult> {
+    if (!sendTimeoutMs) return send(item);
+    return new Promise<SendResult>((resolve, reject) => {
+      const timer = setTimeout(() => resolve('retry'), sendTimeoutMs);
+      send(item).then(
+        (r) => {
+          clearTimeout(timer);
+          resolve(r);
+        },
+        (e) => {
+          clearTimeout(timer);
+          reject(e);
+        }
+      );
+    });
+  }
+
   async function runFlush(): Promise<void> {
+    wantRetry = false;
     const list = await load();
     let i = 0;
     while (i < list.length) {
       const item = list[i];
       let result: SendResult;
       try {
-        result = await send(item);
+        result = await sendWithTimeout(item);
       } catch {
         result = 'retry';
       }
@@ -109,7 +135,10 @@ export function createSetQueue<P = SetPayload>(
       }
       item.attempts += 1;
       await persist();
-      if (result === 'retry') return;
+      if (result === 'retry') {
+        wantRetry = true;
+        return;
+      }
       i += 1; // skip: leave it queued, move on
     }
   }
@@ -126,8 +155,14 @@ export function createSetQueue<P = SetPayload>(
     },
     flush() {
       if (!flushing) {
+        if (retryTimer) {
+          clearTimeout(retryTimer);
+          retryTimer = null;
+        }
         flushing = runFlush().finally(() => {
           flushing = null;
+          // A failed send used to wait for the next network or foreground event; a missed one meant a stuck banner.
+          if (retryMs && wantRetry) retryTimer = setTimeout(() => void this.flush(), retryMs);
         });
       }
       return flushing;

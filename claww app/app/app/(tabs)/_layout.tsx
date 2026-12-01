@@ -19,11 +19,15 @@ import { dayLabel } from '../../lib/format';
 import { setCurrentTab } from '../../lib/tabBarVisibility';
 import { TAB_ACCENTS, TAB_BAR_HEIGHT } from '../../lib/theme';
 import { useRenderCount } from '../../lib/perf';
+import { bannerOffset } from '../../lib/bannerOffset';
+import { useOfflineStatus } from '../../lib/writeQueueRuntime';
 import { useQuickLog } from '../../components/QuickLog';
 
 const TAB_NAMES = ['index', 'workouts', 'nutrition', 'tracker'];
 
 export default function TabsLayout() {
+  const { offline, pending } = useOfflineStatus();
+  const bannerPad = bannerOffset({ offline, pending });
   useRenderCount('TabsLayout');
   const pathname = usePathname();
   const router = useRouter();
@@ -114,7 +118,8 @@ export default function TabsLayout() {
   return (
     <View style={{ flex: 1, backgroundColor: '#050505' }}>
       <GestureDetector gesture={swipe}>
-      <View style={{ flex: 1 }} collapsable={false}>
+      {/* v2 plan 3 fixes: while the offline banner floats at the top, the scene and the header sit below it. */}
+      <View style={{ flex: 1, paddingTop: bannerPad }} collapsable={false}>
       <Tabs
         tabBar={(props) => <TabBar {...props} />}
         screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: '#050505' }, freezeOnBlur: false }}
@@ -129,6 +134,7 @@ export default function TabsLayout() {
       </GestureDetector>
       <AmbientLight tabColor={headerAccent} />
       <AppHeader
+        topOffset={bannerPad}
         accent={headerAccent}
         title={headerTitle}
         subtitle={routeName === 'index' ? dayLabel(now) : undefined}

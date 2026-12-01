@@ -19,6 +19,8 @@ import { ItemTags, ScanFlash, ScanSteps, ScanSweep } from '../components/scan/Sc
 import { applyContext, totalsOf } from '../lib/engine';
 import { setDone } from '../lib/haptics';
 import { ScanQuestions } from '../components/scan/ScanQuestions';
+import { useOfflineStatus } from '../lib/writeQueueRuntime';
+import { PLATE_TIMEOUT_MS, scanMessage, scanOutcome } from '../lib/scanOutcome';
 
 // NG PHASE 9, step 1 (screen 16): the scanner starts with context. A viewfinder, the plate read in the background
 // while you answer three quick questions (pre-filled from habit), a sweep of light over the photo while it is read and the
@@ -64,6 +66,9 @@ export default function ScanScreen() {
   // The scan's real progress: 0 shrinking the photo, 1 reading the plate, 2 foods back (the tags land at 3).
   const [stage, setStage] = useState(0);
   const [slow, setSlow] = useState(false);
+  const { offline } = useOfflineStatus();
+  const [waitedMs, setWaitedMs] = useState(0);
+  const leaving = useRef(false);
 
   useEffect(() => {
     if (!userId) return;
@@ -142,8 +147,25 @@ export default function ScanScreen() {
   // The plate's calories as it will be checked (portion and oil answers included), counted up as the tags land.
   const plateKcal = ok ? Math.round(totalsOf(applyContext(ok.items, context, ok.oilFood)).kcal) : null;
 
+  // v2 plan 3 (R81): what the check can do right now, and what to say when it can't.
+  const kind = scanOutcome({ offline, elapsedMs: waitedMs, result: outcome ? (outcome.ok ? 'ok' : 'error') : 'pending' });
+  const blocked = kind === 'offline' || kind === 'too_slow' || kind === 'failed';
+  const blockedText = kind === 'failed' && outcome && !outcome.ok ? outcome.reason : scanMessage(kind);
+  useEffect(() => {
+    setWaitedMs(0);
+    if (!reading) return;
+    const t = setTimeout(() => setWaitedMs(PLATE_TIMEOUT_MS), PLATE_TIMEOUT_MS);
+    return () => clearTimeout(t);
+  }, [reading, photo]);
+  const logByName = () => {
+    const h = new Date().getHours();
+    router.replace({ pathname: '/(tabs)/nutrition', params: { search: h < 11 ? 'breakfast' : h < 16 ? 'lunch' : 'dinner' } } as never);
+  };
+
   const next = () => {
-    if (!photo || !pending.current) return;
+    if (!photo || !pending.current || blocked || leaving.current) return; // a second tap does nothing
+    leaving.current = true;
+    setTimeout(() => { leaving.current = false; }, 1500);
     setScanSession({ photoUri: photo.uri, base64: photo.base64, mimeType: photo.mimeType, mealType, pending: pending.current, outcome, context });
     router.push('/scan-check');
   };
@@ -261,9 +283,26 @@ export default function ScanScreen() {
               onShowAll={() => setExpanded(true)}
               oilAuto={oilAuto && !expanded}
             />
-            <Button variant="primary" accent={G} accentDeep={COLORS.greenDeep} size="lg" fullWidth onPress={next} icon={<Icon name="check" size={18} color="#fff" />}>
+            {blocked ? (
+              <View accessibilityRole="alert" style={{ gap: 10, padding: 14, borderRadius: 16, backgroundColor: 'rgba(245,158,11,0.1)', borderWidth: 1, borderColor: 'rgba(245,158,11,0.35)' }}>
+                <Text style={{ color: COLORS.fg, fontSize: 15, lineHeight: 21, fontFamily: BG[600] }}>{blockedText}</Text>
+              </View>
+            ) : null}
+            <Button variant="primary" accent={G} accentDeep={COLORS.greenDeep} size="lg" fullWidth disabled={blocked} onPress={next} icon={<Icon name="check" size={18} color="#fff" />}>
               Check my plate
             </Button>
+            {blocked ? (
+              <>
+                {kind !== 'offline' ? (
+                  <Button variant="secondary" accent={G} accentDeep={COLORS.greenDeep} size="lg" fullWidth onPress={() => photo && start(photo.uri, photo.base64, photo.mimeType)}>
+                    Try again
+                  </Button>
+                ) : null}
+                <Button variant="secondary" accent={G} accentDeep={COLORS.greenDeep} size="lg" fullWidth onPress={logByName}>
+                  Log it by name
+                </Button>
+              </>
+            ) : null}
             <Pressable onPress={retake} accessibilityRole="button" style={{ alignSelf: 'center', minHeight: 44, justifyContent: 'center' }}>
               <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[600] }}>Retake the photo</Text>
             </Pressable>

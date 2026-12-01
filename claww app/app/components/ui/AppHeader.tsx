@@ -10,6 +10,8 @@ import { PressScale } from './PressScale';
 import { Surface } from './Surface';
 
 export interface AppHeaderProps {
+  /** Pixels to sit below the top of the screen (the offline banner floats there). */
+  topOffset?: number;
   /** The tab's colour: logo tile and (on tabs other than Home) nothing else. */
   accent: string;
   title: string;
@@ -29,11 +31,11 @@ export interface AppHeaderProps {
  * (opens "Your week") and the avatar (opens Profile). No CLAWW word bar, no bell. It floats over the scene so the
  * blur has content behind it; screens pad their own top by HEADER_CONTENT_HEIGHT + insets.top.
  */
-export function AppHeader({ accent, title, subtitle, collapsing, penDot, initial, onPenPress, onAvatarPress }: AppHeaderProps) {
+export function AppHeader({ accent, title, subtitle, collapsing, penDot, initial, onPenPress, onAvatarPress, topOffset = 0 }: AppHeaderProps) {
   const insets = useSafeAreaInsets();
   const titleStyle = useAnimatedStyle(() => ({ opacity: collapsing ? headerProgress.value : 1, transform: [{ translateY: collapsing ? (1 - headerProgress.value) * 6 : 0 }] }));
   return (
-    <View style={{ position: 'absolute', top: 0, left: 0, right: 0, zIndex: 10 }}>
+    <View style={{ position: 'absolute', top: topOffset, left: 0, right: 0, zIndex: 10 }}>
       {/* Glass, the bar version: the same smoked tint and light blur as the tab bar, a hairline instead of a border. */}
       <BlurView
         intensity={50}

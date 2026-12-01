@@ -257,6 +257,18 @@ export default function WorkoutCompleteScreen() {
     </View>
   );
 
+  // v2 plan 3 (X1): opened with no finished session (a restart, a stale link): say so and give the way out.
+  if (!summary) {
+    return (
+      <View style={{ flex: 1, backgroundColor: COLORS.bg, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 16 }}>
+        <Text style={{ color: COLORS.fg, fontSize: 20, textAlign: 'center', fontFamily: BG[800] }}>Nothing to show for this session.</Text>
+        <Button variant="primary" accent={A} accentDeep={COLORS.blueDeep} size="lg" onPress={() => router.replace('/(tabs)/workouts')}>
+          Back to Train
+        </Button>
+      </View>
+    );
+  }
+
   return (
     <View style={{ flex: 1, backgroundColor: COLORS.bg }}>
       <ScrollView contentContainerStyle={{ paddingTop: insets.top + 12, paddingHorizontal: 16, paddingBottom: 24, gap: 14 }} showsVerticalScrollIndicator={false}>

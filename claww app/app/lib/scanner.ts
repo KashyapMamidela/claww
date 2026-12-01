@@ -6,6 +6,7 @@ import { supabase } from './supabase';
 import { extractInvokeErrorMessage, type MealLogRow } from './data';
 import type { ScanContext, ScanFood, ScanItem } from './engine';
 import type { PastScan } from './scanHabit';
+import { PLATE_TIMEOUT_MS, scanMessage } from './scanOutcome';
 
 export interface ScanResult {
   route: 'ok' | 'not_sure';
@@ -26,7 +27,15 @@ export async function scanPlate(imageDataUri: string): Promise<ScanOutcome> {
   if (net && net.isConnected === false) {
     return { ok: false, reason: 'You are offline, so the plate cannot be read. Log it by name; it is saved on this phone and sent when you are back.' };
   }
-  const { data, error } = await supabase.functions.invoke('scan-plate', { body: { image: imageDataUri } });
+  // v2 plan 3 (R81): never wait without an end. After 20 s the screen says so and offers the other ways.
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<'timeout'>((resolve) => {
+    timer = setTimeout(() => resolve('timeout'), PLATE_TIMEOUT_MS);
+  });
+  const raced = await Promise.race([supabase.functions.invoke('scan-plate', { body: { image: imageDataUri } }), timeout]);
+  clearTimeout(timer);
+  if (raced === 'timeout') return { ok: false, reason: scanMessage('too_slow') };
+  const { data, error } = raced;
   if (error) {
     const message = await extractInvokeErrorMessage(error);
     return { ok: false, reason: message ?? "Couldn't scan that photo. Check your connection and try again, or log the meal by name." };

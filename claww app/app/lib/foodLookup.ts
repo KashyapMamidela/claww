@@ -215,3 +215,12 @@ export function pickCacheSet(foods: Food[], useCounts: Record<number, number>, m
     .sort((a, b) => (useCounts[b.id] ?? 0) - (useCounts[a.id] ?? 0) || a.name.localeCompare(b.name))
     .slice(0, max);
 }
+
+/**
+ * v2 plan 3 (R55): the full list when the fetch worked, else the saved set, else nothing. The saved 200 is only the
+ * offline fallback: using it while online (as the 24 h cache did) hid every food outside the 200 most used.
+ */
+export function chooseFoodList(i: { online: Food[] | null; cached: Food[] | null }): Food[] {
+  if (i.online) return i.online;
+  return i.cached ?? [];
+}

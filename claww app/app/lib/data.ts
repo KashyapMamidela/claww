@@ -19,6 +19,8 @@ import { enqueueSet, newClientId } from './setQueueRuntime';
 import { mergeById, queuedRowsFor, writeOrQueue } from './writeQueueRuntime';
 import { TTL, cachedQuery, invalidate } from './requestCache';
 import { localDay, namesKey, protein24hKey, tableKey } from './cacheKeys';
+import { resolveProfileOffline } from './profilePersist';
+import { settleSaved } from './lastGoodRuntime';
 import { queuePhoto } from './photoQueue';
 import { toExerciseForm, type ExerciseForm, type ExerciseFormRow } from './exerciseForm';
 import type { ReminderSettings } from './reminderPlan';
@@ -129,12 +131,10 @@ const PROFILE_COLUMNS =
 
 export async function getProfile(userId: string): Promise<Profile | null> {
   // v2 plan 2 (R12): one shared, short-lived copy instead of a request per caller (it had 46 callers).
-  const { data, error } = await cachedQuery(`profile:${userId}`, TTL.profile, () => supabase.from('profiles').select(PROFILE_COLUMNS).eq('id', userId).maybeSingle());
-  if (error) {
-    console.warn('[Claww] Failed to load profile:', error.message);
-    return null;
-  }
-  return data;
+  const res = await cachedQuery(`profile:${userId}`, TTL.profile, () => supabase.from('profiles').select(PROFILE_COLUMNS).eq('id', userId).maybeSingle());
+  if (res.error) console.warn('[Claww] Failed to load profile:', res.error.message);
+  // v2 plan 3 (R80): a good fetch is saved on the phone; with no signal the last saved copy answers.
+  return resolveProfileOffline<Profile>(userId, res as { data: Profile | null; error: unknown });
 }
 
 // SHIP PHASE 8.3 — records the one-time soft-ask (never re-shown) and
@@ -545,9 +545,11 @@ export async function getTodaysMealLogs(userId: string): Promise<MealLogRow[]> {
   if (res.error) {
     console.warn('[Claww] Failed to load meal logs:', res.error.message);
   }
+  // v2 plan 3 fixes: a failed fetch falls back to today's last good list, never to "no meals".
+  const server = await settleSaved<MealLogRow[]>('meals', userId, localDay(startOfDay), res.error ? { ok: false } : { ok: true, value: (res.data ?? []) as unknown as MealLogRow[] });
   // Meals still waiting to be sent (offline) count as logged.
   const queued = ((await queuedRowsFor('meal_logs', userId)) as unknown as MealLogRow[]).filter((r) => r.logged_at >= startOfDay.toISOString());
-  return mergeById(res.error ? [] : ((res.data ?? []) as unknown as MealLogRow[]), queued).sort((a, b) => a.logged_at.localeCompare(b.logged_at));
+  return mergeById(server.value ?? [], queued).sort((a, b) => a.logged_at.localeCompare(b.logged_at));
 }
 
 export interface NutritionSummary {
@@ -1301,9 +1303,11 @@ export async function getTodayWorkoutStats(userId: string, weightKg: number | nu
       .gte('completed_at', startOfDay.toISOString())
       .order('completed_at', { ascending: true })
   );
+  const day = localDay(startOfDay);
   if (error) {
     console.warn('[Claww] Failed to load today\'s workout stats:', error.message);
-    return { volume: 0, setsCompleted: 0, calorieBurn: 0 };
+    const saved = await settleSaved<TodayWorkoutStats>('today-stats', userId, day, { ok: false });
+    return saved.value ?? { volume: 0, setsCompleted: 0, calorieBurn: 0 };
   }
   const rows = data ?? [];
   let volume = 0;
@@ -1314,7 +1318,9 @@ export async function getTodayWorkoutStats(userId: string, weightKg: number | nu
   }
   // v2 plan 2 (R62): the same formula as the Done card.
   const calorieBurn = setsKcal(rows.map(toKcalRow), weightKg);
-  return { volume, setsCompleted: rows.length, calorieBurn };
+  const stats = { volume, setsCompleted: rows.length, calorieBurn };
+  await settleSaved<TodayWorkoutStats>('today-stats', userId, day, { ok: true, value: stats });
+  return stats;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1349,7 +1355,8 @@ export interface WorkoutRow {
   block_week?: number | null;
 }
 
-export async function getLatestWorkout(userId: string): Promise<WorkoutRow | null> {
+/** The latest plan, or the last good copy of it when the fetch fails. `unknown` is true only when the fetch failed and nothing is saved: that is not "no plan". */
+export async function loadLatestWorkout(userId: string): Promise<{ workout: WorkoutRow | null; unknown: boolean }> {
   let res = await cachedQuery(`plan:${userId}`, TTL.plan, () =>
     supabase
       .from('workouts')
@@ -1363,11 +1370,13 @@ export async function getLatestWorkout(userId: string): Promise<WorkoutRow | nul
     // The block columns may not exist yet (database/schema.sql, NG PHASE 5): ask for the old set.
     res = (await supabase.from('workouts').select('id, plan, created_at').eq('user_id', userId).order('created_at', { ascending: false }).limit(1).maybeSingle()) as typeof res;
   }
-  if (res.error) {
-    console.warn('[Claww] Failed to load latest workout:', res.error.message);
-    return null;
-  }
-  return res.data as WorkoutRow | null;
+  if (res.error) console.warn('[Claww] Failed to load latest workout:', res.error.message);
+  const settled = await settleSaved<WorkoutRow | null>('plan', userId, null, res.error ? { ok: false } : { ok: true, value: res.data as WorkoutRow | null });
+  return { workout: settled.value, unknown: settled.source === 'none' };
+}
+
+export async function getLatestWorkout(userId: string): Promise<WorkoutRow | null> {
+  return (await loadLatestWorkout(userId)).workout;
 }
 
 /**
@@ -1488,11 +1497,9 @@ export async function getWorkoutDayEvents(userId: string, workoutId: string): Pr
       .eq('workout_id', workoutId)
       .order('created_at', { ascending: false })
   );
-  if (error) {
-    console.warn('[Claww] Failed to load workout day events:', error.message);
-    return [];
-  }
-  return (data ?? []).map(mapDayEventRow);
+  if (error) console.warn('[Claww] Failed to load workout day events:', error.message);
+  const settled = await settleSaved<WorkoutDayEvent[]>(`events-${workoutId}`, userId, null, error ? { ok: false } : { ok: true, value: (data ?? []).map(mapDayEventRow) });
+  return settled.value ?? [];
 }
 
 /** All events in an inclusive date range (across any plan) — feeds the completed/skipped calendar. */
@@ -1683,8 +1690,9 @@ export async function getTodaysWaterLogs(userId: string): Promise<WaterLogRow[]>
   if (error) {
     console.warn('[Claww] Failed to load water entries:', error.message);
   }
+  const server = await settleSaved<WaterLogRow[]>('water', userId, localDay(startOfDay), error ? { ok: false } : { ok: true, value: data ?? [] });
   const queued = ((await queuedRowsFor('water_logs', userId)) as unknown as WaterLogRow[]).filter((r) => r.logged_at >= startOfDay.toISOString());
-  return mergeById(error ? [] : (data ?? []), queued).sort((a, b) => b.logged_at.localeCompare(a.logged_at));
+  return mergeById(server.value ?? [], queued).sort((a, b) => b.logged_at.localeCompare(a.logged_at));
 }
 
 /** Undo one water entry. RLS limits it to the user's own rows. */
@@ -1909,11 +1917,15 @@ export async function getCompletedSessionDates(userId: string, days = 120): Prom
     .eq('user_id', userId)
     .eq('status', 'completed')
     .gte('created_at', since);
-  if (error) {
-    console.warn('[Claww] Failed to load completed session dates:', error.message);
-    return [];
-  }
-  return Array.from(new Set((data ?? []).map((r) => dateKey(new Date(r.created_at as string)))));
+  if (error) console.warn('[Claww] Failed to load completed session dates:', error.message);
+  // v2 plan 3 fixes: offline, the last good list answers; an empty list made the streak read "1 day".
+  const settled = await settleSaved<string[]>(
+    `session-dates-${days}`,
+    userId,
+    null,
+    error ? { ok: false } : { ok: true, value: Array.from(new Set((data ?? []).map((r) => dateKey(new Date(r.created_at as string))))) }
+  );
+  return settled.value ?? [];
 }
 
 export async function saveFrozenDates(userId: string, dates: string[]): Promise<boolean> {

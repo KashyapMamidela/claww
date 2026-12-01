@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { classifyInsertError, createSetQueue, MAX_QUEUE, type QueuedSet, type QueueStorage, type SendResult, type SetPayload } from './setQueue';
 
 function memoryStorage(initial: QueuedSet[] = []): QueueStorage & { saved: QueuedSet[] } {
@@ -195,5 +195,100 @@ describe('classifyInsertError', () => {
   it('drops genuine data rejections', () => {
     expect(classifyInsertError({ code: '23502' })).toBe('drop');
     expect(classifyInsertError({ code: '22P02' })).toBe('drop');
+  });
+});
+
+describe('createSetQueue, retry backstop (v2 plan 3, R83)', () => {
+  it('a failed send does not stop the next flush', async () => {
+    let fail = true;
+    const sent: string[] = [];
+    const q = createSetQueue(memoryStorage(), async (it) => {
+      if (fail) return 'retry';
+      sent.push(it.clientId);
+      return 'inserted';
+    });
+    await q.enqueue('a', payload(1));
+    expect(await q.pending()).toBe(1);
+    fail = false;
+    await q.flush();
+    expect(sent).toEqual(['a']);
+    expect(await q.pending()).toBe(0);
+  });
+
+  it('sends a waiting set on its own once the network is back, without another event', async () => {
+    vi.useFakeTimers();
+    try {
+      let online = false;
+      const sent: string[] = [];
+      const q = createSetQueue(
+        memoryStorage(),
+        async (it) => {
+          if (!online) return 'retry';
+          sent.push(it.clientId);
+          return 'inserted';
+        },
+        undefined,
+        undefined,
+        30_000
+      );
+      await q.enqueue('a', payload(1));
+      expect(sent).toEqual([]);
+      online = true;
+      await vi.advanceTimersByTimeAsync(30_000);
+      expect(sent).toEqual(['a']);
+      expect(await q.pending()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('stops retrying once nothing is waiting', async () => {
+    vi.useFakeTimers();
+    try {
+      let calls = 0;
+      const q = createSetQueue(memoryStorage(), async () => (++calls, 'inserted'), undefined, undefined, 30_000);
+      await q.enqueue('a', payload(1));
+      await vi.advanceTimersByTimeAsync(120_000);
+      expect(calls).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe('createSetQueue, a hung send (bug found by the Plan 3 verifier)', () => {
+  it('a send that hangs is given up after the send timeout, so the next attempt can go out', async () => {
+    vi.useFakeTimers();
+    try {
+      let calls = 0;
+      const sent: string[] = [];
+      const q = createSetQueue(
+        memoryStorage(),
+        async (it) => {
+          calls++;
+          if (calls === 1) return new Promise<SendResult>(() => {}); // the network came back but the request never answers
+          sent.push(it.clientId);
+          return 'inserted';
+        },
+        undefined,
+        undefined,
+        5_000,
+        8_000
+      );
+      void q.enqueue('a', payload(1));
+      await vi.advanceTimersByTimeAsync(8_000); // the hung send is abandoned
+      await vi.advanceTimersByTimeAsync(5_000); // the retry goes out
+      expect(sent).toEqual(['a']);
+      expect(await q.pending()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('without a send timeout nothing changes: a fast send is sent once', async () => {
+    const sent: string[] = [];
+    const q = createSetQueue(memoryStorage(), async (it) => (sent.push(it.clientId), 'inserted' as SendResult));
+    await q.enqueue('a', payload(1));
+    expect(sent).toEqual(['a']);
   });
 });

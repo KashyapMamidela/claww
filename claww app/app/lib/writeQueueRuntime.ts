@@ -64,7 +64,7 @@ function onInserted(item: QueuedItem<WritePayload>) {
 }
 
 const dropped = new Set<string>();
-const queue = createSetQueue<WritePayload>(storage, send, onInserted, (item) => dropped.add(item.clientId));
+const queue = createSetQueue<WritePayload>(storage, send, onInserted, (item) => dropped.add(item.clientId), 5_000, 8_000);
 
 const listeners = new Set<() => void>();
 const notify = () => listeners.forEach((l) => l());
