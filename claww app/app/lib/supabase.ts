@@ -1,6 +1,8 @@
 import { createClient } from '@supabase/supabase-js';
 import { Platform } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
+import { offlineFetch } from './offlineFetch';
+import { isOfflineNow } from './netState';
 
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!;
@@ -43,6 +45,8 @@ const storageAdapter = Platform.OS === 'web' ? WebStorageAdapter : ExpoSecureSto
  * Sessions are persisted using Expo SecureStore (device keychain).
  */
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+  // v2 plan 3 fixes: offline, requests fail at once, so every screen falls back to its saved copy without a long wait.
+  global: { fetch: offlineFetch(fetch, isOfflineNow) },
   auth: {
     storage: storageAdapter,
     autoRefreshToken: true,
