@@ -76,6 +76,8 @@ import { getTodaySteps, type StepsResult } from '../../lib/steps';
 import { greetingFor, type Greeting } from '../../lib/greeting';
 import { SLEEP_TARGET_HOURS, sleepRingPct } from '../../lib/sleepTarget';
 import { useFirstPaint } from '../../lib/perf';
+import { homeMode } from '../../lib/homeMode';
+import { StateView } from '../../components/ui/StateView';
 import { RINGS_V1 } from '../../lib/flags';
 import {
   dailyGoalPct as averageRings,
@@ -872,12 +874,24 @@ function HomePopulated() {
 }
 
 export default function HomeTab() {
-  const { loading, hasPlan } = useAppState();
+  const { loading, hasPlan, planUnknown, reloadPlan } = useAppState();
+  const mode = homeMode({ loading, hasPlan, planUnknown });
   const hideBar = useHideBarOnScroll();
   const pull = usePullToRefresh('#3B82F6');
   return (
     <ScrollView {...hideBar} key={pull.key} refreshControl={pull.refreshControl} style={{ flex: 1, backgroundColor: '#050505' }} showsVerticalScrollIndicator={false}>
-      {loading ? <HomeLoadingSkeleton /> : hasPlan ? <HomePopulated /> : <HomeEmptyState />}
+      {mode === 'loading' ? (
+        <HomeLoadingSkeleton />
+      ) : mode === 'plan' ? (
+        <HomePopulated />
+      ) : mode === 'unknown' ? (
+        // v2 plan 3 fixes: a plan that could not be loaded is not "no plan", so never offer to generate a first one.
+        <View style={{ padding: 20, paddingTop: 140 }}>
+          <StateView variant="error" title="Couldn't load your plan" body="No connection. Your plan and today's numbers show here once you're back online." primary={{ label: 'Try again', onPress: () => { reloadPlan(); } }} />
+        </View>
+      ) : (
+        <HomeEmptyState />
+      )}
     </ScrollView>
   );
 }

@@ -10,7 +10,7 @@ import {
   estimateMeal,
   deleteMealLog,
   estimateMealFromPhoto,
-  getLatestWorkout,
+  loadLatestWorkout,
   getProfile,
   getRecoveryScore,
   getTodaysMealLogs,
@@ -55,6 +55,10 @@ interface AppState {
   setUserName: (name: string) => void;
   loading: boolean;
   hasPlan: boolean;
+  /** The plan could not be loaded and none is saved on this phone: not the same as having no plan. */
+  planUnknown: boolean;
+  /** Asks again for the plan (the "Try again" on the no-connection Home). */
+  reloadPlan: () => Promise<void>;
   generatePlan: () => void;
   sleepLogged: boolean;
   /** Today's actual sleep_logs row, once logged — the real values a
@@ -91,6 +95,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
   const [userName, setUserName] = useState('');
   const [loading, setLoading] = useState(true);
   const [hasPlan, setHasPlan] = useState(false);
+  const [planUnknown, setPlanUnknown] = useState(false);
   const [sleepLogged, setSleepLogged] = useState(false);
   const [todaySleep, setTodaySleep] = useState<SleepLogRow | null>(null);
   const [recovery, setRecovery] = useState<RecoveryResult | null>(null);
@@ -132,7 +137,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         getRecoveryScore(uid),
         getLastNightSleep(uid),
         getTodaysMealLogs(uid),
-        getLatestWorkout(uid),
+        loadLatestWorkout(uid),
         getUserXp(uid),
         loadPlanStreak(uid).catch(() => null),
       ]);
@@ -142,7 +147,8 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       setTodaySleep(todaySleepLog);
       setSleepLogged(!!todaySleepLog);
       setMeals(todaysMeals);
-      setHasPlan(!!latestWorkout);
+      setHasPlan(!!latestWorkout.workout);
+      setPlanUnknown(latestWorkout.unknown);
       setXp(userXp);
       setStreakStats(loadedStreak ? loadedStreak.stats : null);
       setLoading(false);
@@ -266,8 +272,16 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       setUserName,
       loading,
       hasPlan,
+      planUnknown,
+      reloadPlan: async () => {
+        if (!userId) return;
+        const r = await loadLatestWorkout(userId);
+        setHasPlan(!!r.workout);
+        setPlanUnknown(r.unknown);
+      },
       generatePlan: () => {
         setHasPlan(true);
+        setPlanUnknown(false);
         refreshStreak();
       },
       sleepLogged,
@@ -291,6 +305,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
       userName,
       loading,
       hasPlan,
+      planUnknown,
       sleepLogged,
       todaySleep,
       recovery,
