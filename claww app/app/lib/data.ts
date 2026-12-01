@@ -19,6 +19,7 @@ import { enqueueSet, newClientId } from './setQueueRuntime';
 import { mergeById, queuedRowsFor, writeOrQueue } from './writeQueueRuntime';
 import { TTL, cachedQuery, invalidate } from './requestCache';
 import { localDay, namesKey, protein24hKey, tableKey } from './cacheKeys';
+import { resolveProfileOffline } from './profilePersist';
 import { queuePhoto } from './photoQueue';
 import { toExerciseForm, type ExerciseForm, type ExerciseFormRow } from './exerciseForm';
 import type { ReminderSettings } from './reminderPlan';
@@ -129,12 +130,10 @@ const PROFILE_COLUMNS =
 
 export async function getProfile(userId: string): Promise<Profile | null> {
   // v2 plan 2 (R12): one shared, short-lived copy instead of a request per caller (it had 46 callers).
-  const { data, error } = await cachedQuery(`profile:${userId}`, TTL.profile, () => supabase.from('profiles').select(PROFILE_COLUMNS).eq('id', userId).maybeSingle());
-  if (error) {
-    console.warn('[Claww] Failed to load profile:', error.message);
-    return null;
-  }
-  return data;
+  const res = await cachedQuery(`profile:${userId}`, TTL.profile, () => supabase.from('profiles').select(PROFILE_COLUMNS).eq('id', userId).maybeSingle());
+  if (res.error) console.warn('[Claww] Failed to load profile:', res.error.message);
+  // v2 plan 3 (R80): a good fetch is saved on the phone; with no signal the last saved copy answers.
+  return resolveProfileOffline<Profile>(userId, res as { data: Profile | null; error: unknown });
 }
 
 // SHIP PHASE 8.3 — records the one-time soft-ask (never re-shown) and

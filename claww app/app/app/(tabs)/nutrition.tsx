@@ -39,6 +39,7 @@ import { planLine, slotLabel, slotViews, type MealSlot } from '../../lib/mealPla
 import { SKIPPED } from '../../lib/catchUp';
 import { CardCarousel } from '../../components/ui/CardCarousel';
 import { itemsText, plannedToMeal } from '../../lib/mealPlanMeal';
+import { useOfflineStatus } from '../../lib/writeQueueRuntime';
 import type { PlannedMeal } from '../../lib/engine';
 
 // NG PHASE 8 (screen 14): the Nutrition tab. The macro card with the day's protein note in the pen, three labelled
@@ -69,6 +70,7 @@ export default function NutritionTab() {
   const cachedFood = foodCache && foodCache.userId === userId && foodCache.day === new Date().toDateString() ? foodCache : null;
   const [targets, setTargets] = useState<NutritionDefaults | null>(cachedFood?.targets ?? null);
   const [targetsLoaded, setTargetsLoaded] = useState(!!cachedFood);
+  const { offline } = useOfflineStatus();
   const [planLoaded, setPlanLoaded] = useState(!!cachedFood);
   const [askFoodProfile, setAskFoodProfile] = useState(false);
   const [selectedMeal, setSelectedMeal] = useState<MealLogRow | null>(null);
@@ -301,6 +303,8 @@ export default function NutritionTab() {
         >
           <View>
             <SectionLabel color={G}>{dayLabel(new Date()).toUpperCase()}</SectionLabel>
+            {/* v2 plan 3 (R80): targets and plan come from the last saved profile when there is no signal */}
+            {offline && targets ? <Text accessibilityRole="text" style={{ color: COLORS.amber, fontSize: 12, marginTop: 4, fontFamily: BG[600] }}>Offline · last saved targets</Text> : null}
           </View>
 
           {targetsLoaded && !targets && (

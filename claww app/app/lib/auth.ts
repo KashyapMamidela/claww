@@ -6,6 +6,7 @@ import { extractInvokeErrorMessage } from './data';
 import { unregisterPushToken } from './pushTokens';
 import { cancelAllReminders } from './notifications';
 import { clearProfileCache } from './profileStore';
+import { forgetSavedProfile } from './profilePersist';
 import { clearLiveSession } from './liveSessionStore';
 import { teardownLocalAccount } from './accountTeardown';
 import { clearRequestCache } from './requestCache';
@@ -184,6 +185,9 @@ export async function getCurrentUser(): Promise<User | null> {
 export async function signOut(): Promise<{ error: AuthError | null }> {
   // Must run while still signed in — RLS only lets the owner delete their token.
   await unregisterPushToken();
+  // v2 plan 3 (R80): the saved offline copy of this account's profile goes with it.
+  const { data: current } = await supabase.auth.getSession().catch(() => ({ data: { session: null } }));
+  if (current.session) await forgetSavedProfile(current.session.user.id);
   await forgetThisAccount();
   // Local scope: signing out must work offline too (a global sign-out can fail on the network and leave you signed in).
   const { error } = await supabase.auth.signOut({ scope: 'local' });
@@ -203,12 +207,14 @@ export async function signOut(): Promise<{ error: AuthError | null }> {
  * longer exists.
  */
 export async function deleteAccount(): Promise<{ error: string | null }> {
+  const { data: current } = await supabase.auth.getSession().catch(() => ({ data: { session: null } }));
   const { error } = await supabase.functions.invoke('delete-account', { body: { confirm: 'DELETE' } });
   if (error) {
     const message = await extractInvokeErrorMessage(error);
     return { error: message ?? error.message ?? 'Failed to delete account.' };
   }
   // Only after the server deleted the account: an offline failure above leaves everything in place.
+  if (current.session) await forgetSavedProfile(current.session.user.id);
   await forgetThisAccount();
   await supabase.auth.signOut({ scope: 'local' }); // the account is already gone on the server
   clearProfileCache();

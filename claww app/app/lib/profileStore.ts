@@ -49,3 +49,47 @@ export function subscribeProfile(listener: Listener): () => void {
     listeners.delete(listener);
   };
 }
+
+// ─── v2 plan 3 (R80): the last good profile on the phone ──────────────────────────────────────────────────────
+// Targets and the meal plan are built from the profile, so keeping it makes Food and Home work with no signal.
+// The storage is passed in (AsyncStorage in the app, a Map in tests), so this file stays free of native imports.
+
+export interface KeyValueStore {
+  getItem(key: string): Promise<string | null>;
+  setItem(key: string, value: string): Promise<void>;
+  removeItem(key: string): Promise<void>;
+}
+
+export const persistedProfileKey = (userId: string): string => `claww.profile.${userId}`;
+
+export async function persistProfile(kv: KeyValueStore, userId: string, value: unknown): Promise<void> {
+  try {
+    await kv.setItem(persistedProfileKey(userId), JSON.stringify(value));
+  } catch {
+    // the saved copy is a convenience; losing it must never break a good fetch
+  }
+}
+
+export async function loadPersistedProfile<T>(kv: KeyValueStore, userId: string): Promise<T | null> {
+  try {
+    const raw = await kv.getItem(persistedProfileKey(userId));
+    return raw ? (JSON.parse(raw) as T) : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function clearPersistedProfile(kv: KeyValueStore, userId: string): Promise<void> {
+  try {
+    await kv.removeItem(persistedProfileKey(userId));
+  } catch {
+    // nothing to clear
+  }
+}
+
+/** A good fetch is saved and returned; a failed fetch falls back to the saved copy; no row and no error stays "no row". */
+export async function resolveProfile<T>(kv: KeyValueStore, userId: string, res: { data: T | null; error: unknown }): Promise<T | null> {
+  if (res.error) return loadPersistedProfile<T>(kv, userId);
+  if (res.data) await persistProfile(kv, userId, res.data);
+  return res.data;
+}
