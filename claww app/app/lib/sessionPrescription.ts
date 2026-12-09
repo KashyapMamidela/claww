@@ -6,6 +6,7 @@ import {
   evaluateSession,
   initialState,
   prescribe,
+  restSecondsFor,
   startingPrescription,
   type Command,
   type ExerciseMeta,
@@ -15,12 +16,30 @@ import {
   type SessionEvaluation,
 } from './engine';
 import { catalogKey, type Catalog, type CatalogEntry, type MuscleScore } from './muscleRecovery';
+import { DEFAULT_REST_SECONDS, minutesFor } from './planStory';
 
 export interface DayExerciseInput {
   name: string;
   exerciseId?: string;
   sets: number;
   reps: number;
+}
+
+/**
+ * v2 plan 3b: the minutes of a planned day with the engine's sets and each exercise's own rest (by its catalog role), so
+ * Home, Train and the session intro show the same number. Without a prescription: plan sets and 90 s rests.
+ */
+export function plannedMinutesOf(exercises: { name: string; sets: number }[], prescribed: PrescribedExercise[] | null): number {
+  const byName = new Map((prescribed ?? []).map((p) => [p.name, p]));
+  return minutesFor(
+    exercises.map((ex) => {
+      const p = byName.get(ex.name);
+      return {
+        sets: p && p.managed ? p.prescription.sets : Number(ex.sets) || 0,
+        restSec: p?.entry ? restSecondsFor(p.entry.role, p.entry.stimulusType) : DEFAULT_REST_SECONDS,
+      };
+    })
+  );
 }
 
 /** The sets planned for a day: the prescription's sets where the engine manages the exercise, else the plan's. */

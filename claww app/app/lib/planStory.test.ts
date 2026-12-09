@@ -37,3 +37,29 @@ describe('plan story', () => {
     expect(WATCH_LINES).toHaveLength(4);
   });
 });
+
+// plan 3b task 3: one formula for a session's minutes, the same as the plan tree's own estimate.
+import { sessionMinutes as planTreeMinutes } from '../../supabase/functions/_shared/planTree';
+import { DEFAULT_REST_SECONDS, minutesFor } from './planStory';
+
+describe('one formula for a session\'s minutes (plan 3b task 3)', () => {
+  const rows = [
+    { sets: 4, restSec: 150 },
+    { sets: 4, restSec: 150 },
+    { sets: 3, restSec: 90 },
+    { sets: 3, restSec: 90 },
+    { sets: 3, restSec: 60 },
+    { sets: 3, restSec: 60 },
+  ]; // 20 sets
+  it('equals the plan tree\'s estimate for the same day (40 s of work a set, the exercise\'s rest, 5 minutes of warm-up)', () => {
+    const day = { slots: rows } as unknown as Parameters<typeof planTreeMinutes>[0];
+    expect(minutesFor(rows)).toBe(planTreeMinutes(day));
+    expect(minutesFor(rows)).toBe(Math.round((4 * 190 + 4 * 190 + 3 * 130 + 3 * 130 + 3 * 100 + 3 * 100) / 60 + 5));
+  });
+  it('dayMinutes uses each exercise\'s own rest when given, and 90 s otherwise (so it never changes without catalog data)', () => {
+    const day = strength('Wednesday', 'Legs', 6);
+    const restFor = (name: string) => (name === 'E0' ? 150 : DEFAULT_REST_SECONDS);
+    expect(dayMinutes(day, restFor)).toBeGreaterThan(dayMinutes(day));
+    expect(dayMinutes(day)).toBe(Math.round((18 * 130) / 60 + 5));
+  });
+});

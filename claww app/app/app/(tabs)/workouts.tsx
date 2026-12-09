@@ -54,7 +54,9 @@ import { ExerciseGuideSheet } from '../../components/ExerciseGuideSheet';
 import { getCatalog, getRecentLoggedSets, saveExerciseProgress } from '../../lib/adaptiveData';
 import { catalogKey, MAJOR_MUSCLES, muscleScores } from '../../lib/muscleRecovery';
 import { computeRepRange, startingPrescription } from '../../lib/engine';
-import { newStateFor, plannedSetsOf, type PrescribedExercise } from '../../lib/sessionPrescription';
+import { newStateFor, plannedMinutesOf, plannedSetsOf, type PrescribedExercise } from '../../lib/sessionPrescription';
+import { DEFAULT_REST_SECONDS, dayMinutes as planDayMinutes } from '../../lib/planStory';
+import { restSecondsFor } from '../../lib/engine';
 import { Hero } from '../../components/ui/Hero';
 import { WeekStripView } from '../../components/workouts/WeekStripView';
 import { ExerciseRow } from '../../components/workouts/ExerciseRow';
@@ -393,7 +395,12 @@ export default function WorkoutsTab() {
   const prescribedByName = new Map(prescribed.map((p) => [p.name, p]));
   const blueprint = BLUEPRINTS.find((b) => b.id === workout.blueprint_id) ?? null;
   const totalSets = plannedSetsOf(day.exercises, prescribedKey === `${workout.id}:${selectedDay}` ? prescribed : null);
-  const dayMinutes = Math.round((totalSets * 130) / 60 + 5);
+  // v2 plan 3b: one formula for minutes (the engine's sets and each exercise's own rest), the same as Home and the session intro.
+  const dayMin = plannedMinutesOf(day.exercises, prescribedKey === `${workout.id}:${selectedDay}` ? prescribed : null);
+  const restFor = (name: string) => {
+    const entry = prescribedByName.get(name)?.entry;
+    return entry ? restSecondsFor(entry.role, entry.stimulusType) : DEFAULT_REST_SECONDS;
+  };
   const weekLabel = workout.block_week ? `WEEK ${workout.block_week} OF 6` : null;
   const todayName = WEEKDAY_NAMES[(nowDate.getDay() + 6) % 7].toUpperCase();
   const heroMuscles = (() => {
@@ -675,7 +682,7 @@ export default function WorkoutsTab() {
             </Text>
             <Text style={{ color: '#fff', fontSize: 28, fontVariant: ['tabular-nums'], letterSpacing: -0.5, marginTop: 6, paddingRight: heroMuscles.length > 0 ? 78 : 0, fontFamily: BG[800] }}>{sessionName(day.focus)}</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>
-              {[`${day.exercises.length} exercise${day.exercises.length === 1 ? '' : 's'}`, `~${dayMinutes} min`, setsLabel(totalSets)].map((t) => (
+              {[`${day.exercises.length} exercise${day.exercises.length === 1 ? '' : 's'}`, `~${dayMin} min`, setsLabel(totalSets)].map((t) => (
                 <View key={t} style={{ borderRadius: 10, paddingHorizontal: 12, paddingVertical: 7, backgroundColor: 'rgba(255,255,255,0.12)' }}>
                   <Text style={{ color: '#fff', fontSize: 13, fontFamily: BG[700] }}>{t}</Text>
                 </View>
@@ -710,7 +717,7 @@ export default function WorkoutsTab() {
                 </Text>
                 <Text style={{ color: '#fff', fontSize: 28, fontVariant: ['tabular-nums'], letterSpacing: -0.5, marginTop: 6, fontFamily: BG[800] }}>{sessionName(d.focus)}</Text>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>
-                  {[`${d.exercises.length} exercise${d.exercises.length === 1 ? '' : 's'}`, `~${Math.round((sets * 130) / 60 + 5)} min`, setsLabel(sets)].map((t) => (
+                  {[`${d.exercises.length} exercise${d.exercises.length === 1 ? '' : 's'}`, `~${planDayMinutes(d, restFor)} min`, setsLabel(sets)].map((t) => (
                     <View key={t} style={{ borderRadius: 10, paddingHorizontal: 12, paddingVertical: 7, backgroundColor: 'rgba(255,255,255,0.12)' }}>
                       <Text style={{ color: '#fff', fontSize: 13, fontFamily: BG[700] }}>{t}</Text>
                     </View>

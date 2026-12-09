@@ -15,13 +15,27 @@ export interface StoryWeekDay {
 
 const isFlow = (focus: string, kind: 'yoga' | 'mobility') => new RegExp(`^${kind}|, ${kind}|${kind} flow`, 'i').test(focus);
 
-/** Minutes for a day: timed blocks add up, strength is sets x (40 s of work + 90 s of rest) plus a 5 minute warm-up. */
-export function dayMinutes(day: PlanDay): number {
+// v2 plan 3b: the one formula for a session's minutes. The plan tree uses the same sums (supabase/functions/_shared/planTree.ts
+// sessionMinutes), and Home, Train and the session intro all call it, so the same session shows the same minutes everywhere.
+const WORK_SECONDS_PER_SET = 40;
+const WARMUP_MINUTES = 5;
+export const DEFAULT_REST_SECONDS = 90;
+
+/** Strength minutes: every set is 40 s of work plus that exercise's rest, plus a 5 minute warm-up. */
+export function minutesFor(rows: { sets: number; restSec: number }[]): number {
+  const seconds = rows.reduce((sum, r) => sum + r.sets * (WORK_SECONDS_PER_SET + r.restSec), 0);
+  return Math.round(seconds / 60 + WARMUP_MINUTES);
+}
+
+/**
+ * Minutes for a day: timed blocks add up, strength uses `minutesFor`. `restFor` gives an exercise's own rest (from its
+ * catalog role); without it every exercise rests 90 s, which is what the old sets x 130 s rule assumed.
+ */
+export function dayMinutes(day: PlanDay, restFor?: (exerciseName: string) => number): number {
   if (isFlow(day.focus, 'yoga') || isFlow(day.focus, 'mobility')) {
     return day.exercises.reduce((n, e) => n + (Number(e.reps) || 0), 0);
   }
-  const sets = day.exercises.reduce((n, e) => n + (Number(e.sets) || 0), 0);
-  return Math.round((sets * 130) / 60 + 5);
+  return minutesFor(day.exercises.map((e) => ({ sets: Number(e.sets) || 0, restSec: restFor ? restFor(e.name) : DEFAULT_REST_SECONDS })));
 }
 
 export function kindOf(focus: string): WeekKind {
