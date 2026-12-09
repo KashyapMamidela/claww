@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { num } from '../lib/format';
 import { MealTypePicker, mealForClock } from '../components/nutrition/MealTypePicker';
-import { Linking, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Linking, Text, TextInput, View } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -15,6 +15,7 @@ import { useOfflineStatus } from '../lib/writeQueueRuntime';
 import { BackTile } from '../components/ui/BackTile';
 import { BottomSheet } from '../components/ui/BottomSheet';
 import { Button } from '../components/ui/Button';
+import { barcodeView } from '../lib/barcodeView';
 import { Stepper } from '../components/ui/Stepper';
 import { useToast } from '../components/ui/Toast';
 
@@ -43,6 +44,7 @@ export default function BarcodeScreen() {
   const insets = useSafeAreaInsets();
   const { saveMeal } = useAppState();
   const [permission, requestPermission] = useCameraPermissions();
+  const [cameraFailed, setCameraFailed] = useState(false);
   const busy = useRef(false);
   const [product, setProduct] = useState<BarcodeProduct | null>(null);
   const [grams, setGrams] = useState(100);
@@ -160,14 +162,39 @@ export default function BarcodeScreen() {
     }
   };
 
-  if (!permission) return <View style={{ flex: 1, backgroundColor: '#000' }} />;
+  const view = barcodeView(permission, cameraFailed);
+  if (view === 'loading' || !permission) {
+    return (
+      <View style={{ flex: 1, backgroundColor: '#000', alignItems: 'center', justifyContent: 'center', gap: 14 }}>
+        <ActivityIndicator color={COLORS.fg} />
+        <Text style={{ color: COLORS.fg, fontSize: 15, fontFamily: BG[600] }}>Starting the camera</Text>
+        <View style={{ position: 'absolute', top: insets.top + 10, left: 16 }}>
+          <BackTile onPress={() => router.back()} />
+        </View>
+      </View>
+    );
+  }
 
   const sheetsOpen = !!product || !!answer || typing || !!labelFor;
 
   return (
     <View style={{ flex: 1, backgroundColor: '#000' }}>
-      {permission.granted ? (
+      {view === 'cameraFailed' ? (
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32, gap: 14 }}>
+          <Text style={{ color: COLORS.fg, fontSize: 20, textAlign: 'center', fontFamily: BG[800] }}>Camera didn't start</Text>
+          <Button variant="primary" size="lg" accent={G} accentDeep={COLORS.greenDeep} onPress={() => setCameraFailed(false)}>
+            Try again
+          </Button>
+          <Button variant="secondary" size="lg" accent={G} accentDeep={COLORS.greenDeep} onPress={() => { setTyped(''); setTyping(true); }}>
+            Type the number
+          </Button>
+          <Button variant="secondary" size="lg" accent={G} accentDeep={COLORS.greenDeep} onPress={searchByName}>
+            Search by name
+          </Button>
+        </View>
+      ) : permission!.granted ? (
         <CameraView
+          onMountError={() => setCameraFailed(true)}
           style={{ flex: 1 }}
           facing="back"
           barcodeScannerSettings={{ barcodeTypes: ['ean13', 'ean8', 'upc_a', 'upc_e'] }}
