@@ -36,6 +36,7 @@ import { Stepper } from '../ui/Stepper';
 import { TickButton } from '../ui/TickButton';
 import { SetDial, SetDots } from './SetDial';
 import { SessionIntro } from './SessionIntro';
+import { DEFAULT_REST_SECONDS, minutesFor } from '../../lib/planStory';
 import { ElapsedClock, KcalText } from './clocks';
 import { TargetCard } from './TargetCard';
 import { SwapSheet } from './SwapSheet';
@@ -245,7 +246,8 @@ export function FullPlayer({ visible, onMinimize, reason, intro = false, onIntro
   const introStats = {
     exercises: exercises.length,
     sets: plan.reduce((n, ex) => n + ex.rows.length, 0),
-    minutes: Math.max(1, Math.round(plan.reduce((sec, ex, i) => sec + ex.rows.length * (40 + (exercises[i] ? restSecondsForExercise(exercises[i].name) : 60)), 0) / 60)),
+    // v2 plan 3b: the same formula as Home and Train (it used to leave out the 5 minute warm-up, so it read 43 where Train read 48).
+    minutes: Math.max(1, minutesFor(plan.map((ex, i) => ({ sets: ex.rows.length, restSec: exercises[i] ? restSecondsForExercise(exercises[i].name) : DEFAULT_REST_SECONDS })))),
   };
 
   const currentRow = setIndex >= 0 ? state.rows[setIndex] : null;

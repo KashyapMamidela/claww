@@ -19,6 +19,7 @@ import { examWeekActive, examWeekFrom, dateKey, planStreak, streakSentence, type
 import { FEEL_OPTIONS, feelNote, newBest, newBestText, sessionTitle, totalVolume, volumeDelta, type Feel } from '../lib/sessionRecap';
 import { shareCaptureOptions, shareFileName } from '../lib/shareCard';
 import { sessionKcal } from '../lib/sessionPlan';
+import { doneCardLabels } from '../lib/doneCard';
 import { weekdayIndex } from '../lib/trainingWeek';
 import { notificationsSupported } from '../lib/notifications';
 import { requestAppReview } from '../lib/rating';
@@ -303,8 +304,8 @@ export default function WorkoutCompleteScreen() {
             </ProgressRing>
             <View style={{ flex: 1, gap: 12 }}>
               {stat(`${summary?.setsCompleted ?? 0} ${summary?.setsCompleted === 1 ? 'set' : 'sets'}`, setsLine)}
-              {stat(`${minutes} min`, 'time')}
-              {stat(`${kcal} kcal`, 'burned, estimated')}
+              {stat(`${minutes} min`, doneCardLabels().time)}
+              {stat(`${kcal} kcal`, doneCardLabels().kcal)}
             </View>
           </View>
         </Hero>

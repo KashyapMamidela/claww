@@ -22,7 +22,7 @@ import { useHideBarOnScroll } from '../../lib/tabBarVisibility';
 import { greetingName } from '../../lib/greeting';
 import { useTabBottomPad } from '../../lib/useTabBottomPad';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { localDateKey, plannedSetsOf } from '../../lib/sessionPrescription';
+import { localDateKey, plannedMinutesOf, plannedSetsOf } from '../../lib/sessionPrescription';
 import { AppState, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
@@ -411,6 +411,8 @@ function HomePopulated() {
   // A session finished just before Home was shown may not have been saved yet: reload once it is.
   const [savedKey, setSavedKey] = useState(0);
   const [finishedMinutes, setFinishedMinutes] = useState<number | null>(null);
+  // v2 plan 3b: today's planned minutes from the same formula as Train and the session intro (engine sets, each exercise's rest).
+  const [plannedMinutes, setPlannedMinutes] = useState<number | null>(null);
   const dataVersion = useDataVersion(['plan:', 'profile:', 'meal_logs:', 'water_logs:', 'sleep_logs:', 'workout_day_events:', 'workout_logs:']);
   // The local day the session states describe. When the day has changed (midnight with the app open) the old
   // "Done · 2 of 14 sets" must not show under the new day's session while the load runs.
@@ -461,6 +463,7 @@ function HomePopulated() {
             wt.setsPlanned = finished.setsPlanned;
           }
           setFinishedMinutes(finished?.minutes ?? null);
+          setPlannedMinutes(plannedMinutesOf(day?.exercises ?? [], prescription));
           setLatestWorkout(w);
           setSuggestedDayIndex(dayIdx);
           setWorkoutToday(wt);
@@ -576,7 +579,6 @@ function HomePopulated() {
     hour: now.getHours(),
   });
   const stepsGoal = targetProfile?.personalization_profile?.stepsGoal ?? DEFAULT_STEPS_GOAL;
-  const sessionMinutes = today ? Math.round((today.exercises.reduce((n, ex) => n + (Number(ex.sets) || 0), 0) * 130) / 60 + 5) : 0;
 
   // The Today line: the same slot states as the Nutrition tab, so the two always agree.
   const slotsView = slotViews(plan, meals, now.getHours());
@@ -803,7 +805,7 @@ function HomePopulated() {
         name={sessionName(today?.focus)}
         timeLabel={sessionTimeLabel}
         exercises={today?.exercises.length}
-        minutes={workoutToday.completed && finishedMinutes ? finishedMinutes : today ? dayMinutes(today) : undefined}
+        minutes={workoutToday.completed && finishedMinutes ? finishedMinutes : today ? plannedMinutes ?? dayMinutes(today) : undefined}
         sets={workoutToday.setsPlanned || undefined}
         setsDone={workoutToday.setsDone}
         progression={marks[0] ? { name: marks[0].name, oldText: marks[0].oldText, newText: marks[0].newText } : null}

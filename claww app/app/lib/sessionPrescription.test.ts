@@ -140,3 +140,19 @@ describe('localDateKey', () => {
     expect(localDateKey(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05');
   });
 });
+
+import { plannedMinutesOf } from './sessionPrescription';
+import { minutesFor } from './planStory';
+
+describe('plannedMinutesOf (plan 3b task 3)', () => {
+  const managed = (name: string, sets: number, role: string) =>
+    ({ name, managed: true, entry: { role, stimulusType: 'compound' }, prescription: { sets } }) as unknown as Parameters<typeof plannedMinutesOf>[1] extends (infer P)[] | null ? P : never;
+  it('counts the engine\'s sets and each exercise\'s role rest, so Home, Train and the session intro agree', () => {
+    const plan = [{ name: 'Squat', sets: 4 }, { name: 'Curl', sets: 3 }];
+    const prescribed = [managed('Squat', 3, 'main'), managed('Curl', 3, 'accessory')];
+    expect(plannedMinutesOf(plan, prescribed)).toBe(minutesFor([{ sets: 3, restSec: 150 }, { sets: 3, restSec: 90 }]));
+  });
+  it('without a prescription it uses the plan sets and 90 s rests', () => {
+    expect(plannedMinutesOf([{ name: 'Squat', sets: 4 }], null)).toBe(minutesFor([{ sets: 4, restSec: 90 }]));
+  });
+});
