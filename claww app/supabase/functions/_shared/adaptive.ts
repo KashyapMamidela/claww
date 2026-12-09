@@ -12,6 +12,8 @@
 // Config
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { twoSignals, type Signal } from './inputs.ts';
+
 export const ADAPTIVE_CONFIG = {
   /**
    * NG PHASE 3.2: rest between sets by the exercise's role, in seconds (user decision 2026-11-03,
@@ -178,6 +180,8 @@ export interface RecoveryInputs {
   proteinPct?: number | null;
   /** Estimated muscle recovery score of the exercise's primary muscle (0-100). */
   muscleScore?: number | null;
+  /** 0..1: how many of the last 7 nights are logged (see inputs.sleepConfidence). Left out means fully trusted. */
+  sleepConfidence?: number | null;
 }
 
 export interface Prescription {
@@ -546,6 +550,9 @@ export function muscleRecovery(input: MuscleInputs, cfg: AdaptiveConfig = ADAPTI
 // Today's prescription (run when the user taps Begin)
 // ─────────────────────────────────────────────────────────────────────────────
 
+const isPoor = (l: Level | null): boolean => l === 'poor';
+const isNotGood = (l: Level | null): boolean => l === 'poor' || l === 'moderate';
+
 export function prescribe(
   state: ExerciseState,
   meta: ExerciseMeta,
@@ -576,8 +583,15 @@ export function prescribe(
     return parts.join(', ');
   };
 
-  const reduce = wb.state === 'poor' || wb.state === 'several_poor' || muscleBlocks;
-  const hold = reduce || wb.state === 'moderate';
+  // v2 plan 4 (R51, spec 7): a recovery-driven change needs two different signals. Short sleep alone, or one sore muscle alone, changes nothing.
+  const sc = recovery.sleepConfidence ?? 1;
+  const signalsAt = (worst: (l: Level | null) => boolean): Signal[] => [
+    { name: 'short_sleep', low: worst(wb.sleep), confidence: sc },
+    { name: 'low_protein', low: worst(wb.protein), confidence: 1 },
+    { name: 'soreness', low: worst(wb.fatigue) || (worst === isPoor && !!muscleBlocks), confidence: 1 },
+  ];
+  const reduce = twoSignals(signalsAt(isPoor));
+  const hold = reduce || twoSignals(signalsAt(isNotGood));
 
   if (!hold) {
     return {

@@ -32,6 +32,7 @@ export async function loadDayPrescription(userId: string, workout: WorkoutRow, d
     range,
     muscleScores: scores,
     sleepHours: recovery.sleepHours,
+    sleepConfidence: recovery.sleepConfidence,
     proteinPct: recovery.proteinPct,
     lastWeights,
     keepPlan,

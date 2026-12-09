@@ -152,3 +152,16 @@ describe('proteinShare', () => {
     expect(proteinShare(null, 100)).toBeNull();
   });
 });
+
+// v2 plan 4 task 2 (R51): recovery needs enough data.
+import { learningLine, recoveryAvailable } from './recovery.ts';
+describe('recoveryAvailable', () => {
+  it('one night and nothing else: no', () => expect(recoveryAvailable({ nightsLoggedOfLast7: 1, sessionsLogged: 0, proteinKnown: false })).toBe(false));
+  it('3 nights + 1 session: yes', () => expect(recoveryAvailable({ nightsLoggedOfLast7: 3, sessionsLogged: 1, proteinKnown: false })).toBe(true));
+  it('5 nights, no session, no protein: no', () => expect(recoveryAvailable({ nightsLoggedOfLast7: 5, sessionsLogged: 0, proteinKnown: false })).toBe(false));
+  it('3 nights + protein: yes', () => expect(recoveryAvailable({ nightsLoggedOfLast7: 3, sessionsLogged: 0, proteinKnown: true })).toBe(true));
+  it('learningLine says how many nights of 3', () => {
+    expect(learningLine(1)).toBe('Learning · 1 of 3 nights');
+    expect(learningLine(5)).toBe('Learning · 3 of 3 nights');
+  });
+});

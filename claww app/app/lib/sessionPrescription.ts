@@ -75,6 +75,8 @@ export interface PrescribeDayInput {
   range: RepRange;
   muscleScores: Record<string, MuscleScore>;
   sleepHours: number | null;
+  /** 0..1, how many of the last 7 nights are logged; a short night counts as a signal only when this is 0.6 or more. */
+  sleepConfidence?: number;
   proteinPct: number | null;
   /** Heaviest weight used in each exercise's previous session, so existing users don't start from scratch. */
   lastWeights?: Record<string, number>;
@@ -132,7 +134,7 @@ export function prescribeDay(input: PrescribeDayInput): PrescribedExercise[] {
     const isNew = !stored;
     const state = stored ?? newStateFor(ex, e, input.range, input.lastWeights?.[catalogKey(ex.name)] ?? null);
     const score = input.muscleScores[meta.primaryMuscle]?.score ?? null;
-    let prescription = prescribe(state, meta, { sleepHours: input.sleepHours, proteinPct: input.proteinPct, muscleScore: score });
+    let prescription = prescribe(state, meta, { sleepHours: input.sleepHours, sleepConfidence: input.sleepConfidence, proteinPct: input.proteinPct, muscleScore: score });
     if (!isNew && input.keepPlan?.has(catalogKey(ex.name))) {
       prescription = { weightKg: state.next.weightKg, reps: state.next.repTarget, sets: state.next.sets, commands: ['HOLD' as Command], reason: 'Your plan numbers, as you chose.' };
     }

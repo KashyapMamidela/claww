@@ -58,7 +58,7 @@ describe('prescribeDay', () => {
   });
   it('a low muscle score blocks progression and takes a set off', () => {
     const stored = { ...initialState({ repMin: 6, repMax: 10, startReps: 8, sets: 3, weightKg: 60 }), next: { weightKg: 62.5, repTarget: 6, sets: 3 }, last: { weightKg: 60, repTarget: 10, sets: 3 } };
-    const [p] = prescribeDay({ ...base, exercises: [{ name: 'Bench Press', sets: 3, reps: 8 }], progress: { [catalogKey('Bench Press')]: stored }, muscleScores: fresh('chest', 44) });
+    const [p] = prescribeDay({ ...base, exercises: [{ name: 'Bench Press', sets: 3, reps: 8 }], progress: { [catalogKey('Bench Press')]: stored }, muscleScores: fresh('chest', 44), sleepHours: 5.5 });
     expect(p.prescription).toMatchObject({ weightKg: 60, reps: 10, sets: 2 });
     expect(p.muscleScore).toBe(44);
   });
@@ -129,7 +129,7 @@ describe('sessionOutcomes', () => {
   });
   it('a reduced day does not move the pending decision', () => {
     const blockedStored = { ...stored, next: { weightKg: 62.5, repTarget: 6, sets: 3 }, last: { weightKg: 60, repTarget: 10, sets: 3 } };
-    const p = prescribeDay({ ...base, exercises: [{ name: 'Bench Press', sets: 3, reps: 8 }], progress: { [catalogKey('Bench Press')]: blockedStored }, muscleScores: fresh('chest', 40) });
+    const p = prescribeDay({ ...base, exercises: [{ name: 'Bench Press', sets: 3, reps: 8 }], progress: { [catalogKey('Bench Press')]: blockedStored }, muscleScores: fresh('chest', 40), sleepHours: 5.5 });
     const out = sessionOutcomes(p, { 'Bench Press': rows([10, 10], 60) }, '2026-10-12');
     expect(out[0].evaluation.state.next).toEqual(blockedStored.next);
   });

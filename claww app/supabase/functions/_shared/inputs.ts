@@ -50,7 +50,7 @@ export function weightTrend(points: { at: string; kg: number }[]): Fact<number> 
   return { key: 'weight_kg', value: mean, source: 'logged', observedAt: newest, daysOfHistory: sorted.length, confidence: Math.min(1, kept.length / 5) };
 }
 
-export type Signal = { name: 'short_sleep' | 'soreness' | 'hard_effort' | 'missed_sessions'; low: boolean; confidence: number };
+export type Signal = { name: 'short_sleep' | 'low_protein' | 'soreness' | 'hard_effort' | 'missed_sessions'; low: boolean; confidence: number };
 
 /** A recovery- or device-driven change needs at least two different signals that are low and trusted. */
 export function twoSignals(signals: Signal[], minConfidence = 0.6): boolean {

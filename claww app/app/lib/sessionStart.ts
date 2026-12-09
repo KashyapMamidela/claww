@@ -20,6 +20,7 @@ export interface Bundle {
   lastWeights: Record<string, number>;
   recentSets: LoggedSet[];
   sleepHours: number | null;
+  sleepConfidence: number;
   proteinPct: number | null;
   range: RepRange;
   muscles: string[];
@@ -72,7 +73,7 @@ export async function loadBundle(userId: string, workout: WorkoutRow, dayIndex: 
   if (!managed) return null;
   const range = computeRepRange(profile?.goal ?? null, profile?.experience_level ?? null, profile?.age ?? null);
   const muscles = musclesForExercises(names, catalog);
-  return { catalog, progress, lastWeights, recentSets, sleepHours: recovery.sleepHours, proteinPct: recovery.proteinPct, range, muscles, keepPlan };
+  return { catalog, progress, lastWeights, recentSets, sleepHours: recovery.sleepHours, sleepConfidence: recovery.sleepConfidence, proteinPct: recovery.proteinPct, range, muscles, keepPlan };
 }
 
 /** Muscle scores and prescriptions for a day, given the optional check-ins. Pure. */
@@ -87,6 +88,7 @@ export function planDayFor(bundle: Bundle, workout: WorkoutRow, dayIndex: number
         range: bundle.range,
         muscleScores: scores,
         sleepHours: bundle.sleepHours,
+        sleepConfidence: bundle.sleepConfidence,
         proteinPct: bundle.proteinPct,
         lastWeights: bundle.lastWeights,
         keepPlan: bundle.keepPlan,

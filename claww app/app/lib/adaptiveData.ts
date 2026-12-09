@@ -6,8 +6,8 @@
 import { supabase } from './supabase';
 import { TTL, cachedQuery } from './requestCache';
 import { namesKey, protein24hKey, tableKey } from './cacheKeys';
-import { getProfile, getLastNightSleep } from './data';
-import { initialState, proteinShare, type Command, type ExerciseState as EngineState, type Readiness } from './engine';
+import { getProfile, getLastNightSleep, getSleepNights7 } from './data';
+import { initialState, proteinShare, sleepConfidence, type Command, type ExerciseState as EngineState, type Readiness } from './engine';
 import { catalogKey, type Catalog, type CatalogEntry, type Checkin, type LoggedSet } from './muscleRecovery';
 import type { PrescribedExercise, SessionOutcome } from './sessionPrescription';
 import { groupSessions, type HistorySession } from './exerciseHistory';
@@ -243,8 +243,8 @@ export async function getLastWeights(userId: string, names: string[]): Promise<R
  * no meals logged (zero would read as "ate no protein", which is a guess,
  * not data).
  */
-export async function getRecoveryInputs(userId: string): Promise<{ sleepHours: number | null; proteinPct: number | null }> {
-  const [sleep, profile] = await Promise.all([getLastNightSleep(userId), getProfile(userId)]);
+export async function getRecoveryInputs(userId: string): Promise<{ sleepHours: number | null; proteinPct: number | null; sleepConfidence: number }> {
+  const [sleep, profile, nights] = await Promise.all([getLastNightSleep(userId), getProfile(userId), getSleepNights7(userId)]);
   const target = profile?.personalization_profile?.nutritionDefaults?.protein_g ?? null;
   let proteinPct: number | null = null;
   if (target && target > 0) {
@@ -252,7 +252,7 @@ export async function getRecoveryInputs(userId: string): Promise<{ sleepHours: n
     const { data, error } = await cachedQuery(protein24hKey(userId), TTL.day, () => supabase.from('meal_logs').select('protein_g').eq('user_id', userId).gte('logged_at', since));
     if (!error) proteinPct = proteinShare(data, target);
   }
-  return { sleepHours: sleep?.hours ?? null, proteinPct };
+  return { sleepHours: sleep?.hours ?? null, proteinPct, sleepConfidence: sleepConfidence(nights) };
 }
 
 // ─── Check-ins and decisions ────────────────────────────────────────────────

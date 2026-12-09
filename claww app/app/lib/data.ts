@@ -472,11 +472,19 @@ export interface RecoveryResult {
   band: 'Low' | 'Moderate' | 'High';
 }
 
+/** v2 plan 4: how many of the last 7 nights have a sleep log (recovery needs 3). */
+export async function getSleepNights7(userId: string): Promise<number> {
+  const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const { data } = await cachedQuery(tableKey('sleep_logs', userId, 'nights7', localDay()), TTL.day, () => supabase.from('sleep_logs').select('logged_at').eq('user_id', userId).gte('logged_at', since));
+  return new Set((data ?? []).map((r: { logged_at: string }) => new Date(r.logged_at).toDateString())).size;
+}
+
 /** Returns null when there's no sleep log yet — nothing to compute a score from. */
 export async function getRecoveryScore(userId: string): Promise<RecoveryResult | null> {
   const last24h = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-  const [sleepLog, workoutLogResult, mealsResult, profile] = await Promise.all([
+  const [sleepLog, nights, workoutLogResult, mealsResult, profile] = await Promise.all([
     getLastNightSleep(userId),
+    getSleepNights7(userId),
     cachedQuery(tableKey('workout_logs', userId, 'last-session'), TTL.day, () =>
       supabase
         .from('workout_logs')
@@ -491,7 +499,7 @@ export async function getRecoveryScore(userId: string): Promise<RecoveryResult |
   ]);
   const pct = proteinShare(mealsResult.data, profile?.personalization_profile?.nutritionDefaults?.protein_g ?? null);
   // v2 plan 2 (R51): no score from one sleep log alone.
-  if (!sleepLog || !recoveryKnown({ sleep: true, trainedBefore: !!workoutLogResult.data, proteinKnown: pct !== null })) return null;
+  if (!sleepLog || !recoveryKnown({ nightsLoggedOfLast7: nights, sessionsLogged: workoutLogResult.data ? 1 : 0, proteinKnown: pct !== null })) return null;
   return computeRecoveryScore(sleepLog, workoutLogResult.data, pct === null ? null : { proteinPct: pct });
 }
 
