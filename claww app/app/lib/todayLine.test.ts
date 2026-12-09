@@ -59,3 +59,17 @@ describe('session tile', () => {
     expect(sessionTile({ planned: true, done: false, usualMinutes: null, name: 'Legs' }).value).toBe('6 pm');
   });
 });
+
+import { mealTodayItems } from './todayLine';
+describe('mealTodayItems (Home and Food share it)', () => {
+  const plan = { meals: [{ meal: 'breakfast', name: 'Poha', items: [], kcal: 400, protein: 20 }] } as never;
+  const now = new Date(2026, 11, 9, 9, 0);
+  it('builds the same meal steps from the same slot views, with no session or sleep when asked for meals only', () => {
+    const items = mealTodayItems({ plan, logged: [], now, mealsOnly: true });
+    expect(items.map((i) => i.id)).toEqual(['meal-breakfast', 'meal-lunch', 'meal-dinner']);
+    expect(items[0]).toMatchObject({ state: 'current', hasPlan: true });
+  });
+  it('with mealsOnly false it also carries the sleep line, as Home does', () => {
+    expect(mealTodayItems({ plan, logged: [], now }).map((i) => i.id)).toContain('sleep');
+  });
+});

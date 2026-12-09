@@ -51,6 +51,11 @@ export function plannedSetsOf(exercises: { name: string; sets: number }[], presc
   }, 0);
 }
 
+/** The one place Home and Train get a day's sets and minutes, so the two screens cannot disagree. */
+export function daySummary(exercises: { name: string; sets: number }[], prescribed: PrescribedExercise[] | null): { sets: number; minutes: number } {
+  return { sets: plannedSetsOf(exercises, prescribed), minutes: plannedMinutesOf(exercises, prescribed) };
+}
+
 export interface PrescribedExercise {
   name: string;
   exerciseId?: string;

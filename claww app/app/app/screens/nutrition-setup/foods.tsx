@@ -2,13 +2,14 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import { useAppState } from '../../../lib/appState';
+import { getUserResources } from '../../../lib/userResources';
 import { COLORS, FONT, BG, bg } from '../../../lib/theme';
 import { track } from '../../../lib/analytics';
 import { FOOD_ROWS, GROUP_TITLES, countAvailability, dietLabel, proteinVerdict, visibleFoods, cookLabel, sourcesLabel, type FoodKey, type FoodGroup, type Availability } from '../../../lib/resourceDefaults';
-import { draftAvailability, getDraft, patchDraft, setFood, type MealSetupDraft } from '../../../lib/mealSetupDraft';
+import { becauseLine, draftAvailability, draftFromSaved, getDraft, patchDraft, setFood, step1Complete, type MealSetupDraft } from '../../../lib/mealSetupDraft';
 import { MealSetupHeader } from '../../../components/MealSetupHeader';
 import { TriState } from '../../../components/TriState';
-import { FoodDeck } from '../../../components/nutrition/FoodDeck';
 import { FoodSearchSheet } from '../../../components/nutrition/FoodSearchSheet';
 import { addCustom, removeCustom, MAX_CUSTOM_FOODS } from '../../../lib/customFoods';
 import { Button } from '../../../components/ui/Button';
@@ -24,16 +25,28 @@ const G = COLORS.green;
 export default function MealSetupFoods() {
   const router = useRouter();
   const [draft, setDraft] = useState<MealSetupDraft>(getDraft());
-  // Cards first (swipe up yes, down no, tap sometimes); the full list stays one tap away.
-  const [view, setView] = useState<'deck' | 'list'>('deck');
   const [searchOpen, setSearchOpen] = useState(false);
   const customFoods = draft.customFoods ?? [];
   const availability = useMemo(() => draftAvailability(draft), [draft]);
   const visible = useMemo(() => new Set(visibleFoods(draft.diet)), [draft.diet]);
 
+  const { userId } = useAppState();
   useEffect(() => {
     track('nutrition_setup_step_2');
   }, []);
+
+  // Step 2 reads step 1's answers: from the draft, else from what was saved, else back to step 1.
+  useEffect(() => {
+    if (step1Complete(getDraft())) return;
+    let live = true;
+    (userId ? getUserResources(userId).catch(() => null) : Promise.resolve(null)).then((saved) => {
+      if (!live) return;
+      const filled = draftFromSaved(getDraft(), saved);
+      if (filled) setDraft(patchDraft(filled));
+      else router.replace('/screens/nutrition-setup/where');
+    });
+    return () => { live = false; };
+  }, [userId, router]);
 
   const set = (key: FoodKey, value: Availability) => setDraft(patchDraft(setFood(getDraft(), key, value)));
   const allYes = (group: FoodGroup) => {
@@ -42,9 +55,9 @@ export default function MealSetupFoods() {
     setDraft(patchDraft(d));
   };
 
-  const shown = FOOD_ROWS.filter((r) => visible.has(r.key));
+  const shown = step1Complete(draft) ? FOOD_ROWS.filter((r) => visible.has(r.key)) : [];
   const counts = countAvailability(availability, shown.map((r) => r.key));
-  const because = `${sourcesLabel(draft.sources).toLowerCase().replace(/ \+ eating out$/, '')} + ${cookLabel(draft.cookWith).toLowerCase()}`;
+  const because = becauseLine(draft);
 
   const group = (g: FoodGroup, title: string) => {
     const rows = shown.filter((r) => r.group === g);
@@ -79,28 +92,11 @@ export default function MealSetupFoods() {
         <Text style={{ color: COLORS.fg, fontSize: 28, fontVariant: ['tabular-nums'], letterSpacing: -0.6, fontFamily: BG[800] }}>Can you get these?</Text>
         <Text style={{ color: COLORS.textMuted, fontSize: 15, lineHeight: 21, fontFamily: BG[400] }}>
           We filled these in from <Text style={{ color: COLORS.fg, fontWeight: '800' }}>{because}</Text>. Fix only what is wrong; the diary learns the rest.
-          {draft.diet ? ` (${dietLabel(draft.diet)})` : ''}
         </Text>
 
-        <View style={{ flexDirection: 'row', backgroundColor: 'rgba(0,0,0,0.45)', borderRadius: 14, padding: 3, borderWidth: 1, borderColor: COLORS.border, overflow: 'hidden' }} accessibilityRole="radiogroup">
-          {(['deck', 'list'] as const).map((v) => (
-            <PressScale key={v} onPress={() => setView(v)} accessibilityRole="radio" accessibilityState={{ selected: view === v }} accessibilityLabel={v === 'deck' ? 'Cards' : 'List'} style={{ flex: 1 }}>
-              <View style={{ minHeight: 40, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: view === v ? 'rgba(34,197,94,0.22)' : 'transparent' }}>
-                <Text style={{ color: view === v ? G : COLORS.textMuted, fontSize: 14, fontFamily: BG[800] }}>{v === 'deck' ? 'Cards' : 'List'}</Text>
-              </View>
-            </PressScale>
-          ))}
-        </View>
-
-        {view === 'deck' ? (
-          <FoodDeck rows={shown} availability={availability} onAnswer={(key, value) => setDraft(patchDraft(setFood(getDraft(), key, value)))} groupTitle={(r) => GROUP_TITLES[r.group]} />
-        ) : (
-          <>
-            {(['protein', 'everyday', 'staple', 'fresh'] as FoodGroup[]).map((g) => (
-              <React.Fragment key={g}>{group(g, GROUP_TITLES[g])}</React.Fragment>
-            ))}
-          </>
-        )}
+        {(['protein', 'everyday', 'staple', 'fresh'] as FoodGroup[]).map((g) => (
+          <React.Fragment key={g}>{group(g, GROUP_TITLES[g])}</React.Fragment>
+        ))}
 
         <Surface padding={16}>
           <SectionLabel color={G}>NOT ON THE LIST?</SectionLabel>

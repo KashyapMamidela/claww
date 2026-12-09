@@ -1,3 +1,5 @@
+import { isKnown, type AnswerId, type AnswerState } from './answers';
+
 // Plan 4 task 6: ask the user one missing thing at a time, never nag. Pure; the card saves the answers.
 
 export type Ask = 'where_food' | 'sleep_or_connect' | 'week1_checkin' | 'favourite_foods' | 'budget' | 'fasting_days';
@@ -29,12 +31,16 @@ export interface AskInput {
   sessionsDone: number;
   /** Not in the spec's list: needed for "three Not nows stop that ask". */
   notNow?: Partial<Record<Ask, number>>;
+  /** What the app already knows (profile and meal setup): an ask whose answer is known is skipped. */
+  known?: AnswerState;
 }
+
+const ASK_ANSWER: Partial<Record<Ask, AnswerId>> = { where_food: 'food_source', budget: 'budget', sleep_or_connect: 'sleep_or_connect', favourite_foods: 'favourite_foods', fasting_days: 'fasting_days' };
 
 /** The one thing worth asking now, or null. Order and timing: spec section 7. */
 export function nextAsk(i: AskInput): Ask | null {
   if (i.dismissedToday) return null;
-  const open = (a: Ask) => !i.answered.includes(a) && (i.notNow?.[a] ?? 0) < MAX_NOT_NOW;
+  const open = (a: Ask) => !i.answered.includes(a) && !(i.known && ASK_ANSWER[a] && isKnown(ASK_ANSWER[a]!, i.known)) && (i.notNow?.[a] ?? 0) < MAX_NOT_NOW;
   const order: Ask[] = [];
   if (i.firstLunchLogged) order.push('where_food');
   if (i.daysSinceStart >= 3) order.push('sleep_or_connect');

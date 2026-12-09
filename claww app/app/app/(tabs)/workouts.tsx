@@ -54,7 +54,7 @@ import { ExerciseGuideSheet } from '../../components/ExerciseGuideSheet';
 import { getCatalog, getRecentLoggedSets, saveExerciseProgress } from '../../lib/adaptiveData';
 import { catalogKey, MAJOR_MUSCLES, muscleScores } from '../../lib/muscleRecovery';
 import { computeRepRange, startingPrescription } from '../../lib/engine';
-import { newStateFor, plannedMinutesOf, plannedSetsOf, type PrescribedExercise } from '../../lib/sessionPrescription';
+import { daySummary, newStateFor, type PrescribedExercise } from '../../lib/sessionPrescription';
 import { DEFAULT_REST_SECONDS, dayMinutes as planDayMinutes } from '../../lib/planStory';
 import { restSecondsFor } from '../../lib/engine';
 import { Hero } from '../../components/ui/Hero';
@@ -71,7 +71,6 @@ import { BLUEPRINTS } from '../../lib/engine';
 import { blueprintDayMinutes } from '../../lib/engine';
 import { WEEKDAY_NAMES } from '../../lib/trainingWeek';
 import { setsLabel } from '../../lib/plural';
-import { CardCarousel } from '../../components/ui/CardCarousel';
 
 const A = COLORS.blue;
 const A2 = COLORS.blueMid;
@@ -176,7 +175,6 @@ export default function WorkoutsTab() {
   const [loaded, setLoaded] = useState(false);
   const [selectedDay, setSelectedDay] = useState(0);
   // While a finger is on the day deck the page does not scroll, so a swipe on the deck is never a scroll.
-  const [deckTouched, setDeckTouched] = useState(false);
   // Polish step 1: a plan made by the old builder gets a one-time offer to rebuild it.
   const [dismissedOldPlan, setDismissedOldPlan] = useState<string | null | undefined>(undefined);
   useEffect(() => {
@@ -394,9 +392,11 @@ export default function WorkoutsTab() {
   const markByName = new Map(marks.map((m) => [m.name, m]));
   const prescribedByName = new Map(prescribed.map((p) => [p.name, p]));
   const blueprint = BLUEPRINTS.find((b) => b.id === workout.blueprint_id) ?? null;
-  const totalSets = plannedSetsOf(day.exercises, prescribedKey === `${workout.id}:${selectedDay}` ? prescribed : null);
+  const prescriptionReady = prescribedKey === `${workout.id}:${selectedDay}`;
+  const summary = daySummary(day.exercises, prescriptionReady ? prescribed : null);
+  const totalSets = summary.sets;
   // v2 plan 3b: one formula for minutes (the engine's sets and each exercise's own rest), the same as Home and the session intro.
-  const dayMin = plannedMinutesOf(day.exercises, prescribedKey === `${workout.id}:${selectedDay}` ? prescribed : null);
+  const dayMin = summary.minutes;
   const restFor = (name: string) => {
     const entry = prescribedByName.get(name)?.entry;
     return entry ? restSecondsFor(entry.role, entry.stimulusType) : DEFAULT_REST_SECONDS;
@@ -504,7 +504,7 @@ export default function WorkoutsTab() {
 
   return (
     <View style={{ flex: 1, backgroundColor: '#050505' }}>
-      <ScrollView ref={scrollRef} {...hideBar} key={pull.key} refreshControl={pull.refreshControl} showsVerticalScrollIndicator={false} scrollEnabled={!deckTouched}>
+      <ScrollView ref={scrollRef} {...hideBar} key={pull.key} refreshControl={pull.refreshControl} showsVerticalScrollIndicator={false}>
         <View
           style={{
             paddingHorizontal: 16,
@@ -682,7 +682,7 @@ export default function WorkoutsTab() {
             </Text>
             <Text style={{ color: '#fff', fontSize: 28, fontVariant: ['tabular-nums'], letterSpacing: -0.5, marginTop: 6, paddingRight: heroMuscles.length > 0 ? 78 : 0, fontFamily: BG[800] }}>{sessionName(day.focus)}</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>
-              {[`${day.exercises.length} exercise${day.exercises.length === 1 ? '' : 's'}`, `~${dayMin} min`, setsLabel(totalSets)].map((t) => (
+              {[`${day.exercises.length} exercise${day.exercises.length === 1 ? '' : 's'}`, ...(prescriptionReady ? [`~${dayMin} min`, setsLabel(totalSets)] : [])].map((t) => (
                 <View key={t} style={{ borderRadius: 10, paddingHorizontal: 12, paddingVertical: 7, backgroundColor: 'rgba(255,255,255,0.12)' }}>
                   <Text style={{ color: '#fff', fontSize: 13, fontFamily: BG[700] }}>{t}</Text>
                 </View>
@@ -706,36 +706,7 @@ export default function WorkoutsTab() {
             ) : null}
           </Hero>
           );
-          // The week as a deck: today's card in front (swipe up for the next day, down for the one before), the days
-          // behind it. Only the day in front is the full card with its Start button; the others show their numbers.
-          const lightHero = (d: (typeof workout.plan.days)[number], i: number) => {
-            const sets = d.exercises.reduce((n, e) => n + (e.sets || 0), 0);
-            return (
-              <Hero variant="blue" stamp="dumbbell" accessibilityLabel={`${d.day}: ${sessionName(d.focus)}`}>
-                <Text style={{ color: 'rgba(255,255,255,0.75)', fontSize: 13, letterSpacing: 0.9, fontFamily: BG[700] }}>
-                  {heroKicker(dayLabels, d.day, d.focus, dayStates[i]?.state ?? 'upcoming', i === suggestedDay, nowDate)}
-                </Text>
-                <Text style={{ color: '#fff', fontSize: 28, fontVariant: ['tabular-nums'], letterSpacing: -0.5, marginTop: 6, fontFamily: BG[800] }}>{sessionName(d.focus)}</Text>
-                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>
-                  {[`${d.exercises.length} exercise${d.exercises.length === 1 ? '' : 's'}`, `~${planDayMinutes(d, restFor)} min`, setsLabel(sets)].map((t) => (
-                    <View key={t} style={{ borderRadius: 10, paddingHorizontal: 12, paddingVertical: 7, backgroundColor: 'rgba(255,255,255,0.12)' }}>
-                      <Text style={{ color: '#fff', fontSize: 13, fontFamily: BG[700] }}>{t}</Text>
-                    </View>
-                  ))}
-                </View>
-              </Hero>
-            );
-          };
-          return (
-            <CardCarousel
-              items={workout.plan.days}
-              keyOf={(d) => `${d.day}-${d.focus}`}
-              index={selectedDay}
-              onIndexChange={setSelectedDay}
-              onTouching={setDeckTouched}
-              renderCard={(d, i) => (i === selectedDay ? fullHero : lightHero(d, i))}
-            />
-          );
+          return fullHero;
           })()}
           </Rise>
 
@@ -760,7 +731,7 @@ export default function WorkoutsTab() {
                     index={i + 1}
                     name={ex.name}
                     sub={sub}
-                    setsText={prescribedKey !== `${workout.id}:${selectedDay}` ? null : `${sets} \u00d7 ${repMin === repMax ? repMin : `${repMin}\u2013${repMax}`}`}
+                    setsText={`${sets} × ${repMin === repMax ? repMin : `${repMin}–${repMax}`}`}
                     weightText={weight !== null && weight > 0 ? `${Math.round(weight * 100) / 100} kg` : null}
                     muscle={entry?.primaryMuscle && MUSCLE_SET.has(entry.primaryMuscle) ? (entry.primaryMuscle as Muscle) : null}
                     lastText={(lastKg[catalogKey(ex.name)] ?? 0) > 0 ? `last: ${Math.round(lastKg[catalogKey(ex.name)] * 100) / 100} kg` : null}

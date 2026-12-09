@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -8,23 +8,22 @@ import { useAppState } from '../lib/appState';
 import { basicsSummary, hasBasics, profileBasics, useProfile } from '../lib/profile';
 import { saveWorkoutIntake, type Equipment, type Goal, type SplitPreference, type WorkoutIntensity } from '../lib/data';
 import { INJURY_PARTS, SEVERITIES, SPLIT_BLURBS, SPLIT_DAYS, SPLIT_IDS, SPLIT_LABELS, cleanTrainStyles, type Injury, type InjuryPart, type Severity, type Split } from '../lib/engine';
-import { planCard } from '../lib/planCard';
+import { planCard, planBarLine } from '../lib/planCard';
+import { knownWorkoutSteps, stepStates, workoutStepIds } from '../lib/journey';
 import { checkBodyStat, parseBodyNumber } from '../lib/bodyStats';
 import { trainingDaysPerWeek } from '../lib/trainingWeek';
 import { Button } from '../components/ui/Button';
-import { CardCarousel } from '../components/ui/CardCarousel';
+import { JourneyList, type JourneyStep } from '../components/ui/JourneyList';
 import { Chip } from '../components/ui/Chip';
 import { Hero } from '../components/ui/Hero';
 import { Icon } from '../components/ui/Icon';
 import { Segmented } from '../components/ui/Segmented';
 import { SectionLabel } from '../components/ui/SectionLabel';
-import { SectionHeader } from '../components/ui/SectionHeader';
 import { Surface } from '../components/ui/Surface';
 import { BottomSheet } from '../components/ui/BottomSheet';
 import { ErrorCard } from '../components/ui/ErrorCard';
 import { Skeleton } from '../components/ui/Skeleton';
 import { SETUP_LOAD_TIMEOUT_MS, setupGate } from '../lib/setupGate';
-import { ProfileBasicsCard } from '../components/ProfileBasicsCard';
 import { PressScale } from '../components/ui/PressScale';
 import { BasicsInputs } from '../components/workouts/BasicsInputs';
 import { PlanTile } from '../components/workouts/PlanTile';
@@ -109,7 +108,10 @@ export default function WorkoutSetup() {
   const basics = profileBasics(profile);
   const known = hasBasics(basics, ['heightCm', 'weightKg']);
 
-  const [editing, setEditing] = useState(false);
+  // Plan 4b: one journey list. A step is done when the profile already knows it or the user answered it; the pencil reopens just that step.
+  const [answered, setAnswered] = useState<Set<string>>(new Set());
+  const [editingStep, setEditingStep] = useState<string | null>(null);
+  const [basicsDirty, setBasicsDirty] = useState(false);
   const [height, setHeight] = useState('');
   const [weight, setWeight] = useState('');
   const [goal, setGoal] = useState<Goal>('muscle_gain');
@@ -119,10 +121,6 @@ export default function WorkoutSetup() {
   const [minutes, setMinutes] = useState<Minutes>('60');
   const [injuries, setInjuries] = useState<Injury[]>([]);
   const [split, setSplit] = useState<Split | null>(null);
-  const [qIdx, setQIdx] = useState(0);
-  const [qView, setQView] = useState<'cards' | 'list'>('cards');
-  // While a finger is on the question deck the page does not scroll, so a swipe on the deck is never a scroll.
-  const [qTouched, setQTouched] = useState(false);
   const [intensity, setIntensity] = useState<WorkoutIntensity>('standard');
   const styles = useMemo(() => cleanTrainStyles(profile?.personalization_profile?.workoutDefaults?.styles), [profile]);
   const [sheetPart, setSheetPart] = useState<InjuryPart | null>(null);
@@ -134,6 +132,7 @@ export default function WorkoutSetup() {
   useEffect(() => {
     if (seeded || loading || !profile) return;
     setSeeded(true);
+    setAnswered(knownWorkoutSteps(profile));
     setGoal(goalFromProfile(profile.goal));
     if (profile.equipment) setPlace(profile.equipment);
     const m = profile.training_months ?? (profile.experience_level === 'beginner' ? 0 : profile.experience_level === 'advanced' ? 36 : 12);
@@ -154,7 +153,7 @@ export default function WorkoutSetup() {
     [goal, place, days, months, minutes, injuries, styles, split, intensity]
   );
 
-  const showInputs = !known && !loading ? true : editing;
+  const showInputs = (!known && !loading) || basicsDirty;
   const [showBasicsError, setShowBasicsError] = useState(false);
   const basicsError = showInputs ? checkBodyStat('heightCm', parseBodyNumber(height)) ?? checkBodyStat('weightKg', parseBodyNumber(weight)) : null;
 
@@ -166,6 +165,14 @@ export default function WorkoutSetup() {
     setSheetPart(null);
   };
   const injuryOf = (part: InjuryPart) => injuries.find((i) => i.part === part);
+
+  const ids = workoutStepIds(inOnboarding);
+  const states = stepStates(ids, answered, editingStep);
+  const remaining = ids.filter((i) => !answered.has(i)).length;
+  const done = (id: string) => {
+    setAnswered((prev) => new Set(prev).add(id));
+    setEditingStep(null);
+  };
 
   const submit = async () => {
     if (basicsError) { setShowBasicsError(true); return; }
@@ -191,6 +198,10 @@ export default function WorkoutSetup() {
     }
     router.push({ pathname: '/screens/workout-setup/schedule', params: { planDays: String(card.days), ...(inOnboarding ? { onboarding: '1' } : {}) } });
   };
+
+  const submitRef = useRef(submit);
+  submitRef.current = submit;
+  const useCb = useCallback(() => { void submitRef.current(); }, []);
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.bg }}>
@@ -222,213 +233,152 @@ export default function WorkoutSetup() {
         </View>
       ) : (
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
-        <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32, gap: 14 }} keyboardShouldPersistTaps="handled" scrollEnabled={!qTouched}>
-          {known && !editing ? (
-            <ProfileBasicsCard summary={basicsSummary(basics, ['heightCm', 'weightKg'])} accent={A} onEdit={() => setEditing(true)} />
-          ) : showInputs ? (
-            <View style={{ gap: 8 }}>
-              <BasicsInputs initialHeight={height} initialWeight={weight} onChange={(h, w) => { setHeight(h); setWeight(w); setShowBasicsError(false); }} />
-              {showBasicsError && basicsError ? <Text accessibilityLiveRegion="polite" style={{ color: COLORS.danger, fontSize: 13, fontFamily: BG[500] }}>{basicsError}</Text> : null}
-            </View>
-          ) : null}
-
-          {(() => {
-            // Each question is a card. Swipe up for the next one, down for the one before (or use the buttons);
-            // List shows them all at once, as before.
-            const questions: { id: string; title: string; body: React.ReactNode }[] = [
-              ...(inOnboarding
-                ? []
-                : [
-                    { id: 'goal', title: 'Your goal', body: <View style={{ gap: 12 }}>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-            {GOALS.map((g) => {
-              const on = goal === g.value;
-              return (
-                <PressScale key={g.value} onPress={() => setGoal(g.value)} accessibilityRole="radio" accessibilityState={{ selected: on }} accessibilityLabel={`${g.title}. ${g.sub}`} style={{ width: '47.5%' }}>
-                  <View style={{ minHeight: 100, borderRadius: 18, borderWidth: 1, borderColor: on ? A : COLORS.border, overflow: 'hidden', padding: 14, gap: 10, backgroundColor: COLORS.card }}>
-                    {on ? <LinearGradient pointerEvents="none" colors={['rgba(59,130,246,0.30)', 'rgba(29,78,216,0.10)']} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} /> : null}
-                    <View style={{ width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? 'rgba(255,255,255,0.12)' : 'rgba(59,130,246,0.14)' }}>
-                      <Icon name={g.icon} size={17} color={on ? '#fff' : A} />
+        <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 16, gap: 14 }} keyboardShouldPersistTaps="handled">
+          <JourneyList
+            progress={{ done: ids.length - remaining, of: ids.length }}
+            onEdit={setEditingStep}
+            steps={ids.map((id): JourneyStep => {
+              const st = states[id];
+              const base = { id, state: st, color: A, editable: true } as const;
+              switch (id) {
+                case 'basics': {
+                  const sum = known && !basicsDirty ? basicsSummary(basics, ['heightCm', 'weightKg']) : height && weight ? `${height} cm · ${weight} kg` : null;
+                  return { ...base, title: 'Your height and weight', doneTitle: 'Height and weight', summary: sum, body: (
+                    <View style={{ gap: 8 }}>
+                      <BasicsInputs initialHeight={height} initialWeight={weight} onChange={(h, w) => { setHeight(h); setWeight(w); setBasicsDirty(true); setShowBasicsError(false); }} />
+                      {showBasicsError && basicsError ? <Text accessibilityLiveRegion="polite" style={{ color: COLORS.danger, fontSize: 13, fontFamily: BG[500] }}>{basicsError}</Text> : null}
+                      <Button variant="primary" accent={A} accentDeep={COLORS.blueDeep} size="md" onPress={() => { if (basicsDirty || !known ? checkBodyStat('heightCm', parseBodyNumber(height)) ?? checkBodyStat('weightKg', parseBodyNumber(weight)) : null) { setShowBasicsError(true); return; } done('basics'); }}>
+                        Continue
+                      </Button>
                     </View>
-                    <View>
-                      <Text style={{ color: COLORS.fg, fontSize: 15, fontFamily: BG[800] }}>{g.title}</Text>
-                      <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>{g.sub}</Text>
-                    </View>
-                  </View>
-                </PressScale>
-              );
-            })}
-          </View>
-          </View> },
-                    { id: 'days', title: 'Days a week you can train', body: <View style={{ gap: 12 }}>
-          <View style={{ flexDirection: 'row', gap: 8 }} accessibilityRole="radiogroup">
-            {[2, 3, 4, 5, 6].map((n) => {
-              const on = days === n;
-              return (
-                <Pressable key={n} onPress={() => setDays(n)} accessibilityRole="radio" accessibilityState={{ selected: on }} accessibilityLabel={`${n} days a week`} style={{ flex: 1 }}>
-                  <View style={{ height: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: on ? A : COLORS.border, backgroundColor: on ? 'rgba(59,130,246,0.22)' : COLORS.card }}>
-                    <Text style={{ color: on ? '#fff' : COLORS.textMuted, fontSize: 20, fontVariant: ['tabular-nums'], fontFamily: BG[800] }}>{n}</Text>
-                  </View>
-                </Pressable>
-              );
-            })}
-          </View>
-          </View> },
-                    { id: 'style', title: 'Training style', body: <View style={{ gap: 12 }}>
-          <View style={{ gap: 8 }} accessibilityRole="radiogroup">
-            {([null, ...SPLIT_IDS] as (Split | null)[]).map((id) => {
-              const on = split === id;
-              const title = id ? SPLIT_LABELS[id] : 'Let CLAWW choose';
-              const blurb = id ? SPLIT_BLURBS[id] : 'Picks the gentlest style that fits your days.';
-              const note = id ? styleDaysNote(id, days) : null;
-              return (
-                <PressScale key={id ?? 'auto'} onPress={() => setSplit(id)} accessibilityRole="radio" accessibilityState={{ selected: on }} accessibilityLabel={`${title}. ${blurb}${note ? ` ${note}.` : ''}`}>
-                  <View style={{ borderRadius: 16, borderWidth: 1, borderColor: on ? A : COLORS.border, overflow: 'hidden', paddingHorizontal: 14, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: COLORS.card }}>
-                    {on ? <LinearGradient pointerEvents="none" colors={['rgba(59,130,246,0.26)', 'rgba(29,78,216,0.08)']} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} /> : null}
-                    <View style={{ flex: 1, minWidth: 0 }}>
-                      <Text style={{ color: COLORS.fg, fontSize: 15, fontFamily: BG[800] }}>{title}</Text>
-                      <Text style={{ color: COLORS.textMuted, fontSize: 13, lineHeight: 17, fontFamily: BG[400] }}>{blurb}</Text>
-                      {note ? <Text style={{ color: COLORS.amber, fontSize: 12, fontFamily: BG[700], marginTop: 2 }}>{note}</Text> : null}
-                    </View>
-                    {on ? <Icon name="check" size={18} color={A} /> : null}
-                  </View>
-                </PressScale>
-              );
-            })}
-          </View>
-          </View> },
-                    { id: 'place', title: 'Where you train', body: <View style={{ gap: 12 }}>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-            {PLACES.map((p) => (
-              <Chip key={p.value} active={place === p.value} accent={A} accentDeep={COLORS.blueDeep} onPress={() => setPlace(p.value)}>
-                {p.label}
-              </Chip>
-            ))}
-          </View>
-          </View> },
-                  ]),
-              { id: 'experience', title: 'How long have you trained?', body: <View style={{ gap: 12 }}>
-          <Segmented
-            options={EXPERIENCE.map((e) => ({ value: e.value, label: e.label }))}
-            value={experienceOf(months)}
-            onChange={(v) => setMonths(EXPERIENCE.find((e) => e.value === v)!.months)}
-            accessibilityLabel="How long you have trained"
-          />
-          </View> },
-              { id: 'minutes', title: 'Time per session', body: <View style={{ gap: 12 }}>
-          <Segmented options={MINUTES} value={minutes} onChange={setMinutes} accessibilityLabel="Time per session" />
-          </View> },
-              { id: 'hard', title: 'How hard should it feel?', body: <View style={{ gap: 12 }}>
-          <Segmented options={INTENSITY_OPTIONS.map((o) => ({ value: o.value, label: o.label }))} value={intensity} onChange={setIntensity} accessibilityLabel="How hard the sessions feel" />
-          <Text style={{ color: COLORS.textMuted, fontSize: 13, lineHeight: 17, fontFamily: BG[400] }}>{INTENSITY_OPTIONS.find((o) => o.value === intensity)!.note}</Text>
-          </View> },
-              { id: 'hurts', title: 'Anything that hurts?', body: <View style={{ gap: 12 }}>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-            <Chip active={injuries.length === 0} accent={A} accentDeep={COLORS.blueDeep} onPress={() => setInjuries([])}>
-              Nothing
-            </Chip>
-            {INJURY_PARTS.map((p) => {
-              const inj = injuryOf(p.part);
-              return (
-                <Chip key={p.part} active={!!inj} accent={A} accentDeep={COLORS.blueDeep} onPress={() => setSheetPart(p.part)}>
-                  {inj ? `${p.label} · ${SEVERITY_TEXT[inj.severity].label}` : p.label}
-                </Chip>
-              );
-            })}
-          </View>
-          {injuries.length > 0 ? (
-            <Text style={{ color: COLORS.textMuted, fontSize: 13, lineHeight: 17, fontFamily: BG[400] }}>
-              Your plan leaves out movements that load these areas. This isn't medical advice: see a doctor or physiotherapist for anything serious.
-            </Text>
-          ) : null}
-          </View> },
-            ];
-            const n = questions.length;
-            const idx = Math.min(qIdx, n - 1);
-            if (qView === 'list') {
-              return (
-                <>
-                  <PressScale onPress={() => setQView('cards')} accessibilityRole="button" accessibilityLabel="Show the questions as cards" style={{ alignSelf: 'flex-end' }}>
-                    <View style={{ minHeight: 36, justifyContent: 'center' }}>
-                      <Text style={{ color: A, fontSize: 13, fontFamily: BG[700] }}>Show as cards</Text>
-                    </View>
-                  </PressScale>
-                  {questions.map((q) => (
-                    <React.Fragment key={q.id}>
-                      <SectionHeader>{q.title}</SectionHeader>
-                      {q.body}
-                    </React.Fragment>
-                  ))}
-                </>
-              );
-            }
-            return (
-              <View style={{ gap: 12 }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-                  <View style={{ flex: 1, flexDirection: 'row', gap: 4 }} accessibilityLabel={`Question ${idx + 1} of ${n}`}>
-                    {questions.map((q, i) => (
-                      <View key={q.id} style={{ flex: 1, height: 4, borderRadius: 2, backgroundColor: i <= idx ? A : 'rgba(255,255,255,0.12)' }} />
-                    ))}
-                  </View>
-                  <PressScale onPress={() => setQView('list')} accessibilityRole="button" accessibilityLabel="Show all the questions as a list">
-                    <View style={{ minHeight: 36, justifyContent: 'center' }}>
-                      <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[600] }}>List</Text>
-                    </View>
-                  </PressScale>
-                </View>
-                <CardCarousel
-                  items={questions}
-                  keyOf={(q) => q.id}
-                  index={idx}
-                  onIndexChange={setQIdx}
-                  onTouching={setQTouched}
-                  renderCard={(q, i) => (
-                    <Surface radius={24} padding={18}>
-                      <View style={{ gap: 14 }}>
-                        <Text style={{ color: COLORS.textMuted, fontSize: 12, letterSpacing: 0.8, fontFamily: BG[700] }}>{`QUESTION ${i + 1} OF ${n}`}</Text>
-                        <Text style={{ color: COLORS.fg, fontSize: 24, letterSpacing: -0.4, fontFamily: BG[800] }}>{q.title}</Text>
-                        {q.body}
-                        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 4 }}>
-                          {i > 0 ? (
-                            <PressScale onPress={() => setQIdx(i - 1)} accessibilityRole="button" accessibilityLabel="Previous question">
-                              <View style={{ minHeight: 44, paddingHorizontal: 4, flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                                <Icon name="chevron-up" size={14} color={COLORS.textMuted} />
-                                <Text style={{ color: COLORS.textMuted, fontSize: 14, fontFamily: BG[700] }}>Back</Text>
+                  ) };
+                }
+                case 'goal':
+                  return { ...base, title: 'Your goal', summary: GOALS.find((g) => g.value === goal)?.title ?? null, body: (
+                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+                      {GOALS.map((g) => {
+                        const on = goal === g.value;
+                        return (
+                          <PressScale key={g.value} onPress={() => { setGoal(g.value); done('goal'); }} accessibilityRole="radio" accessibilityState={{ selected: on }} accessibilityLabel={`${g.title}. ${g.sub}`} style={{ width: '47.5%' }}>
+                            <View style={{ minHeight: 100, borderRadius: 18, borderWidth: 1, borderColor: on ? A : COLORS.border, overflow: 'hidden', padding: 14, gap: 10, backgroundColor: COLORS.card }}>
+                              {on ? <LinearGradient pointerEvents="none" colors={['rgba(59,130,246,0.30)', 'rgba(29,78,216,0.10)']} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} /> : null}
+                              <View style={{ width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? 'rgba(255,255,255,0.12)' : 'rgba(59,130,246,0.14)' }}>
+                                <Icon name={g.icon} size={17} color={on ? '#fff' : A} />
                               </View>
-                            </PressScale>
-                          ) : <View />}
-                          {i < n - 1 ? (
-                            <PressScale onPress={() => setQIdx(i + 1)} accessibilityRole="button" accessibilityLabel="Next question">
-                              <View style={{ minHeight: 44, paddingHorizontal: 16, borderRadius: 22, flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: 'rgba(59,130,246,0.22)', borderWidth: 1, borderColor: A }}>
-                                <Text style={{ color: '#fff', fontSize: 14, fontFamily: BG[800] }}>Next</Text>
-                                <Icon name="chevron-down" size={14} color="#fff" />
+                              <View>
+                                <Text style={{ color: COLORS.fg, fontSize: 15, fontFamily: BG[800] }}>{g.title}</Text>
+                                <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>{g.sub}</Text>
                               </View>
-                            </PressScale>
-                          ) : null}
-                        </View>
+                            </View>
+                          </PressScale>
+                        );
+                      })}
+                    </View>
+                  ) };
+                case 'place':
+                  return { ...base, title: 'Where you train', summary: PLACES.find((p) => p.value === place)?.label ?? null, body: (
+                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+                      {PLACES.map((p) => (
+                        <Chip key={p.value} active={place === p.value} accent={A} accentDeep={COLORS.blueDeep} onPress={() => { setPlace(p.value); done('place'); }}>
+                          {p.label}
+                        </Chip>
+                      ))}
+                    </View>
+                  ) };
+                case 'style':
+                  return { ...base, title: 'Training style', summary: split ? SPLIT_LABELS[split] : 'Let CLAWW choose', body: (
+                    <View style={{ gap: 8 }} accessibilityRole="radiogroup">
+                      {([null, ...SPLIT_IDS] as (Split | null)[]).map((sid) => {
+                        const on = split === sid;
+                        const title = sid ? SPLIT_LABELS[sid] : 'Let CLAWW choose';
+                        const blurb = sid ? SPLIT_BLURBS[sid] : 'Picks the gentlest style that fits your days.';
+                        const note = sid ? styleDaysNote(sid, days) : null;
+                        return (
+                          <PressScale key={sid ?? 'auto'} onPress={() => { setSplit(sid); done('style'); }} accessibilityRole="radio" accessibilityState={{ selected: on }} accessibilityLabel={`${title}. ${blurb}${note ? ` ${note}.` : ''}`}>
+                            <View style={{ borderRadius: 16, borderWidth: 1, borderColor: on ? A : COLORS.border, overflow: 'hidden', paddingHorizontal: 14, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: COLORS.card }}>
+                              {on ? <LinearGradient pointerEvents="none" colors={['rgba(59,130,246,0.26)', 'rgba(29,78,216,0.08)']} style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }} /> : null}
+                              <View style={{ flex: 1, minWidth: 0 }}>
+                                <Text style={{ color: COLORS.fg, fontSize: 15, fontFamily: BG[800] }}>{title}</Text>
+                                <Text style={{ color: COLORS.textMuted, fontSize: 13, lineHeight: 17, fontFamily: BG[400] }}>{blurb}</Text>
+                                {note ? <Text style={{ color: COLORS.amber, fontSize: 12, fontFamily: BG[700], marginTop: 2 }}>{note}</Text> : null}
+                              </View>
+                              {on ? <Icon name="check" size={18} color={A} /> : null}
+                            </View>
+                          </PressScale>
+                        );
+                      })}
+                    </View>
+                  ) };
+                case 'days':
+                  return { ...base, title: 'Days a week you can train', doneTitle: 'Days a week', summary: `${days} days`, body: (
+                    <View style={{ flexDirection: 'row', gap: 8 }} accessibilityRole="radiogroup">
+                      {[2, 3, 4, 5, 6].map((n) => {
+                        const on = days === n;
+                        return (
+                          <Pressable key={n} onPress={() => { setDays(n); done('days'); }} accessibilityRole="radio" accessibilityState={{ selected: on }} accessibilityLabel={`${n} days a week`} style={{ flex: 1 }}>
+                            <View style={{ height: 50, borderRadius: 25, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: on ? A : COLORS.border, backgroundColor: on ? 'rgba(59,130,246,0.22)' : COLORS.card }}>
+                              <Text style={{ color: on ? '#fff' : COLORS.textMuted, fontSize: 20, fontVariant: ['tabular-nums'], fontFamily: BG[800] }}>{n}</Text>
+                            </View>
+                          </Pressable>
+                        );
+                      })}
+                    </View>
+                  ) };
+                case 'experience':
+                  return { ...base, title: 'How long have you trained?', doneTitle: 'Experience', summary: EXPERIENCE.find((e) => e.value === experienceOf(months))?.label ?? null, body: (
+                    <Segmented options={EXPERIENCE.map((e) => ({ value: e.value, label: e.label }))} value={experienceOf(months)} onChange={(v) => { setMonths(EXPERIENCE.find((e) => e.value === v)!.months); done('experience'); }} accessibilityLabel="How long you have trained" />
+                  ) };
+                case 'minutes':
+                  return { ...base, title: 'Time per session', summary: `${minutes} min`, body: <Segmented options={MINUTES} value={minutes} onChange={(v) => { setMinutes(v); done('minutes'); }} accessibilityLabel="Time per session" /> };
+                case 'hard':
+                  return { ...base, title: 'How hard should it feel?', summary: INTENSITY_OPTIONS.find((o) => o.value === intensity)?.label ?? null, body: (
+                    <View style={{ gap: 8 }}>
+                      <Segmented options={INTENSITY_OPTIONS.map((o) => ({ value: o.value, label: o.label }))} value={intensity} onChange={(v) => { setIntensity(v); done('hard'); }} accessibilityLabel="How hard the sessions feel" />
+                      <Text style={{ color: COLORS.textMuted, fontSize: 13, lineHeight: 17, fontFamily: BG[400] }}>{INTENSITY_OPTIONS.find((o) => o.value === intensity)!.note}</Text>
+                    </View>
+                  ) };
+                default:
+                  return { ...base, title: 'Anything that hurts?', summary: injuries.length ? injuries.map((i) => INJURY_PARTS.find((p) => p.part === i.part)?.label ?? i.part).join(', ') : 'Nothing', body: (
+                    <View style={{ gap: 12 }}>
+                      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+                        <Chip active={injuries.length === 0} accent={A} accentDeep={COLORS.blueDeep} onPress={() => { setInjuries([]); done('hurts'); }}>
+                          Nothing
+                        </Chip>
+                        {INJURY_PARTS.map((p) => {
+                          const inj = injuryOf(p.part);
+                          return (
+                            <Chip key={p.part} active={!!inj} accent={A} accentDeep={COLORS.blueDeep} onPress={() => setSheetPart(p.part)}>
+                              {inj ? `${p.label} · ${SEVERITY_TEXT[inj.severity].label}` : p.label}
+                            </Chip>
+                          );
+                        })}
                       </View>
-                    </Surface>
-                  )}
-                />
-              </View>
-            );
-          })()}
-
-          <PlanTile
-            title={card.title}
-            days={card.days}
-            meta={`${card.weeks} weeks · ${card.minutes} min · ${card.repStyle}`}
-            chips={[GOALS.find((g) => g.value === goal)!.title, `${card.days} days`, PLACES.find((p) => p.value === place)!.label.split(',')[0], EXPERIENCE.find((e) => e.months === months)!.label]}
-            nearest={card.nearest}
-            reviewed={card.reviewed}
+                      {injuries.length > 0 ? (
+                        <>
+                          <Text style={{ color: COLORS.textMuted, fontSize: 13, lineHeight: 17, fontFamily: BG[400] }}>
+                            Your plan leaves out movements that load these areas. This isn't medical advice: see a doctor or physiotherapist for anything serious.
+                          </Text>
+                          <Button variant="primary" accent={A} accentDeep={COLORS.blueDeep} size="md" onPress={() => done('hurts')}>
+                            That's all
+                          </Button>
+                        </>
+                      ) : null}
+                    </View>
+                  ) };
+              }
+            })}
           />
-
-          {error ? <ErrorCard message={error} onRetry={submit} retrying={saving} /> : null}
-
-          <Button variant="primary" accent={A} accentDeep={COLORS.blueDeep} size="lg" fullWidth saving={saving} disabled={!userId} onPress={submit}>
-            Use this plan
-          </Button>
         </ScrollView>
+        <PlanTile
+          line={planBarLine(card, Number(minutes))}
+          nearest={card.nearest}
+          reviewed={card.reviewed}
+          remaining={remaining}
+          error={error}
+          saving={saving}
+          disabled={!userId || remaining > 0}
+          onUse={useCb}
+        />
       </KeyboardAvoidingView>
       )}
 

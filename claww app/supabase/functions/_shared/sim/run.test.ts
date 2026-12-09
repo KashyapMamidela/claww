@@ -64,10 +64,13 @@ describe('L2 persona simulator', () => {
       }
     }
   });
-  it('writes the 20 timelines for the trainer and nutritionist', () => {
-    const dir = join(__dirname, '..', '..', '..', '..', 'docs', 'sim');
-    mkdirSync(dir, { recursive: true });
-    timelines.forEach((t, i) => writeFileSync(join(dir, `${t.persona}.md`), toMarkdown(t, P[i])));
+  it('has 84 days per persona, and writes docs/sim only when run as `npm run sim`', () => {
+    // The full test run must not touch tracked files: the folder is written only when this folder is the one asked for.
+    if (process.argv.some((a) => /_shared[\/]sim/.test(a))) {
+      const dir = join(__dirname, '..', '..', '..', '..', 'docs', 'sim');
+      mkdirSync(dir, { recursive: true });
+      timelines.forEach((t, i) => writeFileSync(join(dir, `${t.persona}.md`), toMarkdown(t, P[i])));
+    }
     expect(timelines.every((t) => t.days.length === 84)).toBe(true);
   });
 });

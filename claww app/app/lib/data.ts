@@ -434,6 +434,14 @@ export async function getLastNightSleep(userId: string): Promise<SleepLogRow | n
   return lastNightSleep(data ?? [], new Date());
 }
 
+/** Timestamps of every set, meal, water and sleep log in the last `days` days (for "Learning you"). */
+export async function getLogTimestamps(userId: string, days = 14): Promise<string[]> {
+  const since = new Date(Date.now() - (days + 1) * 86_400_000).toISOString();
+  const q = (table: string, col: string) => supabase.from(table).select(col).eq('user_id', userId).gte(col, since);
+  const res = await Promise.all([q('workout_logs', 'completed_at'), q('meal_logs', 'logged_at'), q('water_logs', 'logged_at'), q('sleep_logs', 'logged_at')]);
+  return res.flatMap((r) => ((r.data ?? []) as unknown as Record<string, string>[]).map((row) => Object.values(row)[0]));
+}
+
 export async function getRecentSleepLogs(userId: string, days = 7): Promise<SleepLogRow[]> {
   const since = new Date();
   since.setHours(0, 0, 0, 0);

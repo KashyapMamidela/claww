@@ -29,6 +29,7 @@ export function AskCard({ userId }: { userId: string | null }) {
     dismissedToday: state.lastActionDate === today,
     sessionsDone: facts.sessionsDone,
     notNow: state.notNow,
+    known: { profile, resources: facts.resources },
   });
 
   const run = useCallback(async (fn: () => Promise<unknown>) => {

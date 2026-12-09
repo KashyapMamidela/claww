@@ -5,9 +5,9 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS, BG } from '../lib/theme';
 import { useAppState } from '../lib/appState';
-import { getProfile, getRecentSleepLogs, getWeightLogs, type Profile } from '../lib/data';
+import { getProfile, getRecentSleepLogs, getLogTimestamps, getWeightLogs, type Profile } from '../lib/data';
 import { getUserResources } from '../lib/userResources';
-import { knownFacts, learningMeter, sourceWord, type KnownFact, type KnownLogs } from '../lib/knownFacts';
+import { knownFacts, distinctLocalDays, learningMeter, sourceWord, type KnownFact, type KnownLogs } from '../lib/knownFacts';
 import { BackTile } from '../components/ui/BackTile';
 import { Display } from '../components/ui/Typography';
 import { Surface } from '../components/ui/Surface';
@@ -28,13 +28,13 @@ export default function PenKnowsScreen() {
     let cancelled = false;
     (async () => {
       try {
-        const [profile, resources, weights, sleep] = await Promise.all([getProfile(userId), getUserResources(userId), getWeightLogs(userId, 90), getRecentSleepLogs(userId, 14)]);
+        const [profile, resources, weights, sleep, stamps] = await Promise.all([getProfile(userId), getUserResources(userId), getWeightLogs(userId, 90), getRecentSleepLogs(userId, 14), getLogTimestamps(userId, 14)]);
         if (cancelled) return;
         const lw = weights[weights.length - 1];
         const nights = sleep.map((s) => s.logged_at.slice(0, 10));
         setState({
           profile,
-          days: new Set(nights).size,
+          days: distinctLocalDays(stamps, new Date()),
           logs: { weightLog: lw ? { kg: lw.weightKg, at: lw.loggedAt } : null, sleepNights: nights, lastSleep: sleep[0] ? { hours: sleep[0].hours, at: sleep[0].logged_at } : null, resources },
         });
       } catch {

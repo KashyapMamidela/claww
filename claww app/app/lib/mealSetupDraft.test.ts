@@ -40,3 +40,26 @@ describe('meal setup draft', () => {
     expect(draftBudget(getDraft())).toBe(200);
   });
 });
+
+import { draftFromSaved, becauseLine } from './mealSetupDraft';
+import { visibleFoods } from './resourceDefaults';
+describe('step 2 reads step 1 answers', () => {
+  it('fills an unfinished draft from the saved resources, keeping hand edits', () => {
+    const d = draftFromSaved(emptyDraft(), { sources: ['mess'], cookWith: ['kettle'], diet: 'veg', budgetInrDay: null, planStyle: 'same', availability: { paneer: 'yes' }, avoid: [] });
+    expect(step1Complete(d!)).toBe(true);
+    expect(visibleFoods(d!.diet)).not.toContain('chicken');
+    expect(draftAvailability(d!).eggs).toBe('no');
+    expect(draftAvailability(d!).paneer).toBe('yes');
+  });
+  it('returns null when nothing is answered or saved, so the screen goes back to step 1', () => {
+    expect(draftFromSaved(emptyDraft(), null)).toBeNull();
+  });
+  it('keeps a finished draft as it is', () => {
+    const done = { ...emptyDraft(), sources: ['home' as const], cookWith: ['stove' as const], diet: 'veg' as const };
+    expect(draftFromSaved(done, null)).toBe(done);
+  });
+  it('never prints raw values in the explanation', () => {
+    expect(becauseLine(emptyDraft())).toBe('');
+    expect(becauseLine({ ...emptyDraft(), sources: ['mess'], cookWith: ['kettle'], diet: 'veg' })).not.toMatch(/not set|nothing/i);
+  });
+});

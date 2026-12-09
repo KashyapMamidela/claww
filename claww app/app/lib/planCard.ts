@@ -93,3 +93,8 @@ export function planCard(input: PlanCardInput): PlanCard {
     reviewed: pick.blueprint.reviewed === true,
   };
 }
+
+/** The one line on the setup's bottom bar: "Upper / Lower · gym · 6 days · 55 / 60 min", always one line. */
+export function planBarLine(c: { title: string; days: number; minutes: number }, sessionMinutes: number): string {
+  return `${c.title} · ${c.days} ${c.days === 1 ? 'day' : 'days'} · ${c.minutes} / ${sessionMinutes} min`;
+}

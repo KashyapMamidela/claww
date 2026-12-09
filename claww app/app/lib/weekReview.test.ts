@@ -27,7 +27,7 @@ describe('weekSessionCount (v2 plan 2: B1, C3, R32)', () => {
   it('never exceeds the plan', () => expect(weekSessionCount([ev('A', 1), ev('B', 2), ev('C', 3)], 2, now)).toBe(2));
 });
 
-import { weekIsOver } from './weekReview';
+import { weekIsOver, headlineTone } from './weekReview';
 import { weekStrip } from './weekStrip';
 describe('week review mid-week (fix 4)', () => {
   const days = [{ day: 'Monday', focus: 'Push' }, { day: 'Wednesday', focus: 'Pull' }, { day: 'Friday', focus: 'Legs' }];
@@ -35,9 +35,17 @@ describe('week review mid-week (fix 4)', () => {
   const sun = new Date(2026, 11, 13, 20);
   it('the headline reads progress so far before the last planned day', () => {
     const f = { sessionsDone: 1, sessionsPlanned: 3, proteinDays: 0, mealDays: 0, climbs: 0 };
-    expect(reviewLine({ ...f, weekOver: false })).toBe('1 of 3 sessions so far this week. Next week holds steady.');
+    expect(reviewLine({ ...f, weekOver: false })).toBe('1 of 3 sessions so far this week.');
     expect(reviewLine({ ...f, weekOver: true })).toBe('1 of 3 sessions. Next week holds steady.');
     expect(reviewLine(f)).toBe('1 of 3 sessions. Next week holds steady.');
+  });
+  it('says nothing about next week until the week ends, and is neutral with 0 sessions so far', () => {
+    const f = { sessionsDone: 0, sessionsPlanned: 3, proteinDays: 0, mealDays: 0, climbs: 1 };
+    expect(reviewLine({ ...f, weekOver: false })).toBe('0 of 3 sessions so far this week.');
+    expect(reviewLine({ ...f, weekOver: false, mealDays: 2, proteinDays: 1 })).toBe('0 of 3 sessions so far this week, protein hit on 1 day.');
+    expect(headlineTone({ ...f, weekOver: false })).toBe('neutral');
+    expect(headlineTone({ ...f, sessionsDone: 1, weekOver: false })).toBe('green');
+    expect(headlineTone({ ...f, weekOver: true })).toBe('green');
   });
   it('the week is over only after the last planned weekday has passed', () => {
     expect(weekIsOver(weekStrip(days, [], wed))).toBe(false);

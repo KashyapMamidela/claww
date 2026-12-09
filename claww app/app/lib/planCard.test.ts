@@ -50,3 +50,11 @@ describe('plan origin wording (fix 3)', () => {
     expect(planCard(base).reviewed).toBe(false);
   });
 });
+
+import { planBarLine } from './planCard';
+describe('planBarLine (plan 4b)', () => {
+  it('says how much of the time the user gave the plan uses', () => {
+    expect(planBarLine({ title: 'Upper / Lower', days: 6, minutes: 55 }, 60)).toBe('Upper / Lower · 6 days · 55 / 60 min');
+    expect(planBarLine({ title: 'Full body', days: 1, minutes: 40 }, 45)).toBe('Full body · 1 day · 40 / 45 min');
+  });
+});

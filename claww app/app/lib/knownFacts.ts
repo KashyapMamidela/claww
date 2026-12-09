@@ -4,6 +4,7 @@ import { activeInjuries, parseInjuries } from './engine';
 import type { Source } from '../../supabase/functions/_shared/inputs';
 import type { Profile } from './data';
 import type { UserResources } from './userResources';
+import { valueLabel } from './answers';
 
 export interface KnownFact {
   group: 'Body' | 'Training' | 'Food' | 'Sleep';
@@ -36,6 +37,20 @@ export function agoText(iso: string, now: Date): string {
   return days === 1 ? 'yesterday' : `${days} days ago`;
 }
 
+/** Distinct local calendar days in the last 14 (today included) that have any log timestamp. */
+export function distinctLocalDays(isos: string[], now: Date): number {
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 13).getTime();
+  const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
+  const days = new Set<string>();
+  for (const iso of isos) {
+    const d = new Date(iso);
+    const t = d.getTime();
+    if (Number.isNaN(t) || t < start || t >= end) continue;
+    days.add(`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`);
+  }
+  return days.size;
+}
+
 export function learningMeter(daysWithLogs: number): { days: number; of: 14; line: string } {
   const days = Math.max(0, Math.min(14, Math.round(daysWithLogs)));
   return { days, of: 14, line: `Learning you: ${days} of 14 days` };
@@ -62,7 +77,7 @@ export function knownFacts(profile: Profile | null, logs: KnownLogs, now: Date =
   add({ group: 'Body', label: 'Sex', value: p?.gender ?? null, source: 'user', editable: true, route: '/nutrition-setup', hint: 'Add it in food setup' });
 
   add({ group: 'Training', label: 'Days a week', value: pp?.workoutDefaults?.daysPerWeek ? `${pp.workoutDefaults.daysPerWeek}` : null, source: 'user', editable: true, route: '/workout-setup', hint: 'Set it in workout setup' });
-  add({ group: 'Training', label: 'Training experience', value: p?.training_months !== null && p?.training_months !== undefined ? `${p.training_months >= 36 ? '3+ years' : p.training_months >= 12 ? '1 to 3 years' : 'Under a year'}` : null, source: 'user', editable: true, route: '/workout-setup', hint: 'Set it in workout setup' });
+  add({ group: 'Training', label: 'Training experience', value: p ? valueLabel('experience', { profile: p, resources: null }) : null, source: 'user', editable: true, route: '/workout-setup', hint: 'Set it in workout setup' });
   add({ group: 'Training', label: 'Session length', value: p?.session_minutes ? `${p.session_minutes} min` : null, source: 'user', editable: true, route: '/workout-setup', hint: 'Set it in workout setup' });
   const today = now.toISOString().slice(0, 10);
   const injuries = activeInjuries(parseInjuries(p?.injuries ?? []), today);
