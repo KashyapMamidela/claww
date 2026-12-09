@@ -2,7 +2,8 @@
 // never lose anything. Nothing is saved until the last step. Pure module state; tests reset it.
 
 import type { FoodGoal } from './mealPlanReset';
-import { defaultAvailability, defaultBudget, mergeEdits, type AvailabilityMap, type Cook, type Diet, type FoodKey, type Source } from './resourceDefaults';
+import type { UserResources } from './userResources';
+import { defaultAvailability, defaultBudget, mergeEdits, sourcesLabel, cookLabel, DIET_OPTIONS, type AvailabilityMap, type Cook, type Diet, type FoodKey, type Source } from './resourceDefaults';
 
 export interface MealSetupDraft {
   sources: Source[];
@@ -62,4 +63,19 @@ export function toggleCook(list: Cook[], value: Cook): Cook[] {
 
 export function toggleSource(list: Source[], value: Source): Source[] {
   return list.includes(value) ? list.filter((s) => s !== value) : [...list, value];
+}
+
+/** Step 2 needs step 1's answers. An unfinished draft (the app restarted, a deep link) is filled from what was saved; null when there is nothing, so the screen goes back to step 1. */
+export function draftFromSaved(d: MealSetupDraft, saved: UserResources | null): MealSetupDraft | null {
+  if (step1Complete(d)) return d;
+  if (!saved || saved.sources.length === 0 || saved.cookWith.length === 0) return null;
+  return { ...d, sources: saved.sources, cookWith: saved.cookWith, diet: saved.diet, planStyle: saved.planStyle, edits: { ...saved.availability, ...d.edits } };
+}
+
+/** "mess + kettle + vegetarian", in words; empty until step 1 is answered, never "not set" or "nothing". */
+export function becauseLine(d: MealSetupDraft): string {
+  if (!step1Complete(d)) return '';
+  const cook = d.cookWith.includes('none') ? 'no cooking' : cookLabel(d.cookWith).toLowerCase();
+  const diet = DIET_OPTIONS.find((o) => o.value === d.diet)?.label.toLowerCase();
+  return [sourcesLabel(d.sources).toLowerCase().replace(/ + eating out$/, ''), cook, diet].filter(Boolean).join(' + ');
 }

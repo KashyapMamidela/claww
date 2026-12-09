@@ -2,10 +2,12 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import { useAppState } from '../../../lib/appState';
+import { getUserResources } from '../../../lib/userResources';
 import { COLORS, FONT, BG, bg } from '../../../lib/theme';
 import { track } from '../../../lib/analytics';
 import { FOOD_ROWS, GROUP_TITLES, countAvailability, dietLabel, proteinVerdict, visibleFoods, cookLabel, sourcesLabel, type FoodKey, type FoodGroup, type Availability } from '../../../lib/resourceDefaults';
-import { draftAvailability, getDraft, patchDraft, setFood, type MealSetupDraft } from '../../../lib/mealSetupDraft';
+import { becauseLine, draftAvailability, draftFromSaved, getDraft, patchDraft, setFood, step1Complete, type MealSetupDraft } from '../../../lib/mealSetupDraft';
 import { MealSetupHeader } from '../../../components/MealSetupHeader';
 import { TriState } from '../../../components/TriState';
 import { FoodSearchSheet } from '../../../components/nutrition/FoodSearchSheet';
@@ -28,9 +30,23 @@ export default function MealSetupFoods() {
   const availability = useMemo(() => draftAvailability(draft), [draft]);
   const visible = useMemo(() => new Set(visibleFoods(draft.diet)), [draft.diet]);
 
+  const { userId } = useAppState();
   useEffect(() => {
     track('nutrition_setup_step_2');
   }, []);
+
+  // Step 2 reads step 1's answers: from the draft, else from what was saved, else back to step 1.
+  useEffect(() => {
+    if (step1Complete(getDraft())) return;
+    let live = true;
+    (userId ? getUserResources(userId).catch(() => null) : Promise.resolve(null)).then((saved) => {
+      if (!live) return;
+      const filled = draftFromSaved(getDraft(), saved);
+      if (filled) setDraft(patchDraft(filled));
+      else router.replace('/screens/nutrition-setup/where');
+    });
+    return () => { live = false; };
+  }, [userId, router]);
 
   const set = (key: FoodKey, value: Availability) => setDraft(patchDraft(setFood(getDraft(), key, value)));
   const allYes = (group: FoodGroup) => {
@@ -39,9 +55,9 @@ export default function MealSetupFoods() {
     setDraft(patchDraft(d));
   };
 
-  const shown = FOOD_ROWS.filter((r) => visible.has(r.key));
+  const shown = step1Complete(draft) ? FOOD_ROWS.filter((r) => visible.has(r.key)) : [];
   const counts = countAvailability(availability, shown.map((r) => r.key));
-  const because = `${sourcesLabel(draft.sources).toLowerCase().replace(/ \+ eating out$/, '')} + ${cookLabel(draft.cookWith).toLowerCase()}`;
+  const because = becauseLine(draft);
 
   const group = (g: FoodGroup, title: string) => {
     const rows = shown.filter((r) => r.group === g);
@@ -76,7 +92,6 @@ export default function MealSetupFoods() {
         <Text style={{ color: COLORS.fg, fontSize: 28, fontVariant: ['tabular-nums'], letterSpacing: -0.6, fontFamily: BG[800] }}>Can you get these?</Text>
         <Text style={{ color: COLORS.textMuted, fontSize: 15, lineHeight: 21, fontFamily: BG[400] }}>
           We filled these in from <Text style={{ color: COLORS.fg, fontWeight: '800' }}>{because}</Text>. Fix only what is wrong; the diary learns the rest.
-          {draft.diet ? ` (${dietLabel(draft.diet)})` : ''}
         </Text>
 
         {(['protein', 'everyday', 'staple', 'fresh'] as FoodGroup[]).map((g) => (
