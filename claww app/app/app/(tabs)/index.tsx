@@ -23,7 +23,7 @@ import { useHideBarOnScroll } from '../../lib/tabBarVisibility';
 import { greetingName } from '../../lib/greeting';
 import { useTabBottomPad } from '../../lib/useTabBottomPad';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { localDateKey, plannedMinutesOf, plannedSetsOf } from '../../lib/sessionPrescription';
+import { daySummary, localDateKey } from '../../lib/sessionPrescription';
 import { AppState, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
@@ -460,7 +460,7 @@ function HomePopulated() {
             planned: isSessionPlannedToday(w.plan.days.map((d) => d.day), now),
             completed: dayEvents.some((e) => e.status === 'completed' && sameDay(e.createdAt)),
             setsDone: sets.filter((x) => sameDay(x.completedAt) && names.includes(x.exerciseName)).length,
-            setsPlanned: plannedSetsOf(day?.exercises ?? [], prescription),
+            setsPlanned: daySummary(day?.exercises ?? [], prescription).sets,
           };
           // v2 plan 2 (R35, R36): a finished session keeps the numbers its Done card showed.
           const finished = wt.completed ? await getFinishedSession(userId, localDateKey(now), day?.focus) : null;
@@ -470,7 +470,7 @@ function HomePopulated() {
             wt.setsPlanned = finished.setsPlanned;
           }
           setFinishedMinutes(finished?.minutes ?? null);
-          setPlannedMinutes(plannedMinutesOf(day?.exercises ?? [], prescription));
+          setPlannedMinutes(daySummary(day?.exercises ?? [], prescription).minutes);
           setLatestWorkout(w);
           setSuggestedDayIndex(dayIdx);
           setWorkoutToday(wt);

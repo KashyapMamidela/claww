@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { computeRepRange, initialState } from './engine';
 import { catalogKey, type Catalog, type CatalogEntry, type MuscleScore } from './muscleRecovery';
-import { commandPill, localDateKey, newStateFor, prescribeDay, reasonLine, sessionOutcomes } from './sessionPrescription';
+import { commandPill, daySummary, plannedSetsOf, localDateKey, newStateFor, prescribeDay, reasonLine, sessionOutcomes } from './sessionPrescription';
 
 const entry = (over: Partial<CatalogEntry> & { name: string }): CatalogEntry => ({
   id: over.name,
@@ -154,5 +154,17 @@ describe('plannedMinutesOf (plan 3b task 3)', () => {
   });
   it('without a prescription it uses the plan sets and 90 s rests', () => {
     expect(plannedMinutesOf([{ name: 'Squat', sets: 4 }], null)).toBe(minutesFor([{ sets: 4, restSec: 90 }]));
+  });
+});
+
+describe('daySummary (Home and Train share it)', () => {
+  const ex = [{ name: 'Squat', sets: 4 }, { name: 'RDL', sets: 4 }];
+  it('is the same sets and minutes as the two functions Home and Train used separately', () => {
+    expect(daySummary(ex, null)).toEqual({ sets: plannedSetsOf(ex, null), minutes: plannedMinutesOf(ex, null) });
+  });
+  it('gives Home and Train the same answer for the same day and prescription', () => {
+    const home = daySummary(ex, null);
+    const train = daySummary(ex.map((e) => ({ ...e })), null);
+    expect(train).toEqual(home);
   });
 });

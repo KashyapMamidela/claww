@@ -54,7 +54,7 @@ import { ExerciseGuideSheet } from '../../components/ExerciseGuideSheet';
 import { getCatalog, getRecentLoggedSets, saveExerciseProgress } from '../../lib/adaptiveData';
 import { catalogKey, MAJOR_MUSCLES, muscleScores } from '../../lib/muscleRecovery';
 import { computeRepRange, startingPrescription } from '../../lib/engine';
-import { newStateFor, plannedMinutesOf, plannedSetsOf, type PrescribedExercise } from '../../lib/sessionPrescription';
+import { daySummary, newStateFor, type PrescribedExercise } from '../../lib/sessionPrescription';
 import { DEFAULT_REST_SECONDS, dayMinutes as planDayMinutes } from '../../lib/planStory';
 import { restSecondsFor } from '../../lib/engine';
 import { Hero } from '../../components/ui/Hero';
@@ -392,9 +392,11 @@ export default function WorkoutsTab() {
   const markByName = new Map(marks.map((m) => [m.name, m]));
   const prescribedByName = new Map(prescribed.map((p) => [p.name, p]));
   const blueprint = BLUEPRINTS.find((b) => b.id === workout.blueprint_id) ?? null;
-  const totalSets = plannedSetsOf(day.exercises, prescribedKey === `${workout.id}:${selectedDay}` ? prescribed : null);
+  const prescriptionReady = prescribedKey === `${workout.id}:${selectedDay}`;
+  const summary = daySummary(day.exercises, prescriptionReady ? prescribed : null);
+  const totalSets = summary.sets;
   // v2 plan 3b: one formula for minutes (the engine's sets and each exercise's own rest), the same as Home and the session intro.
-  const dayMin = plannedMinutesOf(day.exercises, prescribedKey === `${workout.id}:${selectedDay}` ? prescribed : null);
+  const dayMin = summary.minutes;
   const restFor = (name: string) => {
     const entry = prescribedByName.get(name)?.entry;
     return entry ? restSecondsFor(entry.role, entry.stimulusType) : DEFAULT_REST_SECONDS;
@@ -680,7 +682,7 @@ export default function WorkoutsTab() {
             </Text>
             <Text style={{ color: '#fff', fontSize: 28, fontVariant: ['tabular-nums'], letterSpacing: -0.5, marginTop: 6, paddingRight: heroMuscles.length > 0 ? 78 : 0, fontFamily: BG[800] }}>{sessionName(day.focus)}</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>
-              {[`${day.exercises.length} exercise${day.exercises.length === 1 ? '' : 's'}`, `~${dayMin} min`, setsLabel(totalSets)].map((t) => (
+              {[`${day.exercises.length} exercise${day.exercises.length === 1 ? '' : 's'}`, ...(prescriptionReady ? [`~${dayMin} min`, setsLabel(totalSets)] : [])].map((t) => (
                 <View key={t} style={{ borderRadius: 10, paddingHorizontal: 12, paddingVertical: 7, backgroundColor: 'rgba(255,255,255,0.12)' }}>
                   <Text style={{ color: '#fff', fontSize: 13, fontFamily: BG[700] }}>{t}</Text>
                 </View>
@@ -729,7 +731,7 @@ export default function WorkoutsTab() {
                     index={i + 1}
                     name={ex.name}
                     sub={sub}
-                    setsText={prescribedKey !== `${workout.id}:${selectedDay}` ? null : `${sets} \u00d7 ${repMin === repMax ? repMin : `${repMin}\u2013${repMax}`}`}
+                    setsText={`${sets} × ${repMin === repMax ? repMin : `${repMin}–${repMax}`}`}
                     weightText={weight !== null && weight > 0 ? `${Math.round(weight * 100) / 100} kg` : null}
                     muscle={entry?.primaryMuscle && MUSCLE_SET.has(entry.primaryMuscle) ? (entry.primaryMuscle as Muscle) : null}
                     lastText={(lastKg[catalogKey(ex.name)] ?? 0) > 0 ? `last: ${Math.round(lastKg[catalogKey(ex.name)] * 100) / 100} kg` : null}
