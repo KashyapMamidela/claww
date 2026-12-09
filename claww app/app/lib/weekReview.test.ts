@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sessionsDoneThisWeek, weekSessionCount } from './weekReview';
+import { reviewLine, sessionsDoneThisWeek, weekSessionCount } from './weekReview';
 
 const monday = new Date(2026, 10, 9);
 const ev = (dayLabel: string, day: number, status = 'completed') => ({ status, dayLabel, createdAt: new Date(2026, 10, day, 18).toISOString() });
@@ -25,4 +25,27 @@ describe('weekSessionCount (v2 plan 2: B1, C3, R32)', () => {
   });
   it('ignores last week', () => expect(weekSessionCount([ev('Push', 28 - 31)], 6, now)).toBe(0));
   it('never exceeds the plan', () => expect(weekSessionCount([ev('A', 1), ev('B', 2), ev('C', 3)], 2, now)).toBe(2));
+});
+
+import { weekIsOver } from './weekReview';
+import { weekStrip } from './weekStrip';
+describe('week review mid-week (fix 4)', () => {
+  const days = [{ day: 'Monday', focus: 'Push' }, { day: 'Wednesday', focus: 'Pull' }, { day: 'Friday', focus: 'Legs' }];
+  const wed = new Date(2026, 11, 9, 12);
+  const sun = new Date(2026, 11, 13, 20);
+  it('the headline reads progress so far before the last planned day', () => {
+    const f = { sessionsDone: 1, sessionsPlanned: 3, proteinDays: 0, mealDays: 0, climbs: 0 };
+    expect(reviewLine({ ...f, weekOver: false })).toBe('1 of 3 sessions so far this week. Next week holds steady.');
+    expect(reviewLine({ ...f, weekOver: true })).toBe('1 of 3 sessions. Next week holds steady.');
+    expect(reviewLine(f)).toBe('1 of 3 sessions. Next week holds steady.');
+  });
+  it('the week is over only after the last planned weekday has passed', () => {
+    expect(weekIsOver(weekStrip(days, [], wed))).toBe(false);
+    expect(weekIsOver(weekStrip(days, [], new Date(2026, 11, 11, 12)))).toBe(false); // Friday itself, still open
+    expect(weekIsOver(weekStrip(days, [], new Date(2026, 11, 12, 12)))).toBe(true); // Saturday
+    expect(weekIsOver(weekStrip(days, [], sun))).toBe(true);
+  });
+  it('a plan without weekdays has no week to wait for', () => {
+    expect(weekIsOver(null)).toBe(true);
+  });
 });
