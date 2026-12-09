@@ -93,3 +93,8 @@ export function planCard(input: PlanCardInput): PlanCard {
     reviewed: pick.blueprint.reviewed === true,
   };
 }
+
+/** The one line on the setup's bottom bar: "Upper / Lower · 6 days · 55 of your 60 min". */
+export function planBarLine(c: { title: string; days: number; minutes: number }, sessionMinutes: number): string {
+  return `${c.title} · ${c.days} ${c.days === 1 ? 'day' : 'days'} · ${c.minutes} of your ${sessionMinutes} min`;
+}

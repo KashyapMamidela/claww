@@ -1,48 +1,40 @@
 import React, { memo } from 'react';
 import { Text, View } from 'react-native';
-import { COLORS, FONT, BG, bg } from '../../lib/theme';
-import { Hero } from '../ui/Hero';
-import { Icon } from '../ui/Icon';
+import { COLORS, BG } from '../../lib/theme';
+import { Button } from '../ui/Button';
+import { Surface } from '../ui/Surface';
 import { planOriginLine } from '../../lib/planCard';
 
-// The "Your plan" tile on the workout setup. Pure display, memoised: typing in the height and weight fields above it
-// must not redraw its gradients, which is what made the screen lag.
+// Plan 4b: the "Your plan" card on the workout setup is a sticky bottom bar: one line about the plan and the button.
+// Memoised: typing in the height and weight fields above must not redraw it.
 export interface PlanTileProps {
-  title: string;
-  days: number;
-  meta: string;
-  chips: string[];
+  /** "Upper / Lower · 6 days · 55 of your 60 min" */
+  line: string;
   nearest: string | null;
   reviewed: boolean;
+  /** Questions still to answer; the button waits for them. */
+  remaining: number;
+  error: string | null;
+  saving: boolean;
+  disabled: boolean;
+  onUse: () => void;
 }
 
-function PlanTileBase({ title, days, meta, chips, nearest, reviewed }: PlanTileProps) {
+function PlanTileBase({ line, nearest, reviewed, remaining, error, saving, disabled, onUse }: PlanTileProps) {
   return (
-    <Hero variant="blue" accessibilityLabel={`Your plan: ${title}, ${days} days a week`}>
-      <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12 }}>
-        <View style={{ flex: 1 }}>
-          <Text style={{ color: COLORS.textMuted, fontSize: 11, letterSpacing: 0.9, fontFamily: BG[700] }}>YOUR PLAN</Text>
-          <Text style={{ color: COLORS.fg, fontSize: 22, fontVariant: ['tabular-nums'], letterSpacing: -0.4, marginTop: 6, fontFamily: BG[800] }}>{title}</Text>
-          <Text style={{ color: COLORS.textMuted, fontSize: 15, marginTop: 4, fontFamily: BG[400] }}>{meta}</Text>
+    <View style={{ paddingHorizontal: 16, paddingBottom: 12, paddingTop: 4 }}>
+      <Surface padding={14} radius={22}>
+        <Text accessibilityLabel={`Your plan: ${line}`} style={{ color: COLORS.fg, fontSize: 16, lineHeight: 22, fontVariant: ['tabular-nums'], fontFamily: BG[800] }}>{line}</Text>
+        <Text style={{ color: COLORS.textMuted, fontSize: 13, lineHeight: 17, marginTop: 2, fontFamily: BG[400] }}>{nearest ?? planOriginLine(reviewed)}</Text>
+        {error ? <Text accessibilityLiveRegion="polite" style={{ color: COLORS.danger, fontSize: 13, marginTop: 6, fontFamily: BG[500] }}>{error}</Text> : null}
+        <View style={{ marginTop: 10 }}>
+          <Button variant="primary" accent={COLORS.blue} accentDeep={COLORS.blueDeep} size="lg" fullWidth saving={saving} disabled={disabled} onPress={onUse}>
+            {remaining > 0 ? `${remaining} to answer` : 'Use this plan'}
+          </Button>
         </View>
-        <View style={{ width: 52, height: 52, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.10)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.16)', alignItems: 'center', justifyContent: 'center' }}>
-          <Icon name="dumbbell" size={26} color={COLORS.fg} />
-        </View>
-      </View>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 14 }}>
-        {chips.map((t) => (
-          <View key={t} style={{ borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6, backgroundColor: 'rgba(255,255,255,0.10)' }}>
-            <Text style={{ color: COLORS.fg, fontSize: 13, fontFamily: BG[700] }}>{t}</Text>
-          </View>
-        ))}
-      </View>
-      {nearest ? <Text style={{ color: COLORS.textMuted, fontSize: 13, marginTop: 12, lineHeight: 17, fontFamily: BG[400] }}>{nearest}</Text> : null}
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 14 }}>
-        <Icon name="shield-check" size={16} color={COLORS.textMuted} />
-        <Text style={{ color: COLORS.textMuted, fontSize: 13, flex: 1, fontFamily: BG[400] }}>{planOriginLine(reviewed)}</Text>
-      </View>
-    </Hero>
+      </Surface>
+    </View>
   );
 }
 
-export const PlanTile = memo(PlanTileBase, (a, b) => a.title === b.title && a.days === b.days && a.meta === b.meta && a.nearest === b.nearest && a.reviewed === b.reviewed && a.chips.join('|') === b.chips.join('|'));
+export const PlanTile = memo(PlanTileBase, (a, b) => a.line === b.line && a.nearest === b.nearest && a.reviewed === b.reviewed && a.remaining === b.remaining && a.error === b.error && a.saving === b.saving && a.disabled === b.disabled);

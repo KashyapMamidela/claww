@@ -16,3 +16,27 @@ export function stepStates(ids: string[], answered: Set<string>, editing: string
   }
   return out;
 }
+
+import { isKnown } from './answers';
+import type { Profile } from './data';
+
+/** The workout setup's questions in order. In onboarding goal, place, style and days were asked just before, so they are not repeated. */
+export function workoutStepIds(inOnboarding: boolean): string[] {
+  return [...(inOnboarding ? [] : ['goal', 'place', 'style', 'days']), 'experience', 'minutes', 'hard', 'hurts'].reduce<string[]>((a, id) => (a.includes(id) ? a : [...a, id]), ['basics']);
+}
+
+/** The workout setup questions the profile already answers: they open collapsed with a pencil, and nobody is asked them again. */
+export function knownWorkoutSteps(profile: Profile | null): Set<string> {
+  const s = { profile, resources: null };
+  const out = new Set<string>();
+  if (isKnown('height', s) && isKnown('weight', s)) out.add('basics');
+  if (isKnown('goal', s)) out.add('goal');
+  if (isKnown('place', s)) out.add('place');
+  if (profile?.personalization_profile?.workoutDefaults?.splitPreference !== undefined) out.add('style');
+  if (isKnown('days', s)) out.add('days');
+  if (isKnown('experience', s)) out.add('experience');
+  if (isKnown('minutes', s)) out.add('minutes');
+  if (isKnown('hard', s)) out.add('hard');
+  if (isKnown('hurts', s)) out.add('hurts');
+  return out;
+}
