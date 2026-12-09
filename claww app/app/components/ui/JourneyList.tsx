@@ -23,6 +23,8 @@ export interface JourneyStep {
   time?: string;
   /** Open and ringed like the current step, but not "current" (a meal that was missed). */
   missed?: boolean;
+  /** Shorter label for the one-line done row. */
+  doneTitle?: string;
   /** Colour of the one-line summary when the step is done (defaults to the step colour). */
   summaryColor?: string;
   /** Override the default dimming of done and upcoming steps. */
@@ -74,6 +76,8 @@ export function JourneyList({ steps, onEdit, progress, footer, rise = false }: J
           const last = idx === steps.length - 1;
           const open = s.state === 'current' || !!s.missed;
           const dim = s.dim ?? (s.state === 'done' || s.state === 'skipped' || (s.state === 'upcoming' && !s.missed));
+          // Done rows are one line: "label · value" with the pencil at the end.
+          const oneLine = s.state === 'done' && !!s.summary && s.time === undefined;
           const canEdit = !!onEdit && !!s.editable && s.state === 'done';
           const body = open && s.body ? (rise ? <Rise i={0}>{s.body}</Rise> : s.body) : null;
           return (
@@ -87,14 +91,15 @@ export function JourneyList({ steps, onEdit, progress, footer, rise = false }: J
               </View>
               <View style={{ flex: 1, paddingBottom: last ? 0 : 16, gap: 6 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
-                  <Text style={{ color: dim ? COLORS.textMuted : COLORS.fg, fontSize: open ? 17 : 15, flexShrink: 1, fontFamily: bg(open ? '800' : '600') }}>{s.title}</Text>
+                  <Text numberOfLines={oneLine ? 1 : undefined} style={{ color: dim ? COLORS.textMuted : COLORS.fg, fontSize: open ? 17 : 15, flexShrink: 1, flexGrow: oneLine ? 1 : 0, fontFamily: bg(open ? '800' : '600') }}>{oneLine ? s.doneTitle ?? s.title : s.title}</Text>
+                  {oneLine ? <Text numberOfLines={1} style={{ flexShrink: 0, maxWidth: '55%', textAlign: 'right', color: s.summaryColor ?? color, fontSize: 15, fontFamily: BG[600] }}>{s.summary}</Text> : null}
                   {canEdit ? (
                     <Pressable onPress={() => onEdit!(s.id)} accessibilityRole="button" accessibilityLabel={`Change ${s.title}`} hitSlop={6} style={{ minWidth: 44, minHeight: 44, marginVertical: -12, alignItems: 'center', justifyContent: 'center' }}>
                       <Icon name="pencil" size={16} color={COLORS.textMuted} />
                     </Pressable>
                   ) : null}
                 </View>
-                {s.summary ? (
+                {s.summary && !oneLine ? (
                   <Text style={{ color: s.state === 'done' ? s.summaryColor ?? color : s.state === 'current' ? '#C4C4CC' : COLORS.textMuted, fontSize: 15, lineHeight: 20, fontFamily: BG[400] }} numberOfLines={open ? 3 : 1}>
                     {s.summary}
                   </Text>
