@@ -563,7 +563,9 @@ export function prescribe(
   recovery: RecoveryInputs,
   cfg: AdaptiveConfig = ADAPTIVE_CONFIG
 ): Prescription {
-  const p = prescribeUncapped(state, meta, recovery, cfg);
+  const raw = prescribeUncapped(state, meta, recovery, cfg);
+  // Safety ceiling (spec 8): at most one more set than last session, even after several reduced sessions in a row.
+  const p = state.last && raw.sets > state.last.sets + 1 ? { ...raw, sets: state.last.sets + 1 } : raw;
   if (!meta.movementPattern || !recovery.injuredPatterns?.includes(meta.movementPattern) || !state.last) return p;
   const capKg = state.last.weightKg !== null && p.weightKg !== null ? Math.min(p.weightKg, state.last.weightKg) : p.weightKg;
   const capSets = Math.min(p.sets, state.last.sets);
