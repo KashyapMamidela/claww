@@ -435,7 +435,8 @@ export default function NutritionTab() {
             </View>
           ) : null}
 
-          <CatchUpBanner />
+          {/* The Today journey below already lists the unanswered meals with their buttons. */}
+          {slots.length === 0 ? <CatchUpBanner /> : null}
 
           <View style={{ gap: 10 }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
