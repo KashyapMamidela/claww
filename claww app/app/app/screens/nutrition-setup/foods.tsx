@@ -8,7 +8,6 @@ import { FOOD_ROWS, GROUP_TITLES, countAvailability, dietLabel, proteinVerdict, 
 import { draftAvailability, getDraft, patchDraft, setFood, type MealSetupDraft } from '../../../lib/mealSetupDraft';
 import { MealSetupHeader } from '../../../components/MealSetupHeader';
 import { TriState } from '../../../components/TriState';
-import { FoodDeck } from '../../../components/nutrition/FoodDeck';
 import { FoodSearchSheet } from '../../../components/nutrition/FoodSearchSheet';
 import { addCustom, removeCustom, MAX_CUSTOM_FOODS } from '../../../lib/customFoods';
 import { Button } from '../../../components/ui/Button';
@@ -24,8 +23,6 @@ const G = COLORS.green;
 export default function MealSetupFoods() {
   const router = useRouter();
   const [draft, setDraft] = useState<MealSetupDraft>(getDraft());
-  // Cards first (swipe up yes, down no, tap sometimes); the full list stays one tap away.
-  const [view, setView] = useState<'deck' | 'list'>('deck');
   const [searchOpen, setSearchOpen] = useState(false);
   const customFoods = draft.customFoods ?? [];
   const availability = useMemo(() => draftAvailability(draft), [draft]);
@@ -82,25 +79,9 @@ export default function MealSetupFoods() {
           {draft.diet ? ` (${dietLabel(draft.diet)})` : ''}
         </Text>
 
-        <View style={{ flexDirection: 'row', backgroundColor: 'rgba(0,0,0,0.45)', borderRadius: 14, padding: 3, borderWidth: 1, borderColor: COLORS.border, overflow: 'hidden' }} accessibilityRole="radiogroup">
-          {(['deck', 'list'] as const).map((v) => (
-            <PressScale key={v} onPress={() => setView(v)} accessibilityRole="radio" accessibilityState={{ selected: view === v }} accessibilityLabel={v === 'deck' ? 'Cards' : 'List'} style={{ flex: 1 }}>
-              <View style={{ minHeight: 40, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: view === v ? 'rgba(34,197,94,0.22)' : 'transparent' }}>
-                <Text style={{ color: view === v ? G : COLORS.textMuted, fontSize: 14, fontFamily: BG[800] }}>{v === 'deck' ? 'Cards' : 'List'}</Text>
-              </View>
-            </PressScale>
-          ))}
-        </View>
-
-        {view === 'deck' ? (
-          <FoodDeck rows={shown} availability={availability} onAnswer={(key, value) => setDraft(patchDraft(setFood(getDraft(), key, value)))} groupTitle={(r) => GROUP_TITLES[r.group]} />
-        ) : (
-          <>
-            {(['protein', 'everyday', 'staple', 'fresh'] as FoodGroup[]).map((g) => (
-              <React.Fragment key={g}>{group(g, GROUP_TITLES[g])}</React.Fragment>
-            ))}
-          </>
-        )}
+        {(['protein', 'everyday', 'staple', 'fresh'] as FoodGroup[]).map((g) => (
+          <React.Fragment key={g}>{group(g, GROUP_TITLES[g])}</React.Fragment>
+        ))}
 
         <Surface padding={16}>
           <SectionLabel color={G}>NOT ON THE LIST?</SectionLabel>
