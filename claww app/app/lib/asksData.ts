@@ -3,7 +3,7 @@
 import { supabase } from './supabase';
 import { getProfile, logWeight, type PersonalizationProfile } from './data';
 import { invalidateProfile } from './profileStore';
-import { getUserResources, saveUserResources } from './userResources';
+import { getUserResources, saveUserResources, type UserResources } from './userResources';
 import { answerAsk, EMPTY_ASKS, feelToReason, notNowAsk, type Ask, type AskState } from './askQueue';
 
 export function asksOf(p: PersonalizationProfile | null | undefined): AskState {
@@ -32,11 +32,12 @@ export async function answer(userId: string, ask: Ask, value: string, today: str
   return saveAsks(userId, (s) => ({ ...answerAsk(s, ask, today), ...(reason ? { pendingReason: reason } : {}), [`answer_${ask}`]: value }) as AskState);
 }
 
-export async function askFacts(userId: string): Promise<{ startedOn: string | null; firstLunchLogged: boolean; sessionsDone: number }> {
-  const [{ data: u }, lunch, sessions] = await Promise.all([
+export async function askFacts(userId: string): Promise<{ startedOn: string | null; firstLunchLogged: boolean; sessionsDone: number; resources: UserResources | null }> {
+  const [{ data: u }, lunch, sessions, resources] = await Promise.all([
     supabase.auth.getUser(),
     supabase.from('meal_logs').select('id', { head: true, count: 'exact' }).eq('user_id', userId).eq('meal_type', 'lunch'),
     supabase.from('workout_day_events').select('id', { head: true, count: 'exact' }).eq('user_id', userId).eq('status', 'completed'),
+    getUserResources(userId).catch(() => null),
   ]);
-  return { startedOn: u.user?.created_at?.slice(0, 10) ?? null, firstLunchLogged: (lunch.count ?? 0) > 0, sessionsDone: sessions.count ?? 0 };
+  return { startedOn: u.user?.created_at?.slice(0, 10) ?? null, firstLunchLogged: (lunch.count ?? 0) > 0, sessionsDone: sessions.count ?? 0, resources };
 }

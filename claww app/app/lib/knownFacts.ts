@@ -4,6 +4,7 @@ import { activeInjuries, parseInjuries } from './engine';
 import type { Source } from '../../supabase/functions/_shared/inputs';
 import type { Profile } from './data';
 import type { UserResources } from './userResources';
+import { valueLabel } from './answers';
 
 export interface KnownFact {
   group: 'Body' | 'Training' | 'Food' | 'Sleep';
@@ -76,7 +77,7 @@ export function knownFacts(profile: Profile | null, logs: KnownLogs, now: Date =
   add({ group: 'Body', label: 'Sex', value: p?.gender ?? null, source: 'user', editable: true, route: '/nutrition-setup', hint: 'Add it in food setup' });
 
   add({ group: 'Training', label: 'Days a week', value: pp?.workoutDefaults?.daysPerWeek ? `${pp.workoutDefaults.daysPerWeek}` : null, source: 'user', editable: true, route: '/workout-setup', hint: 'Set it in workout setup' });
-  add({ group: 'Training', label: 'Training experience', value: p?.training_months !== null && p?.training_months !== undefined ? `${p.training_months >= 36 ? '3+ years' : p.training_months >= 12 ? '1 to 3 years' : 'Under a year'}` : null, source: 'user', editable: true, route: '/workout-setup', hint: 'Set it in workout setup' });
+  add({ group: 'Training', label: 'Training experience', value: p ? valueLabel('experience', { profile: p, resources: null }) : null, source: 'user', editable: true, route: '/workout-setup', hint: 'Set it in workout setup' });
   add({ group: 'Training', label: 'Session length', value: p?.session_minutes ? `${p.session_minutes} min` : null, source: 'user', editable: true, route: '/workout-setup', hint: 'Set it in workout setup' });
   const today = now.toISOString().slice(0, 10);
   const injuries = activeInjuries(parseInjuries(p?.injuries ?? []), today);
