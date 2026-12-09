@@ -12,6 +12,7 @@
 // ghee are separate items), so a dish can never disagree with its ingredients. A dish may state its own
 // kcal_100g in dishes.csv to cross-check against a published figure; the build fails if the two differ by more than 5 %.
 
+import { breakdownNutrition } from '../../supabase/functions/_shared/recipeMath.ts';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -125,22 +126,17 @@ export function loadFoods(dir = here) {
 
 /** Per-100 g nutrients of a dish: the sum of its items' contribution, scaled to 100 g of the dish. */
 export function dishPer100g(itemRows, ingredientByName) {
-  const total = Object.fromEntries(NUTRIENTS.map((n) => [n, 0]));
-  const seen = Object.fromEntries(NUTRIENTS.map((n) => [n, true]));
-  let grams = 0;
-  for (const it of itemRows) {
+  // The sum itself lives in recipeMath.ts, shared with the app and the functions. An unknown ingredient gives null
+  // nutrients here; validate() reports it by name.
+  const nullRow = Object.fromEntries(NUTRIENTS.map((n) => [n, null]));
+  const items = itemRows.map((it) => {
     const ing = ingredientByName.get(it.item);
-    const g = Number(it.grams);
-    grams += g;
-    for (const n of NUTRIENTS) {
-      const v = ing ? num(ing[n]) : null;
-      if (v === null) { seen[n] = false; continue; }
-      total[n] += (v * g) / 100;
-    }
-  }
-  const out = {};
-  for (const n of NUTRIENTS) out[n] = grams > 0 && seen[n] ? (total[n] * 100) / grams : null;
-  return { per100g: out, grams };
+    return { name: it.item, grams: Number(it.grams), per100: ing ? Object.fromEntries(NUTRIENTS.map((n) => [n, num(ing[n])])) : nullRow };
+  });
+  const grams = items.reduce((a, i) => a + i.grams, 0);
+  if (grams <= 0) return { per100g: nullRow, grams };
+  const { per100g } = breakdownNutrition(items, grams);
+  return { per100g: Object.fromEntries(NUTRIENTS.map((n) => [n, per100g[n] ?? null])), grams };
 }
 
 /** Returns a list of human-readable problems; empty means the data is valid. */
