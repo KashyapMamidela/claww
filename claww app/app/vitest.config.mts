@@ -10,7 +10,7 @@ import { defineConfig } from 'vitest/config';
 // relative include pattern rather than duplicating a test setup there.
 export default defineConfig({
   test: {
-    include: ['**/*.test.ts', '../supabase/functions/**/*.test.ts'],
+    include: ['**/*.test.ts', '../supabase/functions/**/*.test.ts', '../database/**/*.test.mjs'],
     exclude: ['**/node_modules/**'],
   },
 });
