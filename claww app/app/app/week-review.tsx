@@ -14,7 +14,7 @@ import { getLatestWorkout, getMealLogsBetween, getProfile, getWorkoutDayEvents }
 import { BLOCK_WEEKS, reviewCounts, type PenMark } from '../lib/engine';
 import { usePenMarks } from '../lib/usePenMarks';
 import { weekStrip } from '../lib/weekStrip';
-import { dateLine, isClimb, marksForReview, reviewLine, weekIsOver, weekSessionCount, weekStart, type WeekFacts } from '../lib/weekReview';
+import { dateLine, headlineTone, isClimb, marksForReview, reviewLine, weekIsOver, weekSessionCount, weekStart, type WeekFacts } from '../lib/weekReview';
 import { Hero } from '../components/ui/Hero';
 import { LetterCard } from '../components/LetterCard';
 import { letterChanges, letterFileName, letterNumbers } from '../lib/letter';
@@ -159,7 +159,7 @@ export default function WeekReviewScreen() {
           </View>
         </View>
 
-        <Hero variant="green" accessibilityLabel="The week in one line">
+        <Hero variant={facts ? headlineTone(facts) : "green"} accessibilityLabel="The week in one line">
           <Text style={{ color: 'rgba(255,255,255,0.75)', fontSize: 13, letterSpacing: 0.9, fontFamily: BG[700] }}>{blockWeek ? `WEEK ${blockWeek} IN ONE LINE` : 'THIS WEEK IN ONE LINE'}</Text>
           <Text style={{ color: '#fff', fontSize: 22, fontVariant: ['tabular-nums'], letterSpacing: -0.4, lineHeight: 30, marginTop: 8, fontFamily: BG[800] }}>{line}</Text>
           <View style={{ flexDirection: 'row', gap: 8, marginTop: 14 }}>

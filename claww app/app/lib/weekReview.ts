@@ -46,9 +46,16 @@ export function reviewLine(f: WeekFacts): string {
   if (f.sessionsPlanned > 0) parts.push(`${f.sessionsDone} of ${f.sessionsPlanned} sessions${f.weekOver === false ? ' so far this week' : ''}`);
   if (f.mealDays > 0) parts.push(`protein hit on ${f.proteinDays} ${f.proteinDays === 1 ? 'day' : 'days'}`);
   if (parts.length === 0) return 'A quiet week. Next week starts from your plan.';
+  const head0 = parts.join(', ');
+  if (f.weekOver === false) return `${head0.charAt(0).toUpperCase()}${head0.slice(1)}.`;
   const tail = f.climbs > 0 ? 'Next week climbs a little.' : 'Next week holds steady.';
   const head = parts.join(', ');
   return `${head.charAt(0).toUpperCase()}${head.slice(1)}. ${tail}`;
+}
+
+/** The headline card is neutral, not green, while the week is still going and nothing has been done yet. */
+export function headlineTone(f: Pick<WeekFacts, 'weekOver' | 'sessionsDone'>): 'green' | 'neutral' {
+  return f.weekOver === false && f.sessionsDone === 0 ? 'neutral' : 'green';
 }
 
 /** Marks shown in the review: made in the last 7 days and not expired, workouts first, oldest first within an area. */

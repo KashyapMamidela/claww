@@ -14,6 +14,7 @@ const LINES = require('../../assets/textures/lines-64.png');
 
 const VARIANTS = {
   blue: { colors: SURFACES.heroBlue, glow: '#1D4ED8', border: 'rgba(96,165,250,0.35)' },
+  neutral: { colors: [SURFACES.cardTop, SURFACES.cardBottom, SURFACES.cardBottom] as const, glow: '#52525B', border: SURFACES.cardBorder },
   green: { colors: SURFACES.heroGreen, glow: '#16A34A', border: 'rgba(74,222,128,0.35)' },
 } as const;
 
