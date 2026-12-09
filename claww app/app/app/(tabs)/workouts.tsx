@@ -71,7 +71,6 @@ import { BLUEPRINTS } from '../../lib/engine';
 import { blueprintDayMinutes } from '../../lib/engine';
 import { WEEKDAY_NAMES } from '../../lib/trainingWeek';
 import { setsLabel } from '../../lib/plural';
-import { CardCarousel } from '../../components/ui/CardCarousel';
 
 const A = COLORS.blue;
 const A2 = COLORS.blueMid;
@@ -176,7 +175,6 @@ export default function WorkoutsTab() {
   const [loaded, setLoaded] = useState(false);
   const [selectedDay, setSelectedDay] = useState(0);
   // While a finger is on the day deck the page does not scroll, so a swipe on the deck is never a scroll.
-  const [deckTouched, setDeckTouched] = useState(false);
   // Polish step 1: a plan made by the old builder gets a one-time offer to rebuild it.
   const [dismissedOldPlan, setDismissedOldPlan] = useState<string | null | undefined>(undefined);
   useEffect(() => {
@@ -504,7 +502,7 @@ export default function WorkoutsTab() {
 
   return (
     <View style={{ flex: 1, backgroundColor: '#050505' }}>
-      <ScrollView ref={scrollRef} {...hideBar} key={pull.key} refreshControl={pull.refreshControl} showsVerticalScrollIndicator={false} scrollEnabled={!deckTouched}>
+      <ScrollView ref={scrollRef} {...hideBar} key={pull.key} refreshControl={pull.refreshControl} showsVerticalScrollIndicator={false}>
         <View
           style={{
             paddingHorizontal: 16,
@@ -706,36 +704,7 @@ export default function WorkoutsTab() {
             ) : null}
           </Hero>
           );
-          // The week as a deck: today's card in front (swipe up for the next day, down for the one before), the days
-          // behind it. Only the day in front is the full card with its Start button; the others show their numbers.
-          const lightHero = (d: (typeof workout.plan.days)[number], i: number) => {
-            const sets = d.exercises.reduce((n, e) => n + (e.sets || 0), 0);
-            return (
-              <Hero variant="blue" stamp="dumbbell" accessibilityLabel={`${d.day}: ${sessionName(d.focus)}`}>
-                <Text style={{ color: 'rgba(255,255,255,0.75)', fontSize: 13, letterSpacing: 0.9, fontFamily: BG[700] }}>
-                  {heroKicker(dayLabels, d.day, d.focus, dayStates[i]?.state ?? 'upcoming', i === suggestedDay, nowDate)}
-                </Text>
-                <Text style={{ color: '#fff', fontSize: 28, fontVariant: ['tabular-nums'], letterSpacing: -0.5, marginTop: 6, fontFamily: BG[800] }}>{sessionName(d.focus)}</Text>
-                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>
-                  {[`${d.exercises.length} exercise${d.exercises.length === 1 ? '' : 's'}`, `~${planDayMinutes(d, restFor)} min`, setsLabel(sets)].map((t) => (
-                    <View key={t} style={{ borderRadius: 10, paddingHorizontal: 12, paddingVertical: 7, backgroundColor: 'rgba(255,255,255,0.12)' }}>
-                      <Text style={{ color: '#fff', fontSize: 13, fontFamily: BG[700] }}>{t}</Text>
-                    </View>
-                  ))}
-                </View>
-              </Hero>
-            );
-          };
-          return (
-            <CardCarousel
-              items={workout.plan.days}
-              keyOf={(d) => `${d.day}-${d.focus}`}
-              index={selectedDay}
-              onIndexChange={setSelectedDay}
-              onTouching={setDeckTouched}
-              renderCard={(d, i) => (i === selectedDay ? fullHero : lightHero(d, i))}
-            />
-          );
+          return fullHero;
           })()}
           </Rise>
 

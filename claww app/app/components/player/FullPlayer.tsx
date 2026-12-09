@@ -32,7 +32,6 @@ import { INJURY_PARTS, type InjuryPart } from '../../lib/engine';
 import { useProfile } from '../../lib/profile';
 import { Icon } from '../ui/Icon';
 import { PressScale } from '../ui/PressScale';
-import { CardCarousel } from '../ui/CardCarousel';
 import { Button } from '../ui/Button';
 import { BottomSheet } from '../ui/BottomSheet';
 import { Stepper } from '../ui/Stepper';
@@ -151,7 +150,6 @@ export function FullPlayer({ visible, onMinimize, reason, intro = false, onIntro
   const [moreOpen, setMoreOpen] = useState(false);
   const [rir, setRir] = useState<number | null>(null);
   // While a finger is on the exercise deck the exercise area does not scroll, so a swipe on the deck is never a scroll.
-  const [deckTouched, setDeckTouched] = useState(false);
   // A weighted lift with no weight set asks once before it logs 0 kg (a set at 0 kg tracks nothing and stalls progress).
   const [zeroAsked, setZeroAsked] = useState<string | null>(null);
   // Warm-up ticks are only a reminder for the lifter: they are never logged as work sets.
@@ -348,7 +346,7 @@ export function FullPlayer({ visible, onMinimize, reason, intro = false, onIntro
           <>
               <GestureDetector gesture={swipe}>
                 <Animated.View style={[{ flex: 1 }, contentStyle]}>
-                  <ScrollView scrollEnabled={!deckTouched} contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 20, paddingBottom: 24, gap: 12 }}>
+                  <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 20, paddingBottom: 24, gap: 12 }}>
                     <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 8 }}>
                       <View style={{ flex: 1 }}>
                         <Text style={{ color: COLORS.fg, fontSize: 28, fontVariant: ['tabular-nums'], letterSpacing: -0.6, lineHeight: 32, fontFamily: BG[800] }}>{exercise.name}</Text>
@@ -419,37 +417,24 @@ export function FullPlayer({ visible, onMinimize, reason, intro = false, onIntro
                     {exercises.length > 1 ? (
                       <View style={{ marginTop: 6, gap: 8 }}>
                         <Text style={{ color: COLORS.textMuted, fontSize: 11, letterSpacing: 0.8, fontFamily: BG[700] }}>THE SESSION</Text>
-                        <CardCarousel
-                          items={exercises.map((ex, i) => ({ ex, i }))}
-                          keyOf={(x) => `${x.ex.name}-${x.i}`}
-                          index={exerciseIndex}
-                          onIndexChange={(i) => {
-                            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-                            if (i > exerciseIndex) skipExercise();
-                            else previousExercise();
-                          }}
-                          onTouching={setDeckTouched}
-                          renderCard={(x) => {
-                            const st = plan[x.i];
-                            const done = st ? st.rows.filter((r) => r.done).length : 0;
-                            const total = st ? st.rows.length : 0;
-                            const front = x.i === exerciseIndex;
-                            return (
-                              <View style={{ minHeight: 72, borderRadius: 20, borderWidth: 1, borderColor: front ? 'rgba(59,130,246,0.45)' : COLORS.border, backgroundColor: '#15151A', paddingHorizontal: 16, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-                                <View style={{ width: 36, height: 36, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(59,130,246,0.16)' }}>
-                                  <Text style={{ color: A, fontSize: 15, fontFamily: BG[800] }}>{x.i + 1}</Text>
-                                </View>
-                                <View style={{ flex: 1, minWidth: 0 }}>
-                                  <Text numberOfLines={1} style={{ color: COLORS.fg, fontSize: 16, fontFamily: BG[800] }}>{x.ex.name}</Text>
-                                  <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>
-                                    {front ? 'Now · ' : ''}{done} of {total} sets{front && exerciseIndex < exercises.length - 1 ? ' · swipe up to skip' : ''}
-                                  </Text>
-                                </View>
-                                {done === total && total > 0 ? <Icon name="check" size={16} color={COLORS.green} strokeWidth={3} /> : null}
+                        {exercises.map((ex, i) => {
+                          const st = plan[i];
+                          const done = st ? st.rows.filter((r) => r.done).length : 0;
+                          const total = st ? st.rows.length : 0;
+                          const front = i === exerciseIndex;
+                          return (
+                            <Pressable key={`${ex.name}-${i}`} onPress={() => goToExercise(i)} accessibilityRole="button" accessibilityLabel={`${ex.name}, ${done} of ${total} sets`} style={{ minHeight: 56, borderRadius: 16, borderWidth: 1, borderColor: front ? 'rgba(59,130,246,0.45)' : COLORS.border, backgroundColor: '#15151A', paddingHorizontal: 14, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 12, opacity: front ? 1 : 0.85 }}>
+                              <View style={{ width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(59,130,246,0.16)' }}>
+                                <Text style={{ color: A, fontSize: 14, fontFamily: BG[800] }}>{i + 1}</Text>
                               </View>
-                            );
-                          }}
-                        />
+                              <View style={{ flex: 1, minWidth: 0 }}>
+                                <Text numberOfLines={1} style={{ color: COLORS.fg, fontSize: 15, fontFamily: BG[800] }}>{ex.name}</Text>
+                                <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>{front ? 'Now · ' : ''}{done} of {total} sets</Text>
+                              </View>
+                              {done === total && total > 0 ? <Icon name="check" size={16} color={COLORS.green} strokeWidth={3} /> : null}
+                            </Pressable>
+                          );
+                        })}
                       </View>
                     ) : null}
                   </ScrollView>
