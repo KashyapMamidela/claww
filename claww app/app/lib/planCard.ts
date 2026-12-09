@@ -30,6 +30,13 @@ export interface PlanCard {
   repStyle: string;
   /** Plain note when the plan is the nearest one, else null. */
   nearest: string | null;
+  /** True only when a trainer has signed off the blueprint (its reviewed flag). */
+  reviewed: boolean;
+}
+
+/** The line under the plan tile: never claims a review that has not happened, never says "generated". */
+export function planOriginLine(reviewed: boolean): string {
+  return reviewed ? 'Picked from trainer-reviewed plans' : 'Built from proven plan templates';
 }
 
 const SPLIT_TITLES: Record<string, string> = {
@@ -72,6 +79,7 @@ export function planCard(input: PlanCardInput): PlanCard {
       minutes: Math.round((input.sessionMinutes ?? minutes) / 5) * 5,
       repStyle: 'strength, flows and mobility in one week',
       nearest: null,
+      reviewed: false,
     };
   }
   return {
@@ -82,5 +90,6 @@ export function planCard(input: PlanCardInput): PlanCard {
     minutes: Math.round(minutes / 5) * 5,
     repStyle: `${lo}–${hi} reps, progressive`,
     nearest: pick.exact ? null : pick.note,
+    reviewed: pick.blueprint.reviewed === true,
   };
 }

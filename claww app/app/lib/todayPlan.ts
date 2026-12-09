@@ -4,6 +4,7 @@
 import { getProfile, type WorkoutRow } from './data';
 import { getKeepPlanNames } from './penData';
 import { dateKey } from './planStreak';
+import { injuredPatternsOf } from './injuredPatterns';
 import { computeRepRange } from './engine';
 import { getCatalog, getExerciseProgress, getLastWeights, getRecentLoggedSets, getRecoveryInputs } from './adaptiveData';
 import { muscleScores, musclesForExercises } from './muscleRecovery';
@@ -32,8 +33,10 @@ export async function loadDayPrescription(userId: string, workout: WorkoutRow, d
     range,
     muscleScores: scores,
     sleepHours: recovery.sleepHours,
+    sleepConfidence: recovery.sleepConfidence,
     proteinPct: recovery.proteinPct,
     lastWeights,
     keepPlan,
+    injuredPatterns: injuredPatternsOf(profile?.injuries),
   });
 }

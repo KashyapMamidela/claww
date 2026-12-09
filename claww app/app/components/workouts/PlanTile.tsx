@@ -3,6 +3,7 @@ import { Text, View } from 'react-native';
 import { COLORS, FONT, BG, bg } from '../../lib/theme';
 import { Hero } from '../ui/Hero';
 import { Icon } from '../ui/Icon';
+import { planOriginLine } from '../../lib/planCard';
 
 // The "Your plan" tile on the workout setup. Pure display, memoised: typing in the height and weight fields above it
 // must not redraw its gradients, which is what made the screen lag.
@@ -12,9 +13,10 @@ export interface PlanTileProps {
   meta: string;
   chips: string[];
   nearest: string | null;
+  reviewed: boolean;
 }
 
-function PlanTileBase({ title, days, meta, chips, nearest }: PlanTileProps) {
+function PlanTileBase({ title, days, meta, chips, nearest, reviewed }: PlanTileProps) {
   return (
     <Hero variant="blue" accessibilityLabel={`Your plan: ${title}, ${days} days a week`}>
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12 }}>
@@ -37,10 +39,10 @@ function PlanTileBase({ title, days, meta, chips, nearest }: PlanTileProps) {
       {nearest ? <Text style={{ color: COLORS.textMuted, fontSize: 13, marginTop: 12, lineHeight: 17, fontFamily: BG[400] }}>{nearest}</Text> : null}
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 14 }}>
         <Icon name="shield-check" size={16} color={COLORS.textMuted} />
-        <Text style={{ color: COLORS.textMuted, fontSize: 13, flex: 1, fontFamily: BG[400] }}>Picked from trainer-reviewed plans, never generated</Text>
+        <Text style={{ color: COLORS.textMuted, fontSize: 13, flex: 1, fontFamily: BG[400] }}>{planOriginLine(reviewed)}</Text>
       </View>
     </Hero>
   );
 }
 
-export const PlanTile = memo(PlanTileBase, (a, b) => a.title === b.title && a.days === b.days && a.meta === b.meta && a.nearest === b.nearest && a.chips.join('|') === b.chips.join('|'));
+export const PlanTile = memo(PlanTileBase, (a, b) => a.title === b.title && a.days === b.days && a.meta === b.meta && a.nearest === b.nearest && a.reviewed === b.reviewed && a.chips.join('|') === b.chips.join('|'));

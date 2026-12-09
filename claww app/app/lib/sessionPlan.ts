@@ -216,6 +216,12 @@ export function wheelValues(step: number, max: number): number[] {
  * logs, exactly as planned; logged rows and later rows ignore the tap, so a stray tap can't
  * log sets out of order or twice.
  */
+/** v2 plan 4: the one-tap effort answer, stored as the set's existing reps-in-reserve (easy 3, good 2, hard 0). */
+export type Effort = 'easy' | 'good' | 'hard';
+export function effortToRir(e: Effort): 0 | 2 | 3 {
+  return e === 'easy' ? 3 : e === 'good' ? 2 : 0;
+}
+
 export function tickTap(state: ExerciseState[], exIdx: number, setIdx: number): 'log' | 'ignore' {
   const ex = state[exIdx];
   if (!ex || ex.skipped) return 'ignore';

@@ -26,6 +26,9 @@ import { markSetTap, useRenderCount, useSetLatency } from '../../lib/perf';
 import { setDone, warning } from '../../lib/haptics';
 import { dialTouching } from '../../lib/dialTouch';
 import { useAppState } from '../../lib/appState';
+import { effortToRir } from '../../lib/sessionPlan';
+import { addPainArea } from '../../lib/data';
+import { INJURY_PARTS, type InjuryPart } from '../../lib/engine';
 import { useProfile } from '../../lib/profile';
 import { Icon } from '../ui/Icon';
 import { PressScale } from '../ui/PressScale';
@@ -142,6 +145,9 @@ export function FullPlayer({ visible, onMinimize, reason, intro = false, onIntro
   const [endOpen, setEndOpen] = useState(false);
   const [guideName, setGuideName] = useState<string | null>(null);
   const [swapOpen, setSwapOpen] = useState(false);
+  // v2 plan 4: "Something hurts": pick the area first, then the swap sheet shows only exercises that spare it.
+  const [hurtPickOpen, setHurtPickOpen] = useState(false);
+  const [hurtPart, setHurtPart] = useState<InjuryPart | null>(null);
   const [moreOpen, setMoreOpen] = useState(false);
   const [rir, setRir] = useState<number | null>(null);
   // While a finger is on the exercise deck the exercise area does not scroll, so a swipe on the deck is never a scroll.
@@ -493,20 +499,20 @@ export function FullPlayer({ visible, onMinimize, reason, intro = false, onIntro
                         ) : null}
                         {RIR_CHIP_ENABLED ? (
                           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                            <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[500], flexShrink: 1 }}>Reps left</Text>
-                            {['0', '1', '2', '3+'].map((v, i) => (
+                            <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[500], flexShrink: 1 }}>How did it feel?</Text>
+                            {(['easy', 'good', 'hard'] as const).map((v) => (
                               <PressScale
                                 key={v}
                                 onPress={() => {
                                   Haptics.selectionAsync().catch(() => {});
-                                  setRir((cur) => (cur === i ? null : i));
+                                  setRir((cur) => (cur === effortToRir(v) ? null : effortToRir(v)));
                                 }}
                                 accessibilityRole="button"
-                                accessibilityLabel={`${v} reps left in the tank`}
-                                accessibilityState={{ selected: rir === i }}
+                                accessibilityLabel={`${v}, effort for this set`}
+                                accessibilityState={{ selected: rir === effortToRir(v) }}
                               >
-                                <View style={{ minWidth: 48, height: 36, paddingHorizontal: 12, borderRadius: 18, backgroundColor: rir === i ? A : 'rgba(255,255,255,0.06)', alignItems: 'center', justifyContent: 'center' }}>
-                                  <Text style={{ color: COLORS.fg, fontSize: 15, fontFamily: BG[700] }}>{v}</Text>
+                                <View style={{ minWidth: 64, height: 36, paddingHorizontal: 12, borderRadius: 18, backgroundColor: rir === effortToRir(v) ? A : 'rgba(255,255,255,0.06)', alignItems: 'center', justifyContent: 'center' }}>
+                                  <Text style={{ color: COLORS.fg, fontSize: 15, fontFamily: BG[700] }}>{v === 'easy' ? 'Easy' : v === 'good' ? 'Good' : 'Hard'}</Text>
                                 </View>
                               </PressScale>
                             ))}
@@ -592,6 +598,11 @@ export function FullPlayer({ visible, onMinimize, reason, intro = false, onIntro
                 Swap, equipment taken
               </Button>
             ) : null}
+            {!timed && !workDoneAny && !state.skipped ? (
+              <Button variant="secondary" size="lg" fullWidth accent={A} icon={<Icon name="alert-triangle" size={15} color={A} />} onPress={() => { setMoreOpen(false); setHurtPickOpen(true); }}>
+                Something hurts
+              </Button>
+            ) : null}
             {currentRow ? (
               <Button variant="secondary" size="lg" fullWidth accent={A} icon={<Icon name="pencil" size={15} color={A} />} onPress={() => { setMoreOpen(false); setPicker({ kind: currentRow.weight > 0 ? 'kg' : 'reps', exIdx: exerciseIndex, setIdx: setIndex }); }}>
                 Change the numbers
@@ -605,13 +616,42 @@ export function FullPlayer({ visible, onMinimize, reason, intro = false, onIntro
             ) : null}
           </View>
         </BottomSheet>
+        <BottomSheet visible={hurtPickOpen} onClose={() => setHurtPickOpen(false)} maxHeightFraction={0.8}>
+          <View style={{ paddingHorizontal: 20, paddingBottom: 12, gap: 8 }}>
+            <Text style={{ color: COLORS.fg, fontSize: 22, fontFamily: BG[800] }}>What hurts?</Text>
+            <Text style={{ color: COLORS.textMuted, fontSize: 14, lineHeight: 19, fontFamily: BG[400], marginBottom: 4 }}>We'll swap this exercise for one that spares it.</Text>
+            {INJURY_PARTS.map((p) => (
+              <Button
+                key={p.part}
+                variant="secondary"
+                size="lg"
+                fullWidth
+                accent={A}
+                onPress={() => {
+                  setHurtPickOpen(false);
+                  if (userId) addPainArea(userId, p.part).catch(() => {});
+                  setHurtPart(p.part);
+                  setSwapOpen(true);
+                }}
+              >
+                {p.label}
+              </Button>
+            ))}
+            <Button variant="ghost" size="lg" fullWidth onPress={() => setHurtPickOpen(false)}>
+              Cancel
+            </Button>
+          </View>
+        </BottomSheet>
         <SwapSheet
+          avoidPart={hurtPart}
+          onSkip={() => { setSwapOpen(false); setHurtPart(null); onSwipeLeft(); }}
           visible={swapOpen}
           exerciseName={exercise.name}
           todayNames={exercises.map((x) => x.name)}
-          onClose={() => setSwapOpen(false)}
+          onClose={() => { setSwapOpen(false); setHurtPart(null); }}
           onPick={(entry) => {
             setSwapOpen(false);
+            setHurtPart(null);
             setWarmDone((m) => {
               const { [exercise.name]: _dropped, ...rest } = m;
               return rest;

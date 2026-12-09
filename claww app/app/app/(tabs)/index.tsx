@@ -15,7 +15,8 @@ import { useWorkoutSession } from '../../lib/workoutSession';
 import { beginSession } from '../../lib/sessionStart';
 import { dayMinutes } from '../../lib/planStory';
 import { timeLabel, sessionName, num } from '../../lib/format';
-import { logActivity } from '../../lib/data';
+import { getSleepNights7, logActivity } from '../../lib/data';
+import { learningLine } from '../../lib/engine';
 import { penLine } from '../../lib/penLine';
 import { useToast } from '../../components/ui/Toast';
 import { useHideBarOnScroll } from '../../lib/tabBarVisibility';
@@ -50,6 +51,7 @@ import { syncWidget } from '../../lib/widgetSync';
 import { dayKey } from '../../lib/widgetSnapshot';
 import { RingClosedPulse } from '../../components/home/RingClosedPulse';
 import { DEFAULT_STEPS_GOAL } from '../../lib/activityMath';
+import { AskCard } from '../../components/home/AskCard';
 import { coachLine, type CoachSegment } from '../../lib/coachLine';
 import { ActivityCard } from '../../components/workouts/ActivityCard';
 import { TodayLine } from '../../components/home/TodayLine';
@@ -413,6 +415,11 @@ function HomePopulated() {
   const [finishedMinutes, setFinishedMinutes] = useState<number | null>(null);
   // v2 plan 3b: today's planned minutes from the same formula as Train and the session intro (engine sets, each exercise's rest).
   const [plannedMinutes, setPlannedMinutes] = useState<number | null>(null);
+  // v2 plan 4 (R51): until recovery has 3 nights and one more input, the ring says how far along it is.
+  const [sleepNights, setSleepNights] = useState(0);
+  useEffect(() => {
+    if (userId) getSleepNights7(userId).then(setSleepNights).catch(() => {});
+  }, [userId, recovery, todaySleep]);
   const dataVersion = useDataVersion(['plan:', 'profile:', 'meal_logs:', 'water_logs:', 'sleep_logs:', 'workout_day_events:', 'workout_logs:']);
   // The local day the session states describe. When the day has changed (midnight with the app open) the old
   // "Done · 2 of 14 sets" must not show under the new day's session while the load runs.
@@ -686,6 +693,7 @@ function HomePopulated() {
             ))}
           </Text>
         </TouchableOpacity>
+        <AskCard userId={userId} />
         {penLineText ? (
           <View style={{ marginTop: 6, transform: [{ rotate: '-1.5deg' }] }}>
             <WriteOn id={penLineText}>
@@ -728,7 +736,7 @@ function HomePopulated() {
           <View style={{ flex: 1, gap: 11 }}>
             {(RINGS_V1
               ? [
-                  { label: 'Recovery', value: recovery ? `${recovery.score}` : '—', sub: '/ 100', pct: recoveryPct, color: AREA_COLORS.recovery, note: null as string | null },
+                  { label: 'Recovery', value: recovery ? `${recovery.score}` : '—', sub: '/ 100', pct: recoveryPct, color: AREA_COLORS.recovery, note: (recovery ? null : learningLine(sleepNights)) as string | null },
                   {
                     label: 'Sleep',
                     value: sleepHours !== null ? `${Math.round(sleepHours * 10) / 10}` : '—',
@@ -762,7 +770,7 @@ function HomePopulated() {
                     sub: '/ 100',
                     pct: recoveryPct,
                     color: AREA_COLORS.recovery,
-                    note: (sleepHours !== null ? `sleep ${Math.round(sleepHours * 10) / 10} h counts in this` : 'log sleep to sharpen this') as string | null,
+                    note: (!recovery ? learningLine(sleepNights) : sleepHours !== null ? `sleep ${Math.round(sleepHours * 10) / 10} h counts in this` : 'log sleep to sharpen this') as string | null,
                   },
                 ]
             ).map((s) => (
@@ -782,6 +790,7 @@ function HomePopulated() {
                   )}
                 </View>
                 <ProgressBar pct={s.pct} color={s.color} />
+                {s.note && s.label === 'Recovery' ? <Text style={{ color: COLORS.textMuted, fontSize: 11, marginTop: 4, fontFamily: BG[400] }} numberOfLines={1}>{s.note}</Text> : null}
               </TouchableOpacity>
             ))}
           </View>

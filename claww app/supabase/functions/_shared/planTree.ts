@@ -85,13 +85,15 @@ export function pickBlueprint(profile: PlanProfile, blueprints: Blueprint[]): Pi
     const placeRank = chain.indexOf(b.place);
     if (placeRank < 0) return Number.POSITIVE_INFINITY;
     const goalCost = b.goal === goal ? 0 : b.goal === 'general' ? 100 : 200;
+    // v2 plan 4 (R46): someone with a year of lifting who asks for 5 days gets 4 or 5, not 3. Days outweigh a nearby goal for them.
+    const dayWeight = months >= 12 ? 150 : 10;
     const dayDiff = Math.abs(b.daysPerWeek - profile.daysPerWeek);
     const tooMany = b.daysPerWeek > profile.daysPerWeek ? 1 : 0; // on a tie, fewer days than asked beats more
     // A style the person picked themselves is honoured at any experience; the hand-written 5 and 6 day plans keep
     // their gate when nobody asked for them.
     const experiencePenalty = b.minMonths > months && !(profile.split && b.split === profile.split) ? 1000 : 0;
     const splitCost = b.split === preferredSplit ? 0 : 60;
-    return experiencePenalty + goalCost + placeRank * 400 + splitCost + dayDiff * 10 + tooMany;
+    return experiencePenalty + goalCost + placeRank * 400 + splitCost + dayDiff * dayWeight + tooMany;
   };
 
   const ranked = [...blueprints].map((b) => ({ b, s: score(b) })).filter((x) => Number.isFinite(x.s)).sort((a, b) => a.s - b.s || a.b.id.localeCompare(b.b.id));
@@ -105,6 +107,15 @@ export function pickBlueprint(profile: PlanProfile, blueprints: Blueprint[]): Pi
     if (best.goal !== goal) parts.push(`a ${best.goal.replace('_', ' ')} plan`);
     if (profile.split && best.split !== profile.split) parts.push(`${SPLIT_LABELS[best.split as Split] ?? best.split} (no ${SPLIT_LABELS[profile.split]} week for these days)`);
     note = parts.length > 0 ? `Nearest reviewed plan: ${parts.join(', ')}.` : 'Nearest reviewed plan for your experience.';
+  }
+  // v2 plan 4 (R46): say why the days differ, in the person's words.
+  if (best.daysPerWeek !== profile.daysPerWeek) {
+    const asked = profile.daysPerWeek;
+    const gated = blueprints.find((b) => b.daysPerWeek === asked && b.goal === goal && chain.includes(b.place) && b.minMonths > months);
+    const need = gated ? (gated.minMonths >= 24 ? `${Math.round(gated.minMonths / 12)}+ years` : `${gated.minMonths}+ months`) : '';
+    const have = months >= 12 ? `${Math.round(months / 12)} ${Math.round(months / 12) === 1 ? 'year' : 'years'}` : `${months} ${months === 1 ? 'month' : 'months'}`;
+    const why = gated ? `${asked} days needs ${need} of training; you have ${have}, so ${best.daysPerWeek} days.` : `${asked} days has no reviewed plan for this goal and place yet, so ${best.daysPerWeek} days.`;
+    note = `Nearest reviewed plan: ${why}${best.place !== place ? ` It is a ${best.place === 'none' ? 'no-equipment' : best.place} version.` : ''}${best.goal !== goal ? ` It is a ${best.goal.replace('_', ' ')} plan.` : ''}`;
   }
   return { blueprint: best, exact, note };
 }
@@ -120,6 +131,8 @@ export interface CatalogRow {
   movement_pattern?: string | null;
   role?: string | null;
   stimulus_type?: string | null;
+  /** True when the exercise takes added weight (a barbell, dumbbell or machine lift), false for bodyweight. */
+  loadable?: boolean | null;
 }
 
 export interface FilledSlot extends BlueprintSlot {
@@ -161,6 +174,8 @@ export interface FillOptions {
   variant?: number;
   /** Exercise names to choose first when a slot has several fits (calisthenics progressions). */
   prefer?: Set<string>;
+  /** v2 plan 4 (R46): months of training; with 12 or more and a gym, main slots take loaded lifts. */
+  trainingMonths?: number | null;
 }
 
 /** FNV-1a, 32 bit. Stable across runtimes, which is all this needs. */
@@ -194,6 +209,7 @@ export function fillBlueprint(blueprint: Blueprint, catalog: CatalogRow[], opts:
     (e) => e.modality === 'strength' && opts.allowedEquipment.includes(e.equipment) && !!e.movement_pattern && !dislikes.has(e.name.trim().toLowerCase())
   );
   const banned = contraindicatedPatterns(opts.injuries);
+  const loadedMains = (opts.trainingMonths ?? 0) >= 12 && opts.allowedEquipment.includes('gym');
   const dropped: DroppedSlot[] = [];
   const weekUsed = new Set<string>();
   const mainByPattern = new Map<string, CatalogRow>();
@@ -207,7 +223,11 @@ export function fillBlueprint(blueprint: Blueprint, catalog: CatalogRow[], opts:
       let sawInjury = false;
       for (const pattern of patterns) {
         if (banned.has(pattern)) { sawInjury = true; continue; }
-        const cands = pool.filter((e) => e.movement_pattern === pattern && isExerciseAllowed(e, opts.injuries) && !dayUsed.has(e.name));
+        let cands = pool.filter((e) => e.movement_pattern === pattern && isExerciseAllowed(e, opts.injuries) && !dayUsed.has(e.name));
+        if (loadedMains && slot.role === 'main') {
+          const loaded = cands.filter((e) => e.loadable === true);
+          if (loaded.length > 0) cands = loaded; // with none loaded, a bodyweight main beats an empty slot
+        }
         if (cands.length === 0) continue;
         if (slot.role === 'main' && pattern === slot.pattern && mainByPattern.has(pattern) && cands.some((e) => e.name === mainByPattern.get(pattern)!.name)) {
           chosen = mainByPattern.get(pattern)!;

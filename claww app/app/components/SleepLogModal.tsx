@@ -5,7 +5,7 @@ import { Button } from './ui/Button';
 import { COLORS, FONT, BG, bg } from '../lib/theme';
 import { Icon } from './ui/Icon';
 import { TimeWheelPicker, dateToTimeValue, timeValueToLabel, type TimeValue } from './ui/TimeWheelPicker';
-import { sleepWindow } from '../lib/sleepTarget';
+import { sleepQuality, sleepWindow } from '../lib/sleepTarget';
 import { getLatestSleepLog } from '../lib/data';
 import { useAppState } from '../lib/appState';
 
@@ -20,11 +20,9 @@ const DEFAULT_BEDTIME: TimeValue = { hour: 10, minute: 30, period: 'PM' };
 const DEFAULT_WAKE: TimeValue = { hour: 6, minute: 0, period: 'AM' };
 
 function quality(hours: number): { label: string; color: string } {
-  if (hours < 5) return { label: 'Poor', color: COLORS.danger };
-  if (hours < 6.5) return { label: 'Fair', color: COLORS.amber };
-  if (hours < 7.5) return { label: 'Good', color: COLORS.green };
-  if (hours <= 9) return { label: 'Optimal', color: SLEEP };
-  return { label: 'Excess', color: COLORS.fgGray };
+  // v2 plan 4 (R14): the one rule in lib/sleepTarget.ts, the same word as Home and the Tracker.
+  const label = sleepQuality(hours);
+  return { label, color: label === 'Good' ? COLORS.green : label === 'Fair' ? COLORS.amber : COLORS.danger };
 }
 
 type Step = 'bedtime' | 'wake';

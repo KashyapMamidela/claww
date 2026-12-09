@@ -420,6 +420,7 @@ export default function WorkoutSetup() {
             meta={`${card.weeks} weeks · ${card.minutes} min · ${card.repStyle}`}
             chips={[GOALS.find((g) => g.value === goal)!.title, `${card.days} days`, PLACES.find((p) => p.value === place)!.label.split(',')[0], EXPERIENCE.find((e) => e.months === months)!.label]}
             nearest={card.nearest}
+            reviewed={card.reviewed}
           />
 
           {error ? <ErrorCard message={error} onRetry={submit} retrying={saving} /> : null}

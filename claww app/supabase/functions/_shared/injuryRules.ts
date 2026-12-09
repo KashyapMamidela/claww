@@ -10,6 +10,8 @@ export type Severity = 'mild' | 'moderate' | 'severe';
 export interface Injury {
   part: InjuryPart;
   severity: Severity;
+  /** v2 plan 4: set by "Something hurts": the date (YYYY-MM-DD) this stops counting. Acute pain removes the area's moderate patterns while it lasts. */
+  until?: string;
 }
 
 export const INJURY_PARTS: { part: InjuryPart; label: string }[] = [
@@ -47,10 +49,28 @@ export function contraindicatedPatterns(injuries: Injury[]): Set<string> {
   for (const inj of injuries) {
     const rules = BY_SEVERITY[inj.part];
     if (!rules) continue;
-    const upTo = ORDER.indexOf(inj.severity);
+    // Acute pain (an entry with an until date) is treated as at least moderate while it lasts.
+    const upTo = Math.max(ORDER.indexOf(inj.severity), inj.until ? 1 : 0);
     for (let i = 0; i <= upTo; i++) for (const p of rules[ORDER[i]]) out.add(p);
   }
   return out;
+}
+
+/** v2 plan 4: a "Something hurts" entry: mild, for 14 days from `today` (YYYY-MM-DD). */
+export function painArea(part: InjuryPart, today: string): Injury {
+  const d = new Date(`${today}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 14);
+  return { part, severity: 'mild', until: d.toISOString().slice(0, 10) };
+}
+
+/** Injuries still in force on `today`: an entry with an until date drops the day after it. */
+export function activeInjuries(injuries: Injury[], today: string): Injury[] {
+  return injuries.filter((i) => !i.until || i.until >= today);
+}
+
+/** Every pattern that loads the injured areas (squats included): the ceiling forbids adding load or sets to these. */
+export function loadCeilingPatterns(injuries: Injury[]): Set<string> {
+  return contraindicatedPatterns(injuries.map((i) => ({ ...i, severity: 'severe' as Severity, until: undefined })));
 }
 
 export function avoidsImpact(injuries: Injury[]): boolean {
@@ -78,7 +98,8 @@ export function parseInjuries(value: unknown): Injury[] {
     const part = (v as { part?: string })?.part;
     const severity = (v as { severity?: string })?.severity;
     if (INJURY_PARTS.some((p) => p.part === part) && SEVERITIES.includes(severity as Severity)) {
-      if (!out.some((o) => o.part === part)) out.push({ part: part as InjuryPart, severity: severity as Severity });
+      const until = (v as { until?: unknown }).until;
+      if (!out.some((o) => o.part === part)) out.push({ part: part as InjuryPart, severity: severity as Severity, ...(typeof until === 'string' ? { until } : {}) });
     }
   }
   return out;

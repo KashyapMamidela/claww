@@ -6,6 +6,8 @@ import { getCatalog, getSwapPool } from '../../lib/adaptiveData';
 import { swapCandidates } from '../../lib/swapCandidates';
 import { useAppState } from '../../lib/appState';
 import { useProfile } from '../../lib/profile';
+import { activeInjuries, type InjuryPart } from '../../lib/engine';
+import { dateKey } from '../../lib/planStreak';
 import { BottomSheet } from '../ui/BottomSheet';
 import { Button } from '../ui/Button';
 import { Icon } from '../ui/Icon';
@@ -27,11 +29,14 @@ export interface SwapSheetProps {
   todayNames: string[];
   onPick: (entry: CatalogEntry) => void;
   onClose: () => void;
+  /** v2 plan 4: "Something hurts": only candidates that spare this area; with none, offers to skip the exercise. */
+  avoidPart?: InjuryPart | null;
+  onSkip?: () => void;
 }
 
 type Load = { kind: 'loading' } | { kind: 'ready'; muscle: string; options: CatalogEntry[] } | { kind: 'none'; muscle: string | null };
 
-export function SwapSheet({ visible, exerciseName, todayNames, onPick, onClose }: SwapSheetProps) {
+export function SwapSheet({ visible, exerciseName, todayNames, onPick, onClose, avoidPart, onSkip }: SwapSheetProps) {
   const { userId } = useAppState();
   const { profile } = useProfile(userId);
   const [load, setLoad] = useState<Load>({ kind: 'loading' });
@@ -51,7 +56,7 @@ export function SwapSheet({ visible, exerciseName, todayNames, onPick, onClose }
         todayNames,
         equipment: profile?.equipment ?? null,
         injuriesText: profile?.personalization_profile?.workoutDefaults?.injuries ?? null,
-        injuries: profile?.injuries ?? [],
+        injuries: [...activeInjuries(profile?.injuries ?? [], dateKey(new Date())), ...(avoidPart ? [{ part: avoidPart, severity: 'severe' as const }] : [])],
       });
       if (!cancelled) setLoad(options.length ? { kind: 'ready', muscle: current.primaryMuscle, options } : { kind: 'none', muscle: current.primaryMuscle });
     })().catch(() => {
@@ -62,7 +67,7 @@ export function SwapSheet({ visible, exerciseName, todayNames, onPick, onClose }
     };
     // todayNames changes identity every render; the exercise name is what decides the list
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visible, exerciseName, profile?.equipment]);
+  }, [visible, exerciseName, profile?.equipment, avoidPart]);
 
   return (
     <BottomSheet visible={visible} onClose={onClose} maxHeightFraction={0.8}>
@@ -89,6 +94,11 @@ export function SwapSheet({ visible, exerciseName, todayNames, onPick, onClose }
                 ? `No other ${load.muscle} exercise fits your equipment and injuries right now. Skip it with a swipe, or carry on with this one.`
                 : 'This exercise has no swap options yet. Skip it with a swipe, or carry on with it.'}
             </Text>
+            {avoidPart && onSkip ? (
+              <Button variant="primary" fullWidth onPress={onSkip}>
+                Skip {exerciseName}
+              </Button>
+            ) : null}
             <Button variant="ghost" fullWidth onPress={onClose}>
               Keep {exerciseName}
             </Button>
