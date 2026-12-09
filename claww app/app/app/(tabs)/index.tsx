@@ -58,7 +58,7 @@ import { TodayLine } from '../../components/home/TodayLine';
 import { FoodSearchSheet } from '../../components/nutrition/FoodSearchSheet';
 import { BottomSheet } from '../../components/ui/BottomSheet';
 import { Stepper } from '../../components/ui/Stepper';
-import { doneCount, sessionTile, todayLine, type TodayMealInput } from '../../lib/todayLine';
+import { doneCount, sessionTile, mealTodayItems } from '../../lib/todayLine';
 import { slotViews, type MealSlot } from '../../lib/mealPlanView';
 import { ensureMealPlans, replanToday, type StoredPlan } from '../../lib/mealPlanData';
 import { plannedToMeal } from '../../lib/mealPlanMeal';
@@ -588,16 +588,8 @@ function HomePopulated() {
   const stepsGoal = targetProfile?.personalization_profile?.stepsGoal ?? DEFAULT_STEPS_GOAL;
 
   // The Today line: the same slot states as the Nutrition tab, so the two always agree.
-  const slotsView = slotViews(plan, meals, now.getHours());
-  const todayMeals: TodayMealInput[] = slotsView.map((v) => ({
-    slot: v.slot,
-    state: v.state,
-    plannedName: v.planned ? mealTitle(v.planned) : null,
-    loggedLine: v.logged ? `${num(v.logged.calories ?? 0)} kcal, ${Math.round(v.logged.protein_g ?? 0)} g protein` : null,
-    loggedAtMinutes: v.logged ? new Date(v.logged.logged_at).getHours() * 60 + new Date(v.logged.logged_at).getMinutes() : null,
-  }));
   // The session card above already shows today's session, so the timeline lists only the rest of the day.
-  const todayItems = todayLine({ nowMinutes: now.getHours() * 60 + now.getMinutes(), meals: todayMeals, session: null, sleepTargetHours: SLEEP_TARGET_HOURS });
+  const todayItems = mealTodayItems({ plan, logged: meals, now });
   const sessionTileValue = !sessionKnown ? { value: '—', sub: '' } : sessionTile({ planned: sessionPlanned, done: workoutToday.completed, usualMinutes: usualMinutesOf(usualTime), name: sessionName(today?.focus) });
   const usualMin = usualMinutesOf(usualTime);
   const sessionTimeLabel = usualMin !== null ? timeLabel(new Date(2000, 0, 1, Math.floor(usualMin / 60), usualMin % 60)) : undefined;

@@ -2,7 +2,11 @@
 // to a tick, the current item carries its buttons, and a meal whose time has passed stays with As planned / Something else
 // / Skipped. Pure; the screen feeds it the same slot views the Nutrition tab uses.
 
-import type { MealSlot, SlotState } from './mealPlanView';
+import { slotViews, type MealSlot, type SlotState, type LoggedLike } from './mealPlanView';
+import type { DayPlan } from './engine';
+import { mealTitle } from './mealPlanMeal';
+import { num } from './format';
+import { SLEEP_TARGET_HOURS } from './sleepTarget';
 
 export const MEAL_MINUTES: Record<MealSlot, number> = { breakfast: 8 * 60 + 30, lunch: 13 * 60 + 30, dinner: 20 * 60 + 30 };
 export const DEFAULT_SESSION_MINUTES = 18 * 60;
@@ -127,4 +131,20 @@ export function sessionTile(i: { planned: boolean; done: boolean; usualMinutes: 
   if (i.done) return { value: 'Done', sub: i.name };
   if (!i.planned) return { value: 'Rest', sub: 'no session today' };
   return { value: clockShort(i.usualMinutes ?? DEFAULT_SESSION_MINUTES), sub: i.name };
+}
+
+/** One place that turns today's plan and logged meals into Today-line items, so Home and Food cannot drift apart. */
+export function mealTodayItems(i: { plan: DayPlan | null; logged: (LoggedLike & { logged_at?: string })[]; now: Date; mealsOnly?: boolean }): TodayItem[] {
+  const meals: TodayMealInput[] = slotViews(i.plan, i.logged, i.now.getHours()).map((v) => {
+    const at = v.logged?.logged_at ? new Date(v.logged.logged_at) : null;
+    return {
+      slot: v.slot,
+      state: v.state,
+      plannedName: v.planned ? mealTitle(v.planned) : null,
+      loggedLine: v.logged ? `${num(v.logged.calories ?? 0)} kcal, ${Math.round(v.logged.protein_g ?? 0)} g protein` : null,
+      loggedAtMinutes: at ? at.getHours() * 60 + at.getMinutes() : null,
+    };
+  });
+  const items = todayLine({ nowMinutes: i.now.getHours() * 60 + i.now.getMinutes(), meals, session: null, sleepTargetHours: SLEEP_TARGET_HOURS });
+  return i.mealsOnly ? items.filter((x) => x.kind === 'meal') : items;
 }

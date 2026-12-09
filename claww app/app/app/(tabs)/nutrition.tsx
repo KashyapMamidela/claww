@@ -37,7 +37,8 @@ import { BottomSheet } from '../../components/ui/BottomSheet';
 import { ensureMealPlans, onMealPlansReset, replanToday, swapChoices, applySwap, type StoredPlan } from '../../lib/mealPlanData';
 import { planLine, slotLabel, slotViews, type MealSlot } from '../../lib/mealPlanView';
 import { SKIPPED } from '../../lib/catchUp';
-import { CardCarousel } from '../../components/ui/CardCarousel';
+import { JourneyList, type JourneyStep } from '../../components/ui/JourneyList';
+import { mealTodayItems } from '../../lib/todayLine';
 import { itemsText, plannedToMeal } from '../../lib/mealPlanMeal';
 import { useOfflineStatus } from '../../lib/writeQueueRuntime';
 import type { PlannedMeal } from '../../lib/engine';
@@ -208,12 +209,8 @@ export default function NutritionTab() {
   // Everything eaten that is not the one meal a slot shows: snacks, and a second lunch.
   const claimed = new Set(slots.map((v) => v.logged?.id).filter(Boolean) as string[]);
   const extras = meals.filter((m) => !claimed.has(m.id) && m.plan_status !== 'skipped');
-  const [showMissed, setShowMissed] = useState(false);
   // The day's meals as a deck you browse (swipe up for the next meal, down for the one before) or as the plain list.
-  const [mealView, setMealView] = useState<'deck' | 'list'>('deck');
-  const [deckPick, setDeckPick] = useState<number | null>(null);
   // While a finger is on the meal deck the page does not scroll, so a swipe on the deck is never a scroll.
-  const [deckTouched, setDeckTouched] = useState(false);
 
   const ateAsPlanned = async (m: PlannedMeal) => {
     if (logging) return;
@@ -292,7 +289,7 @@ export default function NutritionTab() {
 
   return (
     <View style={{ flex: 1, backgroundColor: COLORS.bg }}>
-      <ScrollView {...hideBar} key={pull.key} refreshControl={pull.refreshControl} showsVerticalScrollIndicator={false} scrollEnabled={!deckTouched}>
+      <ScrollView {...hideBar} key={pull.key} refreshControl={pull.refreshControl} showsVerticalScrollIndicator={false}>
         <View
           style={{
             paddingHorizontal: 16,
@@ -452,13 +449,6 @@ export default function NutritionTab() {
                     </View>
                   </PressScale>
                 ) : null}
-                {missedSlots.length > 0 ? (
-                  <PressScale onPress={() => setShowMissed((x) => !x)} accessibilityRole="button" accessibilityState={{ expanded: showMissed }} accessibilityLabel={showMissed ? 'Hide meals you have not logged' : 'Show meals you have not logged'} hitSlop={4}>
-                    <View style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
-                      <Icon name={showMissed ? 'chevron-up' : 'chevron-down'} size={20} color={COLORS.textMuted} />
-                    </View>
-                  </PressScale>
-                ) : null}
               </View>
             </View>
             {!allLogged && plan && !plan.ok && plan.shortfall?.fix ? (
@@ -468,198 +458,66 @@ export default function NutritionTab() {
               <Text key={n} style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>{n}</Text>
             ))}
 
-            {(() => {
-            const renderSlot = (v: (typeof slots)[number], open = false) => {
-              const label = slotLabel(v.slot);
-              // Meals you have not logged fold into one row until you open them (each is a tall card with three buttons).
-              if (v.state === 'missed' && !showMissed && !open) {
-                if (v.slot !== missedSlots[0]?.slot) return null;
-                return (
-                  <PressScale key="missed-fold" onPress={() => setShowMissed(true)} accessibilityRole="button" accessibilityLabel={`${missedSlots.length} meals not logged. Open them.`}>
-                    <Surface radius={20} padding={0} grain={0.06}>
-                      <View style={{ minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16 }}>
-                        <View style={{ width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(245,158,11,0.14)' }}>
-                          <Icon name="clock" size={19} color={COLORS.amber} />
-                        </View>
-                        <View style={{ flex: 1 }}>
-                          <Text style={{ color: COLORS.fg, fontSize: 17, fontFamily: BG[700] }}>{missedSlots.length === 1 ? `${slotLabel(missedSlots[0].slot)} not logged` : `${missedSlots.length} meals not logged`}</Text>
-                          <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>{missedSlots.map((m) => slotLabel(m.slot)).join(', ')} {'·'} tap to answer</Text>
-                        </View>
-                        <Icon name="chevron-down" size={20} color={COLORS.textMuted} />
-                      </View>
-                    </Surface>
-                  </PressScale>
-                );
-              }
-              if (v.logged) {
-                const r = rated.find((x) => x.meal.id === v.logged!.id);
-                const old = plan?.replaced?.[v.slot];
-                return (
-                  <MealCard
-                    key={v.slot}
-                    mealType={v.logged.meal_type}
-                    time={timeText(v.logged.logged_at)}
-                    planStatus={v.state === 'as_planned' || v.state === 'swapped' || v.state === 'skipped' ? v.state : 'extra'}
-                    name={v.logged.description}
-                    macros={v.state === 'skipped' ? 'no meal' : `${num(v.logged.calories ?? 0)} kcal · P ${Math.round(v.logged.protein_g ?? 0)} g${old && v.state === 'swapped' ? ` · was ${old}` : ''}`}
-                    photoPath={(v.logged as MealLogRow).photo_url}
-                    rating={r?.rating}
-                    onPress={() => setSelectedMeal(v.logged as MealLogRow)}
-                  />
-                );
-              }
-              if (v.state === 'up_next') {
-                const m = v.planned;
-                const old = plan?.replaced?.[v.slot];
-                return (
-                  <Surface key={v.slot} radius={20} padding={16} borderColor={COLORS.greenBorderMd}><View style={{ gap: 10 }}>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-                      {/* Premium N2: a round tile for the meal, so each card has a face before there is a photo. */}
-                      <View style={{ width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(34,197,94,0.14)', borderWidth: 1, borderColor: COLORS.greenBorderMd }}>
-                        <Icon name={v.slot === 'breakfast' ? 'coffee' : v.slot === 'lunch' ? 'salad' : 'utensils'} size={22} color={G} />
-                      </View>
-                      <Text style={{ flex: 1, color: COLORS.textMuted, fontSize: 15, fontFamily: BG[400] }}>{label} · up next</Text>
-                    </View>
-                    {m ? (
-                      <>
-                        {old ? <Text style={{ color: COLORS.textMuted, fontSize: 15, textDecorationLine: 'line-through', fontFamily: BG[400] }}>{old}</Text> : null}
-                        <Text style={{ color: COLORS.fg, fontSize: 22, textDecorationLine: old ? 'underline' : 'none', fontFamily: BG[800] }}>{mealTitle(m)}</Text>
-                        <Text style={{ color: COLORS.textMuted, fontSize: 15, fontVariant: ['tabular-nums'], fontFamily: BG[400] }}>{num(m.kcal)} kcal · P {Math.round(m.protein)} g</Text>
-                        <Text style={{ color: COLORS.textMuted, fontSize: 13, lineHeight: 18, fontFamily: BG[400] }}>{itemsText(m)}</Text>
-                        <SlotPenMark marks={penMarks.marks} slot={v.slot} onDecide={penMarks.decide} />
-                        {old ? <Text style={{ color: COLORS.fg, fontSize: 20, fontFamily: FONT_HAND }}>changed to fit the rest of your day</Text> : null}
-                        <View style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
-                          <View style={{ flex: 1.3 }}>
-                            <Button variant="primary" accent={G} accentDeep={COLORS.greenDeep} size="md" fullWidth disabled={logging} onPress={() => ateAsPlanned(m)} icon={<Icon name="check" size={16} color="#fff" />}>
-                              Ate as planned
-                            </Button>
-                          </View>
-                          <View style={{ flex: 1 }}>
-                            <Button variant="secondary" accent={G} size="md" fullWidth onPress={() => setSearchOpen(true)}>
-                              Different
-                            </Button>
-                          </View>
-                          <PressScale onPress={() => openAdd(upNext ?? 'Snack')} accessibilityRole="button" accessibilityLabel="Log with a photo">
-                            <View style={{ width: 44, height: 40, borderRadius: 20, borderWidth: 1, borderColor: COLORS.greenBorderMd, alignItems: 'center', justifyContent: 'center' }}>
-                              <Icon name="camera" size={18} color={G} />
-                            </View>
-                          </PressScale>
-                        </View>
-                        <PressScale onPress={() => openSwap(m)} accessibilityRole="button" accessibilityLabel="Swap this meal for another">
-                          <View style={{ minHeight: 40, justifyContent: 'center' }}>
-                            <Text style={{ color: G, fontSize: 15, fontFamily: BG[700] }}>Swap for another {v.slot}</Text>
-                          </View>
-                        </PressScale>
-                      </>
-                    ) : (
-                      <>
-                        <Text style={{ color: COLORS.fg, fontSize: 22, fontFamily: BG[800] }}>What are you having?</Text>
-                        <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[400] }}>
-                          {leftTodayLine(goals, consumed, protein)}
-                        </Text>
-                        <View style={{ flexDirection: 'row', gap: 10 }}>
-                          <View style={{ flex: 1.2 }}>
-                            <Button variant="primary" accent={G} accentDeep={COLORS.greenDeep} size="md" fullWidth onPress={() => setSearchOpen(true)} icon={<Icon name="search" size={16} color="#fff" />}>
-                              Search
-                            </Button>
-                          </View>
-                          <View style={{ flex: 1 }}>
-                            <Button variant="secondary" accent={G} size="md" fullWidth onPress={() => openAdd(upNext ?? 'Snack')} icon={<Icon name="camera" size={16} color={G} />}>
-                              Photo
-                            </Button>
-                          </View>
-                        </View>
-                      </>
-                    )}
-                  </View></Surface>
-                );
-              }
-              if (v.state === 'missed') {
-                const m = v.planned;
-                return (
-                  <Surface key={v.slot} radius={20} padding={16}><View style={{ gap: 10 }}>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-                      <View style={{ width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.06)' }}>
-                        <Icon name={v.slot === 'breakfast' ? 'coffee' : v.slot === 'lunch' ? 'salad' : 'utensils'} size={17} color={COLORS.textMuted} />
-                      </View>
-                      <Text style={{ flex: 1, color: COLORS.textMuted, fontSize: 15, fontFamily: BG[400] }}>{label} · not logged yet</Text>
-                    </View>
-                    {m ? (
-                      <Text style={{ color: COLORS.fg, fontSize: 17, fontFamily: BG[700] }}>
-                        {mealTitle(m)} <Text style={{ color: COLORS.textMuted, fontWeight: '400', fontSize: 15 }}>· {num(m.kcal)} kcal · P {Math.round(m.protein)} g</Text>
-                      </Text>
-                    ) : null}
-                    <View style={{ gap: 8 }}>
-                      <View style={{ flexDirection: 'row', gap: 8 }}>
-                        {m ? (
-                          <View style={{ flex: 1 }}>
-                            <Button variant="primary" accent={G} accentDeep={COLORS.greenDeep} size="md" fullWidth disabled={logging} onPress={() => answerMissed(v.slot, 'planned', m)}>
-                              As planned
-                            </Button>
-                          </View>
-                        ) : null}
-                        <View style={{ flex: 1 }}>
-                          <Button variant="secondary" accent={G} size="md" fullWidth onPress={() => answerMissed(v.slot, 'else', m)}>
-                            Different
-                          </Button>
-                        </View>
-                      </View>
-                      <Button variant="ghost" size="sm" fullWidth disabled={logging} onPress={() => answerMissed(v.slot, 'skipped', m)}>
-                        I skipped it
-                      </Button>
-                    </View>
-                    <SlotPenMark marks={penMarks.marks} slot={v.slot} onDecide={penMarks.decide} />
-                  </View></Surface>
-                );
-              }
-              return (
-                <View key={v.slot} style={{ borderRadius: 16, borderWidth: 1, borderColor: COLORS.border, borderStyle: 'dashed', padding: 14, gap: 2 }}>
-                  <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[400] }}>{label} · later</Text>
-                  {v.planned ? (
-                    <Text style={{ color: COLORS.fg, fontSize: 17, fontFamily: BG[700] }}>
-                      {mealTitle(v.planned)} <Text style={{ color: COLORS.textMuted, fontWeight: '400', fontSize: 15 }}>· {num(v.planned.kcal)} kcal · P {Math.round(v.planned.protein)} g</Text>
-                    </Text>
-                  ) : null}
-                  <SlotPenMark marks={penMarks.marks} slot={v.slot} onDecide={penMarks.decide} />
-                </View>
-              );
-            };
-            const upIdx = Math.max(0, slots.findIndex((x) => x.state === 'up_next'));
-            const deckIdx = Math.min(slots.length - 1, deckPick ?? upIdx);
-            if (mealView === 'deck' && plan && slots.length > 1) {
-              return (
-                <View style={{ gap: 12 }}>
-                  <CardCarousel items={slots} keyOf={(x) => x.slot} index={deckIdx} onIndexChange={setDeckPick} onTouching={setDeckTouched} renderCard={(x) => renderSlot(x, true)} />
-                  <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
-                    {slots.map((x, i) => (
-                      <PressScale key={x.slot} onPress={() => setDeckPick(i)} accessibilityRole="button" accessibilityLabel={`${slotLabel(x.slot)}${i === deckIdx ? ', showing' : ''}`}>
-                        <View style={{ minHeight: 36, paddingHorizontal: 14, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: i === deckIdx ? 'rgba(34,197,94,0.22)' : 'rgba(255,255,255,0.06)', borderWidth: 1, borderColor: i === deckIdx ? COLORS.greenBorderMd : COLORS.border }}>
-                          <Text style={{ color: i === deckIdx ? G : COLORS.textMuted, fontSize: 13, fontFamily: BG[700] }}>{slotLabel(x.slot)}</Text>
-                        </View>
-                      </PressScale>
-                    ))}
-                    <PressScale onPress={() => setMealView('list')} accessibilityRole="button" accessibilityLabel="Show the meals as a list">
-                      <View style={{ minHeight: 36, paddingHorizontal: 12, justifyContent: 'center' }}>
-                        <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[600] }}>List</Text>
-                      </View>
-                    </PressScale>
-                  </View>
-                </View>
-              );
-            }
-            return (
+            {slots.length > 0 ? (
               <>
-                {plan && slots.length > 1 ? (
-                  <PressScale onPress={() => setMealView('deck')} accessibilityRole="button" accessibilityLabel="Show the meals as cards" style={{ alignSelf: 'flex-end' }}>
-                    <View style={{ minHeight: 36, paddingHorizontal: 4, justifyContent: 'center' }}>
-                      <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[600] }}>Cards</Text>
-                    </View>
-                  </PressScale>
-                ) : null}
-                {slots.map((x) => renderSlot(x))}
+                <JourneyList
+                  steps={mealTodayItems({ plan, logged: meals, now: new Date(), mealsOnly: true }).map((it): JourneyStep => {
+                    const v = slots.find((x) => x.slot === it.slot)!;
+                    const m = v.planned;
+                    const open = it.state === 'current' || it.state === 'missed';
+                    const old = plan?.replaced?.[v.slot];
+                    return {
+                      id: it.id,
+                      time: it.timeLabel,
+                      title: it.title,
+                      color: G,
+                      summaryColor: G,
+                      summary: it.line ? (it.state === 'current' ? `Next · ${it.line}` : it.line) : null,
+                      state: it.state === 'done' ? 'done' : it.state === 'current' ? 'current' : 'upcoming',
+                      missed: it.state === 'missed',
+                      dim: it.state === 'done' || it.state === 'upcoming',
+                      editable: it.state === 'done' && !!v.logged && v.state !== 'skipped',
+                      body: open ? (
+                        <View style={{ gap: 8 }}>
+                          {m ? <Text style={{ color: COLORS.textMuted, fontSize: 13, lineHeight: 18, fontFamily: BG[400] }}>{num(m.kcal)} kcal · P {Math.round(m.protein)} g{old ? ` · was ${old}` : ''}</Text> : null}
+                          {m ? <SlotPenMark marks={penMarks.marks} slot={v.slot} onDecide={penMarks.decide} /> : null}
+                          <View style={{ flexDirection: 'row', gap: 8 }}>
+                            {m ? (
+                              <View style={{ flex: 1 }}>
+                                <Button variant="primary" accent={G} accentDeep={COLORS.greenDeep} size="md" fullWidth disabled={logging} onPress={() => (it.state === 'missed' ? answerMissed(v.slot, 'planned', m) : ateAsPlanned(m))}>
+                                  As planned
+                                </Button>
+                              </View>
+                            ) : null}
+                            <View style={{ flex: 1 }}>
+                              <Button variant="secondary" accent={G} size="md" fullWidth onPress={() => (it.state === 'missed' ? answerMissed(v.slot, 'else', m) : setSearchOpen(true))}>
+                                Different
+                              </Button>
+                            </View>
+                          </View>
+                          {m && it.state === 'current' ? (
+                            <PressScale onPress={() => openSwap(m)} accessibilityRole="button" accessibilityLabel="Swap this meal for another">
+                              <View style={{ minHeight: 44, justifyContent: 'center' }}>
+                                <Text style={{ color: G, fontSize: 15, fontFamily: BG[700] }}>Swap for another {v.slot}</Text>
+                              </View>
+                            </PressScale>
+                          ) : null}
+                          {it.state === 'missed' ? (
+                            <Button variant="ghost" size="sm" fullWidth disabled={logging} onPress={() => answerMissed(v.slot, 'skipped', m)}>
+                              I skipped it
+                            </Button>
+                          ) : null}
+                        </View>
+                      ) : undefined,
+                    };
+                  })}
+                  onEdit={(id) => {
+                    const v = slots.find((x) => `meal-${x.slot}` === id);
+                    if (v?.logged) setSelectedMeal(v.logged as MealLogRow);
+                  }}
+                />
               </>
-            );
-            })()}
+            ) : null}
             {!plan && targetsLoaded && planLoaded ? (
               <Text style={{ color: COLORS.textMuted, fontSize: 13, lineHeight: 18, fontFamily: BG[400] }}>
                 Finish "Set up your meals" and your three meals a day are planned from what you can get.
