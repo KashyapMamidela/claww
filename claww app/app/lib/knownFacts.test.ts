@@ -56,3 +56,16 @@ describe('agoText', () => {
     expect(agoText('2026-12-02T09:00:00Z', now)).toBe('7 days ago');
   });
 });
+
+import { distinctLocalDays } from './knownFacts';
+describe('distinctLocalDays', () => {
+  const now = new Date(2026, 11, 9, 12, 0); // local noon, 9 Dec
+  const at = (d: number, h = 10) => new Date(2026, 11, d, h, 0).toISOString();
+  it('counts a day once however many logs it has, from any source', () => {
+    expect(distinctLocalDays([at(9, 8), at(9, 20), at(8), at(5)], now)).toBe(3);
+  });
+  it('ignores logs older than 14 days and future ones', () => {
+    expect(distinctLocalDays([at(9), new Date(2026, 10, 20).toISOString(), new Date(2026, 11, 12).toISOString()], now)).toBe(1);
+  });
+  it('is 0 with no logs', () => expect(distinctLocalDays([], now)).toBe(0));
+});

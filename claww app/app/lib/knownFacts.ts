@@ -36,6 +36,20 @@ export function agoText(iso: string, now: Date): string {
   return days === 1 ? 'yesterday' : `${days} days ago`;
 }
 
+/** Distinct local calendar days in the last 14 (today included) that have any log timestamp. */
+export function distinctLocalDays(isos: string[], now: Date): number {
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 13).getTime();
+  const end = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
+  const days = new Set<string>();
+  for (const iso of isos) {
+    const d = new Date(iso);
+    const t = d.getTime();
+    if (Number.isNaN(t) || t < start || t >= end) continue;
+    days.add(`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`);
+  }
+  return days.size;
+}
+
 export function learningMeter(daysWithLogs: number): { days: number; of: 14; line: string } {
   const days = Math.max(0, Math.min(14, Math.round(daysWithLogs)));
   return { days, of: 14, line: `Learning you: ${days} of 14 days` };
