@@ -131,6 +131,7 @@ export interface ExerciseMeta {
   incrementKg: number | null;
   primaryMuscle: string;
   hasHarderVariation?: boolean;
+  movementPattern?: string | null;
 }
 
 /** The per-user, per-exercise state (mirrors `exercise_progress`). */
@@ -182,6 +183,8 @@ export interface RecoveryInputs {
   muscleScore?: number | null;
   /** 0..1: how many of the last 7 nights are logged (see inputs.sleepConfidence). Left out means fully trusted. */
   sleepConfidence?: number | null;
+  /** v2 plan 4: movement patterns that load an area with an active injury (see injuryRules.loadCeilingPatterns). */
+  injuredPatterns?: string[];
 }
 
 export interface Prescription {
@@ -553,7 +556,22 @@ export function muscleRecovery(input: MuscleInputs, cfg: AdaptiveConfig = ADAPTI
 const isPoor = (l: Level | null): boolean => l === 'poor';
 const isNotGood = (l: Level | null): boolean => l === 'poor' || l === 'moderate';
 
+/** v2 plan 4 (spec 8): on an injured area an exercise never gets more weight or more sets than last session. */
 export function prescribe(
+  state: ExerciseState,
+  meta: ExerciseMeta,
+  recovery: RecoveryInputs,
+  cfg: AdaptiveConfig = ADAPTIVE_CONFIG
+): Prescription {
+  const p = prescribeUncapped(state, meta, recovery, cfg);
+  if (!meta.movementPattern || !recovery.injuredPatterns?.includes(meta.movementPattern) || !state.last) return p;
+  const capKg = state.last.weightKg !== null && p.weightKg !== null ? Math.min(p.weightKg, state.last.weightKg) : p.weightKg;
+  const capSets = Math.min(p.sets, state.last.sets);
+  if (capKg === p.weightKg && capSets === p.sets) return p;
+  return { ...p, weightKg: capKg, sets: capSets, reason: `Held at last session's load while that area is sore. ${p.reason}`.trim() };
+}
+
+function prescribeUncapped(
   state: ExerciseState,
   meta: ExerciseMeta,
   recovery: RecoveryInputs,

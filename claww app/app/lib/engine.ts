@@ -14,7 +14,7 @@ export { pickBlueprint, goalToBlueprintGoal, equipmentToPlace, fillBlueprint, fi
 export type { PlanProfile, PickResult } from '../../supabase/functions/_shared/planTree';
 export { distributeStyleDays, needsStyledPlan, buildStyledPlan, cleanStyles as cleanTrainStyles } from '../../supabase/functions/_shared/stylePlan';
 export type { TrainStyle } from '../../supabase/functions/_shared/stylePlan';
-export { INJURY_PARTS, SEVERITIES, parseInjuries, injuriesFromText, contraindicatedPatterns, isExerciseAllowed } from '../../supabase/functions/_shared/injuryRules';
+export { INJURY_PARTS, SEVERITIES, parseInjuries, injuriesFromText, contraindicatedPatterns, isExerciseAllowed, painArea, activeInjuries, loadCeilingPatterns } from '../../supabase/functions/_shared/injuryRules';
 export type { Injury, InjuryPart, Severity } from '../../supabase/functions/_shared/injuryRules';
 export { ALL_BLUEPRINTS as BLUEPRINTS } from '../../supabase/functions/_shared/blueprints/all';
 export { SPLIT_IDS, SPLIT_LABELS, SPLIT_BLURBS, SPLIT_DAYS } from '../../supabase/functions/_shared/blueprints/splits';

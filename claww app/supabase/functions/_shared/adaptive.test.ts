@@ -529,3 +529,25 @@ describe('how did that feel (NG PHASE 12)', () => {
     expect(a.state.next).toEqual(b.state.next);
   });
 });
+
+// v2 plan 4 task 4: the 14-day "something hurts" ceiling.
+describe('injury load ceiling (plan 4)', () => {
+  const st = base({
+    last: { weightKg: 60, repTarget: 10, sets: 3 },
+    next: { weightKg: 62.5, repTarget: 6, sets: 4 },
+    pendingCommands: ['INCREASE_WEIGHT'],
+    pendingReason: 'Top of range.',
+  });
+  const kneeLift = { ...barbell, movementPattern: 'squat' };
+  it('an exercise on an injured area never gets more weight or sets than last time', () => {
+    const p = prescribe(st, kneeLift, { sleepHours: 8, proteinPct: 1, muscleScore: 90, injuredPatterns: ['squat', 'lunge'] });
+    expect(p.weightKg).toBe(60);
+    expect(p.sets).toBe(3);
+  });
+  it('the same lift without an injury progresses as before', () => {
+    expect(prescribe(st, kneeLift, { sleepHours: 8, proteinPct: 1, muscleScore: 90 })).toMatchObject({ weightKg: 62.5, sets: 4 });
+  });
+  it('an exercise on another pattern is not capped', () => {
+    expect(prescribe(st, { ...barbell, movementPattern: 'horizontal_push' }, { injuredPatterns: ['squat'] }).weightKg).toBe(62.5);
+  });
+});

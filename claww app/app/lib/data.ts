@@ -6,7 +6,7 @@ import { computeRecoveryScore, proteinShare } from './engine';
 import { invalidateProfile } from './profileStore';
 import { decode } from 'base64-arraybuffer';
 import { supabase } from './supabase';
-import type { Injury } from './engine';
+import { painArea, parseInjuries, type Injury, type InjuryPart } from './engine';
 import { dateKey } from './planStreak';
 import { activityKcal, activityMet, OTHER_ACTIVITY_MET } from './activities';
 import { setsKcal, type KcalRow } from './setsKcal';
@@ -135,6 +135,17 @@ export async function getProfile(userId: string): Promise<Profile | null> {
   if (res.error) console.warn('[Claww] Failed to load profile:', res.error.message);
   // v2 plan 3 (R80): a good fetch is saved on the phone; with no signal the last saved copy answers.
   return resolveProfileOffline<Profile>(userId, res as { data: Profile | null; error: unknown });
+}
+
+/** v2 plan 4: "Something hurts": saves a mild, 14-day injury on that area. A standing (undated) injury on it already covers it. */
+export async function addPainArea(userId: string, part: InjuryPart): Promise<void> {
+  const profile = await getProfile(userId);
+  const existing = parseInjuries(profile?.injuries);
+  if (existing.some((i) => i.part === part && !i.until)) return;
+  const kept = existing.filter((i) => i.part !== part);
+  const { error } = await supabase.from('profiles').update({ injuries: [...kept, painArea(part, dateKey(new Date()))] }).eq('id', userId);
+  if (error) throw new Error(error.message);
+  invalidateProfile();
 }
 
 // SHIP PHASE 8.3 — records the one-time soft-ask (never re-shown) and

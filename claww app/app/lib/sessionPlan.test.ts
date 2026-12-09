@@ -161,3 +161,12 @@ describe('wheelValues', () => {
     expect(wheelValues(1, 3)).toEqual([0, 1, 2, 3]);
   });
 });
+
+import { effortToRir } from './sessionPlan';
+describe('effortToRir (plan 4)', () => {
+  it('easy is 3 left, good is 2, hard is 0', () => {
+    expect(effortToRir('easy')).toBe(3);
+    expect(effortToRir('good')).toBe(2);
+    expect(effortToRir('hard')).toBe(0);
+  });
+});

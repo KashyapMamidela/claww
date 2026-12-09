@@ -12,6 +12,7 @@ import { catalogKey, muscleScores, musclesForExercises, type Catalog, type Check
 import { prescribeDay, type PrescribedExercise } from './sessionPrescription';
 import { getKeepPlanNames } from './penData';
 import { dateKey } from './planStreak';
+import { injuredPatternsOf } from './injuredPatterns';
 import { newClientId } from './setQueueRuntime';
 
 export interface Bundle {
@@ -26,6 +27,7 @@ export interface Bundle {
   muscles: string[];
   /** Exercises the user chose "Use my old plan" for today. */
   keepPlan: Set<string>;
+  injuredPatterns: string[];
 }
 
 /** What a session needs from the engine: its id and every exercise's prescription. */
@@ -73,7 +75,7 @@ export async function loadBundle(userId: string, workout: WorkoutRow, dayIndex: 
   if (!managed) return null;
   const range = computeRepRange(profile?.goal ?? null, profile?.experience_level ?? null, profile?.age ?? null);
   const muscles = musclesForExercises(names, catalog);
-  return { catalog, progress, lastWeights, recentSets, sleepHours: recovery.sleepHours, sleepConfidence: recovery.sleepConfidence, proteinPct: recovery.proteinPct, range, muscles, keepPlan };
+  return { catalog, progress, lastWeights, recentSets, sleepHours: recovery.sleepHours, sleepConfidence: recovery.sleepConfidence, proteinPct: recovery.proteinPct, range, muscles, keepPlan, injuredPatterns: injuredPatternsOf(profile?.injuries) };
 }
 
 /** Muscle scores and prescriptions for a day, given the optional check-ins. Pure. */
@@ -92,6 +94,7 @@ export function planDayFor(bundle: Bundle, workout: WorkoutRow, dayIndex: number
         proteinPct: bundle.proteinPct,
         lastWeights: bundle.lastWeights,
         keepPlan: bundle.keepPlan,
+        injuredPatterns: bundle.injuredPatterns,
       })
     : [];
   return { scores, prescribed };
