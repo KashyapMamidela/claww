@@ -21,10 +21,10 @@ function loadCatalog(): CatalogRow[] {
     equip.set(m[1].replace(/''/g, "'"), { modality: m[2], equipment: m[4] });
   }
   const rows: CatalogRow[] = [];
-  for (const m of meta.matchAll(/\('((?:[^']|'')+)',\s*'(\w+)',\s*ARRAY\[[^\]]*\](?:::text\[\])?,\s*'(\w+)',\s*'(\w+)',\s*(?:TRUE|FALSE),\s*'(\w+)'/g)) {
+  for (const m of meta.matchAll(/\('((?:[^']|'')+)',\s*'(\w+)',\s*ARRAY\[[^\]]*\](?:::text\[\])?,\s*'(\w+)',\s*'(\w+)',\s*(TRUE|FALSE),\s*'(\w+)'/g)) {
     const name = m[1].replace(/''/g, "'");
     const e = equip.get(name);
-    if (e) rows.push({ id: name, name, modality: e.modality, equipment: e.equipment, primary_muscle: m[2], movement_pattern: m[3], role: m[4], stimulus_type: m[5] });
+    if (e) rows.push({ id: name, name, modality: e.modality, equipment: e.equipment, primary_muscle: m[2], movement_pattern: m[3], role: m[4], loadable: m[5] === 'TRUE', stimulus_type: m[6] });
   }
   return rows;
 }
@@ -360,5 +360,27 @@ describe('no day is thinner than 3 exercises', () => {
       for (const d of plan.days) if (d.slots.length < 3) thin.push(`${goal}/${equipment}/${daysPerWeek}d/${sessionMinutes}m/${inj ? inj.part + ':' + inj.severity : 'none'} ${d.name}=${d.slots.length}`);
     }
     expect(thin.slice(0, 20)).toEqual([]);
+  });
+});
+
+// v2 plan 4 task 5 (R46): experienced lifters get loaded mains and the days they asked for.
+describe('experienced lifters (R46)', () => {
+  for (const goal of ['muscle_gain', 'fat_loss', 'strength', 'general']) {
+    it(`gym, 5 days, 24 months, ${goal}: 4 or 5 days, never 3, and a note naming the days when it is not 5`, () => {
+      const r = pickBlueprint(profile({ goal, daysPerWeek: 5, trainingMonths: 24 }), BLUEPRINTS);
+      expect(r.blueprint.daysPerWeek).toBeGreaterThanOrEqual(4);
+      if (r.blueprint.daysPerWeek !== 5) expect(r.note).toMatch(/5 days.*so.*\d days/);
+    });
+    it(`gym, 24 months, ${goal}: no main slot is an unloaded exercise`, () => {
+      const r = pickBlueprint(profile({ goal, daysPerWeek: 5, trainingMonths: 24 }), BLUEPRINTS);
+      const filled = fillBlueprint(r.blueprint, CATALOG, { seed: 'u1', allowedEquipment: TIERS.gym, injuries: [], trainingMonths: 24 });
+      const mains = filled.days.flatMap((d) => d.slots).filter((s) => s.role === 'main');
+      expect(mains.length).toBeGreaterThan(0);
+      for (const s of mains) expect(s.exercise.loadable, `${s.exercise.name} is a main slot`).toBe(true);
+    });
+  }
+  it('a note says why: 5 days needs more experience than the person has', () => {
+    const r = pickBlueprint(profile({ goal: 'muscle_gain', daysPerWeek: 5, trainingMonths: 2 }), BLUEPRINTS);
+    if (r.blueprint.daysPerWeek !== 5) expect(r.note).toMatch(/5 days needs .*you have/);
   });
 });

@@ -161,6 +161,7 @@ export function buildStyledPlan(input: StyledInput): StyledResult {
       seed: `${input.seed}|${style}`,
       allowedEquipment: TIERS[place],
       injuries: profile.injuries,
+      trainingMonths: profile.trainingMonths,
       blockNumber: input.blockNumber,
       dislikes: input.dislikes,
       variant: input.variant ?? 0,
