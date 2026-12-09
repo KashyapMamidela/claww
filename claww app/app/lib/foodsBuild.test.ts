@@ -194,3 +194,28 @@ describe('master list (Plan 5, task 5a)', () => {
     expect(sambar.unit).toBe('katori');
   });
 });
+
+describe('packaged and base foods (Plan 5, task 5)', () => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const data: any = loadFoods();
+  it('keeps Open Food Facts rows complete, packaged, with a barcode', () => {
+    const off = data.ingredients.filter((r: { source: string }) => r.source === 'off');
+    expect(off.length).toBeGreaterThan(100);
+    for (const r of off) {
+      expect(r.state).toBe('packaged');
+      expect(/^\d+$/.test(r.source_ref)).toBe(true);
+      for (const k of ['kcal_100g', 'protein_100g', 'carbs_100g', 'fat_100g']) expect(r[k], r.name).not.toBe('');
+    }
+  });
+  it('flags energy the macros do not explain, and a missing state', () => {
+    const row = { ...data.ingredients[0], name: 'Odd', kcal_100g: '900', protein_100g: '1', carbs_100g: '1', fat_100g: '1', state: 'cooked' };
+    expect(validate({ ...data, ingredients: [row], dishes: [], items: [], units: [{ food: 'Odd', unit: 'g', grams: '1', is_default: 'true' }] }).some((e: string) => /explain/.test(e))).toBe(true);
+    const nostate = { ...row, kcal_100g: '30', state: '' };
+    expect(validate({ ...data, ingredients: [nostate], dishes: [], items: [], units: [{ food: 'Odd', unit: 'g', grams: '1', is_default: 'true' }] }).some((e: string) => /state/.test(e))).toBe(true);
+  });
+  it('lists the ODbL attribution in SOURCES.md', () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const s = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../database/foods/SOURCES.md'), 'utf8');
+    expect(s).toMatch(/ODbL/);
+  });
+});

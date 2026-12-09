@@ -1,0 +1,198 @@
+name,aliases,cuisine,diet,jain_ok,kcal_100g,protein_100g,carbs_100g,fat_100g,fibre_100g,iron_mg_100g,calcium_mg_100g,vitc_mg_100g,b12_ug_100g,sodium_mg_100g,sugar_100g,cost_inr_100g,source,source_ref,state,confidence
+Myfitness Peanut Butter,,,veg,false,637.0,23.0,24.0,50.0,9.0,,,,,54.4,12.0,,off,8904327600924,packaged,medium
+Kissan Mixed Fruit Jam,,,veg,false,285.3,0.3,70.5,0.1,0.7,,,,,51.0,68.1,,off,8901030922787,packaged,medium
+Boost,,,veg,false,369.0,7.5,80.0,2.5,2.0,,,,,450.0,35.0,,off,8909106018327,packaged,medium
+Britannia Vita Marie Gold,,,veg,false,449.0,7.3,79.3,11.4,,,,,,255.0,25.5,,off,8901063014411,packaged,medium
+Frooti 125ml,,,veg,false,63.2,0.0,15.84,0.0,,,,,,19.36,15.6,,off,8902579001360,packaged,medium
+Maggie Masala Noodles 560G,,,veg,false,442.86,8.57,60.0,18.57,2.86,,,,,1028.57,1.43,,off,8901058000306,packaged,medium
+parle agro appy fizz appy fizz,,,veg,false,51.8,0.0,12.95,0.0,0.0,,,,,21.2,12.9,,off,8902579002039,packaged,medium
+Tata water 1ltr,,,vegan,false,0.0,0.0,0.0,0.0,0.0,,,,,0.3,0.0,,off,8903754000062,packaged,medium
+Aquafina is sold by PepsiCo Packaged Drinking Water,,,veg,false,0.0,0.0,0.0,0.0,0.0,,,,,1.0,0.0,,off,8902080504060,packaged,medium
+Parachute Coconut oil,,,vegan,false,900.0,0.0,0.0,100.0,0.0,,,,,0.0,0.0,,off,89002940,packaged,medium
+Sunfeast Dark Fantasy Choco fills,,,veg,false,507.0,7.3,61.1,27.3,,,,,,181.5,35.7,,off,8901725015275,packaged,medium
+The Coca-Cola Company Coca-Cola,,,veg,false,44.0,0.0,10.9,0.0,0.0,,,,,8.5,10.6,,off,8901764012914,packaged,medium
+Dabur Honey,,,veg,false,320.0,0.0,80.0,0.0,,,,,,17.0,80.0,,off,8901207025365,packaged,medium
+Bailey Packaged Drinking Water,,,vegan,false,0.0,0.0,0.0,0.0,,,,,,0.5,0.0,,off,8902579203016,packaged,medium
+BALAJI CREAM ONION,,,vegan,false,553.0,7.6,54.0,32.8,5.7,,,,,524.0,4.6,,off,8906010500870,packaged,medium
+Lotte Choco Pie,,,veg,false,433.0,4.0,66.0,17.0,,,,,,185.0,37.0,,off,8901123001214,packaged,medium
+Cocacola zero,,,veg,false,44.0,0.0,10.9,0.0,0.0,,,,,8.5,10.6,,off,3948764012914,packaged,medium
+Monster Energy Drink 350ml,,,veg,false,47.71,0.0,12.0,0.0,,,,,,77.14,11.14,,off,4897036691427,packaged,medium
+Lay's Lays India's Magic Masala,,,veg,false,531.0,6.6,51.9,33.0,,,,,,677.0,1.6,,off,8901491503020,packaged,medium
+Amul Chocominis,,,veg,false,526.0,5.3,61.1,29.3,,,,,,60.0,56.6,,off,8901262070546,packaged,medium
+Haldiram's Moong Dal,,,vegan,false,476.0,21.31,50.66,20.93,7.52,,,,,160.0,0.0,,off,8904004403725,packaged,medium
+Coca-Cola Sprite 750ml,,,veg,false,40.0,0.0,10.0,0.0,0.0,,,,,14.0,9.8,,off,8901764032271,packaged,medium
+Lay's American Style Cream & Onion 10rs,,,veg,false,537.0,6.7,53.0,33.1,,,,,,643.0,3.4,,off,8901491503037,packaged,medium
+Britannia Jimjam,,,veg,false,483.0,5.0,73.0,19.0,,,,,,214.0,33.5,,off,8901063029279,packaged,medium
+Modern 100% Whole Wheat Bread,,,veg,false,264.44,8.78,43.54,2.73,6.4,,,,,389.7,3.67,,off,8904043551548,packaged,medium
+Haldiram's Haldiram Phulhari,,,vegan,false,587.0,14.12,37.89,42.08,1.13,,,,,220.0,4.23,,off,8904004402216,packaged,medium
+Britannia 50-50,,,veg,false,487.0,7.0,72.0,19.0,,,,,,458.0,19.4,,off,8901063016873,packaged,medium
+Gowardhan pure cow ghee 500ml,,,veg,false,900.0,0.0,0.0,100.0,0.0,,,,,0.0,0.0,,off,8906001023043,packaged,medium
+Itc Bingo,,,veg,false,531.0,7.1,50.5,33.4,0.0,,,,,824.6,1.5,,off,8901725007102,packaged,medium
+Milky Mist Farm Fresh Sahi Plain Yoghurt,,,veg,false,61.8,3.5,5.2,3.0,,,,,,45.0,5.2,,off,8904083303077,packaged,medium
+Haldiram's Masala Sev Murmura,,,veg,false,535.0,8.4,57.34,30.2,5.9,,,,,509.0,2.51,,off,8904004401554,packaged,medium
+Haldiram's Aloo Bhujia,,,veg,false,562.0,8.68,46.1,38.12,0.83,,,,,624.84,0.25,,off,8904004400694,packaged,medium
+Balaji Wafers Shing Bhujia,,,veg,false,640.0,20.3,26.5,47.4,,,,,,798.0,2.0,,off,8906010500276,packaged,medium
+Balaji Wafers Bhel Mix,,,veg,false,538.0,9.5,60.2,27.5,6.1,,,,,773.0,4.4,,off,8906010502041,packaged,medium
+Gokul Pasteurised full cream milk,,,veg,false,92.0,3.6,4.8,6.5,0.0,,,,,0.0,4.8,,off,8908000794023,packaged,medium
+Amul malai paneer fresh,,,veg,false,312.0,20.0,4.0,24.0,,,,,,9.6,4.0,,off,8901262180115,packaged,medium
+PepsiCo Inc. 7up,,,veg,false,1.2,0.0,0.0,0.0,,,,,,25.0,0.0,,off,8902080002283,packaged,medium
+Ching's Secret Dark Soy sauce,,,veg,false,64.0,6.8,9.3,0.0,,,,,,3108.0,8.7,,off,8901595862818,packaged,medium
+Balaji Namkeen Tikha Mitha Mix,,,veg,false,468.0,12.1,65.0,17.7,,,,,,,12.3,,off,8906010500368,packaged,medium
+Balaji Wafers Malasa Masti,,,veg,false,539.0,7.4,56.9,29.5,8.5,,,,,760.0,5.2,,off,8906010500030,packaged,medium
+Sunfeast Dark Fantasy Bourbon Biscuit,,,veg,false,469.0,5.9,72.3,17.9,,,,,,55.0,38.4,,off,8901725016296,packaged,medium
+Coca cola Soft Drink 750ml,,,veg,false,44.0,0.0,10.9,0.0,,,,,,8.5,10.6,,off,3948764012273,packaged,medium
+Ching's Secret Schezwan Chutney,,,veg,false,176.0,2.2,16.7,6.67,0.0,,,,,1972.0,8.0,,off,8901595863280,packaged,medium
+Parle Appy fizz,,,veg,false,51.8,0.0,12.95,0.0,0.0,,,,,0.0,12.9,,off,8902579002442,packaged,medium
+Cadbury Gems,,,veg,false,469.0,3.5,75.9,17.5,,,,,,38.0,70.8,,off,7622202216695,packaged,medium
+Bingo mad snack,,,veg,false,526.0,5.6,61.2,29.5,,,,,,758.8,6.0,,off,8901725013691,packaged,medium
+Haldiram's TASTY NUTS Shing Bhujia,,,veg,false,633.95,21.24,23.34,49.53,4.93,,,,,493.0,0.0,,off,8904004403671,packaged,medium
+Sunfeast Yippee Noodles,,,veg,false,456.0,9.2,64.0,19.2,,,,,,1194.4,3.2,,off,8909081005251,packaged,medium
+Coca-Cola Fanta,,,veg,false,56.0,0.0,14.0,0.0,0.0,,,,,22.3,13.7,,off,8901764022913,packaged,medium
+Haldiram's Soya Sticks,,,veg,false,554.0,7.46,45.0,38.21,5.25,,,,,629.0,1.86,,off,8904004400250,packaged,medium
+fortune refined sunflower oil,,,vegan,false,900.0,0.0,0.0,100.0,0.0,,,,,0.0,0.0,,off,8906007280242,packaged,medium
+BRITANNIA marie GOLD,,,veg,false,447.0,8.0,79.0,11.0,,,,,,293.0,20.2,,off,8901063162464,packaged,medium
+ITC Bingo! Potato Chips Chilli Sprinkled,,,veg,false,531.0,7.1,50.5,33.4,,,,,,824.6,1.5,,off,8901725007508,packaged,medium
+Parle Bis Hide &seek,,,veg,false,161.3,3.0,29.7,3.3,,,,,,182.0,29.6,,off,8901719100369,packaged,medium
+Yoga Bar Millet Muesli,,,veg,false,367.5,9.25,73.0,6.25,9.5,,,,,281.75,12.25,,off,8904335604150,packaged,medium
+Kurkure Puffcorn,,,veg,false,536.0,6.4,66.5,27.1,,,,,,770.0,5.3,,off,8901491365703,packaged,medium
+Minute Maid Pulpy orange,,,veg,false,52.0,0.0,13.1,0.0,,,,,,9.6,12.7,,off,8901764362309,packaged,medium
+Nestlé Munch Max,,,veg,false,430.0,5.6,49.8,23.2,,,,,,79.4,34.3,,off,8901058005080,packaged,medium
+Maggi Masala Veg Atta Noodles,,,veg,false,314.0,7.7,50.4,10.3,4.5,,,,,798.9,2.5,,off,8901058009729,packaged,medium
+Chitale Pasteurised Cow Milk,,,veg,false,69.0,3.6,5.1,3.8,,,,,,15.1,4.7,,off,8906009501031,packaged,medium
+Balaji Wafers Gathiya,,,veg,false,594.0,13.4,41.1,39.9,,,,,,0.79,0.9,,off,8906010500429,packaged,medium
+Dabur Honey Squeezy,,,veg,false,320.0,0.0,80.0,0.0,,,,,,17.0,80.0,,off,8901207005527,packaged,medium
+ching's Schezwan Chutney,,,veg,false,176.0,2.2,16.7,11.2,,,,,,2260.0,8.0,,off,8901595863013,packaged,medium
+Balaji CHRUNCHEM Masala Masti,,,veg,false,539.0,7.4,56.9,29.5,8.5,,,,,760.0,5.2,,off,8906010503529,packaged,medium
+Coca-Cola Sprite Lemon-Lime Flavoured,,,veg,false,40.0,0.0,10.0,0.0,0.0,,,,,14.0,9.8,,off,3948764032271,packaged,medium
+PepsiCo Mountain Dew,,,veg,false,49.0,0.0,12.3,0.0,0.0,,,,,8.0,12.3,,off,8902080364022,packaged,medium
+PepsiCo Inc. Mango Slice 1.75ltr,,,veg,false,64.0,0.0,15.9,0.0,0.0,,,,,9.14,15.5,,off,8902080404575,packaged,medium
+Hellmann's Real Mayonnaise,,,veg,false,500.0,0.0,6.6,52.6,0.0,,,,,721.5,4.0,,off,8901030877131,packaged,medium
+BRITANNIA Good day BUTTER COOKIES,,,veg,false,500.0,6.8,69.1,21.8,,,,,,223.0,20.4,,off,8901063092822,packaged,medium
+Yoga bar Muesli dark chocolate cranberry,,,veg,false,437.0,12.3,67.0,13.3,9.4,,,,,90.6,6.7,,off,8908005144632,packaged,medium
+Balaji wafers,,,vegan,false,554.0,7.7,53.4,32.9,,,,,,385.0,0.8,,off,8906010503512,packaged,medium
+Balaji Wafers Crunchex,,,vegan,false,557.0,7.2,52.0,33.9,7.7,,,,,388.0,0.8,,off,8906010500092,packaged,medium
+Balaji Wafers wheelos masala flavour,,,veg,false,483.99,7.5,62.6,21.5,,,,,,1423.0,1.9,,off,8906010501242,packaged,medium
+Good Life bounce,,,veg,false,467.0,5.4,76.5,15.5,0.0,,,,,0.0,36.5,,off,8909081001147,packaged,medium
+Lay's American Style Cream & Onion Flavour,,,veg,false,537.0,6.7,53.0,33.1,,,,,,643.0,3.4,,off,8901491502030,packaged,medium
+Kurkure Solid Masti Masala,,,veg,false,528.0,8.6,58.7,28.7,,,,,,878.0,0.5,,off,8901491380010,packaged,medium
+Saffola Masala Oats - Peppy Tomato,,,veg,false,363.16,8.68,70.0,7.63,10.0,,,,,1915.79,7.37,,off,8901088068741,packaged,medium
+Amul Fresh Cream,,,veg,false,247.0,2.0,3.5,25.0,,,,,,19.0,3.5,,off,8901262151863,packaged,medium
+Amul Cheese slices,,,veg,false,311.0,20.0,1.5,25.0,,,,,,1200.0,1.5,,off,8901262020015,packaged,medium
+Bisleri Soda,,,vegan,false,0.0,0.0,0.0,0.0,0.0,,,,,1.0,0.0,,off,8906017290774,packaged,medium
+johnson and Johnson Apple drink,,,veg,false,50.0,0.0,12.0,0.0,,,,,,117.0,12.0,,off,8901012350010,packaged,medium
+Lay's Lays american onion 80gm,,,veg,false,537.0,6.7,53.0,33.1,0.0,,,,,643.0,3.4,,off,8901491000772,packaged,medium
+Amul Chocolate Brownie,,,veg,false,232.0,4.4,26.3,12.5,,,,,,46.0,22.3,,off,8901262172448,packaged,medium
+Quaker Oats,,,vegan,false,407.0,11.8,68.5,9.5,10.0,,,,,9.5,1.8,,off,8901491103800,packaged,medium
+Amul Milk,,,veg,false,58.0,3.0,4.8,3.0,0.0,,,,,37.0,4.8,,off,8901262150088,packaged,medium
+Amul Lassi 250 ml,,,veg,false,87.0,2.0,14.0,2.0,,,,,,26.0,14.0,,off,8901262151696,packaged,medium
+Nestle KitKat,,,veg,false,438.0,6.4,47.4,24.8,,,,,,97.4,35.1,,off,8901058015171,packaged,medium
+Pintola High Protein Oats Chocolate,,,veg,false,392.0,25.0,54.6,8.0,9.6,,,,,130.0,14.0,,off,8906136651968,packaged,medium
+Lahori Zeera,,,veg,false,47.2,0.2,11.8,0.0,0.0,,,,,173.4,11.8,,off,8908013982646,packaged,medium
+RAW Pressery Coconut Water,,,veg,false,24.78,0.19,5.6,0.18,0.85,,,,,0.0,4.4,,off,8904258701707,packaged,medium
+MAX PROTEIN CHOCOLAMOND SNACK BAR,,,veg,false,376.0,20.0,55.0,13.6,27.4,,,,,268.0,1.0,,off,8906009532356,packaged,medium
+Freedom Refined Sunflower Oil,,,vegan,false,900.0,0.0,0.0,99.99,,,,,,0.0,0.0,,off,8906035030055,packaged,medium
+TATA Salt Himalayan Rock Salt,,,veg,false,0.0,0.0,0.0,0.0,0.0,,,,,37400.0,0.0,,off,8904043926612,packaged,medium
+"Kellogg's Muesli Fruit, Nut & Seeds",,,veg,false,382.0,8.1,79.0,5.2,6.5,,,,,130.0,21.6,,off,8901499023339,packaged,medium
+Haldiram's Farali Chiwda,,,veg,false,587.0,14.12,37.8,42.0,4.46,,,,,220.0,10.0,,off,8904004402247,packaged,medium
+Amul Gold Milky Milk,,,veg,false,87.0,3.1,5.0,6.0,0.0,,,,,0.0,0.0,,off,8901262260107,packaged,medium
+Parachute 100% Pure Coconut Oil,,,vegan,false,900.0,0.0,0.0,100.0,,,,,,0.0,0.0,,off,8901088000451,packaged,medium
+Haldiram's Haldiram Lite Chiwda,,,veg,false,542.0,8.02,56.34,31.63,3.86,,,,,710.18,2.16,,off,8904004400601,packaged,medium
+Balaji Wafers Rumbles Potato Chips Pudina Twist flavour,,,veg,false,541.0,7.3,54.6,31.1,,,,,,736.6,2.0,,off,8906010501952,packaged,medium
+Knorr Schezwan Sauce 200 g,,,veg,false,134.0,1.7,18.7,6.0,2.3,,,,,2162.0,11.5,,off,8901030987007,packaged,medium
+Britannia Krunch ChocoChips,,,veg,false,487.0,6.1,72.8,19.1,,,,,,178.0,28.3,,off,8901063155534,packaged,medium
+Bisleri Water 250ml,,,vegan,false,0.0,0.0,0.0,0.0,0.0,,,,,0.0,0.0,,off,8906017290026,packaged,medium
+Lay’s Chile Limon,,,veg,false,536.0,6.4,52.3,33.5,0.0,,,,,987.0,3.2,,off,8901491981538,packaged,medium
+Yoga Bar MULTIGRAIN ENERGY BAR CHOCOLATE CHUNK NUT,,,veg,false,391.43,10.86,67.14,11.43,11.43,,,,,110.0,30.86,,off,8908005144014,packaged,medium
+Mirinda,,,veg,false,55.0,0.0,13.8,0.0,,,,,,6.0,13.8,,off,8902080204021,packaged,medium
+Act II Classic Salted,,,veg,false,494.0,5.0,61.0,28.0,11.0,,,,,1000.0,0.0,,off,8901512540102,packaged,medium
+Kissan Peanut Butter Crunchy,,,veg,false,612.0,25.7,20.3,49.5,8.6,,,,,253.0,10.1,,off,8901030980053,packaged,medium
+Haldiram's Khatta Meetha,,,veg,false,530.0,9.26,57.38,29.25,4.01,,,,,368.0,13.1,,off,8904004401066,packaged,medium
+Haldiram's Panchathanthra mix,,,veg,false,142.21,1.32,10.52,10.52,4.6,,,,,96.0,2.06,,off,8904004402834,packaged,medium
+The Health Factory Zero Maida Whole Wheat Bread,,,veg,false,241.4,13.41,43.97,1.32,6.31,,,,,340.96,4.1,,off,8908009059185,packaged,medium
+Tata Copper+,,,vegan,false,0.0,0.0,0.0,0.0,,,,,,0.3,0.0,,off,8903754000086,packaged,medium
+Unibic Choco Chip Cookies,,,veg,false,471.0,5.8,68.0,19.5,,,,,,213.0,29.0,,off,8906009079165,packaged,medium
+Mother Dairy Probiotic Tadka Chach,,,veg,false,20.0,1.2,1.2,1.2,,,,,,263.1,1.2,,off,8901648002444,packaged,medium
+Duke's Club Soda,,,vegan,false,0.0,0.0,0.0,0.0,,,,,,11.0,0.0,,off,8902080614059,packaged,medium
+Maggi Masala ae magic,,,veg,false,166.0,4.2,30.7,2.9,9.1,,,,,10916.0,13.5,,off,89080672,packaged,medium
+parle krackjack,,,veg,false,489.0,6.8,70.5,19.9,,,,,,371.0,19.6,,off,8901719135323,packaged,medium
+Horlicks Classic Malt,,,veg,false,377.0,11.0,79.0,2.0,0.0,,,,,0.0,46.0,,off,8909106052185,packaged,medium
+Enerzal Orange Flavour,,,veg,false,360.0,0.0,90.0,0.0,,,,,,950.0,90.0,,off,8902346050560,packaged,medium
+Amul pasteurised butter,,,veg,false,724.0,1.0,0.0,80.0,,,,,,955.0,0.0,,off,8901262010023,packaged,medium
+Hershey's COCOA POWDER MEDIUM FAT COCOA POWDER,,,vegan,false,409.0,19.6,58.0,11.0,33.0,,,,,4.0,1.8,,off,8901071211161,packaged,medium
+Coca-Cola Thums Up,,,veg,false,39.0,0.0,9.7,0.0,0.0,,,,,22.0,9.5,,off,8901764042805,packaged,medium
+Maggi Pazzta Masala Penne,,,veg,false,279.0,8.9,58.0,2.0,3.5,,,,,803.0,6.9,,off,8901058003017,packaged,medium
+Nabati Wafer,,,veg,false,473.0,7.0,73.0,17.0,,,,,,190.0,34.0,,off,8908008674808,packaged,medium
+Ching's Red chilli sauce,,,veg,false,113.0,0.4,27.4,0.2,,,,,,1104000.0,20.0,,off,8901595862825,packaged,medium
+Milky Mist Greek Yogurt,,,veg,false,77.8,7.0,6.5,2.2,,,,,,67.0,6.5,,off,8904083302292,packaged,medium
+Parle SMOODH CHOCLATE FLAVORED MILK,,,veg,false,83.8,2.3,14.6,1.8,,,,,,67.8,13.7,,off,8902579002497,packaged,medium
+Ching's Hot and sour,,,veg,false,300.0,4.0,69.33,0.67,,,,,,8440.0,20.0,,off,8901595971244,packaged,medium
+Max Protein Choco Classic Bar,,,veg,false,412.0,20.0,53.6,15.8,8.0,,,,,278.0,15.8,,off,8906009531533,packaged,medium
+Tropicana Fruitz,,,veg,false,48.0,0.0,12.0,0.0,,,,,,38.0,11.0,,off,8902080002771,packaged,medium
+Amul Masti,,,veg,false,65.0,4.0,4.6,3.1,,,,,,50.0,4.6,,off,8901262200622,packaged,medium
+Nestlé Milky bar,,,veg,false,524.0,11.1,50.1,30.0,,,,,,117.0,40.9,,off,8901058861921,packaged,medium
+Yoga Bar Daily 10g Protein Bar,,,veg,false,380.0,20.0,55.0,10.6,7.8,,,,,243.0,37.0,,off,8904335602392,packaged,medium
+campa cola,,,veg,false,42.0,0.0,10.6,0.0,,,,,,10.0,10.6,,off,8904132975408,packaged,medium
+Gokul Pasteurised Cow Milk,,,veg,false,67.2,3.1,4.7,4.0,0.0,,,,,0.0,4.7,,off,8908000794054,packaged,medium
+Amul Tadka Chhach Probiotic Buttermilk,,,veg,false,25.0,1.4,1.8,1.3,,,,,,230.0,1.8,,off,8901262202244,packaged,medium
+Britannia CAKE GOBBLES,,,nonveg,false,418.0,6.2,57.9,18.5,,,,,,175.0,27.7,,off,8901063362710,packaged,medium
+Brittania Nice Time Sugar Showered Coconut Biscuit,,,veg,false,463.0,6.0,76.0,15.0,,,,,,275.0,28.8,,off,8901063028234,packaged,medium
+Smoodh Masala Flavoured Buttermilk,,,veg,false,15.74,1.27,0.73,0.86,,,,,,245.88,0.58,,off,8902579003470,packaged,medium
+Britannia Milk Bikis biscuits,,,veg,false,454.0,7.0,75.0,14.0,,,,,,,27.0,,off,8901063012493,packaged,medium
+Britannia Tiger Crunch ChocoChips,,,veg,false,487.0,6.1,72.8,19.1,0.0,,,,,178000.0,28.3,,off,8901063155343,packaged,medium
+Parle-G gold 75g,,,veg,false,454.0,6.9,77.3,13.0,0.0,,,,,296.0,25.5,,off,8901719125478,packaged,medium
+PepsiCo 7up Super Duper 750ml,,,veg,false,47.0,0.0,11.7,0.0,,,,,,18.0,11.7,,off,8902080304059,packaged,medium
+catch chat masala,,,veg,false,202.0,6.8,30.0,6.1,,,,,,17950.0,9.9,,off,8901192205100,packaged,medium
+Lotte Lotto Choco Pie With Rich Marshmallow,,,veg,false,433.0,4.0,66.0,17.0,,,,,,185.0,37.0,,off,8901123005403,packaged,medium
+veeba Peanut butter,,,veg,false,630.78,26.35,18.8,50.02,,,,,,365.91,7.89,,off,8906069401210,packaged,medium
+Kellogg's Chocos Crunchy Bites,,,veg,false,390.0,4.0,84.9,3.1,30.0,,,,,180.0,31.0,,off,8901499010742,packaged,medium
+Nestlé Milkybar Moosha,,,veg,false,429.0,3.8,65.5,16.8,,,,,,86.4,49.2,,off,8901058903966,packaged,medium
+Smith & Jones Pasta Masala,,,veg,false,216.0,8.4,35.3,4.6,6.2,,,,,16354.0,11.5,,off,8901595863051,packaged,medium
+Amul Cheese,,,veg,false,311.0,20.0,1.5,25.0,,,,,,1220.0,1.5,,off,8901262020244,packaged,medium
+Date Crown Khenaizi Dates,,,veg,false,325.0,4.4,76.0,0.43,6.8,,,,,144.0,66.0,,off,6291100213160,packaged,medium
+Pravin Mango Pickle,,,veg,false,138.0,3.3,24.0,3.2,,,,,,1815.0,3.6,,off,8903241110076,packaged,medium
+Small Bhakarwadi,,,vegan,false,271.43,4.29,28.57,15.71,1.43,,,,,135.71,4.29,,off,8904071701090,packaged,medium
+Chandan Regal Rose Mix,,,veg,false,411.0,8.5,75.3,8.5,,,,,,,41.7,,off,8904018605238,packaged,medium
+Britannia Toastea Premium Bake Rusk with Real Elaichi,,,veg,false,433.0,9.0,80.7,8.3,,,,,,222.0,23.0,,off,8901063325920,packaged,medium
+Britannia Toast Tea Rusk,,,veg,false,432.4,9.2,80.9,8.0,,,,,,213.4,20.3,,off,8901063325227,packaged,medium
+PRINGLES ( ORIGINAL ),,,veg,false,523.0,5.0,62.8,27.9,0.0,,,,,468.0,0.4,,off,8886467122392,packaged,medium
+Britannia Tiger Krunch ChocoChips,,,veg,false,483.0,6.0,72.0,19.0,,,,,,194.0,30.0,,off,8901063155459,packaged,medium
+Lay's lays,,,veg,false,528.0,8.0,56.0,32.0,0.0,,,,,636.0,8.0,,off,8901491101820,packaged,medium
+Amul Kool Kesar Flavour 180ml,,,veg,false,139.0,5.7,23.0,2.7,0.0,,,,,75.0,23.0,,off,8901262152211,packaged,medium
+Britannia Good Day Cashew Cookies Medium Pack 600g,,,veg,false,504.0,7.0,65.0,24.0,0.0,,,,,0.0,22.0,,off,8901063093355,packaged,medium
+Dr. Oetker Veg mayonnaise,,,veg,false,502.2,0.5,8.6,51.8,0.0,,,,,721.87,7.3,,off,8906002004430,packaged,medium
+kissan fresh Tamato,,,veg,false,133.33,1.33,30.67,0.67,0.67,,,,,960.0,29.33,,off,8901030532719,packaged,medium
+Amul Dark Chocolate,,,veg,false,521.0,6.4,51.4,33.1,,,,,,38.0,42.0,,off,8901262070454,packaged,medium
+Maggi cheesy Tomato,,,veg,false,339.0,10.3,69.8,2.1,4.2,,,,,1218.0,7.6,,off,8901058003079,packaged,medium
+Everest Chaat Masala,,,veg,false,338.0,5.0,71.8,3.4,,,,,,20000.0,6.2,,off,8901786060504,packaged,medium
+Britannia 50 50 Gol Maal,,,veg,false,508.0,6.4,68.4,23.2,0.0,,,,,458.0,21.8,,off,8901063017702,packaged,medium
+Saffola oats,,,vegan,false,369.0,12.6,66.8,8.0,10.4,,,,,0.0,0.5,,off,8901088155496,packaged,medium
+Saffola SAFOLA ACTIVE - MULTI-SOURCE EDIBLE OIL,,,vegan,false,900.0,0.0,0.0,100.0,,,,,,0.0,0.0,,off,8901088034593,packaged,medium
+Haldiram's All In One,,,veg,false,558.0,15.36,42.13,36.5,2.82,,,,,587.0,2.25,,off,8904004402032,packaged,medium
+Nutraj Premium Arabian Dates,,,veg,false,334.0,2.0,78.4,1.6,,,,,,,62.0,,off,8906019776092,packaged,medium
+Godrej Jersey Badam Flavoured Milk,,,veg,false,82.7,3.4,13.9,1.5,,,,,,48.3,13.9,,off,8906016413792,packaged,medium
+BRITANNIA bourbon 500g,,,veg,false,493.5,5.0,72.7,20.3,,,,,,119.0,37.0,,off,8901063139350,packaged,medium
+Galaxy 70%coCÓA,,,veg,false,568.0,7.5,30.8,43.1,,,,,,6.4,26.9,,off,8902433005763,packaged,medium
+Aashirvaad Superior MP Atta,,,vegan,false,338.0,10.7,76.0,1.3,10.4,,,,,0.0,3.6,,off,8901725016838,packaged,medium
+Mazafati Dates,,,vegan,false,330.0,1.9,80.0,0.1,6.0,,,,,,70.0,,off,8906169490848,packaged,medium
+Ritebite MAX protein bar,,,veg,false,346.0,20.0,55.6,11.6,10.0,,,,,276.0,18.2,,off,8906009532363,packaged,medium
+Paper Boat Swing Lush Lychee,,,veg,false,64.0,0.0,16.0,0.0,,,,,,0.0,15.9,,off,8906080601767,packaged,medium
+Britannia BOURBON,,,veg,false,492.0,4.7,73.4,19.9,,,,,,118.0,35.4,,off,8901063139374,packaged,medium
+AWL Agri Business Limited Fortune Premium Kachi Ghani Pure Mustard Oil,,,vegan,false,900.0,0.0,0.0,100.0,7.27,,,,,0.0,0.0,,off,8906007280969,packaged,medium
+The Coca-cola company Fanta Orange Flv 750ml,,,veg,false,52.0,0.0,13.0,0.0,0.0,,,,,0.0,13.0,,off,8901764022272,packaged,medium
+Veeba,,,vegan,false,210.0,1.5,30.0,9.4,,,,,,1960.0,23.5,,off,8906069402668,packaged,medium
+Yoga Bar Breakfast protein bar,,,veg,false,368.89,12.22,67.11,8.0,9.78,,,,,272.44,16.22,,off,8908005144359,packaged,medium
+Keyafood Keya Piri Piri,,,veg,false,238.0,7.0,49.0,6.0,,,,,,0.0,26.0,,off,8906066202476,packaged,medium
+Coca-Cola Thums Up 300ml can,,,veg,false,42.5,0.0,10.5,0.0,0.0,,,,,0.5,10.5,,off,8901764041259,packaged,medium
+Dr. Oetker Peanut Butter,,,veg,false,642.0,26.3,19.3,51.0,,,,,,,7.5,,off,8906002006236,packaged,medium
+Farmley Chia seeds,,,vegan,false,490.0,16.5,44.0,31.0,33.4,,,,,18.0,,,off,8906120100137,packaged,medium
+Parle Agro Appy fizz,,,vegan,false,56.02,0.0,14.0,0.0,,,,,,21.2,13.92,,off,8902579002053,packaged,medium
+Veeba Favourites Eggless Mayonnaise Chef's Special,,,veg,false,277.6,0.0,13.6,24.8,,,,,,840.0,8.4,,off,8906069401746,packaged,medium
+Cavin's Cavins Masala Chaasa 180 ml,,,veg,false,21.28,0.72,1.44,1.39,,,,,,287.98,1.17,,off,8902979001724,packaged,medium
+Haldiram's Indian Snacks Mixture,,,veg,false,533.0,16.03,46.44,31.49,11.83,,,,,333.93,0.0,,off,8904004400977,packaged,medium
+Yoga bar High Protein Muesli+,,,veg,false,386.0,23.0,53.1,10.7,7.5,,,,,89.6,20.2,,off,8904335601890,packaged,medium
+Cheetos Masala Balls,,,veg,false,504.0,8.2,65.7,23.1,,,,,,862.0,1.6,,off,8901491003537,packaged,medium
+Nutritius Peanut butter chikki,,,vegan,false,516.0,26.0,47.0,25.0,6.0,,,,,,,,off,8908006989508,packaged,medium
+Ram Bandhu Mango pickle,,,veg,false,209.0,3.3,21.2,11.1,,,,,,4552.0,3.6,,off,8903553601491,packaged,medium
+ITC Limited Dark Fantasy Yumfills Pie,,,veg,false,425.0,5.4,63.9,16.4,0.0,,,,,146.8,33.1,,off,8901725014988,packaged,medium
+Real Coconut water pet 1ltr,,,vegan,false,20.0,0.0,5.0,0.0,,,,,,25.0,4.6,,off,8901207053634,packaged,medium
+Tata Soulfull Millet Muesli,,,veg,false,390.0,11.5,59.6,11.7,7.9,,,,,65.0,3.9,,off,8906113490795,packaged,medium

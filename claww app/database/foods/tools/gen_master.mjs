@@ -8,6 +8,7 @@ import './master/nonveg.mjs';
 import './master/staples.mjs';
 import './master/tiffin.mjs';
 import './master/more.mjs';
+import './master/words.mjs';
 
 const NL = String.fromCharCode(10);
 const mHead = 'name,aliases,name_hi,name_te,category,region,diet,typical_unit,typical_grams,extra_units';
