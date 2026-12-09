@@ -788,6 +788,7 @@ function HomePopulated() {
                   )}
                 </View>
                 <ProgressBar pct={s.pct} color={s.color} />
+                {s.note && s.label === 'Recovery' ? <Text style={{ color: COLORS.textMuted, fontSize: 11, marginTop: 4, fontFamily: BG[400] }} numberOfLines={1}>{s.note}</Text> : null}
               </TouchableOpacity>
             ))}
           </View>
