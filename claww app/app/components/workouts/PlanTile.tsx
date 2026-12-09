@@ -8,7 +8,7 @@ import { planOriginLine } from '../../lib/planCard';
 // Plan 4b: the "Your plan" card on the workout setup is a sticky bottom bar: one line about the plan and the button.
 // Memoised: typing in the height and weight fields above must not redraw it.
 export interface PlanTileProps {
-  /** "Upper / Lower · 6 days · 55 of your 60 min" */
+  /** "Upper / Lower · gym · 6 days · 55 / 60 min" */
   line: string;
   nearest: string | null;
   reviewed: boolean;
@@ -24,7 +24,7 @@ function PlanTileBase({ line, nearest, reviewed, remaining, error, saving, disab
   return (
     <View style={{ paddingHorizontal: 16, paddingBottom: 12, paddingTop: 4 }}>
       <Surface padding={14} radius={22}>
-        <Text accessibilityLabel={`Your plan: ${line}`} style={{ color: COLORS.fg, fontSize: 16, lineHeight: 22, fontVariant: ['tabular-nums'], fontFamily: BG[800] }}>{line}</Text>
+        <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} accessibilityLabel={`Your plan: ${line}`} style={{ color: COLORS.fg, fontSize: 16, lineHeight: 22, fontVariant: ['tabular-nums'], fontFamily: BG[800] }}>{line}</Text>
         <Text style={{ color: COLORS.textMuted, fontSize: 13, lineHeight: 17, marginTop: 2, fontFamily: BG[400] }}>{nearest ?? planOriginLine(reviewed)}</Text>
         {error ? <Text accessibilityLiveRegion="polite" style={{ color: COLORS.danger, fontSize: 13, marginTop: 6, fontFamily: BG[500] }}>{error}</Text> : null}
         <View style={{ marginTop: 10 }}>

@@ -243,7 +243,7 @@ export default function WorkoutSetup() {
               switch (id) {
                 case 'basics': {
                   const sum = known && !basicsDirty ? basicsSummary(basics, ['heightCm', 'weightKg']) : height && weight ? `${height} cm · ${weight} kg` : null;
-                  return { ...base, title: 'Your height and weight', summary: sum, body: (
+                  return { ...base, title: 'Your height and weight', doneTitle: 'Height and weight', summary: sum, body: (
                     <View style={{ gap: 8 }}>
                       <BasicsInputs initialHeight={height} initialWeight={weight} onChange={(h, w) => { setHeight(h); setWeight(w); setBasicsDirty(true); setShowBasicsError(false); }} />
                       {showBasicsError && basicsError ? <Text accessibilityLiveRegion="polite" style={{ color: COLORS.danger, fontSize: 13, fontFamily: BG[500] }}>{basicsError}</Text> : null}
@@ -310,7 +310,7 @@ export default function WorkoutSetup() {
                     </View>
                   ) };
                 case 'days':
-                  return { ...base, title: 'Days a week you can train', summary: `${days} days`, body: (
+                  return { ...base, title: 'Days a week you can train', doneTitle: 'Days a week', summary: `${days} days`, body: (
                     <View style={{ flexDirection: 'row', gap: 8 }} accessibilityRole="radiogroup">
                       {[2, 3, 4, 5, 6].map((n) => {
                         const on = days === n;
@@ -325,7 +325,7 @@ export default function WorkoutSetup() {
                     </View>
                   ) };
                 case 'experience':
-                  return { ...base, title: 'How long have you trained?', summary: EXPERIENCE.find((e) => e.value === experienceOf(months))?.label ?? null, body: (
+                  return { ...base, title: 'How long have you trained?', doneTitle: 'Experience', summary: EXPERIENCE.find((e) => e.value === experienceOf(months))?.label ?? null, body: (
                     <Segmented options={EXPERIENCE.map((e) => ({ value: e.value, label: e.label }))} value={experienceOf(months)} onChange={(v) => { setMonths(EXPERIENCE.find((e) => e.value === v)!.months); done('experience'); }} accessibilityLabel="How long you have trained" />
                   ) };
                 case 'minutes':

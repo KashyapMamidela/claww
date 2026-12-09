@@ -94,7 +94,7 @@ export function planCard(input: PlanCardInput): PlanCard {
   };
 }
 
-/** The one line on the setup's bottom bar: "Upper / Lower · 6 days · 55 of your 60 min". */
+/** The one line on the setup's bottom bar: "Upper / Lower · gym · 6 days · 55 / 60 min", always one line. */
 export function planBarLine(c: { title: string; days: number; minutes: number }, sessionMinutes: number): string {
-  return `${c.title} · ${c.days} ${c.days === 1 ? 'day' : 'days'} · ${c.minutes} of your ${sessionMinutes} min`;
+  return `${c.title} · ${c.days} ${c.days === 1 ? 'day' : 'days'} · ${c.minutes} / ${sessionMinutes} min`;
 }
