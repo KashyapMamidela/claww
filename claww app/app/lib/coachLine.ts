@@ -57,7 +57,7 @@ export function coachLine(i: CoachInput): CoachSegment[] {
   } else if (i.sleepHours >= GOOD_SLEEP) {
     out.push({ text: `You slept ${sleepText(i.sleepHours)}, so ` }, { text: 'today is a good day to push', bold: true }, { text: '.' });
   } else {
-    out.push({ text: `You slept ${sleepText(i.sleepHours)}, (${sleepQuality(i.sleepHours)}).` });
+    out.push({ text: `You slept ${sleepText(i.sleepHours)} (${sleepQuality(i.sleepHours)}).` });
   }
 
   if (i.sessionPlanned && !i.sessionDone && i.marks.length > 0) {
