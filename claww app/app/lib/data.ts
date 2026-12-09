@@ -1359,6 +1359,7 @@ export interface PlanExercise {
   name: string;
   sets: number;
   reps: number;
+  doseType?: 'reps' | 'seconds' | 'distance';
 }
 
 export interface PlanDay {

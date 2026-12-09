@@ -87,4 +87,19 @@ describe('swapCandidates', () => {
     const some = swapCandidates(bench, pool, { ...base, injuries: [{ part: 'knee', severity: 'moderate' }] });
     expect(some.length).toBeGreaterThan(0);
   });
+
+  it('plan 5 (R40, R70): a home user with dumbbells is never offered a cable or machine move, nor one above their level', () => {
+    const v2 = (name: string, equipmentList: string[], level: 'beginner' | 'intermediate' | 'advanced', modes = ['home', 'gym']) =>
+      e(name, { equipment: 'home', equipmentList, level, modes, jointLoad: {}, inversion: false });
+    const v2pool = [
+      bench,
+      v2('Dumbbell Floor Press', ['dumbbells'], 'beginner'),
+      v2('Cable Crossover', ['cable'], 'beginner', ['gym']),
+      v2('Machine Press', ['machine'], 'beginner', ['gym']),
+      v2('Archer Push-Up', ['none'], 'advanced'),
+      v2('Push-Up', ['none'], 'beginner'),
+    ];
+    const names = swapCandidates(bench, v2pool, { ...base, equipment: 'gym', eligibility: { mode: 'home', level: 'beginner', equipment: ['none', 'dumbbells'], age: 30, injuries: [] } }).map((x) => x.name);
+    expect(names.sort()).toEqual(['Dumbbell Floor Press', 'Push-Up']);
+  });
 });

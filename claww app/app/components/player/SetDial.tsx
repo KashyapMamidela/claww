@@ -176,9 +176,11 @@ export interface SetDialProps {
   onRepsChange: (v: number) => void;
   onOpenWeight: () => void;
   onOpenReps: () => void;
+  /** Plan 5 (R3): a hold counts seconds in 5 s steps. */
+  seconds?: boolean;
 }
 
-export function SetDial({ weight, reps, kgStep, onWeightChange, onRepsChange, onOpenWeight, onOpenReps }: SetDialProps) {
+export function SetDial({ weight, reps, kgStep, onWeightChange, onRepsChange, onOpenWeight, onOpenReps, seconds }: SetDialProps) {
   const major = Math.max(1, Math.round(10 / kgStep));
   // The numbers shown follow the rulers at once; the session hears about it when a ruler settles.
   const [liveW, setLiveW] = useState(weight);
@@ -205,10 +207,10 @@ export function SetDial({ weight, reps, kgStep, onWeightChange, onRepsChange, on
             </Text>
           </Pressable>
         </View>
-        <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[700], marginTop: 2 }}>{weight !== null ? 'kg · reps' : 'reps'}</Text>
+        <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[700], marginTop: 2 }}>{weight !== null ? `kg · ${seconds ? 'sec' : 'reps'}` : seconds ? 'seconds' : 'reps'}</Text>
       </View>
       {weight !== null ? <Ruler label="kg" value={liveW ?? weight} min={0} max={300} step={kgStep} majorEvery={major} spacing={kgStep >= 2.5 ? 22 : 18} maxSpeed={14} onLive={setLiveW} onSettle={onWeightChange} /> : null}
-      <Ruler label="reps" value={liveR} min={1} max={40} step={1} majorEvery={5} spacing={40} maxSpeed={6} onLive={setLiveR} onSettle={onRepsChange} />
+      <Ruler label={seconds ? 'sec' : 'reps'} value={liveR} min={seconds ? 5 : 1} max={seconds ? 300 : 40} step={seconds ? 5 : 1} majorEvery={seconds ? 6 : 5} spacing={seconds ? 24 : 40} maxSpeed={6} onLive={setLiveR} onSettle={onRepsChange} />
     </View>
   );
 }
