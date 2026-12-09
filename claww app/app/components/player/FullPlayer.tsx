@@ -616,9 +616,10 @@ export function FullPlayer({ visible, onMinimize, reason, intro = false, onIntro
             ) : null}
           </View>
         </BottomSheet>
-        <BottomSheet visible={hurtPickOpen} onClose={() => setHurtPickOpen(false)} maxHeightFraction={0.6}>
+        <BottomSheet visible={hurtPickOpen} onClose={() => setHurtPickOpen(false)} maxHeightFraction={0.8}>
           <View style={{ paddingHorizontal: 20, paddingBottom: 12, gap: 8 }}>
-            <Text style={{ color: COLORS.fg, fontSize: 22, fontFamily: BG[800], marginBottom: 6 }}>What hurts?</Text>
+            <Text style={{ color: COLORS.fg, fontSize: 22, fontFamily: BG[800] }}>What hurts?</Text>
+            <Text style={{ color: COLORS.textMuted, fontSize: 14, lineHeight: 19, fontFamily: BG[400], marginBottom: 4 }}>We'll swap this exercise for one that spares it.</Text>
             {INJURY_PARTS.map((p) => (
               <Button
                 key={p.part}
@@ -636,6 +637,9 @@ export function FullPlayer({ visible, onMinimize, reason, intro = false, onIntro
                 {p.label}
               </Button>
             ))}
+            <Button variant="ghost" size="lg" fullWidth onPress={() => setHurtPickOpen(false)}>
+              Cancel
+            </Button>
           </View>
         </BottomSheet>
         <SwapSheet
