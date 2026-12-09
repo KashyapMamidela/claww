@@ -148,6 +148,7 @@ export default function ProfileScreen() {
   const menuItems: MenuRow[] = [
     { icon: 'settings', label: 'Settings', value: profile?.notifications_enabled ? 'Reminders on' : 'Reminders off', onPress: () => router.push('/settings') },
     { icon: 'pencil', label: 'Week review', onPress: () => router.push('/week-review') },
+    { icon: 'pencil', label: 'What your coach knows', onPress: () => router.push('/pen-knows') },
     { icon: 'camera', label: 'Progress photos', onPress: () => router.push('/progress-photos') },
     { icon: 'salad', label: 'Meal plan', onPress: () => router.navigate({ pathname: '/(tabs)/nutrition', params: { planMenu: '1' } }) },
     { icon: 'utensils', label: 'Food preferences', value: (profile?.personalization_profile as any)?.foodProfile ? 'Set' : undefined, onPress: () => router.push({ pathname: '/screens/nutrition-setup/foodprofile', params: { edit: '1' } }) },

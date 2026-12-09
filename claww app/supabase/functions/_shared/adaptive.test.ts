@@ -336,29 +336,36 @@ describe('prescription under recovery', () => {
     const p = prescribe(state(), barbell, { sleepHours: 8, proteinPct: 1, muscleScore: 90 });
     expect(p).toMatchObject({ weightKg: 62.5, reps: 6, sets: 3, commands: ['INCREASE_WEIGHT'] });
   });
+  it('one signal alone changes nothing (plan 4, R51): short sleep, or one sore muscle, keeps the full progression', () => {
+    expect(prescribe(state(), barbell, { sleepHours: 5.5, proteinPct: 1, muscleScore: 90 })).toMatchObject({ weightKg: 62.5, sets: 3, commands: ['INCREASE_WEIGHT'] });
+    expect(prescribe(state(), barbell, { sleepHours: 8, proteinPct: 1, muscleScore: 40 })).toMatchObject({ weightKg: 62.5, sets: 3, commands: ['INCREASE_WEIGHT'] });
+    expect(prescribe(state(), barbell, { sleepHours: 6.5, proteinPct: 1, muscleScore: 90 }).commands).toEqual(['INCREASE_WEIGHT']);
+  });
+  it('a short night the app is not sure of (1 of 7 nights logged) is not a signal', () => {
+    const p = prescribe(state(), barbell, { sleepHours: 5, sleepConfidence: 0.2, proteinPct: 1, muscleScore: 40 });
+    expect(p.commands).toEqual(['INCREASE_WEIGHT']);
+  });
   it('moderate recovery holds last session numbers', () => {
-    const p = prescribe(state(), barbell, { sleepHours: 6.5, proteinPct: 1, muscleScore: 90 });
+    const p = prescribe(state(), barbell, { sleepHours: 6.5, proteinPct: 1, muscleScore: 65 });
     expect(p).toMatchObject({ weightKg: 60, reps: 10, sets: 3 });
     expect(p.commands).toContain('BLOCK_PROGRESSION');
   });
   it('a moderate hold names what caused it and never claims a whole-body recovery band', () => {
     // v2 plan 2b: Train read "Recovery is moderate today" with no sleep logged; only the chest score was moderate.
-    const muscleOnly = prescribe(state(), barbell, { muscleScore: 65 });
-    expect(muscleOnly.reason).not.toMatch(/recovery is/i);
-    expect(muscleOnly.reason).toMatch(/chest/i);
-    const sleepOnly = prescribe(state(), barbell, { sleepHours: 6.5, proteinPct: 1, muscleScore: 90 });
-    expect(sleepOnly.reason).not.toMatch(/recovery is/i);
-    expect(sleepOnly.reason).toMatch(/6\.5 h/);
+    const both = prescribe(state(), barbell, { sleepHours: 6.5, muscleScore: 65 });
+    expect(both.reason).not.toMatch(/recovery is/i);
+    expect(both.reason).toMatch(/chest/i);
+    expect(both.reason).toMatch(/6\.5 h/);
   });
   it('poor recovery reduces by a set and blocks progression', () => {
-    const p = prescribe(state(), barbell, { sleepHours: 5.5, proteinPct: 1, muscleScore: 90 });
+    const p = prescribe(state(), barbell, { sleepHours: 5.5, proteinPct: 1, muscleScore: 40 });
     expect(p).toMatchObject({ weightKg: 60, reps: 10, sets: 2, commands: ['BLOCK_PROGRESSION', 'REDUCE_SETS_TODAY'] });
   });
   it('a Low or Very low primary muscle blocks progression for that exercise only', () => {
-    const low = prescribe(state(), barbell, { sleepHours: 8, proteinPct: 1, muscleScore: 48 });
+    const low = prescribe(state(), barbell, { sleepHours: 5.5, proteinPct: 1, muscleScore: 48 });
     expect(low.commands).toEqual(['BLOCK_PROGRESSION', 'REDUCE_SETS_TODAY']);
     expect(low.sets).toBe(2);
-    const moderate = prescribe(state(), barbell, { sleepHours: 8, proteinPct: 1, muscleScore: 65 });
+    const moderate = prescribe(state(), barbell, { sleepHours: 6.5, proteinPct: 1, muscleScore: 65 });
     expect(moderate.commands).toContain('BLOCK_PROGRESSION'); // moderate fatigue = hold
     expect(moderate.sets).toBe(3);
   });
@@ -520,5 +527,27 @@ describe('how did that feel (NG PHASE 12)', () => {
     const b = evaluateSession(s, { ...session(s, [8, 8, 8]), date: a.state.lastSessionDate ?? '' }, barbell);
     expect(a.commands).toEqual(b.commands);
     expect(a.state.next).toEqual(b.state.next);
+  });
+});
+
+// v2 plan 4 task 4: the 14-day "something hurts" ceiling.
+describe('injury load ceiling (plan 4)', () => {
+  const st = base({
+    last: { weightKg: 60, repTarget: 10, sets: 3 },
+    next: { weightKg: 62.5, repTarget: 6, sets: 4 },
+    pendingCommands: ['INCREASE_WEIGHT'],
+    pendingReason: 'Top of range.',
+  });
+  const kneeLift = { ...barbell, movementPattern: 'squat' };
+  it('an exercise on an injured area never gets more weight or sets than last time', () => {
+    const p = prescribe(st, kneeLift, { sleepHours: 8, proteinPct: 1, muscleScore: 90, injuredPatterns: ['squat', 'lunge'] });
+    expect(p.weightKg).toBe(60);
+    expect(p.sets).toBe(3);
+  });
+  it('the same lift without an injury progresses as before', () => {
+    expect(prescribe(st, kneeLift, { sleepHours: 8, proteinPct: 1, muscleScore: 90 })).toMatchObject({ weightKg: 62.5, sets: 4 });
+  });
+  it('an exercise on another pattern is not capped', () => {
+    expect(prescribe(st, { ...barbell, movementPattern: 'horizontal_push' }, { injuredPatterns: ['squat'] }).weightKg).toBe(62.5);
   });
 });

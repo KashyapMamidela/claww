@@ -6,7 +6,7 @@ import { computeRecoveryScore, proteinShare } from './engine';
 import { invalidateProfile } from './profileStore';
 import { decode } from 'base64-arraybuffer';
 import { supabase } from './supabase';
-import type { Injury } from './engine';
+import { painArea, parseInjuries, type Injury, type InjuryPart } from './engine';
 import { dateKey } from './planStreak';
 import { activityKcal, activityMet, OTHER_ACTIVITY_MET } from './activities';
 import { setsKcal, type KcalRow } from './setsKcal';
@@ -135,6 +135,17 @@ export async function getProfile(userId: string): Promise<Profile | null> {
   if (res.error) console.warn('[Claww] Failed to load profile:', res.error.message);
   // v2 plan 3 (R80): a good fetch is saved on the phone; with no signal the last saved copy answers.
   return resolveProfileOffline<Profile>(userId, res as { data: Profile | null; error: unknown });
+}
+
+/** v2 plan 4: "Something hurts": saves a mild, 14-day injury on that area. A standing (undated) injury on it already covers it. */
+export async function addPainArea(userId: string, part: InjuryPart): Promise<void> {
+  const profile = await getProfile(userId);
+  const existing = parseInjuries(profile?.injuries);
+  if (existing.some((i) => i.part === part && !i.until)) return;
+  const kept = existing.filter((i) => i.part !== part);
+  const { error } = await supabase.from('profiles').update({ injuries: [...kept, painArea(part, dateKey(new Date()))] }).eq('id', userId);
+  if (error) throw new Error(error.message);
+  invalidateProfile();
 }
 
 // SHIP PHASE 8.3 — records the one-time soft-ask (never re-shown) and
@@ -472,11 +483,19 @@ export interface RecoveryResult {
   band: 'Low' | 'Moderate' | 'High';
 }
 
+/** v2 plan 4: how many of the last 7 nights have a sleep log (recovery needs 3). */
+export async function getSleepNights7(userId: string): Promise<number> {
+  const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const { data } = await cachedQuery(tableKey('sleep_logs', userId, 'nights7', localDay()), TTL.day, () => supabase.from('sleep_logs').select('logged_at').eq('user_id', userId).gte('logged_at', since));
+  return new Set((data ?? []).map((r: { logged_at: string }) => new Date(r.logged_at).toDateString())).size;
+}
+
 /** Returns null when there's no sleep log yet — nothing to compute a score from. */
 export async function getRecoveryScore(userId: string): Promise<RecoveryResult | null> {
   const last24h = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-  const [sleepLog, workoutLogResult, mealsResult, profile] = await Promise.all([
+  const [sleepLog, nights, workoutLogResult, mealsResult, profile] = await Promise.all([
     getLastNightSleep(userId),
+    getSleepNights7(userId),
     cachedQuery(tableKey('workout_logs', userId, 'last-session'), TTL.day, () =>
       supabase
         .from('workout_logs')
@@ -491,7 +510,7 @@ export async function getRecoveryScore(userId: string): Promise<RecoveryResult |
   ]);
   const pct = proteinShare(mealsResult.data, profile?.personalization_profile?.nutritionDefaults?.protein_g ?? null);
   // v2 plan 2 (R51): no score from one sleep log alone.
-  if (!sleepLog || !recoveryKnown({ sleep: true, trainedBefore: !!workoutLogResult.data, proteinKnown: pct !== null })) return null;
+  if (!sleepLog || !recoveryKnown({ nightsLoggedOfLast7: nights, sessionsLogged: workoutLogResult.data ? 1 : 0, proteinKnown: pct !== null })) return null;
   return computeRecoveryScore(sleepLog, workoutLogResult.data, pct === null ? null : { proteinPct: pct });
 }
 
@@ -1409,7 +1428,16 @@ export interface GeneratePlanResult {
 }
 
 export async function generateWorkoutPlan(userId: string, reason?: RegenerationReason): Promise<GeneratePlanResult> {
-  const { data, error } = await supabase.functions.invoke('generate-plan', { body: reason ? { reason } : {} });
+  // The week 1 check-in (Hard or Easy) is the next block's reason when the caller gave none; used once.
+  const pending = reason ? undefined : (await getProfile(userId).catch(() => null))?.personalization_profile as { asks?: { pendingReason?: RegenerationReason } } | undefined;
+  const useReason = reason ?? pending?.asks?.pendingReason;
+  const { data, error } = await supabase.functions.invoke('generate-plan', { body: useReason ? { reason: useReason } : {} });
+  if (!error && pending?.asks?.pendingReason) {
+    const p = (await getProfile(userId).catch(() => null))?.personalization_profile;
+    const { pendingReason: _used, ...restAsks } = (p as { asks?: Record<string, unknown> } | null | undefined)?.asks ?? {};
+    await supabase.from('profiles').update({ personalization_profile: { ...(p ?? {}), asks: restAsks } }).eq('id', userId);
+    invalidateProfile();
+  }
   invalidate('plan:');
   if (error) {
     const message = await extractInvokeErrorMessage(error);

@@ -20,6 +20,14 @@ export interface WeekFacts {
   mealDays: number;
   /** Marks this week that raise something (weight, sets, calories up). */
   climbs: number;
+  /** False before the last planned weekday: the headline then reads progress so far. Absent means over. */
+  weekOver?: boolean;
+}
+
+/** True once no planned weekday is still ahead (today counts as ahead). A plan with no weekdays has no week to wait for. */
+export function weekIsOver(strip: { cells: { planIndex: number | null; state: string }[] } | null): boolean {
+  if (!strip) return true;
+  return !strip.cells.some((c) => c.planIndex !== null && (c.state === 'upcoming' || c.state === 'today'));
 }
 
 /**
@@ -35,7 +43,7 @@ export function sessionsDoneThisWeek(events: { status: string; dayLabel: string;
 /** "4 of 4 sessions, protein hit on 5 days. Next week climbs a little." */
 export function reviewLine(f: WeekFacts): string {
   const parts: string[] = [];
-  if (f.sessionsPlanned > 0) parts.push(`${f.sessionsDone} of ${f.sessionsPlanned} sessions`);
+  if (f.sessionsPlanned > 0) parts.push(`${f.sessionsDone} of ${f.sessionsPlanned} sessions${f.weekOver === false ? ' so far this week' : ''}`);
   if (f.mealDays > 0) parts.push(`protein hit on ${f.proteinDays} ${f.proteinDays === 1 ? 'day' : 'days'}`);
   if (parts.length === 0) return 'A quiet week. Next week starts from your plan.';
   const tail = f.climbs > 0 ? 'Next week climbs a little.' : 'Next week holds steady.';

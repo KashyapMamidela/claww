@@ -9,6 +9,7 @@
 //   Daily Goal the average of the rings that have data
 
 import { isWeekdayPlan, localWeekday, weekdayIndex } from './trainingWeek';
+import { recoveryAvailable } from './engine';
 
 export interface WorkoutToday {
   /** A session is planned for today. */
@@ -91,6 +92,6 @@ export function nutritionNote(mealTypesLogged: string[]): string {
  * v2 plan 2 (R51, spec 7 "two signals"): Recovery shows a score only with sleep plus one more input (an earlier
  * session or protein against a target). One sleep log alone used to lift it to 100 and the daily goal from 18 to 46 %.
  */
-export function recoveryKnown(i: { sleep: boolean; trainedBefore: boolean; proteinKnown: boolean }): boolean {
-  return i.sleep && (i.trainedBefore || i.proteinKnown);
+export function recoveryKnown(i: { nightsLoggedOfLast7: number; sessionsLogged: number; proteinKnown: boolean }): boolean {
+  return recoveryAvailable(i); // v2 plan 4: the one shared rule, so the app and the server cannot differ
 }

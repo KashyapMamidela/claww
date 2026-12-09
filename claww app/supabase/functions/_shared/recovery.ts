@@ -91,3 +91,16 @@ export function proteinShare(meals: { protein_g: number | null }[] | null | unde
   if (!targetG || targetG <= 0 || !meals || meals.length === 0) return null;
   return meals.reduce((sum, m) => sum + (m.protein_g ?? 0), 0) / targetG;
 }
+
+// v2 plan 4 (R51): a score needs 3 of the last 7 nights (confidence 0.6) and at least one other input.
+import { gate, sleepConfidence } from './inputs.ts';
+
+export function recoveryAvailable(i: { nightsLoggedOfLast7: number; sessionsLogged: number; proteinKnown: boolean }): boolean {
+  const sleepOk = gate({ key: 'sleep', value: i.nightsLoggedOfLast7, source: 'logged', observedAt: '', daysOfHistory: i.nightsLoggedOfLast7, confidence: sleepConfidence(i.nightsLoggedOfLast7) }, 0.6);
+  return sleepOk && (i.sessionsLogged > 0 || i.proteinKnown);
+}
+
+/** What the recovery ring says before it has enough to show a score. */
+export function learningLine(nightsLoggedOfLast7: number): string {
+  return `Learning · ${Math.min(3, nightsLoggedOfLast7)} of 3 nights`;
+}

@@ -38,3 +38,15 @@ describe('planCard', () => {
     expect(planCard({ ...base, goal: 'maintenance', daysPerWeek: 2 }).blueprintId).toBe('general-gym-2d');
   });
 });
+
+import { planOriginLine } from './planCard';
+describe('plan origin wording (fix 3)', () => {
+  it('says "trainer-reviewed" only when the blueprint is reviewed', () => {
+    expect(planOriginLine(true)).toMatch(/trainer-reviewed/);
+    expect(planOriginLine(false)).toBe('Built from proven plan templates');
+    expect(planOriginLine(false)).not.toMatch(/trainer|generated/i);
+  });
+  it('the card carries the flag of the blueprint it picked (none are reviewed yet)', () => {
+    expect(planCard(base).reviewed).toBe(false);
+  });
+});

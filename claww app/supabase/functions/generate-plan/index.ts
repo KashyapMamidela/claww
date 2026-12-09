@@ -181,6 +181,7 @@ Deno.serve(async (req: Request) => {
         seed: user.id,
         allowedEquipment: deriveAllowedEquipment(profile?.equipment),
         injuries,
+        trainingMonths: planProfile.trainingMonths,
         blockNumber: block.blockNumber,
         dislikes,
         variant: reason === 'wrong_focus' ? Math.floor(Date.now() / 1000) : 0,

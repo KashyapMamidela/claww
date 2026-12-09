@@ -20,7 +20,7 @@ describe('coach line', () => {
   });
   it('sleep bands', () => {
     expect(coachText(coachLine({ ...base, marks: [], sleepHours: 8 }))).toContain('good day to push');
-    expect(coachText(coachLine({ ...base, marks: [], sleepHours: 7 }))).toBe('You slept 7 h, a normal night.');
+    expect(coachText(coachLine({ ...base, marks: [], sleepHours: 7 }))).toBe('You slept 7 h (Good).');
     expect(coachText(coachLine({ ...base, marks: [], sleepHours: null }))).toContain('Log last night');
   });
   it('mentions protein left in the evening or when nothing else is marked, never tiny amounts', () => {
@@ -350,5 +350,20 @@ describe('tracker today rules', () => {
     expect(parseWeight('abc')).toBeNull();
     expect(parseWeight('12')).toBeNull();
     expect(parseWeight('500')).toBeNull();
+  });
+});
+
+// v2 plan 4 task 3 (R14): one sleep word everywhere.
+import { sleepQuality } from './sleepTarget';
+describe('one sleep word (R14)', () => {
+  const base = { sessionPlanned: true, sessionDone: false, proteinLeftG: null as number | null, hour: 9 };
+  it('6.5 h reads Fair in the coach line, never "a normal night"', () => {
+    const text = coachText(coachLine({ ...base, marks: [], sleepHours: 6.5 }));
+    expect(text).toContain('Fair');
+    expect(text).not.toContain('normal night');
+    expect(sleepQuality(6.5)).toBe('Fair');
+  });
+  it('7 h reads Good in the coach line', () => {
+    expect(coachText(coachLine({ ...base, marks: [], sleepHours: 7 }))).toBe('You slept 7 h (Good).');
   });
 });

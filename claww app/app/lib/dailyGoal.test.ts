@@ -117,8 +117,8 @@ describe('row text', () => {
 });
 
 describe('recoveryKnown (v2 plan 2: R51)', () => {
-  it('one sleep log alone is not enough for a score', () => expect(recoveryKnown({ sleep: true, trainedBefore: false, proteinKnown: false })).toBe(false));
-  it('sleep plus an earlier session is enough', () => expect(recoveryKnown({ sleep: true, trainedBefore: true, proteinKnown: false })).toBe(true));
-  it('sleep plus protein against a target is enough', () => expect(recoveryKnown({ sleep: true, trainedBefore: false, proteinKnown: true })).toBe(true));
-  it('no sleep, no score', () => expect(recoveryKnown({ sleep: false, trainedBefore: true, proteinKnown: true })).toBe(false));
+  it('one sleep log alone is not enough for a score', () => expect(recoveryKnown({ nightsLoggedOfLast7: 1, sessionsLogged: 0, proteinKnown: false })).toBe(false));
+  it('sleep plus an earlier session is enough', () => expect(recoveryKnown({ nightsLoggedOfLast7: 3, sessionsLogged: 1, proteinKnown: false })).toBe(true));
+  it('sleep plus protein against a target is enough', () => expect(recoveryKnown({ nightsLoggedOfLast7: 3, sessionsLogged: 0, proteinKnown: true })).toBe(true));
+  it('no sleep, no score', () => expect(recoveryKnown({ nightsLoggedOfLast7: 0, sessionsLogged: 1, proteinKnown: true })).toBe(false));
 });

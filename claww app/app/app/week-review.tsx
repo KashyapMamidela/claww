@@ -13,7 +13,8 @@ import { useAppState } from '../lib/appState';
 import { getLatestWorkout, getMealLogsBetween, getProfile, getWorkoutDayEvents } from '../lib/data';
 import { BLOCK_WEEKS, reviewCounts, type PenMark } from '../lib/engine';
 import { usePenMarks } from '../lib/usePenMarks';
-import { dateLine, isClimb, marksForReview, reviewLine, weekSessionCount, weekStart, type WeekFacts } from '../lib/weekReview';
+import { weekStrip } from '../lib/weekStrip';
+import { dateLine, isClimb, marksForReview, reviewLine, weekIsOver, weekSessionCount, weekStart, type WeekFacts } from '../lib/weekReview';
 import { Hero } from '../components/ui/Hero';
 import { LetterCard } from '../components/LetterCard';
 import { letterChanges, letterFileName, letterNumbers } from '../lib/letter';
@@ -110,6 +111,7 @@ export default function WeekReviewScreen() {
           sessionsPlanned: workout?.plan.days.length ?? 0,
           proteinDays: proteinTarget > 0 ? [...perDay.values()].filter((p) => p >= proteinTarget * 0.9).length : 0,
           mealDays: perDay.size,
+          weekOver: weekIsOver(workout ? weekStrip(workout.plan.days, events, new Date()) : null),
         });
       })();
       return () => {
@@ -211,6 +213,10 @@ export default function WeekReviewScreen() {
         </Text>
 
         {/* Premium F5: the week as a four-card story. */}
+        <Button variant="ghost" size="lg" fullWidth onPress={() => router.push('/pen-knows')}>
+          What your coach knows
+        </Button>
+
         <Button variant="secondary" size="lg" fullWidth accent={COLORS.blue} icon={<Icon name="play" size={15} color={COLORS.blue} />} onPress={() => router.push('/recap')}>
           Watch your week
         </Button>
@@ -220,9 +226,11 @@ export default function WeekReviewScreen() {
           <Text style={{ color: COLORS.fg, fontSize: 17, fontFamily: BG[800] }}>{sharing ? 'Preparing…' : 'Share your week'}</Text>
         </Pressable>
 
-        <Pressable onPress={() => router.replace('/(tabs)')} accessibilityRole="button" style={{ minHeight: 50, borderRadius: 25, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ color: '#0A0A0B', fontSize: 17, fontFamily: BG[800] }}>{next ? `Start week ${next}` : 'Start next week'}</Text>
-        </Pressable>
+        {facts?.weekOver === false ? null : (
+          <Pressable onPress={() => router.replace('/(tabs)')} accessibilityRole="button" style={{ minHeight: 50, borderRadius: 25, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }}>
+            <Text style={{ color: '#0A0A0B', fontSize: 17, fontFamily: BG[800] }}>{next ? `Start week ${next}` : 'Start next week'}</Text>
+          </Pressable>
+        )}
       </ScrollView>
       <View pointerEvents="none" style={{ position: 'absolute', left: -SHARE_WIDTH * 2, top: 0 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         <LetterCard
