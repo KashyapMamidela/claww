@@ -51,6 +51,7 @@ import { syncWidget } from '../../lib/widgetSync';
 import { dayKey } from '../../lib/widgetSnapshot';
 import { RingClosedPulse } from '../../components/home/RingClosedPulse';
 import { DEFAULT_STEPS_GOAL } from '../../lib/activityMath';
+import { AskCard } from '../../components/home/AskCard';
 import { coachLine, type CoachSegment } from '../../lib/coachLine';
 import { ActivityCard } from '../../components/workouts/ActivityCard';
 import { TodayLine } from '../../components/home/TodayLine';
@@ -692,6 +693,7 @@ function HomePopulated() {
             ))}
           </Text>
         </TouchableOpacity>
+        <AskCard userId={userId} />
         {penLineText ? (
           <View style={{ marginTop: 6, transform: [{ rotate: '-1.5deg' }] }}>
             <WriteOn id={penLineText}>

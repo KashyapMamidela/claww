@@ -1428,7 +1428,16 @@ export interface GeneratePlanResult {
 }
 
 export async function generateWorkoutPlan(userId: string, reason?: RegenerationReason): Promise<GeneratePlanResult> {
-  const { data, error } = await supabase.functions.invoke('generate-plan', { body: reason ? { reason } : {} });
+  // The week 1 check-in (Hard or Easy) is the next block's reason when the caller gave none; used once.
+  const pending = reason ? undefined : (await getProfile(userId).catch(() => null))?.personalization_profile as { asks?: { pendingReason?: RegenerationReason } } | undefined;
+  const useReason = reason ?? pending?.asks?.pendingReason;
+  const { data, error } = await supabase.functions.invoke('generate-plan', { body: useReason ? { reason: useReason } : {} });
+  if (!error && pending?.asks?.pendingReason) {
+    const p = (await getProfile(userId).catch(() => null))?.personalization_profile;
+    const { pendingReason: _used, ...restAsks } = (p as { asks?: Record<string, unknown> } | null | undefined)?.asks ?? {};
+    await supabase.from('profiles').update({ personalization_profile: { ...(p ?? {}), asks: restAsks } }).eq('id', userId);
+    invalidateProfile();
+  }
   invalidate('plan:');
   if (error) {
     const message = await extractInvokeErrorMessage(error);
