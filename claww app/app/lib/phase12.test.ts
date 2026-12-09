@@ -356,6 +356,7 @@ describe('tracker today rules', () => {
 // v2 plan 4 task 3 (R14): one sleep word everywhere.
 import { sleepQuality } from './sleepTarget';
 describe('one sleep word (R14)', () => {
+  const base = { sessionPlanned: false, sessionDone: false, proteinLeftG: null as number | null, hour: 9 };
   it('6.5 h reads Fair in the coach line, never "a normal night"', () => {
     const text = coachText(coachLine({ ...base, marks: [], sleepHours: 6.5 }));
     expect(text).toContain('Fair');
