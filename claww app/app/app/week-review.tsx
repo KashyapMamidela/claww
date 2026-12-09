@@ -213,6 +213,10 @@ export default function WeekReviewScreen() {
         </Text>
 
         {/* Premium F5: the week as a four-card story. */}
+        <Button variant="ghost" size="lg" fullWidth onPress={() => router.push('/pen-knows')}>
+          What your coach knows
+        </Button>
+
         <Button variant="secondary" size="lg" fullWidth accent={COLORS.blue} icon={<Icon name="play" size={15} color={COLORS.blue} />} onPress={() => router.push('/recap')}>
           Watch your week
         </Button>
