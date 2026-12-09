@@ -398,8 +398,72 @@ def main(folder: Path):
     print(f'Wrote {len(ing_rows)} ingredients, {len(dish_rows)} dishes, {len(item_rows)} dish items, {len(unit_rows)} dish units.')
 
 
+
+# ── Plan 5, task 5: generic ingredients from database/foods/usda_wanted.txt ──────────────────────────────────────────
+# Usage:  python database/foods/tools/import_usda.py --wanted <folder with the extracted SR Legacy CSV files>
+# Writes ingredients_usda.csv and units_usda.csv (new files; the older CSVs are not touched). A row is skipped, and
+# listed, when no USDA description has every search word. Values are copied from USDA, never typed. confidence is 'high'
+# for a direct match and 'medium' for a PROXY.
+WANTED = OUT / 'usda_wanted.txt'
+HOUSEHOLD = {
+    'cooked rice': [('katori', 150)], 'cooked brown rice': [('katori', 150)], 'cooked pasta': [('katori', 140)],
+    'Egg, boiled': [('egg', 50)], 'Egg, fried': [('egg', 46)], 'Egg, scrambled': [('egg', 60)], 'Egg yolk': [('yolk', 17)],
+    'Potato, boiled': [('potato', 150)], 'Lime': [('lime', 44)], 'Lemon': [('lemon', 58)], 'Pear': [('pear', 180)], 'Peach': [('peach', 150)],
+    'Plum': [('plum', 65)], 'Kiwi': [('kiwi', 70)], 'Honey': [('tsp', 7)], 'Burger bun': [('bun', 45)], 'Pita bread': [('pita', 60)],
+    'Corn tortilla': [('tortilla', 25)], 'Rusk': [('slice', 12)], 'Biscuit, sweet': [('biscuit', 8)], 'Cola': [('glass', 250)],
+    'Orange juice': [('glass', 250)], 'Apple juice': [('glass', 250)], 'Coffee, brewed': [('cup', 150)], 'Tea, brewed': [('cup', 150)],
+    'Green tea, brewed': [('cup', 150)], 'Beer': [('glass', 330)], 'Wine, red': [('glass', 150)], 'Whisky': [('peg', 30)],
+    'Milk, skim': [('glass', 250)], 'Milk, low fat': [('glass', 250)], 'Soy milk': [('glass', 250)], 'Almond milk': [('glass', 250)],
+    'Yogurt, Greek': [('katori', 120)], 'Yogurt, low fat': [('katori', 120)], 'Olive oil': [('tsp', 5)], 'Peanut oil': [('tsp', 5)],
+    'Margarine': [('tsp', 5)], 'Cocoa powder': [('tsp', 3)], 'Chocolate': [('piece', 10)], 'Dark chocolate': [('piece', 10)],
+    'Tomato ketchup': [('tbsp', 17)], 'Mustard, prepared': [('tsp', 5)], 'Vinegar': [('tsp', 5)], 'Popcorn': [('cup', 8)],
+    'Potato chips': [('packet', 30)], 'Chicken breast, cooked': [('piece', 120)], 'Chicken thigh, cooked': [('piece', 90)],
+    'Chicken drumstick, cooked': [('piece', 80)],
+}
+
+
+def find_desc(foods, words):
+    ws = [w.lower() for w in words.split()]
+    hits = [d for d in foods if all(w in d.lower() for w in ws)]
+    return min(hits, key=lambda d: (len(d), d)) if hits else None
+
+
+def import_wanted(folder: Path):
+    foods, values = load_usda(folder)
+    rows, units, skipped = [], [], []
+    for line in WANTED.read_text(encoding='utf-8').splitlines():
+        if not line.strip() or line.startswith('#'):
+            continue
+        name, aliases, diet, jain, words, state, note = [c.strip() for c in line.split(' | ')] + [''] * (7 - len(line.split(' | ')))
+        desc = find_desc(foods, words)
+        if desc is None:
+            skipped.append(name)
+            continue
+        fdc = foods[desc]
+        nums = {col: fmt(values.get((fdc, NUTRIENT_IDS[col]))) for col in NUTRIENT_IDS}
+        if not all(nums[c] != '' for c in ('kcal_100g', 'protein_100g', 'carbs_100g', 'fat_100g')):
+            skipped.append(name + ' (no macros)')
+            continue
+        proxy = note.startswith('PROXY')
+        ref = f'FDC {fdc}: {desc}' + (f' | {note}' if note else '')
+        rows.append([name, aliases, '', diet, 'true' if jain == '1' else 'false'] + [nums.get(c, '') for c in COLUMNS] +
+                    ['USDA FoodData Central SR Legacy' + (' (PROXY)' if proxy else ''), ref, state, 'medium' if proxy else 'high'])
+        units.append([name, 'g', 1, 'true'])
+        for u, g in HOUSEHOLD.get(name, []):
+            units.append([name, u, g, 'false'])
+    with open(OUT / 'ingredients_usda.csv', 'w', encoding='utf-8', newline='') as f:
+        f.write('name,aliases,cuisine,diet,jain_ok,' + ','.join(COLUMNS) + ',source,source_ref,state,confidence\n')
+        for r in rows:
+            f.write(','.join(q(x) for x in r) + '\n')
+    with open(OUT / 'units_usda.csv', 'w', encoding='utf-8', newline='') as f:
+        f.write('food,unit,grams,is_default\n')
+        for r in units:
+            f.write(','.join(q(x) for x in r) + '\n')
+    print(f'Wrote {len(rows)} USDA ingredients. Skipped ({len(skipped)}):', '; '.join(skipped))
+
+
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         print(__doc__)
         sys.exit(2)
-    main(Path(sys.argv[1]))
+    import_wanted(Path(sys.argv[2])) if sys.argv[1] == '--wanted' else main(Path(sys.argv[1]))

@@ -12,7 +12,7 @@
 // ghee are separate items), so a dish can never disagree with its ingredients. A dish may state its own
 // kcal_100g in dishes.csv to cross-check against a published figure; the build fails if the two differ by more than 5 %.
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -25,6 +25,17 @@ export const NUTRIENTS = [
 ];
 const REQUIRED_NUTRIENTS = ['kcal_100g', 'protein_100g', 'carbs_100g', 'fat_100g'];
 export const DISH_TOLERANCE = 0.05;
+export const normName = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+/** Energy the macros explain (4 / 4 / 9). Alcohol and a few products carry energy the macros do not, so they are exempt. */
+const ATWATER_EXEMPT = /alcohol|beer|wine|whisky|vinegar|stevia|baking powder/i;
+export function atwaterFlag(r) {
+  const kcal = num(r.kcal_100g);
+  if (kcal === null || ATWATER_EXEMPT.test(`${r.name} ${r.source_ref ?? ''}`)) return null;
+  const est = 4 * num(r.protein_100g) + 4 * num(r.carbs_100g) + 9 * num(r.fat_100g);
+  const adj = est - 2 * (num(r.fibre_100g) ?? 0);
+  const diff = Math.min(Math.abs(kcal - est), Math.abs(kcal - adj));
+  return diff > 15 && diff / Math.max(kcal, est, 1) > 0.25 && num(r.fibre_100g) < 15 ? `kcal ${kcal} but protein, carbs and fat explain ${est.toFixed(0)}` : null;
+}
 
 /** Minimal CSV: commas, double-quoted fields with "" escapes, no multi-line fields. Blank lines are skipped. */
 export function parseCsv(text) {
@@ -56,13 +67,59 @@ const num = (v) => (v === '' || v === undefined ? null : Number(v));
 const bool = (v) => String(v).toLowerCase() === 'true';
 const list = (v) => (v ? v.split('|').map((s) => s.trim()).filter(Boolean) : []);
 
+const exists = (dir, f) => existsSync(join(dir, f));
+const COOKED = /cooked|boiled|fried|scrambled|roasted|brewed|sprouted|steamed/i;
+export const REGION_NAME = {
+  north: 'North Indian', punjab: 'Punjabi', andhra: 'Andhra', telangana: 'Telangana', tamil: 'Tamil', kerala: 'Kerala', karnataka: 'Karnataka', maharashtra: 'Maharashtrian',
+  gujarat: 'Gujarati', rajasthan: 'Rajasthani', bengal: 'Bengali', odisha: 'Odia', bihar: 'Bihari', ne: 'North-East', kashmir: 'Kashmiri', goa: 'Goan', global: 'Global',
+  mess: 'Mess', street: 'Street Food', chinese: 'Indo-Chinese', south: 'South Indian',
+};
+/** Sane kcal per 100 g by master-list category (Task 5a). A dish outside its range is a data error, not a rounding issue. */
+export const CATEGORY_KCAL = {
+  drink: [0, 300], fruit: [20, 120], fruit_dish: [25, 300], sweet: [50, 600], curry: [30, 250], dry_veg: [50, 300], dry_nonveg: [50, 420], dal: [40, 230], bread: [150, 520],
+  rice_dish: [60, 260], tiffin: [60, 520], snack: [15, 700], plate: [50, 350], side: [20, 320], soup: [5, 110], salad: [15, 200], global_food: [80, 400],
+};
+
+/** The master list and its breakdowns become ordinary dishes and dish items (Task 5a). */
+export function masterToRows(masterRows, breakdownRows, ingredientByName) {
+  const itemsByDish = new Map();
+  for (const b of breakdownRows) {
+    if (!itemsByDish.has(b.dish)) itemsByDish.set(b.dish, []);
+    itemsByDish.get(b.dish).push(b);
+  }
+  const dishes = [];
+  const items = [];
+  const units = [];
+  for (const m of masterRows) {
+    const rows = itemsByDish.get(m.name) ?? [];
+    const jain = rows.length > 0 && rows.every((r) => ingredientByName.get(r.ingredient)?.jain_ok === 'true');
+    dishes.push({
+      name: m.name, aliases: m.aliases, cuisine: REGION_NAME[m.region] ?? '', diet: m.diet, jain_ok: String(jain), kcal_100g: '',
+      source: 'breakdown', source_ref: 'Built from its ingredient rows; quantities are an authored estimate of a typical serving; needs nutritionist review',
+      category: m.category, name_hi: m.name_hi, name_te: m.name_te, state: 'cooked', confidence: 'estimated',
+    });
+    for (const r of rows) items.push({ dish: m.name, item: r.ingredient, grams: r.grams, household_qty: r.household_qty, household_unit: r.household_unit });
+    units.push({ food: m.name, unit: m.typical_unit, grams: m.typical_grams, is_default: 'true' });
+    for (const x of list(m.extra_units)) { const [u, gr] = x.split('='); units.push({ food: m.name, unit: u, grams: gr, is_default: 'false' }); }
+  }
+  return { dishes, items, units };
+}
+
 export function loadFoods(dir = here) {
-  const read = (f) => parseCsv(readFileSync(join(dir, f), 'utf8'));
+  const read = (f) => (exists(dir, f) ? parseCsv(readFileSync(join(dir, f), 'utf8')) : []);
+  const ingredients = [...read('ingredients.csv'), ...read('ingredients_usda.csv'), ...read('ingredients_off.csv')].map((r) => ({
+    ...r,
+    state: r.state || (r.source === 'off' ? 'packaged' : COOKED.test(r.name) ? 'cooked' : 'raw'),
+    confidence: r.confidence || (/^USDA/.test(r.source) ? 'high' : 'medium'),
+  }));
+  const ingredientByName = new Map(ingredients.map((r) => [r.name, r]));
+  const master = masterToRows(read('master_list.csv'), read('breakdowns.csv'), ingredientByName);
+  const base = read('dishes.csv').map((d) => ({ ...d, state: 'cooked', confidence: 'estimated' }));
   return {
-    ingredients: read('ingredients.csv'),
-    dishes: read('dishes.csv'),
-    items: read('dish_items.csv'),
-    units: read('units.csv'),
+    ingredients,
+    dishes: [...base, ...master.dishes],
+    items: [...read('dish_items.csv'), ...master.items],
+    units: [...read('units.csv'), ...read('units_usda.csv'), ...read('units_off.csv'), ...master.units],
   };
 }
 
@@ -92,10 +149,16 @@ export function validate({ ingredients, dishes, items, units }) {
   const names = new Map(); // name -> kind
   const ingredientByName = new Map();
 
+  const normed = new Map();
   const addName = (name, kind, where) => {
     if (!name) errors.push(`${where}: empty name`);
     else if (names.has(name)) errors.push(`${where}: duplicate name "${name}" (also a ${names.get(name)})`);
-    else names.set(name, kind);
+    else {
+      names.set(name, kind);
+      const key = normName(name);
+      if (normed.has(key)) errors.push(`${where}: "${name}" is the same as "${normed.get(key)}" once spelling and punctuation are ignored`);
+      else normed.set(key, name);
+    }
   };
 
   for (const r of ingredients) {
@@ -114,6 +177,11 @@ export function validate({ ingredients, dishes, items, units }) {
       }
     }
     if (num(r.kcal_100g) > 900) errors.push(`${where}: kcal_100g above 900 is not possible`);
+    if ('state' in r) {
+      if (!['raw', 'cooked', 'packaged'].includes(r.state)) errors.push(`${where}: state must be raw, cooked or packaged`);
+      const flag = atwaterFlag(r);
+      if (flag) errors.push(`${where}: ${flag} (more than 10 % apart)`);
+    }
     const macroGrams = num(r.protein_100g) + num(r.carbs_100g) + num(r.fat_100g);
     if (macroGrams > 100.5) errors.push(`${where}: protein + carbs + fat is ${macroGrams} g per 100 g`);
   }
@@ -141,6 +209,11 @@ export function validate({ ingredients, dishes, items, units }) {
     }
     const { per100g } = dishPer100g(rows, ingredientByName);
     if (per100g.kcal_100g === null) errors.push(`${where}: cannot total calories (an item is missing)`);
+    const bounds = CATEGORY_KCAL[d.category];
+    if (d.category && !bounds) errors.push(`${where}: unknown category "${d.category}"`);
+    if (bounds && per100g.kcal_100g !== null && (per100g.kcal_100g < bounds[0] || per100g.kcal_100g > bounds[1])) {
+      errors.push(`${where}: ${per100g.kcal_100g.toFixed(0)} kcal/100 g is outside ${bounds[0]}-${bounds[1]} for ${d.category}`);
+    }
     const stated = num(d.kcal_100g);
     if (stated !== null && per100g.kcal_100g !== null) {
       const diff = Math.abs(per100g.kcal_100g - stated) / Math.max(stated, 1);
@@ -186,6 +259,10 @@ const n = (v) => (v === null || v === undefined ? 'NULL' : String(v));
 const round = (v) => (v === null ? null : Math.round(v * 100) / 100);
 const arr = (a) => `ARRAY[${a.map(q).join(', ')}]::text[]`;
 
+const opt = (v) => (v ? q(v) : 'NULL');
+/** state, confidence, name_hi, name_te, needs_review_note. name_review stays at its default 'draft' and is never overwritten. */
+const extra = (r) => `${opt(r.state)}, ${opt(r.confidence)}, ${opt(r.name_hi)}, ${opt(r.name_te)}, ${opt(r.needs_review_note)}`;
+
 export function buildSql(data) {
   const ingredientByName = new Map(data.ingredients.map((r) => [r.name, r]));
   const itemsByDish = new Map();
@@ -198,19 +275,19 @@ export function buildSql(data) {
   for (const r of data.ingredients) {
     foodRows.push(
       `  (${q(r.name)}, ${arr(list(r.aliases))}, 'ingredient', ${r.cuisine ? q(r.cuisine) : 'NULL'}, ${q(r.diet)}, ${bool(r.jain_ok)}, ` +
-        `${NUTRIENTS.map((k) => n(num(r[k]))).join(', ')}, ${q(r.source)}, ${r.source_ref ? q(r.source_ref) : 'NULL'})`
+        `${NUTRIENTS.map((k) => n(num(r[k]))).join(', ')}, ${q(r.source)}, ${r.source_ref ? q(r.source_ref) : 'NULL'}, ${extra(r)})`
     );
   }
   for (const d of data.dishes) {
     const { per100g } = dishPer100g(itemsByDish.get(d.name) ?? [], ingredientByName);
     foodRows.push(
       `  (${q(d.name)}, ${arr(list(d.aliases))}, 'dish', ${d.cuisine ? q(d.cuisine) : 'NULL'}, ${q(d.diet)}, ${bool(d.jain_ok)}, ` +
-        `${NUTRIENTS.map((k) => n(round(per100g[k]))).join(', ')}, ${q(d.source)}, ${d.source_ref ? q(d.source_ref) : 'NULL'})`
+        `${NUTRIENTS.map((k) => n(round(per100g[k]))).join(', ')}, ${q(d.source)}, ${d.source_ref ? q(d.source_ref) : 'NULL'}, ${extra(d)})`
     );
   }
 
-  const cols = `name, aliases, kind, cuisine, diet, jain_ok, ${NUTRIENTS.join(', ')}, source, source_ref`;
-  const updates = ['aliases', 'kind', 'cuisine', 'diet', 'jain_ok', ...NUTRIENTS, 'source', 'source_ref']
+  const cols = `name, aliases, kind, cuisine, diet, jain_ok, ${NUTRIENTS.join(', ')}, source, source_ref, state, confidence, name_hi, name_te, needs_review_note`;
+  const updates = ['aliases', 'kind', 'cuisine', 'diet', 'jain_ok', ...NUTRIENTS, 'source', 'source_ref', 'state', 'confidence', 'name_hi', 'name_te', 'needs_review_note']
     .map((c) => `${c} = EXCLUDED.${c}`).join(',\n  ');
 
   const unitRows = data.units.map((u) => `  (${q(u.food)}, ${q(u.unit)}, ${Number(u.grams)}, ${bool(u.is_default)})`);

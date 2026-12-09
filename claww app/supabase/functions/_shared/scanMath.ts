@@ -125,7 +125,8 @@ export function matchScore(name: string, food: Pick<ScanFood, 'name' | 'aliases'
     if (!c) continue;
     if (c === q) best = Math.max(best, 100);
     else if (c.startsWith(q) || q.startsWith(c)) best = Math.max(best, 80 - Math.abs(c.length - q.length) * 0.5);
-    else if (words.every((w) => c.split(' ').includes(w))) best = Math.max(best, 70);
+    // every word found; a longer name with more words that were not asked for scores a little lower ("raw rice" is the rice row, not a dish that ends in rice)
+    else if (words.every((w) => c.split(' ').includes(w))) best = Math.max(best, 70 - (c.split(' ').length - words.length));
     else if (words.some((w) => w.length > 3 && c.split(' ').includes(w))) best = Math.max(best, 45 * (words.filter((w) => c.split(' ').includes(w)).length / words.length));
   }
   // A plate holds cooked food. "rice" must not become the raw-rice ingredient (365 kcal per 100 g, three times cooked rice)

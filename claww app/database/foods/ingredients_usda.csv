@@ -1,0 +1,134 @@
+name,aliases,cuisine,diet,jain_ok,kcal_100g,protein_100g,carbs_100g,fat_100g,fibre_100g,iron_mg_100g,calcium_mg_100g,vitc_mg_100g,b12_ug_100g,sodium_mg_100g,sugar_100g,cost_inr_100g,source,source_ref,state,confidence
+"Rice, white, cooked",cooked rice|steamed rice|annam|sadam,,vegan,true,130,2.69,28.17,0.28,0.4,0.2,10,0,0,1,0.05,,USDA FoodData Central SR Legacy,"FDC 169757: Rice, white, long-grain, regular, unenriched, cooked without salt",cooked,high
+"Rice, brown, cooked",cooked brown rice,,vegan,true,123,2.74,25.58,0.97,1.6,0.56,3,0,0,4,0.24,,USDA FoodData Central SR Legacy,"FDC 169704: Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",cooked,high
+"Pasta, cooked",cooked pasta|cooked macaroni,,vegan,true,158,5.8,30.86,0.93,1.8,1.28,7,0,0,1,0.56,,USDA FoodData Central SR Legacy,"FDC 169737: Pasta, cooked, enriched, without added salt",cooked,high
+"Noodles, egg, cooked",egg noodles,,egg,false,138,4.54,25.16,2.07,1.2,1.47,12,0,0.09,5,0.4,,USDA FoodData Central SR Legacy,"FDC 169732: Noodles, egg, enriched, cooked",cooked,high
+"Oats, cooked",cooked oats|porridge,,vegan,true,71,2.54,12,1.52,1.7,0.9,9,0,0,4,0.27,,USDA FoodData Central SR Legacy,"FDC 173905: Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt",cooked,high
+"Toor dal, cooked",cooked toor dal,,vegan,true,121,6.76,23.25,0.38,6.7,1.11,43,0,0,5,,,USDA FoodData Central SR Legacy,"FDC 172437: Pigeon peas (red gram), mature seeds, cooked, boiled, without salt",cooked,high
+"Moong dal, cooked",cooked moong dal,,vegan,true,105,7.02,19.15,0.38,7.6,1.4,27,1,0,2,2,,USDA FoodData Central SR Legacy,"FDC 174257: Mung beans, mature seeds, cooked, boiled, without salt",cooked,high
+"Masoor dal, cooked",cooked masoor dal,,vegan,true,116,9.02,20.13,0.38,7.9,3.33,19,1.5,0,2,1.8,,USDA FoodData Central SR Legacy,"FDC 172421: Lentils, mature seeds, cooked, boiled, without salt",cooked,high
+"Chana, cooked",cooked chickpeas|boiled chana,,vegan,true,164,8.86,27.42,2.59,7.6,2.89,49,1.3,0,7,4.8,,USDA FoodData Central SR Legacy,"FDC 173757: Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",cooked,high
+"Rajma, cooked",cooked rajma,,vegan,true,127,8.67,22.8,0.5,6.4,2.22,35,1.2,0,1,0.32,,USDA FoodData Central SR Legacy,"FDC 173740: Beans, kidney, all types, mature seeds, cooked, boiled, without salt",cooked,high
+"Black beans, cooked",black beans,,vegan,true,132,8.86,23.71,0.54,8.7,2.1,27,0,0,1,0.32,,USDA FoodData Central SR Legacy,"FDC 173735: Beans, black, mature seeds, cooked, boiled, without salt",cooked,high
+"Green gram whole, sprouted raw",sprouts,,vegan,true,30,3.04,5.94,0.18,1.8,0.91,13,13.2,0,6,4.13,,USDA FoodData Central SR Legacy,"FDC 169957: Mung beans, mature seeds, sprouted, raw",raw,high
+"Potato, boiled",boiled potato|aloo,,vegan,false,87,1.87,20.13,0.1,1.8,0.31,5,13,0,4,0.91,,USDA FoodData Central SR Legacy,"FDC 170438: Potatoes, boiled, cooked in skin, flesh, without salt",cooked,high
+"Potato, fried",fried potato,,vegan,false,158,2.75,25.55,5.48,2,0.57,12,8.6,0,324,0.37,,USDA FoodData Central SR Legacy,"FDC 169264: Potatoes, french fried, all types, salt added in processing, frozen, home-prepared, oven heated",cooked,high
+"Egg, boiled",boiled egg|hard boiled egg,,egg,false,155,12.58,1.12,10.61,0,1.19,50,0,1.11,124,1.12,,USDA FoodData Central SR Legacy,"FDC 173424: Egg, whole, cooked, hard-boiled",cooked,high
+"Egg, fried",fried egg,,egg,false,196,13.61,0.83,14.84,0,1.89,62,0,0.97,207,0.4,,USDA FoodData Central SR Legacy,"FDC 173423: Egg, whole, cooked, fried",cooked,high
+"Egg, scrambled",scrambled egg|bhurji,,egg,false,149,9.99,1.61,10.98,0,1.31,66,0,0.76,145,1.39,,USDA FoodData Central SR Legacy,"FDC 172187: Egg, whole, cooked, scrambled",cooked,high
+Egg yolk,yolk,,egg,false,322,15.86,3.59,26.54,0,2.73,129,0,1.95,48,0.56,,USDA FoodData Central SR Legacy,"FDC 172184: Egg, yolk, raw, fresh",raw,high
+"Chicken breast, cooked",cooked chicken breast|grilled chicken,,nonveg,false,165,31.02,0,3.57,0,1.04,15,0,0.34,74,0,,USDA FoodData Central SR Legacy,"FDC 171477: Chicken, broilers or fryers, breast, meat only, cooked, roasted",cooked,high
+"Chicken thigh, cooked",cooked chicken thigh,,nonveg,false,179,24.76,0,8.15,0,1.13,9,0,0.42,106,0,,USDA FoodData Central SR Legacy,"FDC 172388: Chicken, broilers or fryers, thigh, meat only, cooked, roasted",cooked,high
+"Chicken drumstick, cooked",drumstick chicken|leg piece,,nonveg,false,191,23.35,0,10.15,0,1.11,11,0,0.39,123,0,,USDA FoodData Central SR Legacy,"FDC 173612: Chicken, broilers or fryers, drumstick, meat and skin, cooked, roasted",cooked,high
+"Mutton, cooked",cooked mutton|cooked goat,,nonveg,false,143,27.1,0,3.03,0,3.73,17,0,1.19,86,0,,USDA FoodData Central SR Legacy,"FDC 175304: Game meat, goat, cooked, roasted",cooked,high
+"Beef, cooked",beef,,nonveg,false,250,25.93,0,15.41,0,2.6,18,0,2.64,72,0,,USDA FoodData Central SR Legacy,"FDC 174032: Beef, ground, 85% lean meat / 15% fat, patty, cooked, broiled",cooked,high
+"Pork, cooked",pork,,nonveg,false,242,27.32,0,13.92,0,0.87,19,0.6,0.7,62,0,,USDA FoodData Central SR Legacy,"FDC 167820: Pork, fresh, loin, whole, separable lean and fat, cooked, broiled",cooked,high
+"Bacon, cooked",bacon,,nonveg,false,548,35.73,1.35,43.27,0,1.49,10,0,1.16,2193,0,,USDA FoodData Central SR Legacy,"FDC 167914: Pork, cured, bacon, cooked, baked",cooked,high
+Ham,ham,,nonveg,false,164,16.6,3.63,8.8,1.3,1.02,24,4,0.42,814,1,,USDA FoodData Central SR Legacy,"FDC 173864: Ham, sliced, regular (approximately 11% fat)",cooked,high
+"Salmon, cooked",salmon,,nonveg,false,206,22.1,0,12.35,0,0.34,15,3.7,2.8,61,0,,USDA FoodData Central SR Legacy,"FDC 175168: Fish, salmon, Atlantic, farmed, cooked, dry heat",cooked,high
+"Rohu, cooked",rohu|carp,,nonveg,false,162,22.86,0,7.17,0,1.59,52,1.6,1.47,63,,,USDA FoodData Central SR Legacy (PROXY),"FDC 174185: Fish, carp, cooked, dry heat | PROXY: USDA carp stands in for rohu",cooked,medium
+"Pomfret, cooked",pomfret,,nonveg,false,211,23.69,0,12.14,0,0.67,43,0,1.2,76,,,USDA FoodData Central SR Legacy (PROXY),"FDC 173683: Fish, pompano, florida, cooked, dry heat | PROXY: pompano stands in for pomfret",cooked,medium
+"Mackerel, cooked",mackerel|bangda|ayala,,nonveg,false,262,23.85,0,17.81,0,1.57,15,0.4,19,83,,,USDA FoodData Central SR Legacy,"FDC 175120: Fish, mackerel, Atlantic, cooked, dry heat",cooked,high
+"Sardine, canned",sardine|mathi,,nonveg,false,208,24.62,0,11.45,0,2.92,382,0,8.94,307,0,,USDA FoodData Central SR Legacy,"FDC 175139: Fish, sardine, Atlantic, canned in oil, drained solids with bone",cooked,high
+"Crab, cooked",crab,,nonveg,false,83,17.88,0,0.74,0,0.5,91,3.3,3.33,395,0,,USDA FoodData Central SR Legacy,"FDC 174205: Crustaceans, crab, blue, cooked, moist heat",cooked,high
+"Squid, cooked",squid|calamari,,nonveg,false,175,17.94,7.79,7.48,0,1.01,39,4.2,1.23,306,,,USDA FoodData Central SR Legacy,"FDC 171982: Mollusks, squid, mixed species, cooked, fried",cooked,high
+"Shrimp, cooked",cooked prawns,,nonveg,false,119,22.78,1.52,1.7,0,0.32,91,0,1.66,947,0,,USDA FoodData Central SR Legacy,"FDC 171971: Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)",cooked,high
+"Cottage cheese, low fat",cottage cheese,,veg,true,81,10.45,4.76,2.27,0,0.13,111,0,0.47,308,4,,USDA FoodData Central SR Legacy,"FDC 172182: Cheese, cottage, lowfat, 2% milkfat",raw,high
+Mozzarella cheese,mozzarella|pizza cheese,,veg,false,299,22.17,2.4,22.14,0,0.44,505,0,2.28,486,0,,USDA FoodData Central SR Legacy,"FDC 170845: Cheese, mozzarella, whole milk",raw,high
+Parmesan cheese,parmesan,,veg,false,420,28.42,13.91,27.84,0,0.49,853,0,1.4,1804,0.07,,USDA FoodData Central SR Legacy,"FDC 171247: Cheese, parmesan, grated",raw,high
+Cream cheese,cream cheese,,veg,false,350,6.15,5.52,34.44,0,0.11,97,0,0.22,314,3.76,,USDA FoodData Central SR Legacy,"FDC 173418: Cheese, cream",raw,high
+"Yogurt, Greek",greek yogurt|hung curd,,veg,true,54,9.53,3.43,0.24,0.2,0.03,112,0.3,,37,,,USDA FoodData Central SR Legacy,"FDC 171312: Yogurt, Greek, nonfat, plain, CHOBANI",raw,high
+"Yogurt, low fat",low fat curd,,veg,true,63,5.25,7.04,1.55,0,0.08,183,0.8,0.56,70,7.04,,USDA FoodData Central SR Legacy,"FDC 170886: Yogurt, plain, low fat",raw,high
+"Milk, skim",toned milk|skimmed milk,,veg,true,34,3.37,4.96,0.08,0,0.03,122,0,0.5,42,5.09,,USDA FoodData Central SR Legacy,"FDC 171269: Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)",raw,high
+"Milk, low fat",low fat milk,,veg,true,50,3.3,4.8,1.98,0,0.02,120,0.2,0.53,47,5.06,,USDA FoodData Central SR Legacy,"FDC 171267: Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D",raw,high
+Condensed milk,condensed milk,,veg,true,321,7.91,54.4,8.7,0,0.19,284,2.6,0.44,127,54.4,,USDA FoodData Central SR Legacy,"FDC 171275: Milk, canned, condensed, sweetened",raw,high
+"Khoa substitute, whole milk powder",milk powder|khoya,,veg,true,496,26.32,38.42,26.71,0,0.47,912,8.6,3.25,371,38.42,,USDA FoodData Central SR Legacy (PROXY),"FDC 170876: Milk, dry, whole, with added vitamin D | PROXY: whole milk powder stands in for khoa",raw,medium
+Whipping cream,whipped cream|fresh cream,,veg,true,340,2.84,2.84,36.08,0,0.1,66,0.6,0.16,27,2.92,,USDA FoodData Central SR Legacy,"FDC 170859: Cream, fluid, heavy whipping",raw,high
+Soy milk,soya milk,,vegan,true,34,2.62,3.85,0.85,0.6,0.46,123,0,0.23,63,0.41,,USDA FoodData Central SR Legacy,"FDC 173768: Soymilk, original and vanilla, light, unsweetened, with added calcium, vitamins A and D",raw,high
+Almond milk,almond milk,,vegan,true,15,0.4,1.31,0.96,0.2,0.28,184,0,0,72,0.81,,USDA FoodData Central SR Legacy,"FDC 174832: Beverages, almond milk, unsweetened, shelf stable",raw,high
+"Soybeans, cooked",soya beans,,vegan,true,172,18.21,8.36,8.97,6,5.14,102,1.7,0,1,3,,USDA FoodData Central SR Legacy,"FDC 174271: Soybeans, mature cooked, boiled, without salt",cooked,high
+"Peas, green, cooked",cooked peas,,vegan,true,84,5.36,15.63,0.22,5.5,1.54,27,14.2,0,3,5.93,,USDA FoodData Central SR Legacy,"FDC 170420: Peas, green, cooked, boiled, drained, without salt",cooked,high
+"Corn, sweet, cooked",boiled corn,,vegan,true,96,3.41,20.98,1.5,2.4,0.45,3,5.5,0,1,4.54,,USDA FoodData Central SR Legacy,"FDC 169999: Corn, sweet, yellow, cooked, boiled, drained, without salt",cooked,high
+"Spinach, cooked",cooked spinach|palak,,vegan,true,23,2.97,3.75,0.26,2.4,3.57,136,9.8,0,70,0.43,,USDA FoodData Central SR Legacy,"FDC 168463: Spinach, cooked, boiled, drained, without salt",cooked,high
+"Cabbage, cooked",cooked cabbage,,vegan,true,23,1.27,5.51,0.06,1.9,0.17,48,37.5,0,8,2.79,,USDA FoodData Central SR Legacy,"FDC 169976: Cabbage, cooked, boiled, drained, without salt",cooked,high
+"Cauliflower, cooked",cooked cauliflower,,vegan,true,23,1.84,4.11,0.45,2.3,0.32,16,44.3,0,15,2.08,,USDA FoodData Central SR Legacy,"FDC 170397: Cauliflower, cooked, boiled, drained, without salt",cooked,high
+"Carrot, cooked",cooked carrot,,vegan,true,35,0.76,8.22,0.18,3,0.34,30,3.6,0,58,3.45,,USDA FoodData Central SR Legacy,"FDC 170394: Carrots, cooked, boiled, drained, without salt",cooked,high
+"Okra, cooked",cooked bhindi,,vegan,true,22,1.87,4.51,0.21,2.5,0.28,77,16.3,0,6,2.4,,USDA FoodData Central SR Legacy,"FDC 169261: Okra, cooked, boiled, drained, without salt",cooked,high
+"Brinjal, cooked",cooked baingan,,vegan,true,35,0.83,8.73,0.23,2.5,0.25,6,1.3,0,1,3.2,,USDA FoodData Central SR Legacy,"FDC 169229: Eggplant, cooked, boiled, drained, without salt",cooked,high
+"Pumpkin, cooked",cooked pumpkin,,vegan,true,20,0.72,4.9,0.07,1.1,0.57,15,4.7,0,1,2.08,,USDA FoodData Central SR Legacy,"FDC 168449: Pumpkin, cooked, boiled, drained, without salt",cooked,high
+"Sweet potato, cooked",boiled sweet potato,,vegan,true,90,2.01,20.71,0.15,3.3,0.69,38,19.6,0,36,6.48,,USDA FoodData Central SR Legacy,"FDC 168483: Sweet potato, cooked, baked in skin, flesh, without salt",cooked,high
+"Mushroom, cooked",cooked mushroom,,vegan,true,28,2.17,5.29,0.47,2.2,1.74,6,4,0,2,2.34,,USDA FoodData Central SR Legacy,"FDC 169252: Mushrooms, white, cooked, boiled, drained, without salt",cooked,high
+"Mixed vegetables, frozen cooked",mixed vegetables,,vegan,false,65,2.86,13.09,0.15,4.4,0.82,25,3.2,0,35,3.12,,USDA FoodData Central SR Legacy,"FDC 170472: Vegetables, mixed, frozen, cooked, boiled, drained, without salt",cooked,high
+"Spring onion, raw",green onion,,vegan,false,32,1.83,7.34,0.19,2.6,1.48,72,18.8,0,16,2.33,,USDA FoodData Central SR Legacy,"FDC 170005: Onions, spring or scallions (includes tops and bulb), raw",raw,high
+Leek,leek,,vegan,false,61,1.5,14.15,0.3,1.8,2.1,59,12,0,20,3.9,,USDA FoodData Central SR Legacy,"FDC 169246: Leeks, (bulb and lower leaf-portion), raw",raw,high
+Turnip,turnip|shalgam,,vegan,true,28,0.9,6.43,0.1,1.8,0.3,30,21,0,67,3.8,,USDA FoodData Central SR Legacy,"FDC 170465: Turnips, raw",raw,high
+"Yam, elephant foot",suran|chena|yam,,vegan,true,118,1.53,27.88,0.17,4.1,0.54,17,17.1,0,9,0.5,,USDA FoodData Central SR Legacy (PROXY),"FDC 170071: Yam, raw | PROXY: USDA yam stands in for elephant foot yam",raw,medium
+"Colocasia, taro",arbi|chamadumpa|taro,,vegan,true,112,1.5,26.46,0.2,4.1,0.55,43,4.5,0,11,0.4,,USDA FoodData Central SR Legacy,"FDC 169308: Taro, raw",raw,high
+"Cassava, tapioca",tapioca|kappa|maravalli,,vegan,true,160,1.36,38.06,0.28,1.8,0.27,16,20.6,0,14,1.7,,USDA FoodData Central SR Legacy,"FDC 169985: Cassava, raw",raw,high
+Raw banana,plantain green|kaccha kela|vazhakkai,,vegan,true,152,1.25,36.66,0.07,2.2,0.75,2,20.2,,2,2.29,,USDA FoodData Central SR Legacy,"FDC 168215: Plantains, green, raw",raw,high
+Ash gourd,petha|boodida gummadikaya,,vegan,true,14,0.62,3.39,0.02,0.5,0.2,26,10.1,0,2,,,USDA FoodData Central SR Legacy (PROXY),"FDC 169232: Gourd, white-flowered (calabash), raw | PROXY: calabash stands in for ash gourd",raw,medium
+Ivy gourd,tindora|dondakaya|kovakkai,,vegan,true,10,0.59,2.16,0.16,0.7,0.22,14,3.2,0,2,1.38,,USDA FoodData Central SR Legacy (PROXY),"FDC 169225: Cucumber, peeled, raw | PROXY: cucumber stands in for ivy gourd",raw,medium
+French beans,green beans french,,vegan,true,31,1.83,6.97,0.22,2.7,1.03,37,12.2,0,6,3.26,,USDA FoodData Central SR Legacy,"FDC 169961: Beans, snap, green, raw",raw,high
+Mint leaves,pudina|mint,,vegan,true,44,3.29,8.41,0.73,6.8,11.87,199,13.3,0,30,,,USDA FoodData Central SR Legacy,"FDC 173475: Spearmint, fresh",raw,high
+Basil leaves,basil|tulsi,,vegan,true,23,3.15,2.65,0.64,1.6,3.17,177,18,0,4,0.3,,USDA FoodData Central SR Legacy,"FDC 172232: Basil, fresh",raw,high
+Parsley,parsley,,vegan,true,36,2.97,6.33,0.79,3.3,6.2,138,133,0,56,0.85,,USDA FoodData Central SR Legacy,"FDC 170416: Parsley, fresh",raw,high
+Lime,lime|nimbu,,vegan,true,30,0.7,10.54,0.2,2.8,0.6,33,29.1,0,2,1.69,,USDA FoodData Central SR Legacy,"FDC 168155: Limes, raw",raw,high
+Lemon,lemon,,vegan,true,29,1.1,9.32,0.3,2.8,0.6,26,53,0,2,2.5,,USDA FoodData Central SR Legacy,"FDC 167746: Lemons, raw, without peel",raw,high
+"Mosambi, sweet lime",mosambi|sathukudi,,vegan,true,47,0.94,11.75,0.12,2.4,0.1,40,53.2,0,0,9.35,,USDA FoodData Central SR Legacy (PROXY),"FDC 169097: Oranges, raw, all commercial varieties | PROXY: orange stands in for mosambi",raw,medium
+Pear,pear,,vegan,true,57,0.36,15.23,0.14,3.1,0.18,9,4.3,0,1,9.75,,USDA FoodData Central SR Legacy,"FDC 169118: Pears, raw",raw,high
+Peach,peach,,vegan,true,39,0.91,9.54,0.25,1.5,0.25,6,6.6,0,0,8.39,,USDA FoodData Central SR Legacy,"FDC 169928: Peaches, yellow, raw",raw,high
+Plum,plum|aloo bukhara,,vegan,true,46,0.7,11.42,0.28,1.4,0.17,6,9.5,0,0,9.92,,USDA FoodData Central SR Legacy,"FDC 169949: Plums, raw",raw,high
+Strawberry,strawberry,,vegan,true,32,0.67,7.68,0.3,2,0.41,16,58.8,0,1,4.89,,USDA FoodData Central SR Legacy,"FDC 167762: Strawberries, raw",raw,high
+Blueberry,blueberry,,vegan,true,57,0.74,14.49,0.33,2.4,0.28,6,9.7,0,1,9.96,,USDA FoodData Central SR Legacy,"FDC 171711: Blueberries, raw",raw,high
+Kiwi,kiwi,,vegan,true,61,1.14,14.66,0.52,3,0.31,34,92.7,0,3,8.99,,USDA FoodData Central SR Legacy,"FDC 168153: Kiwifruit, green, raw",raw,high
+Litchi,lychee,,vegan,true,66,0.83,16.53,0.44,1.3,0.31,5,71.5,0,1,15.23,,USDA FoodData Central SR Legacy,"FDC 169086: Litchis, raw",raw,high
+Custard apple,sitaphal|seethaphal,,vegan,true,94,2.06,23.64,0.29,4.4,0.6,24,36.3,0,9,,,USDA FoodData Central SR Legacy,"FDC 168175: Sugar-apples, (sweetsop), raw",raw,high
+Jamun,java plum|jamun,,vegan,true,60,0.72,15.56,0.23,,0.19,19,14.3,0,14,,,USDA FoodData Central SR Legacy,"FDC 168150: Java-plum, (jambolan), raw",raw,high
+"Fig, fresh",anjeer,,vegan,true,74,0.75,19.18,0.3,2.9,0.37,35,2,0,1,16.26,,USDA FoodData Central SR Legacy,"FDC 173021: Figs, raw",raw,high
+"Fig, dried",dry anjeer,,vegan,true,249,3.3,63.87,0.93,9.8,2.03,162,1.2,0,10,47.92,,USDA FoodData Central SR Legacy,"FDC 174665: Figs, dried, uncooked",raw,high
+"Apricot, dried",khubani,,vegan,true,241,3.39,62.64,0.51,7.3,2.66,55,1,0,10,53.44,,USDA FoodData Central SR Legacy,"FDC 173941: Apricots, dried, sulfured, uncooked",raw,high
+Prunes,aloo bukhara dried,,vegan,true,240,2.18,63.88,0.38,7.1,0.93,43,0.6,0,2,38.13,,USDA FoodData Central SR Legacy,"FDC 168162: Plums, dried (prunes), uncooked",raw,high
+"Coconut, dried",desiccated coconut|kopra,,vegan,true,660,6.88,23.65,64.53,16.3,3.32,26,1.5,0,37,7.35,,USDA FoodData Central SR Legacy,"FDC 170170: Nuts, coconut meat, dried (desiccated), not sweetened",raw,high
+"Peanuts, roasted",roasted peanuts|verkadalai,,vegan,true,587,24.35,21.26,49.66,8.4,1.58,58,0,0,6,4.9,,USDA FoodData Central SR Legacy,"FDC 173806: Peanuts, all types, dry-roasted, without salt",raw,high
+Pumpkin seeds,pepitas,,vegan,true,559,30.23,10.71,49.05,6,8.82,46,1.9,0,7,1.4,,USDA FoodData Central SR Legacy,"FDC 170556: Seeds, pumpkin and squash seed kernels, dried",raw,high
+Sunflower seeds,sunflower seeds,,vegan,true,584,20.78,20,51.46,8.6,5.25,78,1.4,0,9,2.62,,USDA FoodData Central SR Legacy,"FDC 170562: Seeds, sunflower seed kernels, dried",raw,high
+Flax seeds,alsi|flaxseed,,vegan,true,534,18.29,28.88,42.16,27.3,5.73,255,0.6,0,30,1.55,,USDA FoodData Central SR Legacy,"FDC 169414: Seeds, flaxseed",raw,high
+Hazelnuts,hazelnut,,vegan,true,628,14.95,16.7,60.75,9.7,4.7,114,6.3,0,0,4.34,,USDA FoodData Central SR Legacy,"FDC 170581: Nuts, hazelnuts or filberts",raw,high
+Pecans,pecan,,vegan,true,691,9.17,13.86,71.97,9.6,2.53,70,1.1,0,0,3.97,,USDA FoodData Central SR Legacy,"FDC 170182: Nuts, pecans",raw,high
+Macadamia,macadamia,,vegan,true,718,7.91,13.82,75.77,8.6,3.69,85,1.2,0,5,4.57,,USDA FoodData Central SR Legacy,"FDC 170178: Nuts, macadamia nuts, raw",raw,high
+Brazil nuts,brazil nut,,vegan,true,659,14.32,11.74,67.1,7.5,2.43,160,0.7,0,3,2.33,,USDA FoodData Central SR Legacy,"FDC 170569: Nuts, brazilnuts, dried, unblanched",raw,high
+Pine nuts,chilgoza,,vegan,true,673,13.69,13.08,68.37,3.7,5.53,16,0.8,0,2,3.59,,USDA FoodData Central SR Legacy,"FDC 170591: Nuts, pine nuts, dried",raw,high
+Cocoa powder,cocoa,,vegan,true,228,19.6,57.9,13.7,37,13.86,128,0,0,21,1.75,,USDA FoodData Central SR Legacy,"FDC 169593: Cocoa, dry powder, unsweetened",raw,high
+Dark chocolate,dark chocolate,,veg,true,598,7.79,45.9,42.63,10.9,11.9,73,,0.28,20,23.99,,USDA FoodData Central SR Legacy,"FDC 170273: Chocolate, dark, 70-85% cacao solids",raw,high
+Honey,honey|shahad|then,,veg,true,304,0.3,82.4,0,0.2,0.42,6,0.5,0,4,82.12,,USDA FoodData Central SR Legacy,FDC 169640: Honey,raw,high
+Maple syrup,maple syrup,,vegan,true,260,0.04,67.04,0.06,0,0.11,102,0,0,12,60.46,,USDA FoodData Central SR Legacy,"FDC 169661: Syrups, maple",raw,high
+Tomato ketchup,ketchup|sauce,,vegan,false,101,1.04,27.4,0.1,0.3,0.35,15,4.1,0,907,21.27,,USDA FoodData Central SR Legacy,FDC 168556: Catsup,raw,high
+Vinegar,vinegar|sirka,,vegan,true,18,0,0.04,0,0,0.03,6,0,0,2,0.04,,USDA FoodData Central SR Legacy,"FDC 172237: Vinegar, distilled",raw,high
+"Mustard, prepared",mustard sauce,,vegan,true,60,3.74,5.83,3.34,4,1.61,63,0.3,0,1104,0.92,,USDA FoodData Central SR Legacy,"FDC 172234: Mustard, prepared, yellow",raw,high
+Tahini,tahini|sesame paste,,vegan,true,570,17.81,26.19,48,9.3,2.51,420,0,0,74,,,USDA FoodData Central SR Legacy,"FDC 169410: Seeds, sesame butter, tahini, from raw and stone ground kernels",raw,high
+Baking powder,baking powder,,vegan,true,53,0,27.7,0,0.2,11.02,5876,0,0,10600,0,,USDA FoodData Central SR Legacy,"FDC 172803: Leavening agents, baking powder, double-acting, sodium aluminum sulfate",raw,high
+"Yeast, dry",yeast,,vegan,true,325,40.44,41.22,7.61,26.9,2.17,30,0.3,0.07,51,0,,USDA FoodData Central SR Legacy,"FDC 175043: Leavening agents, yeast, baker's, active dry",raw,high
+"Corn flour, starch",cornstarch|corn starch,,vegan,true,381,0.26,91.27,0.05,0.9,0.47,2,0,0,9,0,,USDA FoodData Central SR Legacy,FDC 169698: Cornstarch,raw,high
+"Ragi, finger millet",ragi|nachni|kezhvaragu,,vegan,true,378,11.02,72.85,4.22,8.5,3.01,8,0,0,5,,,USDA FoodData Central SR Legacy (PROXY),"FDC 169702: Millet, raw | PROXY: millet stands in for finger millet",raw,medium
+"Quinoa, cooked",quinoa,,vegan,true,120,4.4,21.3,1.92,2.8,1.49,17,0,0,7,0.87,,USDA FoodData Central SR Legacy,"FDC 168917: Quinoa, cooked",cooked,high
+"Barley, pearled, cooked",barley|jau,,vegan,true,123,2.26,28.22,0.44,3.8,1.33,11,0,0,3,0.28,,USDA FoodData Central SR Legacy,"FDC 170285: Barley, pearled, cooked",cooked,high
+Corn tortilla,tortilla,,vegan,true,218,5.7,44.64,2.85,6.3,1.23,81,0,0,45,0.88,,USDA FoodData Central SR Legacy,"FDC 175036: Tortillas, ready-to-bake or -fry, corn",cooked,high
+Pita bread,pita,,vegan,true,275,9.1,55.7,1.2,2.2,2.62,86,0,0,536,1.3,,USDA FoodData Central SR Legacy,"FDC 174915: Bread, pita, white, enriched",cooked,high
+Burger bun,bun|pav,,veg,true,279,9.77,50.12,3.91,1.8,3.43,144,1.3,0.2,494,7.28,,USDA FoodData Central SR Legacy,"FDC 172796: Rolls, hamburger or hotdog, plain",cooked,high
+"Cracker, plain",cream cracker,,veg,true,510,6.64,61.3,26.43,2.3,4.03,120,0,0,726,8.18,,USDA FoodData Central SR Legacy,"FDC 174982: Crackers, standard snack-type, regular",cooked,high
+"Biscuit, sweet",glucose biscuit|marie,,veg,true,467,6.1,68.9,18.8,0.8,2.22,29,0,0.36,282,20.24,,USDA FoodData Central SR Legacy,"FDC 174950: Cookies, butter, commercially prepared, enriched",cooked,high
+Rusk,rusk|toast,,veg,true,315,10.5,52.6,6.6,2.5,3.34,102,0,0.11,417,1.94,,USDA FoodData Central SR Legacy (PROXY),"FDC 172674: Bread, egg, toasted | PROXY: USDA toasted egg bread stands in for rusk",cooked,medium
+Popcorn,popcorn,,vegan,true,387,12.94,77.78,4.54,14.5,3.19,7,0,0,8,0.87,,USDA FoodData Central SR Legacy,"FDC 167959: Snacks, popcorn, air-popped",cooked,high
+Potato chips,wafers|chips,,vegan,false,532,6.39,53.83,33.98,3.1,1.28,21,21.6,0,527,0.33,,USDA FoodData Central SR Legacy,"FDC 169677: Snacks, potato chips, plain, salted",cooked,high
+Cola,cola|soft drink,,vegan,true,42,0,10.36,0.25,0,0.02,1,0,0,3,9.94,,USDA FoodData Central SR Legacy,"FDC 174852: Beverages, carbonated, cola, regular",raw,high
+Orange juice,orange juice,,vegan,true,45,0.7,10.4,0.2,0.2,0.2,11,50,0,1,8.4,,USDA FoodData Central SR Legacy,"FDC 169098: Orange juice, raw (Includes foods for USDA's Food Distribution Program)",raw,high
+Apple juice,apple juice,,vegan,true,46,0.1,11.3,0.13,0.2,0.12,8,0.9,0,4,9.62,,USDA FoodData Central SR Legacy,"FDC 173933: Apple juice, canned or bottled, unsweetened, without added ascorbic acid",raw,high
+"Coffee, brewed",black coffee,,vegan,true,1,0.12,0,0.02,0,0.01,2,0,0,2,0,,USDA FoodData Central SR Legacy,"FDC 171890: Beverages, coffee, brewed, prepared with tap water",raw,high
+"Tea, brewed",black tea|chai decoction,,vegan,true,1,0,0.3,0,0,0.02,0,0,0,3,0,,USDA FoodData Central SR Legacy,"FDC 173227: Beverages, tea, black, brewed, prepared with tap water",raw,high
+"Green tea, brewed",green tea,,vegan,true,1,0.22,0,0,0,0.02,0,0,0,1,0,,USDA FoodData Central SR Legacy,"FDC 171917: Beverages, tea, green, brewed, regular",raw,high
+Beer,beer,,vegan,false,43,0.46,3.55,0,0,0.02,4,0,0.02,4,0,,USDA FoodData Central SR Legacy,"FDC 168746: Alcoholic beverage, beer, regular, all",raw,high
+"Wine, red",red wine,,vegan,false,85,0.07,2.61,0,0,0.46,8,0,0,4,0.62,,USDA FoodData Central SR Legacy,"FDC 173190: Alcoholic beverage, wine, table, red",raw,high
+Whisky,whisky|rum,,vegan,false,231,0,0,0,0,0.04,0,0,0,1,0,,USDA FoodData Central SR Legacy,"FDC 174815: Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 80 proof",raw,high
+Peanut oil,groundnut oil,,vegan,true,884,0,0,100,0,0.03,0,0,0,0,0,,USDA FoodData Central SR Legacy,"FDC 171410: Oil, peanut, salad or cooking",raw,high
+Olive oil,olive oil,,vegan,true,884,0,0,100,0,0.56,1,0,0,2,0,,USDA FoodData Central SR Legacy,"FDC 171413: Oil, olive, salad or cooking",raw,high
+Margarine,margarine|dalda,,vegan,true,717,0.16,0.7,80.71,0,0.06,3,0.2,0.1,751,0,,USDA FoodData Central SR Legacy,"FDC 172346: Margarine, regular, 80% fat, composite, stick, with salt",raw,high

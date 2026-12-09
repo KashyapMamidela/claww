@@ -82,20 +82,8 @@ describe('buildSql', () => {
   });
 });
 
-describe('the committed CSVs', () => {
-  it('pass validation (empty until sourced data is added)', () => {
-    expect(validate(loadFoods())).toEqual([]);
-  });
-  it('has real rows with a default unit each, and every dish is veg-consistent', () => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const d: any = loadFoods();
-    expect(d.ingredients.length).toBeGreaterThan(100);
-    expect(d.dishes.length).toBeGreaterThan(80);
-    expect((d.ingredients as { source: string }[]).every((r) => r.source.length > 0)).toBe(true);
-  });
-  it('"chicken fried rice", "2 roti", "1 katori dal" and "chai" resolve with units and nutrients (NG PHASE 4 acceptance)', () => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const d: any = loadFoods();
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function foodsForLookup(d: any): Food[] {
     const byName = new Map(d.ingredients.map((r: { name: string }) => [r.name, r]));
     const num = (v: string) => (v === '' || v === undefined ? null : Number(v));
     const foods: Food[] = [];
@@ -114,6 +102,22 @@ describe('the committed CSVs', () => {
       const { per100g } = dishPer100g(d.items.filter((x: { dish: string }) => x.dish === r.name), byName) as unknown as { per100g: Record<string, number | null> };
       add(r, 'dish', per100g, 1000 + i);
     });
+  return foods;
+}
+
+describe('the committed CSVs', () => {
+  it('pass validation (empty until sourced data is added)', () => {
+    expect(validate(loadFoods())).toEqual([]);
+  });
+  it('has real rows with a default unit each, and every dish is veg-consistent', () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const d: any = loadFoods();
+    expect(d.ingredients.length).toBeGreaterThan(100);
+    expect(d.dishes.length).toBeGreaterThan(80);
+    expect((d.ingredients as { source: string }[]).every((r) => r.source.length > 0)).toBe(true);
+  });
+  it('"chicken fried rice", "2 roti", "1 katori dal" and "chai" resolve with units and nutrients (NG PHASE 4 acceptance)', () => {
+    const foods = foodsForLookup(loadFoods());
     const rice = resolveFood(foods, 'chicken fried rice')!;
     expect(rice.food.name).toBe('Chicken fried rice');
     expect(rice.nutrients.kcal).toBeGreaterThan(300);
@@ -125,8 +129,68 @@ describe('the committed CSVs', () => {
     expect(dal.nutrients.grams).toBe(150);
     expect(dal.nutrients.ironMg).not.toBeNull();
     const chai = resolveFood(foods, 'chai')!;
-    expect(chai.food.name).toBe('Chai with sugar');
+    expect(chai.food.name).toBe('Chai');
     expect(chai.unit).toBe('cup');
     expect(chai.nutrients.calciumMg).not.toBeNull();
+  });
+});
+
+// Task 5a: the master list. The checks run on the committed CSVs, and on fixtures for the failure cases.
+// @ts-ignore build script is plain ESM JavaScript
+import { CATEGORY_KCAL, masterToRows, normName } from '../../database/foods/build_foods.mjs';
+
+describe('master list (Plan 5, task 5a)', () => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const data: any = loadFoods();
+  const dishes: Record<string, string>[] = data.dishes.filter((d: { source: string }) => d.source === 'breakdown');
+
+  it('has at least 3,000 dishes and the committed data passes every check', () => {
+    expect(dishes.length).toBeGreaterThanOrEqual(3000);
+    expect(validate(data)).toEqual([]);
+  });
+
+  it('gives every master dish exactly one default unit, a diet and a breakdown', () => {
+    const defaults = new Map<string, number>();
+    for (const u of data.units) if (u.is_default === 'true') defaults.set(u.food, (defaults.get(u.food) ?? 0) + 1);
+    const withItems = new Set(data.items.map((i: { dish: string }) => i.dish));
+    for (const d of dishes) {
+      expect(defaults.get(d.name), d.name).toBe(1);
+      expect(['veg', 'egg', 'nonveg', 'vegan']).toContain(d.diet);
+      expect(withItems.has(d.name), d.name).toBe(true);
+    }
+    expect(data.items.every((i: { grams: string }) => Number(i.grams) > 0)).toBe(true);
+  });
+
+  it('marks every master dish estimated, built from a breakdown, with draft translations', () => {
+    for (const d of dishes) { expect(d.confidence).toBe('estimated'); expect(d.source).toBe('breakdown'); }
+    expect(dishes.some((d) => d.name_hi)).toBe(true);
+    expect(CATEGORY_KCAL.drink[1]).toBeLessThanOrEqual(300);
+  });
+
+  it('rejects a dish whose kcal is outside its category, a duplicate after normalising, and a missing ingredient', () => {
+    const fat = data.ingredients.find((i: { name: string }) => i.name === 'Ghee')!;
+    const mk = (name: string, category: string, item: string) => masterToRows(
+      [{ name, aliases: '', name_hi: '', name_te: '', category, region: 'north', diet: 'veg', typical_unit: 'serving', typical_grams: '100', extra_units: '' }],
+      [{ dish: name, ingredient: item, household_qty: '100', household_unit: 'g', grams: '100' }],
+      new Map([[fat.name, fat]]),
+    );
+    const one = mk('Ghee Drink', 'drink', 'Ghee');
+    const unitFor = [{ food: 'Ghee', unit: 'g', grams: '1', is_default: 'true' }];
+    const errs = validate({ ingredients: [fat], dishes: one.dishes, items: one.items, units: [...one.units, ...unitFor] });
+    expect(errs.some((e: string) => /outside 0-300 for drink/.test(e))).toBe(true);
+    const dup = validate({ ingredients: [fat], dishes: [...one.dishes, { ...one.dishes[0], name: 'ghee  drink' }], items: one.items, units: [...one.units, ...unitFor] });
+    expect(dup.some((e: string) => /same as/.test(e))).toBe(true);
+    const missing = mk('Mystery Dish', 'curry', 'Unobtainium');
+    expect(validate({ ingredients: [fat], dishes: missing.dishes, items: missing.items, units: [...missing.units, ...unitFor] }).some((e: string) => /Unobtainium/.test(e))).toBe(true);
+    expect(normName('Chai, (sweet)!')).toBe('chai sweet');
+  });
+
+  it('resolves "a cup of chai", "2 roti" and "1 katori sambar"', () => {
+    const foods = foodsForLookup(data);
+    expect(resolveFood(foods, '1 cup chai')!.food.name).toBe('Chai');
+    expect(resolveFood(foods, '2 roti')!.nutrients.grams).toBe(80);
+    const sambar = resolveFood(foods, '1 katori sambar')!;
+    expect(sambar.food.name).toMatch(/Sambar/);
+    expect(sambar.unit).toBe('katori');
   });
 });
