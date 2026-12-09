@@ -47,6 +47,14 @@ const PLACES: { value: Equipment; label: string }[] = [
   { value: 'none', label: 'No equipment' },
 ];
 
+const HOME_KIT: { value: string; label: string }[] = [
+  { value: 'dumbbells', label: 'Dumbbells' },
+  { value: 'bands', label: 'Bands' },
+  { value: 'pull_up_bar', label: 'Pull-up bar' },
+  { value: 'kettlebell', label: 'Kettlebell' },
+  { value: 'bench', label: 'Bench' },
+];
+
 type Experience = 'new' | 'mid' | 'long';
 const EXPERIENCE: { value: Experience; label: string; months: number }[] = [
   { value: 'new', label: 'New', months: 0 },
@@ -117,6 +125,7 @@ export default function WorkoutSetup() {
   const [goal, setGoal] = useState<Goal>('muscle_gain');
   const [days, setDays] = useState(4);
   const [place, setPlace] = useState<Equipment>('gym');
+  const [ownedKit, setOwnedKit] = useState<string[]>([]);
   const [months, setMonths] = useState(12);
   const [minutes, setMinutes] = useState<Minutes>('60');
   const [injuries, setInjuries] = useState<Injury[]>([]);
@@ -135,6 +144,7 @@ export default function WorkoutSetup() {
     setAnswered(knownWorkoutSteps(profile));
     setGoal(goalFromProfile(profile.goal));
     if (profile.equipment) setPlace(profile.equipment);
+    setOwnedKit((profile.personalization_profile as { equipment?: string[] } | null)?.equipment ?? []);
     const m = profile.training_months ?? (profile.experience_level === 'beginner' ? 0 : profile.experience_level === 'advanced' ? 36 : 12);
     setMonths(experienceOf(m) === 'new' ? 0 : experienceOf(m) === 'mid' ? 12 : 36);
     if (profile.session_minutes && [30, 45, 60, 75].includes(profile.session_minutes)) setMinutes(String(profile.session_minutes) as Minutes);
@@ -166,7 +176,7 @@ export default function WorkoutSetup() {
   };
   const injuryOf = (part: InjuryPart) => injuries.find((i) => i.part === part);
 
-  const ids = workoutStepIds(inOnboarding);
+  const ids = workoutStepIds(inOnboarding, place);
   const states = stepStates(ids, answered, editingStep);
   const remaining = ids.filter((i) => !answered.has(i)).length;
   const done = (id: string) => {
@@ -184,6 +194,7 @@ export default function WorkoutSetup() {
       weight: showInputs ? parseBodyNumber(weight) ?? undefined : undefined,
       goal,
       equipment: place,
+      ownedEquipment: place === 'home' ? ownedKit : undefined,
       daysPerWeek: days,
       trainingMonths: months,
       sessionMinutes: Number(minutes),
@@ -283,6 +294,20 @@ export default function WorkoutSetup() {
                           {p.label}
                         </Chip>
                       ))}
+                    </View>
+                  ) };
+                case 'equipment':
+                  return { ...base, title: 'What do you have at home?', summary: ownedKit.length ? HOME_KIT.filter((k) => ownedKit.includes(k.value)).map((k) => k.label).join(', ') : 'Nothing', body: (
+                    <View style={{ gap: 12 }}>
+                      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+                        <Chip active={ownedKit.length === 0} accent={A} accentDeep={COLORS.blueDeep} onPress={() => setOwnedKit([])}>Nothing</Chip>
+                        {HOME_KIT.map((k) => (
+                          <Chip key={k.value} active={ownedKit.includes(k.value)} accent={A} accentDeep={COLORS.blueDeep} onPress={() => setOwnedKit((prev) => (prev.includes(k.value) ? prev.filter((x) => x !== k.value) : [...prev, k.value]))}>
+                            {k.label}
+                          </Chip>
+                        ))}
+                      </View>
+                      <Button variant="primary" accent={A} accentDeep={COLORS.blueDeep} size="md" onPress={() => done('equipment')}>Continue</Button>
                     </View>
                   ) };
                 case 'style':

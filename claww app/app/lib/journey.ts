@@ -21,8 +21,8 @@ import { isKnown } from './answers';
 import type { Profile } from './data';
 
 /** The workout setup's questions in order. In onboarding goal, place, style and days were asked just before, so they are not repeated. */
-export function workoutStepIds(inOnboarding: boolean): string[] {
-  return [...(inOnboarding ? [] : ['goal', 'place', 'style', 'days']), 'experience', 'minutes', 'hard', 'hurts'].reduce<string[]>((a, id) => (a.includes(id) ? a : [...a, id]), ['basics']);
+export function workoutStepIds(inOnboarding: boolean, place?: string | null): string[] {
+  return [...(inOnboarding ? [] : ['goal', 'place']), ...(place === 'home' ? ['equipment'] : []), ...(inOnboarding ? [] : ['style', 'days']), 'experience', 'minutes', 'hard', 'hurts'].reduce<string[]>((a, id) => (a.includes(id) ? a : [...a, id]), ['basics']);
 }
 
 /** The workout setup questions the profile already answers: they open collapsed with a pencil, and nobody is asked them again. */
@@ -33,6 +33,7 @@ export function knownWorkoutSteps(profile: Profile | null): Set<string> {
   if (isKnown('goal', s)) out.add('goal');
   if (isKnown('place', s)) out.add('place');
   if (profile?.personalization_profile?.workoutDefaults?.splitPreference !== undefined) out.add('style');
+  if (isKnown('equipment', s)) out.add('equipment');
   if (isKnown('days', s)) out.add('days');
   if (isKnown('experience', s)) out.add('experience');
   if (isKnown('minutes', s)) out.add('minutes');
