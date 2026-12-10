@@ -3,6 +3,7 @@
 // and progress queries return nothing, every exercise reads as unmanaged and
 // the app behaves exactly as it did before the engine existed.
 
+import { withoutRetired } from './retired';
 import { supabase } from './supabase';
 import { TTL, cachedQuery } from './requestCache';
 import { namesKey, protein24hKey, tableKey } from './cacheKeys';
@@ -90,13 +91,15 @@ export async function getCatalog(names: string[]): Promise<Catalog> {
 export async function getSwapPool(primaryMuscle: string, movementPattern: string): Promise<CatalogEntry[]> {
   const q = (cols: string) => supabase.from('exercises').select(cols).eq('modality', 'strength').eq('primary_muscle', primaryMuscle).eq('movement_pattern', movementPattern);
   // The v2 columns exist only after the plan 5 SQL is applied; before that, fall back to the old columns.
-  let { data, error } = await q(`${CATALOG_COLUMNS}, modes, level, equipment_list, joint_load, inversion, min_age_ok`);
+  let { data, error } = await q(`${CATALOG_COLUMNS}, modes, level, equipment_list, joint_load, inversion, min_age_ok, retired`);
+  if (error) ({ data, error } = await q(`${CATALOG_COLUMNS}, modes, level, equipment_list, joint_load, inversion, min_age_ok`));
   if (error) ({ data, error } = await q(CATALOG_COLUMNS));
   if (error) {
     warn('Failed to load swap candidates', error);
     return [];
   }
-  return ((data ?? []) as unknown as CatalogRow[]).map((r) => toEntry(r, {}));
+  // Retired rows (plan 5b) never appear as swaps; the column exists only after docs/v2-pending-5b.sql is applied.
+  return withoutRetired((data ?? []) as unknown as (CatalogRow & { retired?: boolean | null })[]).map((r) => toEntry(r, {}));
 }
 
 /** Modality (strength, cardio, mobility, yoga) of each exercise name, so the player knows which ones are done against a clock. */
