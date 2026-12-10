@@ -35,7 +35,7 @@ describe('quantity words on the real data (task 7)', () => {
   });
   it('"one katori dal" is 1 katori and "2 roti" is 2 roti', () => {
     const d = resolveFood(foods, 'one katori dal')!;
-    expect([d.unit, d.qty]).toEqual(['katori', 1]);
+    expect([d.unit, d.qty]).toEqual(['small bowl (katori)', 1]);
     const r = resolveFood(foods, '2 roti')!;
     expect([normName(r.food.name), r.unit, r.qty]).toEqual(['roti', 'roti', 2]);
   });

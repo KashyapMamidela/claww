@@ -169,7 +169,7 @@ describe('master list (Plan 5, task 5a)', () => {
     expect(resolveFood(foods, '2 roti')!.nutrients.grams).toBe(80);
     const sambar = resolveFood(foods, '1 katori sambar')!;
     expect(sambar.food.name).toMatch(/Sambar/);
-    expect(sambar.unit).toBe('katori');
+    expect(sambar.unit).toBe('small bowl (katori)');
   });
 });
 

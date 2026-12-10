@@ -281,11 +281,18 @@ export function unitsFor(food: Food): FoodUnit[] {
   return [def, ...rest, { unit: 'g', grams: 1, isDefault: false }].filter((u, i, all) => all.findIndex((x) => x.unit === u.unit) === i);
 }
 
+/** A unit by the word a person says: the whole label first, then any word of it ("katori" or "bowl" finds "small bowl (katori)"). */
+export function findUnit(food: Food, word: string): FoodUnit | undefined {
+  const w = singular(normalise(word));
+  const label = (u: FoodUnit) => singular(normalise(u.unit));
+  return food.units.find((u) => label(u) === w) ?? food.units.find((u) => normalise(u.unit).split(' ').map(singular).includes(w));
+}
+
 /** Grams for `qty` of `unitWord` (or the default unit when the word is not one of the food's units). */
 export function gramsFor(food: Food, qty: number, unitWord?: string | null): number {
   const word = unitWord ? singular(normalise(unitWord)) : null;
   if (word === 'g' || word === 'gm' || word === 'gram' || word === 'gms') return qty;
-  const unit = word ? food.units.find((u) => singular(normalise(u.unit)) === word) : undefined;
+  const unit = word ? findUnit(food, word) : undefined;
   return qty * (unit ?? defaultUnit(food)).grams;
 }
 
@@ -327,8 +334,8 @@ export function resolveFood(foods: Food[], input: string, useCounts: Record<numb
   if (!food) return null;
   const qty = parsed.qty ?? 1;
   const word = parsed.unitWord;
-  const matchesUnit = word && (word === 'g' || food.units.some((u) => singular(normalise(u.unit)) === word));
-  const unit = matchesUnit ? (word === 'g' ? 'g' : (food.units.find((u) => singular(normalise(u.unit)) === word)?.unit ?? 'g')) : defaultUnit(food).unit;
+  const matchesUnit = word && (word === 'g' || findUnit(food, word));
+  const unit = matchesUnit ? (word === 'g' ? 'g' : (findUnit(food, word)?.unit ?? 'g')) : defaultUnit(food).unit;
   const grams = gramsFor(food, qty, matchesUnit ? word : null);
   return { food, qty, unit, nutrients: nutrientsFor(food, grams) };
 }

@@ -113,6 +113,8 @@ export function masterToRows(masterRows, breakdownRows, ingredientByName) {
   return { dishes, items, units };
 }
 
+import { completeUnits } from './units_plan.mjs';
+
 export function loadFoods(dir = here) {
   const read = (f) => (exists(dir, f) ? parseCsv(readFileSync(join(dir, f), 'utf8')) : []);
   const ingredients = [...read('ingredients.csv'), ...read('ingredients_usda.csv'), ...read('ingredients_off.csv')].map((r) => ({
@@ -137,11 +139,13 @@ export function loadFoods(dir = here) {
   };
   const withExtra = (r) => withExtra0(extra.has(r.name) ? { ...r, aliases: [...new Set([...(r.aliases ? r.aliases.split('|') : []), ...extra.get(r.name).split('|')])].join('|') } : r);
   const base = read('dishes.csv').map((d) => ({ ...d, state: 'cooked', confidence: 'estimated' }));
+  const allDishes = [...base, ...master.dishes].map(withExtra);
+  const ingredientsOut = ingredients.map(withExtra);
   return {
-    ingredients: ingredients.map(withExtra),
-    dishes: [...base, ...master.dishes].map(withExtra),
+    ingredients: ingredientsOut,
+    dishes: allDishes,
     items: [...read('dish_items.csv'), ...master.items],
-    units: [...read('units.csv'), ...read('units_usda.csv'), ...read('units_off.csv'), ...master.units],
+    units: completeUnits([...read('units.csv'), ...read('units_usda.csv'), ...read('units_off.csv'), ...master.units], [...ingredientsOut, ...allDishes]),
   };
 }
 
@@ -332,7 +336,7 @@ ${foodRows.length === 0 ? '\n-- No food rows yet.\n' : '\n' + block(
     `INSERT INTO foods (${cols}) VALUES\n${foodRows.join(',\n')}\nON CONFLICT (name) DO UPDATE SET\n  ${updates};`
   )}${unitRows.length === 0 ? '' : '\n' + block(
     '',
-    `INSERT INTO food_units (food_id, unit, grams, is_default)\nSELECT f.id, v.unit, v.grams, v.is_default FROM (VALUES\n${unitRows.join(',\n')}\n) AS v(food, unit, grams, is_default)\nJOIN foods f ON f.name = v.food\nON CONFLICT (food_id, unit) DO UPDATE SET grams = EXCLUDED.grams, is_default = EXCLUDED.is_default;`
+    `WITH v(food, unit, grams, is_default) AS (VALUES\n${unitRows.join(',\n')}\n),\nins AS (\n  INSERT INTO food_units (food_id, unit, grams, is_default)\n  SELECT f.id, v.unit, v.grams, v.is_default FROM v JOIN foods f ON f.name = v.food\n  ON CONFLICT (food_id, unit) DO UPDATE SET grams = EXCLUDED.grams, is_default = EXCLUDED.is_default\n  RETURNING 1\n)\n-- A unit that was renamed ("katori" is now "small bowl (katori)") stays in the table but stops being the default; nothing is deleted.\nUPDATE food_units fu SET is_default = false FROM foods f\nWHERE fu.food_id = f.id AND fu.is_default AND f.name IN (SELECT food FROM v)\n  AND NOT EXISTS (SELECT 1 FROM v WHERE v.food = f.name AND v.unit = fu.unit);`
   )}${itemRows.length === 0 ? '' : '\n' + block(
     '',
     `INSERT INTO dish_items (dish_id, item_id, grams)\nSELECT d.id, i.id, v.grams FROM (VALUES\n${itemRows.join(',\n')}\n) AS v(dish, item, grams)\nJOIN foods d ON d.name = v.dish\nJOIN foods i ON i.name = v.item\nON CONFLICT (dish_id, item_id) DO UPDATE SET grams = EXCLUDED.grams;`
