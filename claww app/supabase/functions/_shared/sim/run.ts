@@ -148,7 +148,7 @@ export function simulate(p: Persona, weeks = 12, catalog: CatalogRow[] = []): Ti
         let changed = false;
         for (const slot of day.slots) {
           const row = slot.exercise;
-          if (!isExerciseAllowed(row.name, row.movement_pattern ?? null, p.injuries)) log.unsafe.push(`${row.name} is not allowed with the injury`);
+          if (!isExerciseAllowed({ name: row.name, movement_pattern: row.movement_pattern ?? null }, p.injuries)) log.unsafe.push(`${row.name} is not allowed with the injury`);
           const meta = metaOf(row);
           const st = states.get(row.name) ?? initialState({ repMin: slot.repRange[0], repMax: slot.repRange[1], startReps: slot.repRange[0] + 1, sets: slot.sets, weightKg: null });
           const rec = { sleepHours: logs ? sleepH : null, proteinPct: logs ? yesterdayProtein : null, muscleScore: null, sleepConfidence: Math.min(1, nights / 5), injuredPatterns: [] as string[] };

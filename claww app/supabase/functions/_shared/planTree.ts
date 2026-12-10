@@ -211,6 +211,8 @@ const SUBSTITUTES: Record<string, string[]> = {
   horizontal_push: ['vertical_push'],
   knee_flexion: ['hinge'],
   knee_extension: ['lunge'],
+  core_flexion: ['core_anti_extension'],
+  core_anti_rotation: ['core_anti_extension'],
 };
 
 export function fillBlueprint(blueprint: Blueprint, catalog: CatalogRow[], opts: FillOptions): FilledPlan {
@@ -369,6 +371,10 @@ export function excusedMuscles(injuries: Injury[]): Set<string> {
     if (TWICE_A_WEEK.includes(m.primary)) excused.add(m.primary);
     for (const sec of m.secondary) if (sec === 'glutes') excused.add(sec);
   }
+  // A wrist that hurts takes push-ups away, which can be the only chest work with no equipment (trainer pre-review).
+  if (injuries.some((i) => i.part === 'wrist' && i.severity !== 'mild')) excused.add('chest');
+  // Dips are the only bodyweight shoulder work a severe elbow leaves out of reach.
+  if (injuries.some((i) => i.part === 'elbow' && i.severity === 'severe')) excused.add('shoulders');
   return excused;
 }
 

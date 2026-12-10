@@ -40,3 +40,18 @@ describe('exercise library', () => {
     expect(a).toMatch(/ON CONFLICT \(name\) DO UPDATE/);
   });
 });
+
+describe('impact flag (plan 5b task 1)', () => {
+  it('every row has it, and every jump, run, sprint and plyometric is flagged', () => {
+    for (const e of lib) {
+      expect(typeof e.impact, e.slug).toBe('boolean');
+      if (e.stimulus_type === 'plyometric' || /jump|sprint|running|burpee|\bbound|skater|hop\b/i.test(e.name)) expect(e.impact, e.slug).toBe(true);
+    }
+  });
+  it('slow work is not flagged', () => {
+    for (const slug of ['plank', 'bench-press', 'wall-sit']) if (by(slug)) expect(by(slug).impact, slug).toBe(false);
+  });
+  it('the seed writes the column', () => {
+    expect(buildSql(lib)).toMatch(/impact = EXCLUDED\.impact/);
+  });
+});

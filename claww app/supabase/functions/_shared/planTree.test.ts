@@ -276,7 +276,7 @@ describe('every goal x days x place x level x single injury passes the checks', 
       }
       void g;
     }
-    expect(count).toBe(4 * 3 * 5 * 2 * 25);
+    expect(count).toBe(4 * 3 * 5 * 2 * (1 + INJURY_PARTS.length * 3));
     expect(failures.slice(0, 15)).toEqual([]);
   });
 });

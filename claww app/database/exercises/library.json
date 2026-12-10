@@ -26,6 +26,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -74,6 +75,7 @@
    "spine": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -120,6 +122,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -170,6 +173,7 @@
    "neck": "high"
   },
   "inversion": true,
+  "impact": false,
   "min_age_ok": 18,
   "easier": null,
   "harder": null,
@@ -224,6 +228,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -276,6 +281,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -326,6 +332,7 @@
    "elbow": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -370,6 +377,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -414,6 +422,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -462,6 +471,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -514,6 +524,7 @@
    "wrist": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -563,6 +574,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -609,6 +621,7 @@
    "shoulder": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -663,6 +676,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -710,6 +724,7 @@
    "elbow": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -759,6 +774,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -807,6 +823,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -852,6 +869,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -899,6 +917,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -948,6 +967,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -995,6 +1015,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -1043,6 +1064,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -1091,6 +1113,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -1136,6 +1159,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -1186,6 +1210,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -1234,6 +1259,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -1282,6 +1308,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -1331,6 +1358,7 @@
    "shoulder": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -1380,6 +1408,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -1428,6 +1457,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -1477,6 +1507,7 @@
    "shoulder": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -1525,6 +1556,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -1573,6 +1605,7 @@
    "wrist": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -1625,6 +1658,7 @@
    "wrist": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -1674,6 +1708,7 @@
    "wrist": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -1722,6 +1757,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -1768,6 +1804,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -1821,6 +1858,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -1873,6 +1911,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -1923,6 +1962,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -1971,6 +2011,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -2021,6 +2062,7 @@
    "ankle": "high"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -2071,6 +2113,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -2114,6 +2157,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -2160,6 +2204,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -2211,6 +2256,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -2260,6 +2306,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -2314,6 +2361,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -2370,6 +2418,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -2420,6 +2469,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -2467,6 +2517,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -2521,6 +2572,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -2568,6 +2620,7 @@
    "elbow": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -2617,6 +2670,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -2661,6 +2715,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -2714,6 +2769,7 @@
    "elbow": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": "bodyweight-dip",
@@ -2767,6 +2823,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -2811,6 +2868,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -2859,6 +2917,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -2911,6 +2970,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -2959,6 +3019,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -3013,6 +3074,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": "plank",
@@ -3059,6 +3121,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -3112,6 +3175,7 @@
    "elbow": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": "decline-push-up",
   "harder": null,
@@ -3164,6 +3228,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -3221,6 +3286,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": "bulgarian-split-squat",
@@ -3275,6 +3341,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": "bulgarian-split-squat",
@@ -3324,6 +3391,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -3375,6 +3443,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -3427,6 +3496,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -3476,6 +3546,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -3527,6 +3598,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -3580,6 +3652,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -3639,6 +3712,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": "bodyweight-squat",
   "harder": "pistol-squat",
@@ -3695,6 +3769,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -3749,6 +3824,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -3805,6 +3881,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -3854,6 +3931,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -3900,6 +3978,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -3946,6 +4025,7 @@
    "elbow": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -3992,6 +4072,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -4039,6 +4120,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -4086,6 +4168,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -4133,6 +4216,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -4181,6 +4265,7 @@
    "shoulder": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -4228,6 +4313,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -4280,6 +4366,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -4327,6 +4414,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -4374,6 +4462,7 @@
    "elbow": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -4424,6 +4513,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -4470,6 +4560,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -4517,6 +4608,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -4564,6 +4656,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -4608,6 +4701,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -4656,6 +4750,7 @@
    "knee": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -4702,6 +4797,7 @@
    "wrist": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -4746,6 +4842,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -4790,6 +4887,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -4832,6 +4930,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -4878,6 +4977,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -4928,6 +5028,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": "inverted-row",
   "harder": "pull-up",
@@ -4978,6 +5079,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -5026,6 +5128,7 @@
    "elbow": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -5072,6 +5175,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -5119,6 +5223,7 @@
    "elbow": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -5169,6 +5274,7 @@
    "wrist": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -5216,6 +5322,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -5267,6 +5374,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -5315,6 +5423,7 @@
    "knee": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -5363,6 +5472,7 @@
    "elbow": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -5414,6 +5524,7 @@
    "wrist": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -5463,6 +5574,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -5515,6 +5627,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -5565,6 +5678,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -5620,6 +5734,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -5671,6 +5786,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -5720,6 +5836,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -5771,6 +5888,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -5816,6 +5934,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -5864,6 +5983,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -5916,6 +6036,7 @@
    "wrist": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": "push-up",
   "harder": "bodyweight-dip",
@@ -5965,6 +6086,7 @@
    "wrist": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -6012,6 +6134,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -6058,6 +6181,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -6104,6 +6228,7 @@
    "knee": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -6152,6 +6277,7 @@
    "knee": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -6198,6 +6324,7 @@
    "knee": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -6249,6 +6376,7 @@
    "wrist": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -6293,6 +6421,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -6344,6 +6473,7 @@
    "wrist": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -6390,6 +6520,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -6439,6 +6570,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -6491,6 +6623,7 @@
    "wrist": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -6535,6 +6668,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -6579,6 +6713,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -6630,6 +6765,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -6677,6 +6813,7 @@
    "elbow": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -6727,6 +6864,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -6779,6 +6917,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -6827,6 +6966,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -6874,6 +7014,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -6922,6 +7063,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -6971,6 +7113,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -7022,6 +7165,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -7076,6 +7220,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -7124,6 +7269,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -7172,6 +7318,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -7219,6 +7366,7 @@
    "shoulder": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -7271,6 +7419,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -7316,6 +7465,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -7365,6 +7515,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -7415,6 +7566,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -7460,6 +7612,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -7507,6 +7660,7 @@
    "wrist": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -7557,6 +7711,7 @@
    "shoulder": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -7610,6 +7765,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -7658,6 +7814,7 @@
    "spine": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -7709,6 +7866,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -7760,6 +7918,7 @@
    "shoulder": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -7810,6 +7969,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -7857,6 +8017,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -7904,6 +8065,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -7951,6 +8113,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8001,6 +8164,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8049,6 +8213,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8094,6 +8259,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8141,6 +8307,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8188,6 +8355,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8235,6 +8403,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8286,6 +8455,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8337,6 +8507,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8386,6 +8557,7 @@
    "knee": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8430,6 +8602,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8482,6 +8655,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8531,6 +8705,7 @@
    "knee": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8573,6 +8748,7 @@
    "elbow": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8618,6 +8794,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8666,6 +8843,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8718,6 +8896,7 @@
    "ankle": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8767,6 +8946,7 @@
    "wrist": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8816,6 +8996,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8862,6 +9043,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8906,6 +9088,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8952,6 +9135,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -8996,6 +9180,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -9043,6 +9228,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -9087,6 +9273,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -9131,6 +9318,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -9179,6 +9367,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -9221,6 +9410,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -9268,6 +9458,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -9313,6 +9504,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -9357,6 +9549,7 @@
    "knee": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -9403,6 +9596,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -9457,6 +9651,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": "single-leg-glute-bridge",
@@ -9505,6 +9700,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -9551,6 +9747,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -9599,6 +9796,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -9650,6 +9848,7 @@
    "knee": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -9697,6 +9896,7 @@
    "elbow": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -9743,6 +9943,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -9795,6 +9996,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -9848,6 +10050,7 @@
    "spine": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -9896,6 +10099,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -9940,6 +10144,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -9983,6 +10188,7 @@
    "neck": "high"
   },
   "inversion": true,
+  "impact": false,
   "min_age_ok": 18,
   "easier": null,
   "harder": null,
@@ -10037,6 +10243,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -10089,6 +10296,7 @@
    "knee": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -10135,6 +10343,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -10182,6 +10391,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -10235,6 +10445,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -10285,6 +10496,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -10332,6 +10544,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -10378,6 +10591,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -10426,6 +10640,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -10476,6 +10691,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": "plank",
   "harder": "v-up",
@@ -10526,6 +10742,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -10577,6 +10794,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -10624,6 +10842,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -10670,6 +10889,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -10718,6 +10938,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -10766,6 +10987,7 @@
    "elbow": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -10814,6 +11036,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -10862,6 +11085,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -10914,6 +11138,7 @@
    "wrist": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": "push-up",
@@ -10960,6 +11185,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -11007,6 +11233,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -11062,6 +11289,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": "chin-up",
@@ -11110,6 +11338,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -11152,6 +11381,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -11200,6 +11430,7 @@
    "ankle": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -11254,6 +11485,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -11307,6 +11539,7 @@
    "ankle": "high"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -11363,6 +11596,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -11418,6 +11652,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -11472,6 +11707,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -11519,6 +11755,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -11570,6 +11807,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -11618,6 +11856,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -11669,6 +11908,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -11715,6 +11955,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -11767,6 +12008,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -11818,6 +12060,7 @@
    "shoulder": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -11864,6 +12107,7 @@
    "shoulder": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -11913,6 +12157,7 @@
    "knee": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -11961,6 +12206,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12015,6 +12261,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12061,6 +12308,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12107,6 +12355,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12154,6 +12403,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12198,6 +12448,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12246,6 +12497,7 @@
    "knee": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12290,6 +12542,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12334,6 +12587,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12381,6 +12635,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12430,6 +12685,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12476,6 +12732,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12522,6 +12779,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12569,6 +12827,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12615,6 +12874,7 @@
    "shoulder": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12662,6 +12922,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12706,6 +12967,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12751,6 +13013,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12797,6 +13060,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12845,6 +13109,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12896,6 +13161,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12945,6 +13211,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -12993,6 +13260,7 @@
    "neck": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -13042,6 +13310,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -13089,6 +13358,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -13139,6 +13409,7 @@
    "knee": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -13189,6 +13460,7 @@
    "knee": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -13240,6 +13512,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -13284,6 +13557,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -13328,6 +13602,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -13379,6 +13654,7 @@
    "shoulder": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -13426,6 +13702,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -13470,6 +13747,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -13514,6 +13792,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -13561,6 +13840,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -13611,6 +13891,7 @@
    "knee": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -13664,6 +13945,7 @@
    "wrist": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -13712,6 +13994,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -13766,6 +14049,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": "bulgarian-split-squat",
   "harder": null,
@@ -13821,6 +14105,7 @@
    "wrist": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": "bird-dog",
   "harder": "hollow-body-hold",
@@ -13870,6 +14155,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -13918,6 +14204,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -13967,6 +14254,7 @@
    "neck": "high"
   },
   "inversion": true,
+  "impact": false,
   "min_age_ok": 18,
   "easier": null,
   "harder": null,
@@ -14013,6 +14301,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -14062,6 +14351,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -14109,6 +14399,7 @@
    "elbow": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -14158,6 +14449,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -14206,6 +14498,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -14255,6 +14548,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -14307,6 +14601,7 @@
    "wrist": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -14358,6 +14653,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -14413,6 +14709,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": "chin-up",
   "harder": null,
@@ -14467,6 +14764,7 @@
    "wrist": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": "incline-push-up",
   "harder": "decline-push-up",
@@ -14516,6 +14814,7 @@
    "wrist": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -14564,6 +14863,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -14608,6 +14908,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -14650,6 +14951,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -14702,6 +15004,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -14752,6 +15055,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -14801,6 +15105,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -14851,6 +15156,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -14898,6 +15204,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -14943,6 +15250,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -14992,6 +15300,7 @@
    "elbow": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -15039,6 +15348,7 @@
    "shoulder": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -15093,6 +15403,7 @@
    "shoulder": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": "bulgarian-split-squat",
@@ -15140,6 +15451,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -15189,6 +15501,7 @@
    "knee": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -15238,6 +15551,7 @@
    "elbow": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -15284,6 +15598,7 @@
    "knee": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -15331,6 +15646,7 @@
    "knee": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -15374,6 +15690,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -15422,6 +15739,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -15471,6 +15789,7 @@
    "elbow": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -15523,6 +15842,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -15575,6 +15895,7 @@
    "ankle": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -15624,6 +15945,7 @@
    "spine": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -15674,6 +15996,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -15718,6 +16041,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -15765,6 +16089,7 @@
    "wrist": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -15811,6 +16136,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -15854,6 +16180,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -15902,6 +16229,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -15949,6 +16277,7 @@
    "shoulder": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -15995,6 +16324,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -16044,6 +16374,7 @@
    "shoulder": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -16090,6 +16421,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -16134,6 +16466,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -16180,6 +16513,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -16224,6 +16558,7 @@
    "elbow": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -16268,6 +16603,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -16320,6 +16656,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -16367,6 +16704,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -16412,6 +16750,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -16458,6 +16797,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -16507,6 +16847,7 @@
    "neck": "high"
   },
   "inversion": true,
+  "impact": false,
   "min_age_ok": 18,
   "easier": null,
   "harder": null,
@@ -16555,6 +16896,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -16608,6 +16950,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -16660,6 +17003,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -16708,6 +17052,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -16757,6 +17102,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -16812,6 +17158,7 @@
    "wrist": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -16860,6 +17207,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -16906,6 +17254,7 @@
    "shoulder": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -16953,6 +17302,7 @@
    "elbow": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -17000,6 +17350,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -17048,6 +17399,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -17092,6 +17444,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -17146,6 +17499,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": "glute-bridge",
   "harder": null,
@@ -17195,6 +17549,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -17247,6 +17602,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -17295,6 +17651,7 @@
    "knee": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -17346,6 +17703,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -17400,6 +17758,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -17444,6 +17803,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -17496,6 +17856,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -17542,6 +17903,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -17590,6 +17952,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -17635,6 +17998,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -17688,6 +18052,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -17732,6 +18097,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -17785,6 +18151,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -17841,6 +18208,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -17896,6 +18264,7 @@
    "ankle": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -17944,6 +18313,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -17991,6 +18361,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -18037,6 +18408,7 @@
    "elbow": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -18081,6 +18453,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -18129,6 +18502,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -18173,6 +18547,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -18218,6 +18593,7 @@
    "knee": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -18267,6 +18643,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -18316,6 +18693,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -18371,6 +18749,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -18428,6 +18807,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": "bulgarian-split-squat",
@@ -18477,6 +18857,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -18520,6 +18901,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -18569,6 +18951,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -18616,6 +18999,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -18666,6 +19050,7 @@
    "wrist": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -18717,6 +19102,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -18765,6 +19151,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -18809,6 +19196,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -18856,6 +19244,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -18903,6 +19292,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -18955,6 +19345,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -19000,6 +19391,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -19049,6 +19441,7 @@
    "elbow": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -19095,6 +19488,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -19139,6 +19533,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -19182,6 +19577,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -19230,6 +19626,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -19279,6 +19676,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -19330,6 +19728,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -19382,6 +19781,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -19438,6 +19838,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -19485,6 +19886,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -19530,6 +19932,7 @@
    "knee": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -19582,6 +19985,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -19633,6 +20037,7 @@
    "spine": "high"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": "hollow-body-hold",
   "harder": null,
@@ -19685,6 +20090,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -19729,6 +20135,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -19780,6 +20187,7 @@
    "knee": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -19826,6 +20234,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -19870,6 +20279,7 @@
    "shoulder": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -19914,6 +20324,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -19962,6 +20373,7 @@
    "wrist": "high"
   },
   "inversion": true,
+  "impact": false,
   "min_age_ok": 18,
   "easier": null,
   "harder": null,
@@ -20019,6 +20431,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": "bulgarian-split-squat",
@@ -20067,6 +20480,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -20111,6 +20525,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -20162,6 +20577,7 @@
    "wrist": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -20211,6 +20627,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -20261,6 +20678,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -20310,6 +20728,7 @@
    "wrist": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -20359,6 +20778,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -20407,6 +20827,7 @@
    "spine": "moderate"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -20451,6 +20872,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -20497,6 +20919,7 @@
    "hip": "moderate"
   },
   "inversion": false,
+  "impact": true,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -20544,6 +20967,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -20593,6 +21017,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -20637,6 +21062,7 @@
    "wrist": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -20679,6 +21105,7 @@
    "wrist": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -20723,6 +21150,7 @@
    "wrist": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -20769,6 +21197,7 @@
    "wrist": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -20813,6 +21242,7 @@
    "spine": "low"
   },
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -20861,6 +21291,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -20907,6 +21338,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
@@ -20953,6 +21385,7 @@
   },
   "joint_load": {},
   "inversion": false,
+  "impact": false,
   "min_age_ok": null,
   "easier": null,
   "harder": null,
