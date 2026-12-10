@@ -273,6 +273,7 @@ RECIPES = [
     ('Roasted peanuts', 'peanuts snack|verusenaga', 'Mess', ('handful', 30), [('Peanuts, raw', 30)], []),
     ('Papad, roasted', 'appalam|pappadam|papad', 'Mess', ('papad', 12), [('Papad', 12)], []),
     # --- drinks ---
+    ('Turmeric milk', 'haldi milk|haldi doodh|golden milk', 'Home', ('glass', 200), [('Milk, whole', 190), ('Turmeric powder', 1.5), ('Honey', 8)], []),
     ('Chai with sugar', 'chai|tea|milk tea|cutting chai|sweet tea', 'Street food', ('cup', 150), [('Milk, whole', 100), ('Sugar', 8)], []),
     ('Chai without sugar', 'unsweetened tea|sugarless chai', 'Street food', ('cup', 150), [('Milk, whole', 100)], []),
     ('Coffee with milk and sugar', 'filter coffee|coffee|kaapi', 'South Indian', ('cup', 150), [('Milk, whole', 100), ('Sugar', 8)], []),

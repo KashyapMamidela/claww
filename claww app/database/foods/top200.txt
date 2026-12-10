@@ -1,0 +1,201 @@
+# DRAFT: 200 of the most-eaten Indian dishes and drinks, one query per line, written from general knowledge (not a survey). The nutritionist should replace it with a real ranking.
+chai
+masala chai
+filter coffee
+coffee
+green tea
+buttermilk
+sweet lassi
+salted lassi
+mango lassi
+lemon water
+coconut water
+sugarcane juice
+orange juice
+milk
+turmeric milk
+badam milk
+roti
+phulka
+tandoori roti
+naan
+paratha
+aloo paratha
+gobi paratha
+paneer paratha
+methi paratha
+puri
+bhatura
+thepla
+bajra roti
+jowar roti
+missi roti
+plain rice
+jeera rice
+curd rice
+lemon rice
+tamarind rice
+tomato rice
+coconut rice
+sambar rice
+rasam rice
+bisi bele bath
+khichdi
+sabudana khichdi
+vegetable pulao
+matar pulao
+chicken biryani
+veg biryani
+egg biryani
+mutton biryani
+paneer biryani
+egg fried rice
+veg fried rice
+idli
+rava idli
+mini idli
+plain dosa
+masala dosa
+rava dosa
+ragi dosa
+set dosa
+egg dosa
+uttapam
+pesarattu
+medu vada
+vada pav
+pav bhaji
+misal pav
+upma
+poha
+pongal
+sweet pongal
+appam
+idiyappam
+puttu
+ragi mudde
+dhokla
+sambar
+rasam
+dal tadka
+dal makhani
+moong dal
+masoor dal
+palak dal
+toor dal sambar
+rajma masala
+rajma chawal
+chole masala
+chole bhature
+paneer butter masala
+palak paneer
+paneer bhurji
+matar paneer
+kadai paneer
+paneer tikka
+aloo gobi
+aloo matar
+bhindi masala
+bhindi fry
+baingan bharta
+mixed veg
+soya chunks curry
+tofu sabzi
+sprouts salad
+sprouts chaat
+raita
+curd
+coconut chutney
+peanut chutney
+tomato chutney
+mint chutney
+chicken curry
+chicken masala
+butter chicken
+tandoori chicken
+chicken tikka
+chicken fry
+grilled chicken
+fish curry
+fish fry
+prawn fry
+prawn masala
+egg curry
+egg bhurji
+boiled eggs
+omelette
+bread omelette
+masala omelette
+seekh kebab
+mutton curry
+chicken noodles
+hakka noodles
+gobi manchurian
+paneer manchurian
+veg momos
+chicken momos
+veg burger
+chicken burger
+veg sandwich
+pizza slice
+french fries
+maggi noodles
+samosa
+kachori
+pani puri
+bhel puri
+dahi vada
+onion pakoda
+mirchi bajji
+banana bajji
+aloo bonda
+murukku
+khakhra
+roasted chana
+peanuts
+almonds
+cashew nuts
+walnuts
+dates
+banana
+apple
+mango
+papaya
+watermelon
+orange
+grapes
+guava
+pomegranate
+pineapple
+kheer
+gulab jamun
+jalebi
+rasgulla
+gajar halwa
+suji halwa
+besan ladoo
+modak
+barfi
+rasmalai
+kulfi
+ice cream
+chikki
+dark chocolate
+biscuits
+rusk
+bread toast with butter
+peanut butter toast
+brown bread
+white bread
+butter
+ghee
+oats porridge
+masala oats
+cornflakes with milk
+muesli
+whey protein shake
+banana shake
+cold coffee
+rose milk
+egg roll
+chicken roll
