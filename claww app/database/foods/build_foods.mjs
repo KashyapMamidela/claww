@@ -121,10 +121,13 @@ export function loadFoods(dir = here) {
   }));
   const ingredientByName = new Map(ingredients.map((r) => [r.name, r]));
   const master = masterToRows(read('master_list.csv'), read('breakdowns.csv'), ingredientByName);
+  // aliases_extra.csv: spellings and regional names added to a food by name, without touching its recipe (hand-made, master or packaged).
+  const extra = new Map(read('aliases_extra.csv').map((r) => [r.food, r.aliases]));
+  const withExtra = (r) => (extra.has(r.name) ? { ...r, aliases: [...new Set([...(r.aliases ? r.aliases.split('|') : []), ...extra.get(r.name).split('|')])].join('|') } : r);
   const base = read('dishes.csv').map((d) => ({ ...d, state: 'cooked', confidence: 'estimated' }));
   return {
-    ingredients,
-    dishes: [...base, ...master.dishes],
+    ingredients: ingredients.map(withExtra),
+    dishes: [...base, ...master.dishes].map(withExtra),
     items: [...read('dish_items.csv'), ...master.items],
     units: [...read('units.csv'), ...read('units_usda.csv'), ...read('units_off.csv'), ...master.units],
   };

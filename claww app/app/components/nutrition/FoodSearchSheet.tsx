@@ -8,6 +8,7 @@ import { defaultUnit, gramsFor, nutrientsFor, parseQuery, unitsFor, type Food } 
 import { BottomSheet } from '../ui/BottomSheet';
 import { Skeleton } from '../ui/Skeleton';
 import { Button } from '../ui/Button';
+import { ReportWrong } from './ReportWrong';
 import { Chip } from '../ui/Chip';
 import { ErrorCard } from '../ui/ErrorCard';
 import { Icon } from '../ui/Icon';
@@ -260,6 +261,7 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
             <Text style={{ color: COLORS.textMuted, fontSize: 15, fontVariant: ['tabular-nums'], fontFamily: BG[400] }}>
               P {nutrients.proteinG} g · C {nutrients.carbsG} g · F {nutrients.fatG} g · {Math.round(grams)} g in all
             </Text>
+            <ReportWrong foodId={picked.id} />
             {!picked.reviewed ? <Text style={{ color: COLORS.textFaint, fontSize: 13, fontFamily: BG[400] }}>Values are from the food database and are still being reviewed.</Text> : null}
             {error ? <ErrorCard message={error} onRetry={log} retrying={saving} /> : null}
             <Button variant="primary" accent={G} accentDeep={COLORS.greenDeep} size="lg" fullWidth saving={saving} onPress={log}>

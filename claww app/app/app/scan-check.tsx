@@ -14,6 +14,7 @@ import { searchFoodDb } from '../lib/foodDb';
 import { defaultUnit, type Food } from '../lib/foodLookup';
 import { contextText } from '../lib/scanHabit';
 import { rememberUnit } from '../lib/unitMemory';
+import { ReportWrong } from '../components/nutrition/ReportWrong';
 import { Chip } from '../components/ui/Chip';
 import { getScanSession, saveScanCorrection, setScanSession, type ScanResult } from '../lib/scanner';
 import { ensureMealPlans, replanToday } from '../lib/mealPlanData';
@@ -530,6 +531,7 @@ export default function ScanCheckScreen() {
                   {i.food && unitOpen === i.key ? (
                     <View style={{ paddingLeft: 66, paddingBottom: 12, paddingRight: 14, gap: 8 }}>
                       <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>Measure in</Text>
+                      <ReportWrong foodId={i.food.id} />
                       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
                         {scanUnitChoices(i.food).map((u) => (
                           <Chip key={u} active={i.unit === u} accent={G} accentDeep={COLORS.greenDeep} onPress={() => changeUnit(i.key, u)}>

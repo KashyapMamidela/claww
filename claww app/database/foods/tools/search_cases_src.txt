@@ -1,0 +1,319 @@
+chai|Chai
+a cup of chai|Chai
+masala chai|Masala Chai
+chai with sugar|Chai with sugar
+adrak chai|Ginger Tea
+ginger tea|Ginger Tea
+green tea|Green tea
+black tea|Black Tea
+lemon tea|Lemon Tea
+filter coffee|Filter coffee
+cold coffee|Cold coffee
+black coffee|Black coffee
+coffee|Coffee with milk and sugar
+2 roti|Roti
+roti|Roti
+chapati|Roti
+chapathi|Roti
+phulka|Roti
+3 chapati|Roti
+2 tandoori roti|Tandoori roti
+bajra roti|Bajra roti
+jowar roti|Jowar roti
+missi roti|Missi roti
+roti with ghee|Roti with ghee
+naan|Naan
+butter naan|Naan
+1 katori sambar|Sambar
+sambar|Sambar
+sambhar|Sambar
+sambar rice|Sambar rice
+rasam|Rasam
+rasam rice|Rasam rice
+rasam chawal|Rasam rice
+curd rice|Curd rice
+dahi chawal|Curd rice
+thayir sadam|Curd rice
+lemon rice|Lemon rice
+chitranna|Lemon rice
+pulihora|Tamarind rice
+puliyodarai|Tamarind rice
+tamarind rice|Tamarind rice
+jeera rice|Jeera rice
+1 katori dal|Dal tadka
+dal tadka|Dal tadka
+dal fry|Dal tadka
+daal tadka|Dal tadka
+dal makhani|Dal makhani
+moong dal|Moong dal
+masoor dal|Masoor dal
+palak dal|Palak dal
+toor dal sambar|Toor Dal Sambar
+2 idli|Idli
+idli|Idli
+idly|Idli
+3 idli sambar|Idli / Mini Idli in Sambar
+rava idli|Rava idli
+ragi idli|Ragi Idli
+mini idli|Mini Idli in Sambar
+masala dosa|Masala dosa
+masala dose|Masala dosa
+plain dosa|Plain dosa
+dosa|Plain dosa
+dosai|Plain dosa
+1 dosa|Plain dosa
+rava dosa|Rava dosa
+ragi dosa|Ragi dosa
+set dosa|Set dosa
+egg dosa|Egg dosa
+pesarattu|Pesarattu
+pesarattu upma|Pesarattu
+pesarattu with upma|Pesarattu
+uttapam|Uttapam
+onion uttapam|Uttapam
+medu vada|Medu vada
+vada|Medu vada
+2 vada|Medu vada
+vada pav|Vada pav
+vadapav|Vada pav
+pav bhaji|Pav bhaji
+paw bhaji|Pav bhaji
+misal pav|Misal Pav
+pongal|Ven pongal
+ven pongal|Ven pongal
+sweet pongal|Sweet Pongal
+upma|Upma
+uppittu|Upma
+semiya upma|Semiya Upma
+poha|Poha
+pohe|Poha
+aloo poha|Aloo Poha
+khichdi|Khichdi
+khichri|Khichdi
+sabudana khichdi|Sabudana khichdi
+sabudana vada|Sabudana Vada
+puri|Puri
+poori|Puri
+bhatura|Bhatura
+chole bhature|Chole bhature plate
+chana masala|Chole masala
+chole|Chole masala
+chhole|Chole masala
+rajma|Rajma masala
+rajma chawal|Rajma Chawal
+rajma masala|Rajma masala
+paneer butter masala|Paneer butter masala
+paneer makhani|Paneer butter masala
+panner butter masala|Paneer butter masala
+palak paneer|Palak paneer
+paalak paneer|Palak paneer
+paneer bhurji|Paneer bhurji
+matar paneer|Matar paneer
+kadai paneer|Kadai paneer
+kadhai paneer|Kadai paneer
+paneer tikka|Paneer tikka
+panir tikka|Paneer tikka
+paneer paratha|Paneer paratha
+aloo paratha|Aloo paratha
+alu paratha|Aloo paratha
+gobi paratha|Gobi paratha
+methi paratha|Methi paratha
+paratha|Paratha, plain
+plain paratha|Paratha, plain
+2 paratha|Paratha, plain
+chicken biryani|Chicken biryani (home)
+chiken biryani|Chicken biryani (home)
+chicken biriyani|Chicken biryani (home)
+kodi biryani|Chicken biryani (home)
+restaurant biryani|Chicken biryani (restaurant)
+hotel biryani|Chicken biryani (restaurant)
+biryani|Chicken biryani (home)
+veg biryani|Vegetable biryani
+vegetable biryani|Vegetable biryani
+egg biryani|Egg biryani
+mutton biryani|Mutton biryani
+paneer biryani|Paneer biryani
+veg pulao|Vegetable pulao
+vegetable pulao|Vegetable pulao
+matar pulao|Matar pulao
+chicken curry|Chicken curry
+chiken curry|Chicken curry
+kodi kura|Chicken curry
+chicken masala|Chicken Masala
+butter chicken|Butter chicken
+tandoori chicken|Tandoori chicken
+chicken tikka|Chicken tikka
+grilled chicken|Grilled chicken breast
+chicken fry|Chicken fry
+fish fry|Fish fry
+fish curry|Fish curry
+prawn fry|Prawn fry
+royyala vepudu|Prawn fry
+prawn masala|Prawn masala
+egg curry|Egg curry
+egg bhurji|Egg bhurji
+anda bhurji|Egg bhurji
+boiled egg|Boiled eggs
+2 boiled eggs|Boiled eggs
+omelette|Omelette
+omelet|Omelette
+bread omelette|Bread omelette
+masala omelette|Masala Omelette
+egg fried rice|Egg fried rice
+chicken noodles|Chicken Noodles
+hakka noodles|Hakka noodles, veg
+veg hakka noodles|Hakka noodles, veg
+chicken hakka noodles|Chicken hakka noodles
+maggi|Maggi Masala Veg Atta Noodles / Maggi masala ae magic / Maggi cheesy tomato
+maggi noodles|Maggi Masala Veg Atta Noodles
+half plate maggi|Maggi Masala Veg Atta Noodles / Maggi masala ae magic / Maggi cheesy tomato
+maggi masala|Maggie Masala Noodles 560G / Maggi masala ae magic / Maggi Masala Veg Atta Noodles
+veg momos|Veg momos
+chicken momos|Chicken momos
+momo|Veg momos
+french fries|French fries portion
+veg burger|Veg burger
+chicken burger|Chicken burger
+veg sandwich|Veg sandwich
+pizza|Pizza slice
+pizza slice|Pizza slice
+samosa|Samosa
+2 samosa|Samosa
+pani puri|Pani puri
+golgappa|Pani puri
+bhel puri|Bhel puri
+bhel|Bhel puri
+dahi vada|Dahi vada
+dahi bhalla|Dahi vada
+dhokla|Dhokla
+khaman dhokla|Dhokla
+thepla|Thepla
+khakhra|Khakhra
+murukku|Murukku
+chakli|Chakli / Murukku
+onion pakoda|Onion pakoda
+onion pakora|Onion pakora
+pakora|Onion Pakora / Paneer Pakora / Aloo Pakora
+mirchi bajji|Mirchi bajji
+banana bajji|Banana Bajji
+bonda|Bonda
+aloo bonda|Aloo Bonda
+potato bonda|Potato bonda
+appam|Appam
+idiyappam|Idiyappam
+string hoppers|Idiyappam
+puttu|Puttu
+puttu kadala|Puttu with Kadala
+ragi mudde|Ragi mudde
+ragi ball|Ragi mudde
+kheer|Kheer
+payasam|Kheer
+gulab jamun|Gulab jamun
+jalebi|Jalebi
+gajar halwa|Gajar halwa
+carrot halwa|Gajar halwa
+suji halwa|Suji halwa
+rava kesari|Suji halwa
+besan ladoo|Besan ladoo
+besan laddu|Besan ladoo
+modak|Modak
+kozhukattai|Modak
+barfi|Barfi (milk)
+sweet lassi|Sweet lassi
+salted lassi|Salted lassi
+mango lassi|Mango lassi
+lassi|Sweet lassi
+buttermilk|Buttermilk
+chaas|Buttermilk
+masala buttermilk|Masala buttermilk
+mor|Buttermilk
+raita|Raita
+sprouts salad|Sprouts salad
+sprouts chaat|Sprouts Chaat
+whey protein shake|Whey protein shake with water / Whey protein shake with milk
+protein shake|Whey protein shake with water
+whey with milk|Whey protein shake with milk
+almonds|Almonds
+handful of almonds|Almonds (handful)
+badam|Almonds
+almond milk|Almond milk
+banana shake|Banana shake
+bread toast with butter|Bread toast with butter
+peanut butter toast|Peanut butter toast
+oats porridge|Oats porridge with milk
+masala oats|Masala oats
+oats dosa|Oats Dosa
+cornflakes with milk|Cornflakes with milk
+muesli with milk|Muesli with Milk
+seekh kebab|Seekh kebab
+soya chunks curry|Soya chunks curry
+soya chunk curry|Soya chunks curry
+meal maker curry|Soya chunks curry
+tofu sabzi|Tofu Sabzi
+aloo gobi|Aloo Gobi
+aloo gobhi|Aloo Gobi
+aloo matar|Aloo Matar
+bhindi masala|Bhindi Masala
+bhindi fry|Bhindi Fry
+baingan bharta|Baingan Bharta
+gongura chutney|Gongura Chutney
+peanut chutney|Peanut Chutney
+coconut chutney|Coconut Chutney
+tomato chutney|Tomato Chutney
+rice|Rice, cooked
+plain rice|Rice, cooked
+white rice|Rice, cooked
+annam|Rice, cooked
+steamed rice|Rice, cooked
+cooked rice|Rice, cooked
+banana|Banana
+apple|Apple
+mango|Mango
+papaya|Papaya
+watermelon|Watermelon
+orange|Orange
+2 idli with chutney|Idli
+1 plate idli|Idli
+paneer roll|Paneer roll
+egg roll|Egg roll
+chicken roll|Chicken roll
+schezwan fried rice|Schezwan fried rice
+manchurian|Gobi manchurian / Veg manchurian / Paneer manchurian
+gobi manchurian|Gobi manchurian
+paneer manchurian|Paneer manchurian
+butter roti|Roti with ghee
+ghee roti|Roti with ghee
+mixed veg|Mixed Veg Sabzi / Mixed vegetable curry / Mixed Veg Kura
+mix veg sabzi|Mixed Veg Sabzi
+tomato rice|Tomato rice
+coconut rice|Coconut rice
+bisi bele bath|Bisi bele bath
+bisibelebath|Bisi bele bath
+paneer|Paneer
+cottage cheese|Paneer
+chicken breast|Chicken breast, cooked
+boiled chicken|Chicken breast, cooked
+dates|Dates
+khajur|Dates
+walnut|Walnuts
+akhrot|Walnuts
+milk|Milk, whole
+glass of milk|Milk, whole
+coconut water|Coconut water
+nimbu pani|Nimbu pani / Lemon water
+lemon juice|Lemon juice / Lemon water
+orange juice|Orange juice
+sugarcane juice|Sugarcane juice
+rose milk|Rose milk
+badam milk|Badam milk
+gulab jamun 2|Gulab jamun
+rasgulla|Rasgulla
+rasmalai|Rasmalai
+kulfi|Kulfi
+dark chocolate|Dark chocolate
+rusk|Rusk
+cornflakes|Cornflakes
+bread|Bread, white
+white bread|Bread, white
+butter|Butter
+ghee|Ghee
