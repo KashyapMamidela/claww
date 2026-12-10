@@ -127,6 +127,8 @@ export interface CatalogRow {
   id?: string;
   name: string;
   modality: string;
+  /** Retired rows (plan 5b) never fill a slot. */
+  retired?: boolean | null;
   equipment: string;
   primary_muscle?: string | null;
   movement_pattern?: string | null;
@@ -220,7 +222,7 @@ export function fillBlueprint(blueprint: Blueprint, catalog: CatalogRow[], opts:
   const block = opts.blockNumber ?? 1;
   const variant = opts.variant ?? 0;
   const pool = catalog.filter(
-    (e) => e.modality === 'strength' && opts.allowedEquipment.includes(e.equipment) && !!e.movement_pattern && !dislikes.has(e.name.trim().toLowerCase()) && (!opts.eligibility || eligible(e, opts.eligibility))
+    (e) => e.modality === 'strength' && e.retired !== true && opts.allowedEquipment.includes(e.equipment) && !!e.movement_pattern && !dislikes.has(e.name.trim().toLowerCase()) && (!opts.eligibility || eligible(e, opts.eligibility))
   );
   const banned = contraindicatedPatterns(opts.injuries);
   const loadedMains = (opts.trainingMonths ?? 0) >= 12 && opts.allowedEquipment.includes('gym');

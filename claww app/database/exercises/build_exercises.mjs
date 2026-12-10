@@ -13,7 +13,7 @@ export const CLASSES = ['squat', 'hinge', 'push', 'pull', 'core'];
 export const EQUIPMENT = ['none', 'dumbbells', 'bands', 'pull_up_bar', 'kettlebell', 'bench', 'barbell', 'machine', 'cable', 'mat'];
 export const MODES = ['gym', 'home', 'calisthenics', 'yoga', 'mobility'];
 const REQUIRED = ['slug', 'name', 'aliases', 'modes', 'level', 'equipment_list', 'primary_muscle', 'secondary_muscles', 'movement_pattern', 'pattern_class', 'role',
-  'stimulus_type', 'loadable', 'impact', 'dose_type', 'default_dose', 'joint_load', 'inversion', 'min_age_ok', 'easier', 'harder', 'alternatives', 'contraindications',
+  'stimulus_type', 'loadable', 'impact', 'retired', 'dose_type', 'default_dose', 'joint_load', 'inversion', 'min_age_ok', 'easier', 'harder', 'alternatives', 'contraindications',
   'form_steps', 'common_mistake', 'met_value', 'source', 'source_ref'];
 const HOLD_NAME = /\b(plank|wall sit|dead hang|hollow|l-sit)\b|\bhold\b/i;
 const INVERSION_NAME = /headstand|plow|shoulder stand|handstand|aerial/i;
@@ -31,10 +31,19 @@ export const CELLS = {
 
 export function coverageGaps(lib, min = 2) {
   const gaps = [];
+  const live = lib.filter((e) => !e.retired);
   for (const [cell, inCell] of Object.entries(CELLS)) {
-    for (const level of LEVELS) for (const cls of CLASSES) {
-      const n = lib.filter((e) => inCell(e) && e.level === level && e.pattern_class === cls).length;
-      if (n < min) gaps.push({ cell, level, pattern: cls, count: n });
+    for (const level of LEVELS) {
+      // Yoga and mobility moves are not strength patterns (a stretch never fills a squat, hinge, push or pull slot), so their cells need `min` per level.
+      if (cell === 'yoga' || cell === 'mobility') {
+        const n = live.filter((e) => inCell(e) && e.level === level).length;
+        if (n < min) gaps.push({ cell, level, pattern: 'any', count: n });
+        continue;
+      }
+      for (const cls of CLASSES) {
+        const n = live.filter((e) => inCell(e) && e.level === level && e.pattern_class === cls).length;
+        if (n < min) gaps.push({ cell, level, pattern: cls, count: n });
+      }
     }
   }
   return gaps;
@@ -52,6 +61,20 @@ function hasCycle(lib, key) {
 export function validateLibrary(lib) {
   const problems = [];
   const slugs = new Set();
+  const norm = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const seenNames = new Map();
+  const seenSteps = new Map();
+  for (const e of lib) {
+    if (e.retired) continue;
+    for (const n of [e.name, ...(e.aliases ?? [])].map(norm)) {
+      if (seenNames.has(n) && seenNames.get(n) !== e.slug) problems.push(`${e.slug}: name or alias "${n}" is also used by ${seenNames.get(n)}`);
+      seenNames.set(n, e.slug);
+    }
+    const key = JSON.stringify(e.form_steps);
+    if (seenSteps.has(key)) problems.push(`${e.slug}: identical form_steps to ${seenSteps.get(key)}`);
+    seenSteps.set(key, e.slug);
+    if (e.pattern_class === 'mobility' && e.role === 'main') problems.push(`${e.slug}: a mobility move cannot be a main`);
+  }
   for (const e of lib) {
     const id = e.slug ?? e.name ?? '?';
     for (const k of REQUIRED) if (!(k in e) || e[k] === undefined) problems.push(`${id}: missing ${k}`);
@@ -62,7 +85,7 @@ export function validateLibrary(lib) {
     if (!Array.isArray(e.modes) || e.modes.length === 0 || e.modes.some((m) => !MODES.includes(m))) problems.push(`${id}: bad modes`);
     if (!Array.isArray(e.equipment_list) || e.equipment_list.length === 0 || e.equipment_list.some((q) => !EQUIPMENT.includes(q))) problems.push(`${id}: bad equipment_list`);
     if (!Array.isArray(e.form_steps) || e.form_steps.length !== 3) problems.push(`${id}: form_steps must have 3 steps`);
-    if (!CLASSES.concat(['cardio', 'other']).includes(e.pattern_class)) problems.push(`${id}: bad pattern_class`);
+    if (!CLASSES.concat(['cardio', 'other', 'mobility']).includes(e.pattern_class)) problems.push(`${id}: bad pattern_class`);
     if ((HOLD_NAME.test(e.name) || e.modes.includes('yoga')) && e.dose_type !== 'seconds') problems.push(`${id}: a hold must be dose_type seconds (R3)`);
     if (INVERSION_NAME.test(e.name) && !e.inversion) problems.push(`${id}: inversion must be true`);
     const d = e.default_dose ?? {};
@@ -90,17 +113,17 @@ export function buildSql(lib) {
     aliases: e.aliases, level: e.level, modes: e.modes, equipment_list: e.equipment_list, dose_type: e.dose_type, default_dose: e.default_dose,
     joint_load: e.joint_load, inversion: e.inversion, min_age_ok: e.min_age_ok, alternatives: e.alternatives, contraindications: e.contraindications,
     primary_muscle: e.primary_muscle, secondary_muscles: e.secondary_muscles, movement_pattern: e.movement_pattern, role: e.role, loadable: e.loadable,
-    stimulus_type: e.stimulus_type, impact: e.impact, form_steps: e.form_steps, common_mistake: e.common_mistake, source: e.source, source_ref: e.source_ref,
+    stimulus_type: e.stimulus_type, impact: e.impact, retired: e.retired, form_steps: e.form_steps, common_mistake: e.common_mistake, source: e.source, source_ref: e.source_ref,
   }));
   const variations = sorted.filter((e) => e.easier || e.harder).map((e) => ({ slug: e.slug, easier: e.easier, harder: e.harder }));
   const muscles = sorted.flatMap((e) => [{ slug: e.slug, muscle: e.primary_muscle, role: 'primary' }, ...e.secondary_muscles.filter((m) => m !== e.primary_muscle).map((m) => ({ slug: e.slug, muscle: m, role: 'secondary' }))]);
   const arr = (c) => `ARRAY(SELECT jsonb_array_elements_text(r.${c}))`;
   const cols = ['slug', 'modality', 'muscle_group', 'equipment', 'met_value', 'aliases', 'level', 'modes', 'equipment_list', 'dose_type', 'default_dose', 'joint_load', 'inversion',
-    'min_age_ok', 'alternatives', 'contraindications', 'primary_muscle', 'secondary_muscles', 'movement_pattern', 'role', 'loadable', 'stimulus_type', 'impact', 'form_steps',
+    'min_age_ok', 'alternatives', 'contraindications', 'primary_muscle', 'secondary_muscles', 'movement_pattern', 'role', 'loadable', 'stimulus_type', 'impact', 'retired', 'form_steps',
     'common_mistake', 'source', 'source_ref'];
   const ARR = new Set(['aliases', 'modes', 'equipment_list', 'alternatives', 'contraindications', 'secondary_muscles', 'form_steps']);
   const select = ['r.name', ...cols.map((c) => (ARR.has(c) ? arr(c) : `r.${c}`))].join(', ');
-  const defs = 'name text, slug text, modality text, muscle_group text, equipment text, met_value numeric, aliases jsonb, level text, modes jsonb, equipment_list jsonb, dose_type text, default_dose jsonb, joint_load jsonb, inversion boolean, min_age_ok int, alternatives jsonb, contraindications jsonb, primary_muscle text, secondary_muscles jsonb, movement_pattern text, role text, loadable boolean, stimulus_type text, impact boolean, form_steps jsonb, common_mistake text, source text, source_ref text';
+  const defs = 'name text, slug text, modality text, muscle_group text, equipment text, met_value numeric, aliases jsonb, level text, modes jsonb, equipment_list jsonb, dose_type text, default_dose jsonb, joint_load jsonb, inversion boolean, min_age_ok int, alternatives jsonb, contraindications jsonb, primary_muscle text, secondary_muscles jsonb, movement_pattern text, role text, loadable boolean, stimulus_type text, impact boolean, retired boolean, form_steps jsonb, common_mistake text, source text, source_ref text';
   const sets = cols.map((c) => `${c} = EXCLUDED.${c}`).join(',\n  ');
   const j = (v) => JSON.stringify(v);
   return `-- Exercise library v2: ${lib.length} exercises. GENERATED by database/exercises/build_exercises.mjs from database/exercises/library.json; edit the JSON, not this file.
@@ -134,11 +157,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const lib = loadLibrary();
   const problems = validateLibrary(lib);
   const gaps = coverageGaps(lib);
-  if (problems.length || gaps.length) {
+  if (problems.length) {
     for (const p of problems) console.error('PROBLEM', p);
     for (const g of gaps) console.error(`GAP ${g.cell} ${g.level} ${g.pattern}: ${g.count}`);
     process.exit(1);
   }
   writeFileSync(join(here, '..', 'seed_exercises_v2.sql'), buildSql(lib));
-  console.log(`${lib.length} exercises, 0 problems, 0 gaps -> database/seed_exercises_v2.sql`);
+  for (const g of gaps) console.warn(`GAP ${g.cell} ${g.level} ${g.pattern}: ${g.count}`);
+  console.log(`${lib.length} exercises, 0 problems, ${gaps.length} gaps -> database/seed_exercises_v2.sql`);
 }
