@@ -6,7 +6,7 @@
   "goal": "strength",
   "place": "gym",
   "daysPerWeek": 4,
-  "minMonths": 0,
+  "minMonths": 3,
   "split": "UL",
   "rationale": "Heavier main lifts at 3 to 6 reps with long rests, accessories to support them.",
   "days": [

@@ -770,8 +770,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 120
@@ -781,8 +781,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 120
@@ -792,8 +792,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 120
@@ -830,8 +830,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 120
@@ -841,8 +841,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 120
@@ -852,8 +852,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 120
@@ -903,8 +903,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 120
@@ -914,8 +914,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 120
@@ -925,8 +925,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 120
@@ -978,8 +978,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 120
@@ -989,8 +989,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 120
@@ -1027,8 +1027,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 120
@@ -1087,8 +1087,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 120
@@ -1098,8 +1098,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 120
@@ -1136,8 +1136,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 120
@@ -1727,8 +1727,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 120
@@ -1738,8 +1738,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 120
@@ -1749,8 +1749,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 120
@@ -1787,8 +1787,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 120
@@ -1798,8 +1798,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 120
@@ -1809,8 +1809,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 120
@@ -3618,8 +3618,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 4,
             "repRange": [
-              6,
-              10
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 150
@@ -3629,8 +3629,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 4,
             "repRange": [
-              6,
-              10
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 150
@@ -3640,8 +3640,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 4,
             "repRange": [
-              6,
-              10
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 150
@@ -3651,8 +3651,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "accessory",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 90
@@ -3678,8 +3678,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 4,
             "repRange": [
-              6,
-              10
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 150
@@ -3689,8 +3689,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 4,
             "repRange": [
-              6,
-              10
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 150
@@ -3700,8 +3700,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 4,
             "repRange": [
-              6,
-              10
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 150
@@ -3711,8 +3711,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "accessory",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 90
@@ -3722,8 +3722,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "accessory",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 90,
@@ -3751,8 +3751,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 4,
             "repRange": [
-              6,
-              10
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 150
@@ -3762,8 +3762,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 4,
             "repRange": [
-              6,
-              10
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 150
@@ -3773,8 +3773,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "main",
             "sets": 4,
             "repRange": [
-              6,
-              10
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 150
@@ -3784,8 +3784,8 @@ export const BLUEPRINTS: Blueprint[] = [
             "role": "accessory",
             "sets": 3,
             "repRange": [
-              8,
-              12
+              10,
+              20
             ],
             "rir": 2,
             "restSec": 90
@@ -3814,7 +3814,7 @@ export const BLUEPRINTS: Blueprint[] = [
     "goal": "strength",
     "place": "gym",
     "daysPerWeek": 3,
-    "minMonths": 0,
+    "minMonths": 3,
     "split": "FB",
     "rationale": "Heavier main lifts at 3 to 6 reps with long rests, accessories to support them.",
     "days": [
@@ -4034,7 +4034,7 @@ export const BLUEPRINTS: Blueprint[] = [
     "goal": "strength",
     "place": "gym",
     "daysPerWeek": 4,
-    "minMonths": 0,
+    "minMonths": 3,
     "split": "UL",
     "rationale": "Heavier main lifts at 3 to 6 reps with long rests, accessories to support them.",
     "days": [

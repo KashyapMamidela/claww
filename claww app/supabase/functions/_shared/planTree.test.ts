@@ -7,7 +7,7 @@ import { SPLIT_BLUEPRINTS, SPLIT_IDS, SPLIT_DAYS } from './blueprints/splits.ts'
 import { validateBlueprint, type Blueprint } from './blueprints/schema.ts';
 import { contraindicatedPatterns, INJURY_PARTS, injuriesFromText, isExerciseAllowed, parseInjuries, SEVERITIES, type Injury } from './injuryRules.ts';
 import {
-  applyBlockWeek, applyIntensity, defaultSplitFor, splitFromPreference, INTENSITIES, applyRegenerationReason, checkPlan, equipmentToPlace, excusedMuscles, fillBlueprint, fitPlan, goalToBlueprintGoal, hash,
+  applyBeginnerRamp, applyBlockWeek, applyIntensity, defaultSplitFor, splitFromPreference, INTENSITIES, applyRegenerationReason, checkPlan, equipmentToPlace, excusedMuscles, fillBlueprint, fitPlan, goalToBlueprintGoal, hash,
   nextBlockState, pickBlueprint, sessionMinutes, toPlan, weeklyMuscleSets, type CatalogRow, type PlanProfile,
 } from './planTree.ts';
 
@@ -382,5 +382,36 @@ describe('experienced lifters (R46)', () => {
   it('a note says why: 5 days needs more experience than the person has', () => {
     const r = pickBlueprint(profile({ goal: 'muscle_gain', daysPerWeek: 5, trainingMonths: 2 }), BLUEPRINTS);
     if (r.blueprint.daysPerWeek !== 5) expect(r.note).toMatch(/5 days needs .*you have/);
+  });
+});
+
+describe('plan 5b task 3: blueprint data and beginner ramp', () => {
+  const none = ALL_BLUEPRINTS.filter((b) => b.place === 'none');
+  it('every slot of every blueprint has a reps-in-reserve target', () => {
+    for (const b of ALL_BLUEPRINTS) for (const d of b.days) for (const s of d.slots) expect(typeof s.rir, b.id).toBe('number');
+  });
+  it('bodyweight slots use at least 10 reps', () => {
+    expect(none.length).toBeGreaterThan(0);
+    for (const b of none) for (const d of b.days) for (const s of d.slots) expect(s.repRange[0], `${b.id} ${s.pattern}`).toBeGreaterThanOrEqual(10);
+  });
+  it('heavy 3-6 rep strength work in the reviewed templates needs 3 months of training (styles a user picked are honoured at any level)', () => {
+    for (const b of BLUEPRINTS) if (b.goal === 'strength' && b.days.some((d) => d.slots.some((s) => s.repRange[1] <= 6))) expect(b.minMonths, b.id).toBeGreaterThanOrEqual(3);
+  });
+  const plan = (sets: number[]) => ({ days: [{ name: 'A', slots: sets.map((n) => ({ sets: n, exercise: { name: 'x' } })) }], adjustments: [] }) as never;
+  const setsOf = (p: { days: { slots: { sets: number }[] }[] }) => p.days[0].slots.map((s) => s.sets);
+  it('beginners (under 6 months) do 2 sets in weeks 1-2 and 3 in weeks 3-4 of the first block', () => {
+    expect(setsOf(applyBeginnerRamp(plan([4, 3, 2]), 0, 1, 1))).toEqual([2, 2, 2]);
+    expect(setsOf(applyBeginnerRamp(plan([4, 3, 2]), 3, 1, 2))).toEqual([2, 2, 2]);
+    expect(setsOf(applyBeginnerRamp(plan([4, 3, 2]), 5, 1, 3))).toEqual([3, 3, 2]);
+    expect(setsOf(applyBeginnerRamp(plan([4, 3, 2]), 5, 1, 4))).toEqual([3, 3, 2]);
+  });
+  it('from week 5, after the first block, or with 6+ months, the template sets stand', () => {
+    expect(setsOf(applyBeginnerRamp(plan([4, 3, 2]), 0, 1, 5))).toEqual([4, 3, 2]);
+    expect(setsOf(applyBeginnerRamp(plan([4, 3, 2]), 0, 2, 1))).toEqual([4, 3, 2]);
+    expect(setsOf(applyBeginnerRamp(plan([4, 3, 2]), 6, 1, 1))).toEqual([4, 3, 2]);
+    expect(setsOf(applyBeginnerRamp(plan([4, 3, 2]), null, 1, 1))).toEqual([4, 3, 2]);
+  });
+  it('never raises sets', () => {
+    expect(setsOf(applyBeginnerRamp(plan([1, 2]), 0, 1, 3))).toEqual([1, 2]);
   });
 });

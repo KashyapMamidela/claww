@@ -529,6 +529,17 @@ export function nextBlockState(previous: (BlockState & { createdAtMs: number }) 
   return { blockNumber: Math.floor(index / BLOCK_WEEKS) + 1, blockWeek: (index % BLOCK_WEEKS) + 1 };
 }
 
+/**
+ * Beginners (under 6 months of training) ease in during the first block: 2 sets per exercise in weeks 1-2, 3 in weeks 3-4,
+ * then the template's sets. It only ever lowers sets. Months unknown counts as experienced (the profile default is 12).
+ */
+export function applyBeginnerRamp(plan: FilledPlan, trainingMonths: number | null | undefined, blockNumber: number, blockWeek: number): FilledPlan {
+  if (trainingMonths == null || trainingMonths >= 6 || blockNumber !== 1 || blockWeek > 4) return plan;
+  const cap = blockWeek <= 2 ? 2 : 3;
+  const days = plan.days.map((d) => ({ ...d, slots: d.slots.map((s) => ({ ...s, sets: Math.min(s.sets, cap) })) }));
+  return { ...plan, days, adjustments: [...plan.adjustments, `Weeks ${blockWeek <= 2 ? '1-2' : '3-4'}: ${cap} sets per exercise while you ease in`] };
+}
+
 /** Week 6 is lighter: one set fewer on every slot (never below 1). */
 export function applyBlockWeek(plan: FilledPlan, blockWeek: number): FilledPlan {
   if (blockWeek < BLOCK_WEEKS) return plan;
