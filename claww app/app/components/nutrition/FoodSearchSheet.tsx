@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import { COLORS, FONT, BG, bg } from '../../lib/theme';
 import { useAppState, type MealLogRow, type MealType } from '../../lib/appState';
 import { searchFoodDb, recordFoodUse, breakDownFood } from '../../lib/foodDb';
-import { defaultUnit, gramsFor, nutrientsFor, parseQuery, unitsFor, type Food } from '../../lib/foodLookup';
+import { defaultUnit, gramsFor, nutrientsFor, parseQuery, quickQuantities, unitLabel, unitsFor, type Food } from '../../lib/foodLookup';
 import { BottomSheet } from '../ui/BottomSheet';
 import { Skeleton } from '../ui/Skeleton';
 import { Button } from '../ui/Button';
@@ -243,7 +243,14 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
                     rememberUnit(picked.name, u.unit).catch(() => {});
                   }}
                 >
-                  {u.unit === 'g' ? 'grams' : u.unit}
+                  {unitLabel(u)}
+                </Chip>
+              ))}
+            </View>
+            <View style={{ flexDirection: 'row', gap: 8 }}>
+              {quickQuantities(unit).map((c) => (
+                <Chip key={c.label} active={qty === c.qty} accent={G} accentDeep={COLORS.greenDeep} onPress={() => setQty(c.qty)}>
+                  {c.label}
                 </Chip>
               ))}
             </View>

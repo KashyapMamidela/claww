@@ -288,6 +288,18 @@ export function findUnit(food: Food, word: string): FoodUnit | undefined {
   return food.units.find((u) => label(u) === w) ?? food.units.find((u) => normalise(u.unit).split(' ').map(singular).includes(w));
 }
 
+/** "1 small bowl (katori) · 150 g" for the unit picker; grams read "grams". */
+export function unitLabel(u: FoodUnit): string {
+  return u.unit === 'g' ? 'grams' : `1 ${u.unit} · ${Math.round(u.grams * 10) / 10} g`;
+}
+
+/** Quick quantity chips: half, one, one and a half, two of a unit; 50 / 100 / 150 / 200 for grams. */
+export function quickQuantities(unit: string): { label: string; qty: number }[] {
+  return unit === 'g'
+    ? [50, 100, 150, 200].map((q) => ({ label: `${q} g`, qty: q }))
+    : [{ label: '½', qty: 0.5 }, { label: '1', qty: 1 }, { label: '1½', qty: 1.5 }, { label: '2', qty: 2 }];
+}
+
 /** Grams for `qty` of `unitWord` (or the default unit when the word is not one of the food's units). */
 export function gramsFor(food: Food, qty: number, unitWord?: string | null): number {
   const word = unitWord ? singular(normalise(unitWord)) : null;
