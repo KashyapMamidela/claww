@@ -9,6 +9,8 @@ import './master/staples.mjs';
 import './master/tiffin.mjs';
 import './master/more.mjs';
 import './master/words.mjs';
+import { methodFor, isBatterDish } from './master/methods.mjs';
+import { finishedWeights, yieldHint } from '../../../supabase/functions/_shared/recipeMath.ts';
 
 const NL = String.fromCharCode(10);
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -25,7 +27,7 @@ function portionFor(d, whole) {
   return [d.u[0] === 'katori' ? 'serving' : d.u[0], R ? Math.round(clamp(whole, R[0], R[1])) : Math.round(whole)];
 }
 const mHead = 'name,aliases,name_hi,name_te,category,region,diet,typical_unit,typical_grams,extra_units';
-const bHead = 'dish,ingredient,household_qty,household_unit,grams';
+const bHead = 'dish,ingredient,household_qty,household_unit,grams,method';
 const ml = [mHead];
 const bl = [bHead];
 const ORDER = ['vegan', 'veg', 'egg', 'nonveg'];
@@ -40,17 +42,22 @@ for (const d of dishes) {
     else byIng.set(ing, [ing, prev[2] === unit ? prev[1] + qty : prev[3] + gr, prev[2] === unit ? unit : 'g', prev[3] + gr]);
   }
   const rows = [...byIng.values()].map(([ing, qty, unit, gr]) => [ing, qty, unit, Math.round(gr * 10) / 10]);
-  const whole = rows.reduce((a, r) => a + r[3], 0);
+  const methods = rows.map((r) => methodFor(d.name, r[0]));
+  const hints = rows.map((r, i) => (methods[i] === 'none' ? undefined : yieldHint(r[0], methods[i], isBatterDish(d.name))));
+  // The portion is the finished (cooked) weight, so raw rows are scaled by what they weigh after cooking.
+  const rawWhole = rows.reduce((a, r) => a + r[3], 0);
+  const finished = finishedWeights(rows.map((r, i) => ({ grams: r[3], method: methods[i], per100: { fat: methods[i] === 'fried' ? 100 : 0 } })), hints).reduce((a, w) => a + w.weight, 0);
+  const whole = rawWhole;
   // The breakdown is written for a pot; a logged serving is one household portion, so scale every row down to it.
   const [pUnit, pGrams] = portionFor(d, whole);
-  const k = pGrams / whole;
+  const k = pGrams / finished;
   for (const r of rows) { r[1] = Math.round(r[1] * k * 100) / 100; r[3] = Math.round(r[3] * k * 10) / 10; }
   const total = pGrams;
   const diet = ORDER[Math.max(...rows.map((r) => ORDER.indexOf(info.get(r[0])?.diet ?? 'nonveg')))];
   const unit = pUnit;
   const extra = '';
   ml.push(csvRow([d.name, aliases.join('|'), draftName(d.name, 'hi'), draftName(d.name, 'te'), d.c, d.r, diet, unit, total, extra]));
-  for (const r of rows) bl.push(csvRow([d.name, ...r]));
+  for (const r of rows) bl.push(csvRow([d.name, ...r, methods[rows.indexOf(r)]]));
 }
 writeFileSync(join(FOODS, 'master_list.csv'), ml.join(NL) + NL);
 writeFileSync(join(FOODS, 'breakdowns.csv'), bl.join(NL) + NL);

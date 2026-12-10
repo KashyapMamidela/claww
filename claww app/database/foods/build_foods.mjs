@@ -12,7 +12,8 @@
 // ghee are separate items), so a dish can never disagree with its ingredients. A dish may state its own
 // kcal_100g in dishes.csv to cross-check against a published figure; the build fails if the two differ by more than 5 %.
 
-import { breakdownNutrition } from '../../supabase/functions/_shared/recipeMath.ts';
+import { breakdownNutrition, yieldHint } from '../../supabase/functions/_shared/recipeMath.ts';
+import { isBatterDish } from './tools/master/methods.mjs';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -105,7 +106,7 @@ export function masterToRows(masterRows, breakdownRows, ingredientByName) {
       source: 'breakdown', source_ref: 'Built from its ingredient rows; quantities are an authored estimate of a typical serving; needs nutritionist review',
       category: m.category, name_hi: m.name_hi, name_te: m.name_te, state: 'cooked', confidence: 'estimated',
     });
-    for (const r of rows) items.push({ dish: m.name, item: r.ingredient, grams: r.grams, household_qty: r.household_qty, household_unit: r.household_unit });
+    for (const r of rows) items.push({ dish: m.name, item: r.ingredient, grams: r.grams, household_qty: r.household_qty, household_unit: r.household_unit, method: r.method ?? '' });
     units.push({ food: m.name, unit: m.typical_unit, grams: m.typical_grams, is_default: 'true' });
     for (const x of list(m.extra_units)) { const [u, gr] = x.split('='); units.push({ food: m.name, unit: u, grams: gr, is_default: 'false' }); }
   }
@@ -136,17 +137,18 @@ export function loadFoods(dir = here) {
 }
 
 /** Per-100 g nutrients of a dish: the sum of its items' contribution, scaled to 100 g of the dish. */
-export function dishPer100g(itemRows, ingredientByName) {
+export function dishPer100g(itemRows, ingredientByName, dishName = itemRows[0]?.dish ?? '') {
   // The sum itself lives in recipeMath.ts, shared with the app and the functions. An unknown ingredient gives null
   // nutrients here; validate() reports it by name.
   const nullRow = Object.fromEntries(NUTRIENTS.map((n) => [n, null]));
   const items = itemRows.map((it) => {
     const ing = ingredientByName.get(it.item);
-    return { name: it.item, grams: Number(it.grams), per100: ing ? Object.fromEntries(NUTRIENTS.map((n) => [n, num(ing[n])])) : nullRow };
+    return { name: it.item, grams: Number(it.grams), method: it.method || null, per100: ing ? Object.fromEntries(NUTRIENTS.map((n) => [n, num(ing[n])])) : nullRow };
   });
+  const hints = items.map((i) => (i.method ? yieldHint(i.name, i.method, isBatterDish(dishName)) : undefined));
   const grams = items.reduce((a, i) => a + i.grams, 0);
   if (grams <= 0) return { per100g: nullRow, grams };
-  const { per100g } = breakdownNutrition(items, grams);
+  const { per100g } = breakdownNutrition(items, grams, hints);
   return { per100g: Object.fromEntries(NUTRIENTS.map((n) => [n, per100g[n] ?? null])), grams };
 }
 
