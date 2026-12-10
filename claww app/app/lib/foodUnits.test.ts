@@ -76,3 +76,17 @@ describe('unit picker labels', () => {
     expect(quickQuantities('g').map((q) => q.qty)).toEqual([50, 100, 150, 200]);
   });
 });
+
+describe('raw dry staples', () => {
+  const rawStaples = (data.ingredients as { name: string; state?: string }[]).filter(
+    (f) => f.state === 'raw' && /\b(rice|dal|atta|flour|besan|poha|dalia|semolina|oats|millet|ragi|lentil)\b/i.test(f.name)
+  );
+  it('exist in the data', () => expect(rawStaples.length).toBeGreaterThan(8));
+  it('get grams, tsp and tbsp only, never cup or bowl', () => {
+    for (const f of rawStaples) {
+      const names = (byFood.get(f.name) ?? []).map((u) => u.unit);
+      expect([...names].sort(), f.name).toEqual(['g', 'tbsp', 'tsp']);
+      for (const n of names) expect(/cup|bowl|plate|spoon|glass|serving/i.test(n), `${f.name}: ${n}`).toBe(false);
+    }
+  });
+});

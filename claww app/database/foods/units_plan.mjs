@@ -11,6 +11,9 @@ const SETS = {
 };
 const BOWL_CATS = new Set(['curry', 'dal', 'dry_veg', 'dry_nonveg', 'side', 'soup', 'salad']);
 
+// Dry staples listed raw (raw rice, dal, flours) are weighed, or measured by the spoon, never by bowl or cup: a cup of raw rice is not what a person eats.
+const DRY_STAPLE = /\b(rice|dal|atta|flour|besan|poha|dalia|semolina|oats|millet|ragi|lentil)\b/i;
+
 const clean = (g) => (g >= 50 ? Math.round(g / 5) * 5 : Math.round(g));
 
 /** Which set a food gets: by category, then by the unit it is already measured in. */
@@ -23,6 +26,7 @@ export function setFor(category, defUnit) {
 
 export function completeUnits(units, foods) {
   const category = new Map(foods.map((f) => [f.name, f.category ?? '']));
+  const dry = new Set(foods.filter((f) => f.state === 'raw' && DRY_STAPLE.test(f.name)).map((f) => f.name));
   const by = new Map();
   for (const u of units) {
     const row = { ...u, unit: RENAME[u.unit] ?? u.unit };
@@ -32,10 +36,20 @@ export function completeUnits(units, foods) {
   for (const [food, rows] of by) {
     let def = rows.find((r) => String(r.is_default) === 'true') ?? rows[0];
     if (def.unit !== 'g') def.grams = String(clean(Number(def.grams)));
+    if (dry.has(food)) {
+      const kept = rows.filter((r) => /^(g|tsp|tbsp)$/.test(r.unit));
+      for (const r of kept) r.is_default = r.unit === 'g' ? 'true' : 'false';
+      rows.length = 0;
+      rows.push(...kept);
+      if (!rows.some((r) => r.unit === 'g')) rows.push({ food, unit: 'g', grams: '1', is_default: 'false' });
+      if (!rows.some((r) => String(r.is_default) === 'true')) rows.find((r) => r.unit === 'g').is_default = 'true';
+      def = rows.find((r) => String(r.is_default) === 'true');
+    }
     const have = new Set(rows.map((r) => r.unit));
     const add = (unit, grams) => { if (!have.has(unit)) { have.add(unit); rows.push({ food, unit, grams: String(grams), is_default: 'false' }); } };
-    const set = setFor(category.get(food), def.unit);
-    if (set) for (const [u, g] of SETS[set]) add(u, g);
+    const set = dry.has(food) ? null : setFor(category.get(food), def.unit);
+    if (dry.has(food)) { add('tsp', 5); add('tbsp', 15); }
+    else if (set) for (const [u, g] of SETS[set]) add(u, g);
     else if (def.unit !== 'g') {
       const g = Number(def.grams);
       if (/^(piece|slice)$/.test(def.unit)) add(`2 ${def.unit}s`, g * 2);
