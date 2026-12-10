@@ -5,6 +5,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import NetInfo from '@react-native-community/netinfo';
 import { supabase } from './supabase';
+import { fetchAllPages } from './paging';
 import { withoutRetired } from './retired';
 import { chooseFoodList, pickCacheSet, resolveFood, searchFoods, type Food, type Resolved } from './foodLookup';
 
@@ -91,8 +92,10 @@ export async function loadFoods(): Promise<Food[]> {
   // Offline: don't hammer the network on every keystroke; try the full list again after a short pause.
   if (fallback && Date.now() - fallback.at < RETRY_AFTER_MS) return fallback.foods;
   // Retired rows (junk combinations, merged duplicates) stay in the table but are hidden here. An older database has no column yet.
-  let res = await supabase.from('foods').select(COLUMNS + ', retired').order('name').limit(2000);
-  if (res.error) res = await supabase.from('foods').select(COLUMNS).order('name').limit(2000);
+  // Supabase returns 1,000 rows per request at most, so the table is read in pages (name is unique, so the order is stable).
+  const readAll = (cols: string) => fetchAllPages<FoodRow>((from, to) => supabase.from('foods').select(cols).order('name').range(from, to) as unknown as PromiseLike<{ data: FoodRow[] | null; error: unknown }>);
+  let res = await readAll(COLUMNS + ', retired');
+  if (res.error) res = await readAll(COLUMNS);
   const { data, error } = res;
   const online = !error && data ? withoutRetired(data as unknown as FoodRow[]).map(toFood) : null;
   const cached = online ? null : (await readCache())?.foods ?? null;
