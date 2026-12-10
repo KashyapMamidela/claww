@@ -3,11 +3,12 @@ import { ScrollView, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { COLORS, FONT, BG, bg } from '../../lib/theme';
 import { useAppState, type MealLogRow, type MealType } from '../../lib/appState';
-import { searchFoodDb, recordFoodUse } from '../../lib/foodDb';
+import { searchFoodDb, recordFoodUse, breakDownFood } from '../../lib/foodDb';
 import { defaultUnit, gramsFor, nutrientsFor, parseQuery, unitsFor, type Food } from '../../lib/foodLookup';
 import { BottomSheet } from '../ui/BottomSheet';
 import { Skeleton } from '../ui/Skeleton';
 import { Button } from '../ui/Button';
+import { ReportWrong } from './ReportWrong';
 import { Chip } from '../ui/Chip';
 import { ErrorCard } from '../ui/ErrorCard';
 import { Icon } from '../ui/Icon';
@@ -88,6 +89,8 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [asked, setAsked] = useState<string | null>(null);
+  const [breaking, setBreaking] = useState(false);
+  const [breakMsg, setBreakMsg] = useState<string | null>(null);
 
   useEffect(() => {
     if (visible && initialQuery) setQuery(initialQuery);
@@ -115,6 +118,21 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
       clearTimeout(t);
     };
   }, [query, visible]);
+
+  const breakDown = async () => {
+    const q = query.trim();
+    setBreaking(true);
+    setBreakMsg(null);
+    const r = await breakDownFood(q);
+    setBreaking(false);
+    if (r.ok && r.saved) {
+      const found = await searchFoodDb(q, 8);
+      setResults(found);
+      if (found.length === 0) setBreakMsg('Saved. Search again in a moment.');
+      return;
+    }
+    setBreakMsg(r.message ?? "We couldn't break that one down.");
+  };
 
   const reset = () => {
     setQuery('');
@@ -243,6 +261,7 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
             <Text style={{ color: COLORS.textMuted, fontSize: 15, fontVariant: ['tabular-nums'], fontFamily: BG[400] }}>
               P {nutrients.proteinG} g · C {nutrients.carbsG} g · F {nutrients.fatG} g · {Math.round(grams)} g in all
             </Text>
+            <ReportWrong foodId={picked.id} />
             {!picked.reviewed ? <Text style={{ color: COLORS.textFaint, fontSize: 13, fontFamily: BG[400] }}>Values are from the food database and are still being reviewed.</Text> : null}
             {error ? <ErrorCard message={error} onRetry={log} retrying={saving} /> : null}
             <Button variant="primary" accent={G} accentDeep={COLORS.greenDeep} size="lg" fullWidth saving={saving} onPress={log}>
@@ -296,7 +315,13 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
               ))}
               {query.trim().length >= 2 && !searching && results.length === 0 ? (
                 <View style={{ paddingVertical: 14, gap: 10 }}>
-                  <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[400] }}>Nothing found for "{query.trim()}". Try one word, or describe it instead.</Text>
+                  <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[400] }}>Not in our list yet · Break it down</Text>
+                  {!onPickFood ? (
+                    <Button variant="primary" accent={G} size="lg" fullWidth saving={breaking} onPress={breakDown}>
+                      Break it down
+                    </Button>
+                  ) : null}
+                  {breakMsg ? <Text style={{ color: COLORS.textMuted, fontSize: 14, fontFamily: BG[400] }}>{breakMsg}</Text> : null}
                   {/* v2 plan 3 (X1): a search with no result always has a next step */}
                   {onPickFood ? (
                     <Button variant="primary" accent={G} size="lg" fullWidth onPress={close}>

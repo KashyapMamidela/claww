@@ -187,7 +187,7 @@ ING_UNITS = {
 # jain_ok and diet are derived from the items. extra units: [(unit, grams)].
 RECIPES = [
     # --- breads ---
-    ('Roti', 'chapati|phulka|fulka', 'North Indian', ('roti', 40), [('Wheat flour, atta', 32)], []),
+    ('Roti', 'chapati|phulka|fulka', 'North Indian', ('roti', 40), [('Wheat flour, atta', 27), ('Oil, groundnut', 3)], []),
     ('Roti with ghee', 'ghee roti|ghee chapati', 'North Indian', ('roti', 45), [('Wheat flour, atta', 32), ('Ghee', 5)], []),
     ('Paratha, plain', 'plain paratha|paratha', 'North Indian', ('paratha', 70), [('Wheat flour, atta', 50), ('Oil, sunflower', 6)], []),
     ('Aloo paratha', 'potato paratha', 'North Indian', ('paratha', 110), [('Wheat flour, atta', 50), ('Potato', 40), ('Oil, sunflower', 7), ('Green chilli', 2), ('Salt', 1)], []),
@@ -202,7 +202,8 @@ RECIPES = [
     ('Lemon rice', 'chitranna|nimmakaya pulihora', 'South Indian', ('katori', 150), [('Rice, white, raw', 50), ('Oil, groundnut', 5), ('Peanuts, raw', 8), ('Mustard seeds', 1), ('Turmeric powder', 0.5), ('Lemon juice', 10), ('Salt', 1)], [('plate', 300)]),
     ('Tamarind rice', 'pulihora|puliyogare|puliyodharai', 'Andhra/Telangana', ('katori', 150), [('Rice, white, raw', 50), ('Oil, groundnut', 6), ('Peanuts, raw', 8), ('Tamarind', 10), ('Mustard seeds', 1), ('Red chilli powder', 1), ('Salt', 1)], [('plate', 300)]),
     ('Vegetable pulao', 'veg pulao|pulav', 'North Indian', ('plate', 300), [('Rice, white, raw', 80), ('Oil, sunflower', 8), ('Onion', 30), ('Carrot', 20), ('Green peas, raw', 20), ('Green beans', 20), ('Curry powder', 2), ('Salt', 2)], []),
-    ('Chicken biryani', 'biryani|dum biryani', 'Andhra/Telangana', ('plate', 350), [('Rice, white, raw', 90), ('Chicken thigh with skin, raw', 110), ('Oil, sunflower', 12), ('Ghee', 5), ('Onion', 40), ('Curd, plain', 25), ('Tomato', 25), ('Ginger', 4), ('Garlic', 4), ('Curry powder', 3), ('Red chilli powder', 2), ('Salt', 3)], []),
+    ('Chicken biryani (home)', 'chicken biryani|biryani|home biryani|chicken dum biryani', 'Andhra/Telangana', ('plate', 300), [('Rice, white, raw', 68), ('Chicken thigh with skin, raw', 78), ('Oil, sunflower', 3), ('Onion', 35), ('Curd, plain', 20), ('Tomato', 20), ('Ginger', 3), ('Garlic', 3), ('Curry powder', 2.5), ('Red chilli powder', 2), ('Salt', 2.5)], []),
+    ('Chicken biryani (restaurant)', 'restaurant biryani|hotel biryani|dum biryani', 'Andhra/Telangana', ('plate', 300), [('Rice, white, raw', 76), ('Chicken thigh with skin, raw', 92), ('Oil, sunflower', 9), ('Ghee', 4), ('Onion', 35), ('Curd, plain', 20), ('Tomato', 20), ('Ginger', 3), ('Garlic', 3), ('Curry powder', 2.5), ('Red chilli powder', 2), ('Salt', 2.5)], []),
     ('Vegetable biryani', 'veg biryani', 'Andhra/Telangana', ('plate', 330), [('Rice, white, raw', 90), ('Oil, sunflower', 12), ('Ghee', 4), ('Onion', 40), ('Carrot', 25), ('Green peas, raw', 25), ('Green beans', 25), ('Curd, plain', 25), ('Curry powder', 3), ('Salt', 3)], []),
     ('Egg biryani', 'egg dum biryani', 'Andhra/Telangana', ('plate', 330), [('Rice, white, raw', 90), ('Egg, whole', 100), ('Oil, sunflower', 12), ('Ghee', 4), ('Onion', 40), ('Curd, plain', 20), ('Curry powder', 3), ('Salt', 3)], []),
     ('Chicken fried rice', 'chicken fried rice|indo chinese fried rice', 'Indo-Chinese', ('plate', 300), [('Rice, white, raw', 75), ('Chicken breast, raw', 70), ('Egg, whole', 25), ('Oil, sunflower', 8), ('Onion', 20), ('Carrot', 15), ('Green beans', 15), ('Soy sauce', 5), ('Black pepper', 0.5), ('Salt', 1)], []),
@@ -215,7 +216,7 @@ RECIPES = [
     ('Moong dal', 'moong dal curry|pesara pappu', 'North Indian', ('katori', 150), [('Moong dal, raw', 25), ('Oil, sunflower', 4), ('Cumin seeds', 0.5), ('Turmeric powder', 0.5), ('Tomato', 15), ('Salt', 1)], []),
     ('Masoor dal', 'red lentil dal', 'North Indian', ('katori', 150), [('Masoor dal, raw', 25), ('Oil, sunflower', 4), ('Onion', 10), ('Tomato', 15), ('Turmeric powder', 0.5), ('Salt', 1)], []),
     ('Palak dal', 'dal palak|spinach dal|pappu koora', 'Andhra/Telangana', ('katori', 150), [('Toor dal, raw', 22), ('Spinach', 30), ('Oil, sunflower', 4), ('Garlic', 2), ('Turmeric powder', 0.5), ('Salt', 1)], []),
-    ('Sambar', 'sambhar|sambar', 'South Indian', ('katori', 150), [('Toor dal, raw', 20), ('Tomato', 20), ('Onion', 15), ('Brinjal, eggplant', 15), ('Tamarind', 4), ('Oil, groundnut', 3), ('Mustard seeds', 0.5), ('Curry powder', 1.5), ('Turmeric powder', 0.5), ('Salt', 1)], []),
+    ('Sambar', 'sambhar|sambar', 'South Indian', ('katori', 150), [('Toor dal, raw', 14), ('Tomato', 20), ('Onion', 15), ('Brinjal, eggplant', 15), ('Tamarind', 3), ('Oil, groundnut', 2), ('Mustard seeds', 0.5), ('Curry powder', 1.5), ('Turmeric powder', 0.5), ('Salt', 1)], []),
     ('Rasam', 'charu|saaru|pepper rasam', 'South Indian', ('katori', 150), [('Toor dal, raw', 6), ('Tomato', 25), ('Tamarind', 4), ('Oil, groundnut', 2), ('Mustard seeds', 0.5), ('Black pepper', 0.5), ('Cumin seeds', 0.5), ('Salt', 1)], []),
     ('Rajma masala', 'rajma|rajma curry|kidney bean curry', 'North Indian', ('katori', 150), [('Rajma, kidney beans raw', 30), ('Onion', 25), ('Tomato', 30), ('Oil, sunflower', 6), ('Ginger', 2), ('Garlic', 2), ('Curry powder', 2), ('Salt', 1)], []),
     ('Chole masala', 'chana masala|chole|chickpea curry', 'North Indian', ('katori', 150), [('Chana, chickpeas raw', 35), ('Onion', 25), ('Tomato', 30), ('Oil, sunflower', 6), ('Ginger', 2), ('Garlic', 2), ('Curry powder', 2), ('Salt', 1)], []),
@@ -255,7 +256,7 @@ RECIPES = [
     # --- south indian tiffin ---
     ('Idli', 'idly|steamed rice cake', 'South Indian', ('idli', 40), [('Rice, white, raw', 12), ('Urad dal, raw', 4)], []),
     ('Plain dosa', 'dosa|dose|sada dosa', 'South Indian', ('dosa', 80), [('Rice, white, raw', 25), ('Urad dal, raw', 8), ('Oil, groundnut', 4)], []),
-    ('Masala dosa', 'potato dosa', 'South Indian', ('dosa', 200), [('Rice, white, raw', 30), ('Urad dal, raw', 10), ('Oil, groundnut', 7), ('Potato', 60), ('Onion', 20), ('Mustard seeds', 0.5), ('Turmeric powder', 0.5), ('Salt', 1)], []),
+    ('Masala dosa', 'potato dosa', 'South Indian', ('dosa', 264), [('Rice, white, raw', 40), ('Urad dal, raw', 13), ('Oil, groundnut', 10), ('Potato', 110), ('Onion', 25), ('Mustard seeds', 1), ('Turmeric powder', 1), ('Salt', 2)], []),
     ('Uttapam', 'onion uttapam|oothappam', 'South Indian', ('uttapam', 120), [('Rice, white, raw', 25), ('Urad dal, raw', 8), ('Onion', 20), ('Tomato', 10), ('Oil, groundnut', 5)], []),
     ('Upma', 'rava upma|uppittu', 'South Indian', ('katori', 150), [('Rava, semolina', 35), ('Oil, groundnut', 5), ('Onion', 15), ('Mustard seeds', 0.5), ('Green chilli', 2), ('Salt', 1)], []),
     ('Poha', 'kanda poha|aval upma|pohe', 'North Indian', ('katori', 150), [('Poha, flattened rice', 40), ('Oil, groundnut', 5), ('Onion', 20), ('Peanuts, raw', 8), ('Mustard seeds', 0.5), ('Turmeric powder', 0.5), ('Lemon juice', 3), ('Salt', 1)], []),
@@ -272,6 +273,7 @@ RECIPES = [
     ('Roasted peanuts', 'peanuts snack|verusenaga', 'Mess', ('handful', 30), [('Peanuts, raw', 30)], []),
     ('Papad, roasted', 'appalam|pappadam|papad', 'Mess', ('papad', 12), [('Papad', 12)], []),
     # --- drinks ---
+    ('Turmeric milk', 'haldi milk|haldi doodh|golden milk', 'Home', ('glass', 200), [('Milk, whole', 190), ('Turmeric powder', 1.5), ('Honey', 8)], []),
     ('Chai with sugar', 'chai|tea|milk tea|cutting chai|sweet tea', 'Street food', ('cup', 150), [('Milk, whole', 100), ('Sugar', 8)], []),
     ('Chai without sugar', 'unsweetened tea|sugarless chai', 'Street food', ('cup', 150), [('Milk, whole', 100)], []),
     ('Coffee with milk and sugar', 'filter coffee|coffee|kaapi', 'South Indian', ('cup', 150), [('Milk, whole', 100), ('Sugar', 8)], []),
@@ -398,8 +400,72 @@ def main(folder: Path):
     print(f'Wrote {len(ing_rows)} ingredients, {len(dish_rows)} dishes, {len(item_rows)} dish items, {len(unit_rows)} dish units.')
 
 
+
+# ── Plan 5, task 5: generic ingredients from database/foods/usda_wanted.txt ──────────────────────────────────────────
+# Usage:  python database/foods/tools/import_usda.py --wanted <folder with the extracted SR Legacy CSV files>
+# Writes ingredients_usda.csv and units_usda.csv (new files; the older CSVs are not touched). A row is skipped, and
+# listed, when no USDA description has every search word. Values are copied from USDA, never typed. confidence is 'high'
+# for a direct match and 'medium' for a PROXY.
+WANTED = OUT / 'usda_wanted.txt'
+HOUSEHOLD = {
+    'cooked rice': [('katori', 150)], 'cooked brown rice': [('katori', 150)], 'cooked pasta': [('katori', 140)],
+    'Egg, boiled': [('egg', 50)], 'Egg, fried': [('egg', 46)], 'Egg, scrambled': [('egg', 60)], 'Egg yolk': [('yolk', 17)],
+    'Potato, boiled': [('potato', 150)], 'Lime': [('lime', 44)], 'Lemon': [('lemon', 58)], 'Pear': [('pear', 180)], 'Peach': [('peach', 150)],
+    'Plum': [('plum', 65)], 'Kiwi': [('kiwi', 70)], 'Honey': [('tsp', 7)], 'Burger bun': [('bun', 45)], 'Pita bread': [('pita', 60)],
+    'Corn tortilla': [('tortilla', 25)], 'Rusk': [('slice', 12)], 'Biscuit, sweet': [('biscuit', 8)], 'Cola': [('glass', 250)],
+    'Orange juice': [('glass', 250)], 'Apple juice': [('glass', 250)], 'Coffee, brewed': [('cup', 150)], 'Tea, brewed': [('cup', 150)],
+    'Green tea, brewed': [('cup', 150)], 'Beer': [('glass', 330)], 'Wine, red': [('glass', 150)], 'Whisky': [('peg', 30)],
+    'Milk, skim': [('glass', 250)], 'Milk, low fat': [('glass', 250)], 'Soy milk': [('glass', 250)], 'Almond milk': [('glass', 250)],
+    'Yogurt, Greek': [('katori', 120)], 'Yogurt, low fat': [('katori', 120)], 'Olive oil': [('tsp', 5)], 'Peanut oil': [('tsp', 5)],
+    'Margarine': [('tsp', 5)], 'Cocoa powder': [('tsp', 3)], 'Chocolate': [('piece', 10)], 'Dark chocolate': [('piece', 10)],
+    'Tomato ketchup': [('tbsp', 17)], 'Mustard, prepared': [('tsp', 5)], 'Vinegar': [('tsp', 5)], 'Popcorn': [('cup', 8)],
+    'Potato chips': [('packet', 30)], 'Chicken breast, cooked': [('piece', 120)], 'Chicken thigh, cooked': [('piece', 90)],
+    'Chicken drumstick, cooked': [('piece', 80)],
+}
+
+
+def find_desc(foods, words):
+    ws = [w.lower() for w in words.split()]
+    hits = [d for d in foods if all(w in d.lower() for w in ws)]
+    return min(hits, key=lambda d: (len(d), d)) if hits else None
+
+
+def import_wanted(folder: Path):
+    foods, values = load_usda(folder)
+    rows, units, skipped = [], [], []
+    for line in WANTED.read_text(encoding='utf-8').splitlines():
+        if not line.strip() or line.startswith('#'):
+            continue
+        name, aliases, diet, jain, words, state, note = [c.strip() for c in line.split(' | ')] + [''] * (7 - len(line.split(' | ')))
+        desc = find_desc(foods, words)
+        if desc is None:
+            skipped.append(name)
+            continue
+        fdc = foods[desc]
+        nums = {col: fmt(values.get((fdc, NUTRIENT_IDS[col]))) for col in NUTRIENT_IDS}
+        if not all(nums[c] != '' for c in ('kcal_100g', 'protein_100g', 'carbs_100g', 'fat_100g')):
+            skipped.append(name + ' (no macros)')
+            continue
+        proxy = note.startswith('PROXY')
+        ref = f'FDC {fdc}: {desc}' + (f' | {note}' if note else '')
+        rows.append([name, aliases, '', diet, 'true' if jain == '1' else 'false'] + [nums.get(c, '') for c in COLUMNS] +
+                    ['USDA FoodData Central SR Legacy' + (' (PROXY)' if proxy else ''), ref, state, 'medium' if proxy else 'high'])
+        units.append([name, 'g', 1, 'true'])
+        for u, g in HOUSEHOLD.get(name, []):
+            units.append([name, u, g, 'false'])
+    with open(OUT / 'ingredients_usda.csv', 'w', encoding='utf-8', newline='') as f:
+        f.write('name,aliases,cuisine,diet,jain_ok,' + ','.join(COLUMNS) + ',source,source_ref,state,confidence\n')
+        for r in rows:
+            f.write(','.join(q(x) for x in r) + '\n')
+    with open(OUT / 'units_usda.csv', 'w', encoding='utf-8', newline='') as f:
+        f.write('food,unit,grams,is_default\n')
+        for r in units:
+            f.write(','.join(q(x) for x in r) + '\n')
+    print(f'Wrote {len(rows)} USDA ingredients. Skipped ({len(skipped)}):', '; '.join(skipped))
+
+
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         print(__doc__)
         sys.exit(2)
-    main(Path(sys.argv[1]))
+    import_wanted(Path(sys.argv[2])) if sys.argv[1] == '--wanted' else main(Path(sys.argv[1]))

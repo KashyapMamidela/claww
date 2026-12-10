@@ -81,6 +81,8 @@ export interface PersonalizationProfile {
   workoutDefaults?: WorkoutDefaults | null;
   /** Polish step 2: the goal picked in onboarding (fat, gain, muscle, strong, fit); the profile goal column keeps the four-value mapping. */
   goalChoice?: string;
+  /** Plan 5 (R70): what the user has at home: none, dumbbells, bands, pull_up_bar, kettlebell, bench. Empty list = nothing. */
+  equipment?: string[];
   nutritionDefaults?: NutritionDefaults | null;
   dietaryRestrictions?: DietaryRestriction[];
   /** Per-type reminder switches and times (V2 PHASE 3.3); read through normalizeReminderSettings. */
@@ -264,6 +266,8 @@ export interface WorkoutIntakeInput {
   /** The style of week; 'auto' lets the days decide. */
   splitPreference?: SplitPreference;
   intensity?: WorkoutIntensity;
+  /** Only sent when the place is home; cleared otherwise. */
+  ownedEquipment?: string[];
 }
 
 /** Experience level kept in step with the months trained (older code still reads experience_level). */
@@ -282,6 +286,7 @@ export async function saveWorkoutIntake(userId: string, input: WorkoutIntakeInpu
   const existing = profile?.personalization_profile?.workoutDefaults ?? null;
   const nextPersonalization: PersonalizationProfile = {
     ...(profile?.personalization_profile ?? {}),
+    ...(input.equipment === 'home' ? (input.ownedEquipment ? { equipment: input.ownedEquipment } : {}) : { equipment: undefined }),
     workoutDefaults: {
       modalities: existing?.modalities ?? ['strength'],
       activityLevel: existing?.activityLevel ?? 'moderate',
@@ -1359,6 +1364,7 @@ export interface PlanExercise {
   name: string;
   sets: number;
   reps: number;
+  doseType?: 'reps' | 'seconds' | 'distance';
 }
 
 export interface PlanDay {

@@ -8,6 +8,7 @@ import { useAppState } from '../../lib/appState';
 import { useProfile } from '../../lib/profile';
 import { activeInjuries, type InjuryPart } from '../../lib/engine';
 import { dateKey } from '../../lib/planStreak';
+import { eligibilityFor } from '../../../supabase/functions/_shared/eligibility';
 import { BottomSheet } from '../ui/BottomSheet';
 import { Button } from '../ui/Button';
 import { Icon } from '../ui/Icon';
@@ -52,7 +53,9 @@ export function SwapSheet({ visible, exerciseName, todayNames, onPick, onClose, 
         return;
       }
       const pool = await getSwapPool(current.primaryMuscle, current.movementPattern);
+      const injuries = [...activeInjuries(profile?.injuries ?? [], dateKey(new Date())), ...(avoidPart ? [{ part: avoidPart, severity: 'severe' as const }] : [])];
       const options = swapCandidates(current, pool, {
+        eligibility: eligibilityFor({ equipment: profile?.equipment ?? null, ownedEquipment: (profile?.personalization_profile as { equipment?: string[] } | null)?.equipment ?? null, trainingMonths: profile?.training_months ?? null, age: profile?.age ?? null, injuries }),
         todayNames,
         equipment: profile?.equipment ?? null,
         injuriesText: profile?.personalization_profile?.workoutDefaults?.injuries ?? null,

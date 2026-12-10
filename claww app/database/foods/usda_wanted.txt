@@ -1,0 +1,148 @@
+# One generic ingredient per line:  name | aliases | diet | jain(1/0) | USDA search words (all must appear, in the description) | state (raw/cooked) | note
+# diet: vegan, veg, egg, nonveg.  The importer picks the shortest SR Legacy description that has every word and prints it for review.
+Rice, white, cooked | cooked rice|steamed rice|annam|sadam | vegan | 1 | rice white long-grain regular cooked enriched without salt | cooked | 
+Rice, brown, cooked | cooked brown rice | vegan | 1 | rice brown long-grain cooked | cooked | 
+Roti, cooked wheat | plain roti dry | vegan | 1 | bread naan whole-wheat | cooked | PROXY: USDA has no roti, naan is the nearest flatbread; roti dishes use atta instead
+Pasta, cooked | cooked pasta|cooked macaroni | vegan | 1 | pasta cooked enriched without salt | cooked | 
+Spaghetti, cooked | spaghetti | vegan | 1 | spaghetti cooked enriched without salt | cooked | 
+Noodles, egg, cooked | egg noodles | egg | 0 | noodles egg cooked enriched | cooked | 
+Oats, cooked | cooked oats|porridge | vegan | 1 | oats regular quick cooked water without salt | cooked | 
+Toor dal, cooked | cooked toor dal | vegan | 1 | pigeon peas red gram mature seeds cooked boiled without salt | cooked | 
+Moong dal, cooked | cooked moong dal | vegan | 1 | mung beans mature seeds cooked boiled without salt | cooked | 
+Masoor dal, cooked | cooked masoor dal | vegan | 1 | lentils cooked boiled without salt | cooked | 
+Chana, cooked | cooked chickpeas|boiled chana | vegan | 1 | chickpeas mature seeds cooked boiled without salt | cooked | 
+Rajma, cooked | cooked rajma | vegan | 1 | beans kidney all types mature seeds cooked boiled without salt | cooked | 
+Black beans, cooked | black beans | vegan | 1 | beans black mature seeds cooked boiled without salt | cooked | 
+Green gram whole, sprouted raw | sprouts | vegan | 1 | mung beans sprouted raw | raw | 
+Potato, boiled | boiled potato|aloo | vegan | 0 | potatoes boiled cooked in skin flesh without salt | cooked | 
+Potato, fried | fried potato | vegan | 0 | potatoes french fried all types salt added in processing frozen home-prepared oven heated | cooked | 
+Egg, boiled | boiled egg|hard boiled egg | egg | 0 | egg whole cooked hard-boiled | cooked | 
+Egg, fried | fried egg | egg | 0 | egg whole cooked fried | cooked | 
+Egg, scrambled | scrambled egg|bhurji | egg | 0 | egg whole cooked scrambled | cooked | 
+Egg yolk | yolk | egg | 0 | egg yolk raw fresh | raw | 
+Chicken breast, cooked | cooked chicken breast|grilled chicken | nonveg | 0 | chicken broilers or fryers breast meat only cooked roasted | cooked | 
+Chicken thigh, cooked | cooked chicken thigh | nonveg | 0 | chicken broilers or fryers thigh meat only cooked roasted | cooked | 
+Chicken drumstick, cooked | drumstick chicken|leg piece | nonveg | 0 | chicken broilers or fryers drumstick meat and skin cooked roasted | cooked | 
+Chicken liver, cooked | chicken liver | nonveg | 0 | chicken broilers or fryers liver all classes cooked simmered | cooked | 
+Mutton, cooked | cooked mutton|cooked goat | nonveg | 0 | goat cooked roasted | cooked | 
+Lamb, cooked | cooked lamb | nonveg | 0 | lamb domestic leg whole cooked roasted | cooked | 
+Beef, cooked | beef | nonveg | 0 | beef ground 85% lean meat 15% fat patty cooked broiled | cooked | 
+Pork, cooked | pork | nonveg | 0 | pork fresh loin whole separable lean and fat cooked broiled | cooked | 
+Bacon, cooked | bacon | nonveg | 0 | pork cured bacon cooked baked | cooked | 
+Ham | ham | nonveg | 0 | ham sliced regular | cooked | 
+Salmon, cooked | salmon | nonveg | 0 | fish salmon atlantic farmed cooked dry heat | cooked | 
+Rohu, cooked | rohu|carp | nonveg | 0 | fish carp cooked dry heat | cooked | PROXY: USDA carp stands in for rohu
+Pomfret, cooked | pomfret | nonveg | 0 | fish pompano florida cooked dry heat | cooked | PROXY: pompano stands in for pomfret
+Mackerel, cooked | mackerel|bangda|ayala | nonveg | 0 | fish mackerel atlantic cooked dry heat | cooked | 
+Sardine, canned | sardine|mathi | nonveg | 0 | fish sardine atlantic canned in oil drained solids with bone | cooked | 
+Crab, cooked | crab | nonveg | 0 | crustaceans crab blue cooked moist heat | cooked | 
+Squid, cooked | squid|calamari | nonveg | 0 | mollusks squid mixed species cooked fried | cooked | 
+Shrimp, cooked | cooked prawns | nonveg | 0 | crustaceans shrimp mixed species cooked moist heat | cooked | 
+Cottage cheese, low fat | cottage cheese | veg | 1 | cheese cottage lowfat 2% milkfat | raw | 
+Mozzarella cheese | mozzarella|pizza cheese | veg | 0 | cheese mozzarella whole milk | raw | 
+Parmesan cheese | parmesan | veg | 0 | cheese parmesan grated | raw | 
+Cream cheese | cream cheese | veg | 0 | cheese cream | raw | 
+Yogurt, Greek | greek yogurt|hung curd | veg | 1 | yogurt greek plain nonfat | raw | 
+Yogurt, low fat | low fat curd | veg | 1 | yogurt plain low fat | raw | 
+Milk, skim | toned milk|skimmed milk | veg | 1 | milk nonfat fluid with added vitamin a and vitamin d fat free or skim | raw | 
+Milk, low fat | low fat milk | veg | 1 | milk reduced fat fluid 2% milkfat with added vitamin a and vitamin d | raw | 
+Condensed milk | condensed milk | veg | 1 | milk canned condensed sweetened | raw | 
+Khoa substitute, whole milk powder | milk powder|khoya | veg | 1 | milk dry whole with added vitamin d | raw | PROXY: whole milk powder stands in for khoa
+Whipping cream | whipped cream|fresh cream | veg | 1 | cream fluid heavy whipping | raw | 
+Soy milk | soya milk | vegan | 1 | soymilk original and vanilla unsweetened with added calcium vitamins a and d | raw | 
+Almond milk | almond milk | vegan | 1 | beverages almond milk unsweetened shelf stable | raw | 
+Soybeans, cooked | soya beans | vegan | 1 | soybeans mature cooked boiled without salt | cooked | 
+Peas, green, cooked | cooked peas | vegan | 1 | peas green cooked boiled drained without salt | cooked | 
+Corn, sweet, cooked | boiled corn | vegan | 1 | corn sweet yellow cooked boiled drained without salt | cooked | 
+Spinach, cooked | cooked spinach|palak | vegan | 1 | spinach cooked boiled drained without salt | cooked | 
+Cabbage, cooked | cooked cabbage | vegan | 1 | cabbage cooked boiled drained without salt | cooked | 
+Cauliflower, cooked | cooked cauliflower | vegan | 1 | cauliflower cooked boiled drained without salt | cooked | 
+Carrot, cooked | cooked carrot | vegan | 1 | carrots cooked boiled drained without salt | cooked | 
+Okra, cooked | cooked bhindi | vegan | 1 | okra cooked boiled drained without salt | cooked | 
+Brinjal, cooked | cooked baingan | vegan | 1 | eggplant cooked boiled drained without salt | cooked | 
+Pumpkin, cooked | cooked pumpkin | vegan | 1 | pumpkin cooked boiled drained without salt | cooked | 
+Beetroot, cooked | cooked beetroot | vegan | 1 | beets cooked boiled drained without salt | cooked | 
+Sweet potato, cooked | boiled sweet potato | vegan | 1 | sweet potato cooked baked in skin flesh without salt | cooked | 
+Mushroom, cooked | cooked mushroom | vegan | 1 | mushrooms white cooked boiled drained without salt | cooked | 
+Mixed vegetables, frozen cooked | mixed vegetables | vegan | 0 | vegetables mixed frozen cooked boiled drained without salt | cooked | 
+Spring onion, raw | green onion | vegan | 0 | onions spring or scallions includes tops and bulb raw | raw | 
+Leek | leek | vegan | 0 | leeks bulb and lower leaf-portion raw | raw | 
+Turnip | turnip|shalgam | vegan | 1 | turnips raw | raw | 
+Yam, elephant foot | suran|chena|yam | vegan | 1 | yam raw | raw | PROXY: USDA yam stands in for elephant foot yam
+Colocasia, taro | arbi|chamadumpa|taro | vegan | 1 | taro raw | raw | 
+Cassava, tapioca | tapioca|kappa|maravalli | vegan | 1 | cassava raw | raw | 
+Raw banana | plantain green|kaccha kela|vazhakkai | vegan | 1 | plantains green raw | raw | 
+Snake gourd | padwal|potlakaya | vegan | 1 | gourd dishcloth luffa raw | raw | PROXY: luffa stands in for snake gourd
+Ash gourd | petha|boodida gummadikaya | vegan | 1 | gourd white-flowered calabash raw | raw | PROXY: calabash stands in for ash gourd
+Ivy gourd | tindora|dondakaya|kovakkai | vegan | 1 | cucumber raw | raw | PROXY: cucumber stands in for ivy gourd
+Cluster beans | gawar|guvar | vegan | 1 | cowpeas snap beans raw | raw | PROXY
+French beans | green beans french | vegan | 1 | beans snap green raw | raw | 
+Broad beans | sem|chikkudu | vegan | 1 | broadbeans fava beans immature seeds raw | raw | 
+Mint leaves | pudina|mint | vegan | 1 | spearmint fresh | raw | 
+Basil leaves | basil|tulsi | vegan | 1 | basil fresh | raw | 
+Parsley | parsley | vegan | 1 | parsley fresh | raw | 
+Lime | lime|nimbu | vegan | 1 | limes raw | raw | 
+Lemon | lemon | vegan | 1 | lemons raw without peel | raw | 
+Mosambi, sweet lime | mosambi|sathukudi | vegan | 1 | oranges raw all commercial varieties | raw | PROXY: orange stands in for mosambi
+Pear | pear | vegan | 1 | pears raw | raw | 
+Peach | peach | vegan | 1 | peaches yellow raw | raw | 
+Plum | plum|aloo bukhara | vegan | 1 | plums raw | raw | 
+Strawberry | strawberry | vegan | 1 | strawberries raw | raw | 
+Blueberry | blueberry | vegan | 1 | blueberries raw | raw | 
+Kiwi | kiwi | vegan | 1 | kiwifruit green raw | raw | 
+Litchi | lychee | vegan | 1 | litchis raw | raw | 
+Custard apple | sitaphal|seethaphal | vegan | 1 | sugar-apples sweetsop raw | raw | 
+Jamun | java plum|jamun | vegan | 1 | jambolan java plum raw | raw | 
+Fig, fresh | anjeer | vegan | 1 | figs raw | raw | 
+Fig, dried | dry anjeer | vegan | 1 | figs dried uncooked | raw | 
+Apricot, dried | khubani | vegan | 1 | apricots dried sulfured uncooked | raw | 
+Prunes | aloo bukhara dried | vegan | 1 | plums dried prunes uncooked | raw | 
+Coconut, dried | desiccated coconut|kopra | vegan | 1 | nuts coconut meat dried desiccated not sweetened | raw | 
+Peanuts, roasted | roasted peanuts|verkadalai | vegan | 1 | peanuts all types dry-roasted without salt | raw | 
+Pumpkin seeds | pepitas | vegan | 1 | seeds pumpkin and squash seed kernels dried | raw | 
+Sunflower seeds | sunflower seeds | vegan | 1 | seeds sunflower seed kernels dried | raw | 
+Flax seeds | alsi|flaxseed | vegan | 1 | seeds flaxseed | raw | 
+Poppy seeds | khus khus|gasagasalu | vegan | 1 | seeds poppy seed | raw | 
+Hazelnuts | hazelnut | vegan | 1 | nuts hazelnuts or filberts | raw | 
+Pecans | pecan | vegan | 1 | nuts pecans | raw | 
+Macadamia | macadamia | vegan | 1 | nuts macadamia nuts raw | raw | 
+Brazil nuts | brazil nut | vegan | 1 | nuts brazilnuts dried unblanched | raw | 
+Pine nuts | chilgoza | vegan | 1 | nuts pine nuts dried | raw | 
+Cocoa powder | cocoa | vegan | 1 | cocoa dry powder unsweetened | raw | 
+Dark chocolate | dark chocolate | veg | 1 | chocolate dark 70-85% cacao solids | raw | 
+Honey | honey|shahad|then | veg | 1 | honey | raw | 
+Maple syrup | maple syrup | vegan | 1 | syrups maple | raw | 
+Tomato ketchup | ketchup|sauce | vegan | 0 | catsup | raw | 
+Vinegar | vinegar|sirka | vegan | 1 | vinegar distilled | raw | 
+Mustard, prepared | mustard sauce | vegan | 1 | mustard prepared yellow | raw | 
+Tahini | tahini|sesame paste | vegan | 1 | seeds sesame butter tahini from raw and stone ground kernels | raw | 
+Baking powder | baking powder | vegan | 1 | leavening agents baking powder double-acting sodium aluminum sulfate | raw | 
+Yeast, dry | yeast | vegan | 1 | leavening agents yeast baker's active dry | raw | 
+Corn flour, starch | cornstarch|corn starch | vegan | 1 | cornstarch | raw | 
+Ragi, finger millet | ragi|nachni|kezhvaragu | vegan | 1 | millet raw | raw | PROXY: millet stands in for finger millet
+Quinoa, cooked | quinoa | vegan | 1 | quinoa cooked | cooked | 
+Barley, pearled, cooked | barley|jau | vegan | 1 | barley pearled cooked | cooked | 
+Corn tortilla | tortilla | vegan | 1 | tortillas ready-to-bake or -fry corn | cooked | 
+Pita bread | pita | vegan | 1 | bread pita white enriched | cooked | 
+Burger bun | bun|pav | veg | 1 | rolls hamburger or hotdog plain | cooked | 
+Pizza base | pizza base | veg | 1 | bread pizza crust | cooked | PROXY
+Cracker, plain | cream cracker | veg | 1 | crackers standard snack-type regular | cooked | 
+Biscuit, sweet | glucose biscuit|marie | veg | 1 | cookies butter commercially prepared enriched | cooked | 
+Rusk | rusk|toast | veg | 1 | bread toasted | cooked | PROXY: USDA toasted egg bread stands in for rusk 
+Popcorn | popcorn | vegan | 1 | snacks popcorn air-popped | cooked | 
+Potato chips | wafers|chips | vegan | 0 | snacks potato chips plain salted | cooked | 
+Cake, plain | sponge cake | egg | 1 | cake yellow commercially prepared with creamy frosting | cooked | 
+Cola | cola|soft drink | vegan | 1 | carbonated beverage cola regular | raw | 
+Orange juice | orange juice | vegan | 1 | orange juice raw | raw | 
+Apple juice | apple juice | vegan | 1 | apple juice canned or bottled unsweetened without added ascorbic acid | raw | 
+Coffee, brewed | black coffee | vegan | 1 | coffee brewed prepared with tap water | raw | 
+Tea, brewed | black tea|chai decoction | vegan | 1 | tea black brewed prepared with tap water | raw | 
+Green tea, brewed | green tea | vegan | 1 | tea green brewed regular | raw | 
+Beer | beer | vegan | 0 | alcoholic beverage beer regular all | raw | 
+Wine, red | red wine | vegan | 0 | alcoholic beverage wine table red | raw | 
+Whisky | whisky|rum | vegan | 0 | alcoholic beverage distilled all 80 proof | raw | 
+Peanut oil | groundnut oil | vegan | 1 | oil peanut salad or cooking | raw | 
+Olive oil | olive oil | vegan | 1 | oil olive salad or cooking | raw | 
+Margarine | margarine|dalda | vegan | 1 | margarine regular 80% fat composite stick with salt | raw | 
+Lard | lard | nonveg | 0 | animal fat lard | raw | 
+Mutton fat | tallow | nonveg | 0 | animal fat beef tallow | raw | 

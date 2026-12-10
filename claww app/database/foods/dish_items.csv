@@ -1,6 +1,7 @@
 dish,item,grams
-Roti,"Wheat flour, atta",32
-Roti,Water,8
+Roti,"Wheat flour, atta",27
+Roti,"Oil, groundnut",3
+Roti,Water,10
 Roti with ghee,"Wheat flour, atta",32
 Roti with ghee,Ghee,5
 Roti with ghee,Water,8
@@ -64,19 +65,31 @@ Vegetable pulao,Green beans,20
 Vegetable pulao,Curry powder,2
 Vegetable pulao,Salt,2
 Vegetable pulao,Water,118
-Chicken biryani,"Rice, white, raw",90
-Chicken biryani,"Chicken thigh with skin, raw",110
-Chicken biryani,"Oil, sunflower",12
-Chicken biryani,Ghee,5
-Chicken biryani,Onion,40
-Chicken biryani,"Curd, plain",25
-Chicken biryani,Tomato,25
-Chicken biryani,Ginger,4
-Chicken biryani,Garlic,4
-Chicken biryani,Curry powder,3
-Chicken biryani,Red chilli powder,2
-Chicken biryani,Salt,3
-Chicken biryani,Water,27
+Chicken biryani (home),"Rice, white, raw",68
+Chicken biryani (home),"Chicken thigh with skin, raw",78
+Chicken biryani (home),"Oil, sunflower",3
+Chicken biryani (home),Onion,35
+Chicken biryani (home),"Curd, plain",20
+Chicken biryani (home),Tomato,20
+Chicken biryani (home),Ginger,3
+Chicken biryani (home),Garlic,3
+Chicken biryani (home),Curry powder,2.5
+Chicken biryani (home),Red chilli powder,2
+Chicken biryani (home),Salt,2.5
+Chicken biryani (home),Water,63
+Chicken biryani (restaurant),"Rice, white, raw",76
+Chicken biryani (restaurant),"Chicken thigh with skin, raw",92
+Chicken biryani (restaurant),"Oil, sunflower",9
+Chicken biryani (restaurant),Ghee,4
+Chicken biryani (restaurant),Onion,35
+Chicken biryani (restaurant),"Curd, plain",20
+Chicken biryani (restaurant),Tomato,20
+Chicken biryani (restaurant),Ginger,3
+Chicken biryani (restaurant),Garlic,3
+Chicken biryani (restaurant),Curry powder,2.5
+Chicken biryani (restaurant),Red chilli powder,2
+Chicken biryani (restaurant),Salt,2.5
+Chicken biryani (restaurant),Water,31
 Vegetable biryani,"Rice, white, raw",90
 Vegetable biryani,"Oil, sunflower",12
 Vegetable biryani,Ghee,4
@@ -173,17 +186,17 @@ Palak dal,Garlic,2
 Palak dal,Turmeric powder,0.5
 Palak dal,Salt,1
 Palak dal,Water,90.5
-Sambar,"Toor dal, raw",20
+Sambar,"Toor dal, raw",14
 Sambar,Tomato,20
 Sambar,Onion,15
 Sambar,"Brinjal, eggplant",15
-Sambar,Tamarind,4
-Sambar,"Oil, groundnut",3
+Sambar,Tamarind,3
+Sambar,"Oil, groundnut",2
 Sambar,Mustard seeds,0.5
 Sambar,Curry powder,1.5
 Sambar,Turmeric powder,0.5
 Sambar,Salt,1
-Sambar,Water,69.5
+Sambar,Water,77.5
 Rasam,"Toor dal, raw",6
 Rasam,Tomato,25
 Rasam,Tamarind,4
@@ -427,15 +440,6 @@ Plain dosa,"Rice, white, raw",25
 Plain dosa,"Urad dal, raw",8
 Plain dosa,"Oil, groundnut",4
 Plain dosa,Water,43
-Masala dosa,"Rice, white, raw",30
-Masala dosa,"Urad dal, raw",10
-Masala dosa,"Oil, groundnut",7
-Masala dosa,Potato,60
-Masala dosa,Onion,20
-Masala dosa,Mustard seeds,0.5
-Masala dosa,Turmeric powder,0.5
-Masala dosa,Salt,1
-Masala dosa,Water,71
 Uttapam,"Rice, white, raw",25
 Uttapam,"Urad dal, raw",8
 Uttapam,Onion,20
@@ -517,6 +521,10 @@ Peanut chaat,Salt,1
 Peanut chaat,Water,24
 Roasted peanuts,"Peanuts, raw",30
 "Papad, roasted",Papad,12
+Turmeric milk,"Milk, whole",190
+Turmeric milk,Turmeric powder,1.5
+Turmeric milk,Honey,8
+Turmeric milk,Water,0.5
 Chai with sugar,"Milk, whole",100
 Chai with sugar,Sugar,8
 Chai with sugar,Water,42
@@ -1374,3 +1382,12 @@ Cornflakes with milk,Sugar,5
 Cornflakes with milk,Water,45.0
 Peanut chikki,"Peanuts, raw",22
 Peanut chikki,Jaggery,18
+Masala dosa,"Rice, white, raw",40
+Masala dosa,"Urad dal, raw",13
+Masala dosa,"Oil, groundnut",10
+Masala dosa,Potato,110
+Masala dosa,Onion,25
+Masala dosa,Mustard seeds,1
+Masala dosa,Turmeric powder,1
+Masala dosa,Salt,2
+Masala dosa,Water,62

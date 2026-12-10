@@ -8,6 +8,8 @@ export interface TemplateItem {
   unit: string;
   qty: number;
   grams: number;
+  /** What a dish is made of, scaled to the grams eaten; absent for a plain ingredient. */
+  breakdown?: { ingredient: string; grams: number }[];
   kcal: number | null;
   protein: number | null;
   carbs: number | null;

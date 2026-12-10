@@ -751,3 +751,27 @@ export function restSecondsFor(role: string | null | undefined, stimulusType: st
       return r.accessorySec;
   }
 }
+
+// ─── Starting weight (plan 5, R4) ─────────────────────────────────────────
+
+/** Fraction of body weight a beginner starts a loaded lift with, by movement pattern (a draft for the trainer to review). */
+export const START_FRACTION: Record<string, number> = {
+  squat: 0.15, lunge: 0.1, hinge: 0.2, knee_extension: 0.15, knee_flexion: 0.1, horizontal_push: 0.15, vertical_push: 0.1,
+  horizontal_pull: 0.15, vertical_pull: 0.2, elbow_flexion: 0.05, elbow_extension: 0.05, calf_raise: 0.15,
+};
+const LEVEL_FACTOR: Record<string, number> = { beginner: 1, intermediate: 1.5, advanced: 2 };
+
+/**
+ * Where a first session with a loaded exercise starts, so it never opens at 0 kg: a fraction of body weight by pattern and
+ * level (women 0.7 of it), rounded DOWN to the exercise's step, never below one step. Null for unloaded exercises.
+ */
+export function startingWeightKg(
+  ex: { name: string; pattern: string | null; loadable: boolean; incrementKg: number | null },
+  u: { bodyKg: number; level: string; sex: string | null }
+): number | null {
+  if (!ex.loadable) return null;
+  const step = ex.incrementKg && ex.incrementKg > 0 ? ex.incrementKg : 2.5;
+  const raw = u.bodyKg * (START_FRACTION[ex.pattern ?? ''] ?? 0.1) * (LEVEL_FACTOR[u.level] ?? 1) * (u.sex === 'female' ? 0.7 : 1);
+  const down = Math.floor(raw / step) * step;
+  return Math.max(step, Math.round(down * 100) / 100);
+}

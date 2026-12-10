@@ -7,6 +7,8 @@ export interface PlannedExercise {
   name: string;
   sets: number;
   reps: number;
+  /** Plan 5 (R3): a hold is done in seconds; its `reps` then holds the seconds. */
+  doseType?: 'reps' | 'seconds' | 'distance';
 }
 
 export interface SetRowState {

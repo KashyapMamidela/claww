@@ -6,6 +6,7 @@
 import type { Blueprint, BlueprintGoal, BlueprintPlace, BlueprintSlot } from './blueprints/schema.ts';
 import { SPLIT_LABELS, trainsOnceAWeek, type Split } from './blueprints/splits.ts';
 import { avoidsImpact, contraindicatedPatterns, isExerciseAllowed, type Injury } from './injuryRules.ts';
+import { eligible, type EligibilityUser } from './eligibility.ts';
 
 // ─── Picking ──────────────────────────────────────────────────────────────
 
@@ -133,6 +134,15 @@ export interface CatalogRow {
   stimulus_type?: string | null;
   /** True when the exercise takes added weight (a barbell, dumbbell or machine lift), false for bodyweight. */
   loadable?: boolean | null;
+  /** Library v2 (plan 5). Absent on an older catalog, which then passes the eligibility check unchanged. */
+  modes?: string[];
+  level?: 'beginner' | 'intermediate' | 'advanced';
+  equipment_list?: string[];
+  dose_type?: 'reps' | 'seconds' | 'distance';
+  default_dose?: { sets: number; reps?: string; seconds?: number; distance_m?: number } | null;
+  joint_load?: Record<string, string>;
+  inversion?: boolean;
+  min_age_ok?: number | null;
 }
 
 export interface FilledSlot extends BlueprintSlot {
@@ -176,6 +186,8 @@ export interface FillOptions {
   prefer?: Set<string>;
   /** v2 plan 4 (R46): months of training; with 12 or more and a gym, main slots take loaded lifts. */
   trainingMonths?: number | null;
+  /** Plan 5: mode, level, equipment, age and injuries of the user; every candidate must pass `eligible`. */
+  eligibility?: EligibilityUser;
 }
 
 /** FNV-1a, 32 bit. Stable across runtimes, which is all this needs. */
@@ -206,7 +218,7 @@ export function fillBlueprint(blueprint: Blueprint, catalog: CatalogRow[], opts:
   const block = opts.blockNumber ?? 1;
   const variant = opts.variant ?? 0;
   const pool = catalog.filter(
-    (e) => e.modality === 'strength' && opts.allowedEquipment.includes(e.equipment) && !!e.movement_pattern && !dislikes.has(e.name.trim().toLowerCase())
+    (e) => e.modality === 'strength' && opts.allowedEquipment.includes(e.equipment) && !!e.movement_pattern && !dislikes.has(e.name.trim().toLowerCase()) && (!opts.eligibility || eligible(e, opts.eligibility))
   );
   const banned = contraindicatedPatterns(opts.injuries);
   const loadedMains = (opts.trainingMonths ?? 0) >= 12 && opts.allowedEquipment.includes('gym');
@@ -541,6 +553,9 @@ export interface PlanExerciseOut {
   role: string;
   restSec: number;
   rir: number;
+  /** Plan 5 (R3): holds are prescribed in seconds, not reps. */
+  doseType?: 'reps' | 'seconds' | 'distance';
+  seconds?: number;
 }
 
 export interface PlanOut {
@@ -558,12 +573,13 @@ export function toPlan(plan: FilledPlan, weekdayNames?: string[] | null): PlanOu
         exerciseId: s.exercise.id,
         name: s.exercise.name,
         sets: s.sets,
-        reps: Math.floor((s.repRange[0] + s.repRange[1]) / 2),
-        repMin: s.repRange[0],
-        repMax: s.repRange[1],
+        ...(s.exercise.dose_type === 'seconds'
+          ? { reps: s.exercise.default_dose?.seconds ?? 30, repMin: s.exercise.default_dose?.seconds ?? 30, repMax: s.exercise.default_dose?.seconds ?? 30 }
+          : { reps: Math.floor((s.repRange[0] + s.repRange[1]) / 2), repMin: s.repRange[0], repMax: s.repRange[1] }),
         role: s.role,
         restSec: s.restSec,
         rir: s.rir,
+        ...(s.exercise.dose_type === 'seconds' ? { doseType: 'seconds' as const, seconds: s.exercise.default_dose?.seconds ?? 30 } : {}),
       })),
     })),
     notes: plan.adjustments.length > 0 ? plan.adjustments.join('. ') + '.' : undefined,

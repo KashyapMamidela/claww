@@ -5,7 +5,7 @@ import type { Profile } from './data';
 import type { UserResources } from './userResources';
 
 export type AnswerId =
-  | 'name' | 'age' | 'sex' | 'height' | 'weight' | 'goal' | 'train_style' | 'place' | 'days' | 'experience' | 'minutes'
+  | 'name' | 'age' | 'sex' | 'height' | 'weight' | 'goal' | 'train_style' | 'place' | 'equipment' | 'days' | 'experience' | 'minutes'
   | 'hard' | 'hurts' | 'food_source' | 'cook_with' | 'diet' | 'food_availability' | 'budget' | 'sleep_or_connect'
   | 'favourite_foods' | 'fasting_days';
 
@@ -21,6 +21,7 @@ export const ANSWERS: Record<AnswerId, AnswerDef> = {
   goal: { id: 'goal', label: 'Goal', askedIn: ['onboarding', 'workout_setup'] },
   train_style: { id: 'train_style', label: 'How you train', askedIn: ['onboarding', 'workout_setup'] },
   place: { id: 'place', label: 'Where you train', askedIn: ['onboarding', 'workout_setup'] },
+  equipment: { id: 'equipment', label: 'Equipment you have', askedIn: ['onboarding', 'workout_setup'] },
   days: { id: 'days', label: 'Days a week', askedIn: ['onboarding', 'workout_setup'] },
   experience: { id: 'experience', label: 'Training experience', askedIn: ['onboarding', 'workout_setup'] },
   minutes: { id: 'minutes', label: 'Session length', askedIn: ['onboarding', 'workout_setup'] },
@@ -60,6 +61,7 @@ export function valueLabel(id: AnswerId, s: AnswerState): string | null {
     case 'goal': return p?.goal ?? null;
     case 'train_style': { const st = defaults(p)?.styles; return Array.isArray(st) && st.length ? st.join(', ') : null; }
     case 'place': return p?.equipment ?? null;
+    case 'equipment': { const e = (p?.personalization_profile as { equipment?: string[] } | null | undefined)?.equipment; return Array.isArray(e) ? (e.length ? e.join(', ') : 'Nothing') : null; }
     case 'days': { const d = defaults(p)?.daysPerWeek; return d ? `${d}` : null; }
     case 'experience': { const m = p ? months(p) : null; return m === null ? null : experienceLabel(m); }
     case 'minutes': return p?.session_minutes ? `${p.session_minutes} min` : null;

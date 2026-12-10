@@ -9,6 +9,7 @@ import {
   applyBlockWeek, applyIntensity, applyRegenerationReason, fillBlueprint, fitPlan, INTENSITIES, nextBlockState, pickBlueprint, splitFromPreference, toPlan,
   type BlockState, type Intensity, type CatalogRow, type PlanOut,
 } from '../_shared/planTree.ts';
+import { eligibilityFor } from '../_shared/eligibility.ts';
 import { UnauthorizedError, requireUser, userClientFromRequest } from '../_shared/supabaseClient.ts';
 import { reportEdgeError } from '../_shared/sentry.ts';
 
@@ -143,11 +144,15 @@ Deno.serve(async (req: Request) => {
     const styles = cleanStyles((workoutDefaults as { styles?: unknown } | undefined)?.styles);
     const styled = needsStyledPlan(styles);
 
-    const { data: catalog, error: catalogError } = await supabase
+    const V2_COLS = ', modes, level, equipment_list, dose_type, default_dose, joint_load, inversion, min_age_ok';
+    const readCatalog = (v2: boolean) => supabase
       .from('exercises')
-      .select('id, name, modality, equipment, primary_muscle, movement_pattern, role, stimulus_type')
+      .select('id, name, modality, equipment, primary_muscle, movement_pattern, role, stimulus_type' + (v2 ? V2_COLS : ''))
       .in('modality', styled ? ['strength', 'yoga', 'mobility'] : ['strength'])
       .in('equipment', deriveAllowedEquipment(profile?.equipment));
+    // The v2 columns exist only once the plan 5 SQL is applied; until then read the old ones.
+    let { data: catalog, error: catalogError } = await readCatalog(true);
+    if (catalogError) ({ data: catalog, error: catalogError } = await readCatalog(false));
 
     if (catalogError || !catalog || catalog.length === 0) {
       const detail = catalogError?.message ?? 'exercise catalog is empty';
@@ -182,6 +187,7 @@ Deno.serve(async (req: Request) => {
         allowedEquipment: deriveAllowedEquipment(profile?.equipment),
         injuries,
         trainingMonths: planProfile.trainingMonths,
+        eligibility: eligibilityFor({ equipment: profile?.equipment ?? null, ownedEquipment: (profile?.personalization_profile as { equipment?: string[] } | null)?.equipment ?? null, trainingMonths: planProfile.trainingMonths, age: profile?.age ?? null, injuries }),
         blockNumber: block.blockNumber,
         dislikes,
         variant: reason === 'wrong_focus' ? Math.floor(Date.now() / 1000) : 0,

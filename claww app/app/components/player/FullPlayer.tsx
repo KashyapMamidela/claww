@@ -228,7 +228,7 @@ export function FullPlayer({ visible, onMinimize, reason, intro = false, onIntro
   const repMax = rx?.repMax ?? null;
   const kgStep = rx?.incrementKg && rx.incrementKg > 0 ? rx.incrementKg : DEFAULT_KG_STEP;
   const muscle = forms[exercise.name]?.primaryMuscle ?? null;
-  const plannedReps = repsText(exercise.reps, repMin, repMax);
+  const plannedReps = exercise.doseType === 'seconds' ? `${exercise.reps} s` : repsText(exercise.reps, repMin, repMax);
   // NG PHASE 3.6: cardio, yoga and mobility are done against a clock, not in sets of reps.
   const modality = modalityFor(exercise.name);
   const timed = isTimedModality(modality);
@@ -465,6 +465,7 @@ export function FullPlayer({ visible, onMinimize, reason, intro = false, onIntro
                           onRepsChange={(v) => updateSetRow(exerciseIndex, setIndex, { reps: Math.round(v) })}
                           onOpenWeight={() => setPicker({ kind: 'kg', exIdx: exerciseIndex, setIdx: setIndex })}
                           onOpenReps={() => setPicker({ kind: 'reps', exIdx: exerciseIndex, setIdx: setIndex })}
+                          seconds={exercise.doseType === 'seconds'}
                         />
                         {lastSet ? (
                           <PressScale

@@ -1,0 +1,1054 @@
+[
+ {
+  "name": "Incline barbell bench press",
+  "section": "Chest"
+ },
+ {
+  "name": "Incline dumbbell press",
+  "section": "Chest"
+ },
+ {
+  "name": "Low-to-high cable fly",
+  "section": "Chest"
+ },
+ {
+  "name": "Incline Smith machine press",
+  "section": "Chest"
+ },
+ {
+  "name": "Reverse-grip barbell bench press",
+  "section": "Chest"
+ },
+ {
+  "name": "Feet-elevated push-up",
+  "section": "Chest"
+ },
+ {
+  "name": "Incline dumbbell squeeze press",
+  "section": "Chest"
+ },
+ {
+  "name": "Flat barbell bench press",
+  "section": "Chest"
+ },
+ {
+  "name": "Flat dumbbell bench press",
+  "section": "Chest"
+ },
+ {
+  "name": "Machine chest press",
+  "section": "Chest"
+ },
+ {
+  "name": "Smith machine bench press",
+  "section": "Chest"
+ },
+ {
+  "name": "Standard push-up",
+  "section": "Chest"
+ },
+ {
+  "name": "Weighted push-up",
+  "section": "Chest"
+ },
+ {
+  "name": "Pec deck fly",
+  "section": "Chest"
+ },
+ {
+  "name": "Flat dumbbell fly",
+  "section": "Chest"
+ },
+ {
+  "name": "Mid-height cable fly",
+  "section": "Chest"
+ },
+ {
+  "name": "Chest dip (forward lean)",
+  "section": "Chest"
+ },
+ {
+  "name": "Decline barbell bench press",
+  "section": "Chest"
+ },
+ {
+  "name": "Decline dumbbell press",
+  "section": "Chest"
+ },
+ {
+  "name": "High-to-low cable fly",
+  "section": "Chest"
+ },
+ {
+  "name": "Decline Smith machine press",
+  "section": "Chest"
+ },
+ {
+  "name": "Assisted chest dip",
+  "section": "Chest"
+ },
+ {
+  "name": "Decline push-up (hands elevated)",
+  "section": "Chest"
+ },
+ {
+  "name": "Pull-up",
+  "section": "Back"
+ },
+ {
+  "name": "Chin-up",
+  "section": "Back"
+ },
+ {
+  "name": "Lat pulldown (wide or medium grip)",
+  "section": "Back"
+ },
+ {
+  "name": "Neutral-grip lat pulldown",
+  "section": "Back"
+ },
+ {
+  "name": "Single-arm kneeling cable pulldown",
+  "section": "Back"
+ },
+ {
+  "name": "Straight-arm cable pulldown",
+  "section": "Back"
+ },
+ {
+  "name": "Dumbbell pullover",
+  "section": "Back"
+ },
+ {
+  "name": "Assisted pull-up",
+  "section": "Back"
+ },
+ {
+  "name": "Band-assisted pull-up",
+  "section": "Back"
+ },
+ {
+  "name": "Bent-over barbell row",
+  "section": "Back"
+ },
+ {
+  "name": "Pendlay row",
+  "section": "Back"
+ },
+ {
+  "name": "Chest-supported dumbbell row",
+  "section": "Back"
+ },
+ {
+  "name": "Seated cable row",
+  "section": "Back"
+ },
+ {
+  "name": "Single-arm dumbbell row",
+  "section": "Back"
+ },
+ {
+  "name": "T-bar row",
+  "section": "Back"
+ },
+ {
+  "name": "Machine row",
+  "section": "Back"
+ },
+ {
+  "name": "Inverted row",
+  "section": "Back"
+ },
+ {
+  "name": "Meadows row",
+  "section": "Back"
+ },
+ {
+  "name": "Wide-grip seated row",
+  "section": "Back"
+ },
+ {
+  "name": "Traps / rhomboids / lower back",
+  "section": "Back"
+ },
+ {
+  "name": "Barbell shrug",
+  "section": "Back"
+ },
+ {
+  "name": "Dumbbell shrug",
+  "section": "Back"
+ },
+ {
+  "name": "Cable shrug",
+  "section": "Back"
+ },
+ {
+  "name": "Face pull",
+  "section": "Back"
+ },
+ {
+  "name": "Prone Y raise",
+  "section": "Back"
+ },
+ {
+  "name": "Prone T raise",
+  "section": "Back"
+ },
+ {
+  "name": "Reverse pec deck",
+  "section": "Back"
+ },
+ {
+  "name": "Back extension",
+  "section": "Back"
+ },
+ {
+  "name": "Bird dog",
+  "section": "Back"
+ },
+ {
+  "name": "Roman chair extension",
+  "section": "Back"
+ },
+ {
+  "name": "Prone cobra hold",
+  "section": "Back"
+ },
+ {
+  "name": "Anterior deltoid",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Seated dumbbell shoulder press",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Standing barbell overhead press",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Arnold press",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Machine shoulder press",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Dumbbell front raise",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Cable front raise",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Plate front raise",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Lateral deltoid",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Dumbbell lateral raise",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Single-arm cable lateral raise",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Machine lateral raise",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Lean-away cable lateral raise",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Seated dumbbell lateral raise",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Lateral raise partials",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Posterior deltoid / rotator cuff",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Bent-over dumbbell reverse fly",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Cable reverse fly",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Cable external rotation",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Side-lying external rotation",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Band pull-apart",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Scaption raise",
+  "section": "Shoulders"
+ },
+ {
+  "name": "Long / short head and elbow flexors",
+  "section": "Biceps"
+ },
+ {
+  "name": "Standing barbell curl",
+  "section": "Biceps"
+ },
+ {
+  "name": "EZ-bar curl",
+  "section": "Biceps"
+ },
+ {
+  "name": "Alternating dumbbell curl",
+  "section": "Biceps"
+ },
+ {
+  "name": "Incline dumbbell curl",
+  "section": "Biceps"
+ },
+ {
+  "name": "Preacher curl",
+  "section": "Biceps"
+ },
+ {
+  "name": "Cable curl",
+  "section": "Biceps"
+ },
+ {
+  "name": "Bayesian cable curl",
+  "section": "Biceps"
+ },
+ {
+  "name": "Concentration curl",
+  "section": "Biceps"
+ },
+ {
+  "name": "Hammer curl",
+  "section": "Biceps"
+ },
+ {
+  "name": "Cross-body hammer curl",
+  "section": "Biceps"
+ },
+ {
+  "name": "Chin-up (supinated)",
+  "section": "Biceps"
+ },
+ {
+  "name": "Long / lateral / medial heads",
+  "section": "Triceps"
+ },
+ {
+  "name": "Cable triceps pushdown",
+  "section": "Triceps"
+ },
+ {
+  "name": "Rope pushdown",
+  "section": "Triceps"
+ },
+ {
+  "name": "Overhead cable triceps extension",
+  "section": "Triceps"
+ },
+ {
+  "name": "Dumbbell overhead triceps extension",
+  "section": "Triceps"
+ },
+ {
+  "name": "Lying EZ-bar triceps extension",
+  "section": "Triceps"
+ },
+ {
+  "name": "Close-grip bench press",
+  "section": "Triceps"
+ },
+ {
+  "name": "Diamond push-up",
+  "section": "Triceps"
+ },
+ {
+  "name": "Bench dip",
+  "section": "Triceps"
+ },
+ {
+  "name": "Assisted dip",
+  "section": "Triceps"
+ },
+ {
+  "name": "Single-arm cable pushdown",
+  "section": "Triceps"
+ },
+ {
+  "name": "Tate press",
+  "section": "Triceps"
+ },
+ {
+  "name": "Flexors / extensors / grip",
+  "section": "Forearms"
+ },
+ {
+  "name": "Seated wrist curl",
+  "section": "Forearms"
+ },
+ {
+  "name": "Reverse wrist curl",
+  "section": "Forearms"
+ },
+ {
+  "name": "Farmer's carry",
+  "section": "Forearms"
+ },
+ {
+  "name": "Dead hang",
+  "section": "Forearms"
+ },
+ {
+  "name": "Wrist roller",
+  "section": "Forearms"
+ },
+ {
+  "name": "Plate pinch hold",
+  "section": "Forearms"
+ },
+ {
+  "name": "Reverse curl",
+  "section": "Forearms"
+ },
+ {
+  "name": "Front thigh",
+  "section": "Quadriceps"
+ },
+ {
+  "name": "Barbell back squat",
+  "section": "Quadriceps"
+ },
+ {
+  "name": "Front squat",
+  "section": "Quadriceps"
+ },
+ {
+  "name": "Goblet squat",
+  "section": "Quadriceps"
+ },
+ {
+  "name": "Hack squat",
+  "section": "Quadriceps"
+ },
+ {
+  "name": "Leg press",
+  "section": "Quadriceps"
+ },
+ {
+  "name": "Leg extension",
+  "section": "Quadriceps"
+ },
+ {
+  "name": "Bulgarian split squat",
+  "section": "Quadriceps"
+ },
+ {
+  "name": "Walking lunge",
+  "section": "Quadriceps"
+ },
+ {
+  "name": "Reverse lunge",
+  "section": "Quadriceps"
+ },
+ {
+  "name": "Step-up",
+  "section": "Quadriceps"
+ },
+ {
+  "name": "Sissy squat",
+  "section": "Quadriceps"
+ },
+ {
+  "name": "Wall sit",
+  "section": "Quadriceps"
+ },
+ {
+  "name": "Cyclist squat",
+  "section": "Quadriceps"
+ },
+ {
+  "name": "Back thigh",
+  "section": "Hamstrings"
+ },
+ {
+  "name": "Romanian deadlift",
+  "section": "Hamstrings"
+ },
+ {
+  "name": "Dumbbell Romanian deadlift",
+  "section": "Hamstrings"
+ },
+ {
+  "name": "Stiff-leg deadlift",
+  "section": "Hamstrings"
+ },
+ {
+  "name": "Lying leg curl",
+  "section": "Hamstrings"
+ },
+ {
+  "name": "Seated leg curl",
+  "section": "Hamstrings"
+ },
+ {
+  "name": "Standing single-leg curl",
+  "section": "Hamstrings"
+ },
+ {
+  "name": "Nordic hamstring curl",
+  "section": "Hamstrings"
+ },
+ {
+  "name": "Glute-ham raise",
+  "section": "Hamstrings"
+ },
+ {
+  "name": "Cable pull-through",
+  "section": "Hamstrings"
+ },
+ {
+  "name": "Gluteus maximus / medius / minimus",
+  "section": "Glutes"
+ },
+ {
+  "name": "Barbell hip thrust",
+  "section": "Glutes"
+ },
+ {
+  "name": "Dumbbell glute bridge",
+  "section": "Glutes"
+ },
+ {
+  "name": "Glute bridge",
+  "section": "Glutes"
+ },
+ {
+  "name": "Single-leg glute bridge",
+  "section": "Glutes"
+ },
+ {
+  "name": "Cable glute kickback",
+  "section": "Glutes"
+ },
+ {
+  "name": "Machine hip thrust",
+  "section": "Glutes"
+ },
+ {
+  "name": "Hip abduction machine",
+  "section": "Glutes"
+ },
+ {
+  "name": "Banded lateral walk",
+  "section": "Glutes"
+ },
+ {
+  "name": "Side-lying hip abduction",
+  "section": "Glutes"
+ },
+ {
+  "name": "Step-up (glute emphasis)",
+  "section": "Glutes"
+ },
+ {
+  "name": "Inner / outer thigh",
+  "section": "Adductors / abductors"
+ },
+ {
+  "name": "Hip adduction machine",
+  "section": "Adductors / abductors"
+ },
+ {
+  "name": "Cable hip adduction",
+  "section": "Adductors / abductors"
+ },
+ {
+  "name": "Copenhagen plank",
+  "section": "Adductors / abductors"
+ },
+ {
+  "name": "Side lunge",
+  "section": "Adductors / abductors"
+ },
+ {
+  "name": "Cossack squat",
+  "section": "Adductors / abductors"
+ },
+ {
+  "name": "Standing band hip abduction",
+  "section": "Adductors / abductors"
+ },
+ {
+  "name": "Gastrocnemius / soleus",
+  "section": "Calves"
+ },
+ {
+  "name": "Standing calf raise",
+  "section": "Calves"
+ },
+ {
+  "name": "Seated calf raise",
+  "section": "Calves"
+ },
+ {
+  "name": "Leg press calf raise",
+  "section": "Calves"
+ },
+ {
+  "name": "Single-leg bodyweight calf raise",
+  "section": "Calves"
+ },
+ {
+  "name": "Donkey calf raise",
+  "section": "Calves"
+ },
+ {
+  "name": "Tibialis raise",
+  "section": "Calves"
+ },
+ {
+  "name": "Seated tibialis raise",
+  "section": "Calves"
+ },
+ {
+  "name": "Rectus abdominis / trunk flexion",
+  "section": "Core"
+ },
+ {
+  "name": "Crunch",
+  "section": "Core"
+ },
+ {
+  "name": "Cable crunch",
+  "section": "Core"
+ },
+ {
+  "name": "Decline sit-up",
+  "section": "Core"
+ },
+ {
+  "name": "Reverse crunch",
+  "section": "Core"
+ },
+ {
+  "name": "Hanging knee raise",
+  "section": "Core"
+ },
+ {
+  "name": "Hanging leg raise",
+  "section": "Core"
+ },
+ {
+  "name": "Ab wheel rollout",
+  "section": "Core"
+ },
+ {
+  "name": "Machine abdominal crunch",
+  "section": "Core"
+ },
+ {
+  "name": "Obliques / anti-rotation / deep core",
+  "section": "Core"
+ },
+ {
+  "name": "Side plank",
+  "section": "Core"
+ },
+ {
+  "name": "Pallof press",
+  "section": "Core"
+ },
+ {
+  "name": "Russian twist",
+  "section": "Core"
+ },
+ {
+  "name": "Wood chop",
+  "section": "Core"
+ },
+ {
+  "name": "Dead bug",
+  "section": "Core"
+ },
+ {
+  "name": "Plank",
+  "section": "Core"
+ },
+ {
+  "name": "Mountain climber",
+  "section": "Core"
+ },
+ {
+  "name": "Suitcase carry",
+  "section": "Core"
+ },
+ {
+  "name": "Hollow body hold",
+  "section": "Core"
+ },
+ {
+  "name": "Neck flexors / extensors / lateral flexors",
+  "section": "Neck"
+ },
+ {
+  "name": "Neck flexion (band/manual resistance)",
+  "section": "Neck"
+ },
+ {
+  "name": "Neck extension (band/manual",
+  "section": "Neck"
+ },
+ {
+  "name": "resistance)",
+  "section": "Neck"
+ },
+ {
+  "name": "Neck lateral flexion (band)",
+  "section": "Neck"
+ },
+ {
+  "name": "Chin tuck",
+  "section": "Neck"
+ },
+ {
+  "name": "Iliopsoas / rectus femoris",
+  "section": "Hip flexors"
+ },
+ {
+  "name": "Standing cable hip flexion",
+  "section": "Hip flexors"
+ },
+ {
+  "name": "Seated banded hip flexion",
+  "section": "Hip flexors"
+ },
+ {
+  "name": "Lying straight-leg raise",
+  "section": "Hip flexors"
+ },
+ {
+  "name": "Psoas march",
+  "section": "Hip flexors"
+ },
+ {
+  "name": "Scapular protraction / upward rotation",
+  "section": "Serratus anterior"
+ },
+ {
+  "name": "Push-up plus",
+  "section": "Serratus anterior"
+ },
+ {
+  "name": "Wall slide with reach",
+  "section": "Serratus anterior"
+ },
+ {
+  "name": "Dynamic hug",
+  "section": "Serratus anterior"
+ },
+ {
+  "name": "Scapular push-up",
+  "section": "Serratus anterior"
+ },
+ {
+  "name": "Cardiovascular conditioning",
+  "section": "Cardio"
+ },
+ {
+  "name": "Treadmill walking",
+  "section": "Cardio"
+ },
+ {
+  "name": "Incline treadmill walking",
+  "section": "Cardio"
+ },
+ {
+  "name": "Jogging",
+  "section": "Cardio"
+ },
+ {
+  "name": "Outdoor running",
+  "section": "Cardio"
+ },
+ {
+  "name": "Sprint intervals",
+  "section": "Cardio"
+ },
+ {
+  "name": "Stationary cycling",
+  "section": "Cardio"
+ },
+ {
+  "name": "Recumbent cycling",
+  "section": "Cardio"
+ },
+ {
+  "name": "Spin bike intervals",
+  "section": "Cardio"
+ },
+ {
+  "name": "Outdoor cycling",
+  "section": "Cardio"
+ },
+ {
+  "name": "Elliptical trainer",
+  "section": "Cardio"
+ },
+ {
+  "name": "Rowing machine",
+  "section": "Cardio"
+ },
+ {
+  "name": "Stair climber",
+  "section": "Cardio"
+ },
+ {
+  "name": "Jump rope basic bounce",
+  "section": "Cardio"
+ },
+ {
+  "name": "Alternate-foot jump rope",
+  "section": "Cardio"
+ },
+ {
+  "name": "Double-under jump rope",
+  "section": "Cardio"
+ },
+ {
+  "name": "Swimming freestyle",
+  "section": "Cardio"
+ },
+ {
+  "name": "Swimming breaststroke",
+  "section": "Cardio"
+ },
+ {
+  "name": "Swimming backstroke",
+  "section": "Cardio"
+ },
+ {
+  "name": "Battle ropes intervals",
+  "section": "Cardio"
+ },
+ {
+  "name": "Sled push",
+  "section": "Cardio"
+ },
+ {
+  "name": "Sled pull",
+  "section": "Cardio"
+ },
+ {
+  "name": "Boxing bag rounds",
+  "section": "Cardio"
+ },
+ {
+  "name": "Shadow boxing",
+  "section": "Cardio"
+ },
+ {
+  "name": "Burpee",
+  "section": "Cardio"
+ },
+ {
+  "name": "Low-impact step aerobics",
+  "section": "Cardio"
+ },
+ {
+  "name": "Dance cardio",
+  "section": "Cardio"
+ },
+ {
+  "name": "Hiking",
+  "section": "Cardio"
+ },
+ {
+  "name": "Brisk walking",
+  "section": "Cardio"
+ },
+ {
+  "name": "Air bike intervals",
+  "section": "Cardio"
+ },
+ {
+  "name": "Ski erg",
+  "section": "Cardio"
+ },
+ {
+  "name": "Mobility / flexibility / recovery",
+  "section": "Mobility"
+ },
+ {
+  "name": "Cat-cow",
+  "section": "Mobility"
+ },
+ {
+  "name": "Open book thoracic rotation",
+  "section": "Mobility"
+ },
+ {
+  "name": "Thread the needle",
+  "section": "Mobility"
+ },
+ {
+  "name": "Thoracic extension over foam roller",
+  "section": "Mobility"
+ },
+ {
+  "name": "Wall slides",
+  "section": "Mobility"
+ },
+ {
+  "name": "Shoulder CARs",
+  "section": "Mobility"
+ },
+ {
+  "name": "Banded shoulder dislocates",
+  "section": "Mobility"
+ },
+ {
+  "name": "World's greatest stretch",
+  "section": "Mobility"
+ },
+ {
+  "name": "Adductor rock-back",
+  "section": "Mobility"
+ },
+ {
+  "name": "Ankle knee-to-wall mobilization",
+  "section": "Mobility"
+ },
+ {
+  "name": "Downward-facing dog",
+  "section": "Mobility"
+ },
+ {
+  "name": "World's greatest lunge with reach",
+  "section": "Mobility"
+ },
+ {
+  "name": "Kneeling hip flexor stretch",
+  "section": "Flexibility"
+ },
+ {
+  "name": "Couch stretch",
+  "section": "Flexibility"
+ },
+ {
+  "name": "Frog stretch",
+  "section": "Flexibility"
+ },
+ {
+  "name": "Calf wall stretch",
+  "section": "Flexibility"
+ },
+ {
+  "name": "Bent-knee soleus stretch",
+  "section": "Flexibility"
+ },
+ {
+  "name": "Hamstring supine strap stretch",
+  "section": "Flexibility"
+ },
+ {
+  "name": "Standing quadriceps stretch",
+  "section": "Flexibility"
+ },
+ {
+  "name": "Child's pose",
+  "section": "Flexibility"
+ },
+ {
+  "name": "Pigeon pose",
+  "section": "Flexibility"
+ },
+ {
+  "name": "Wrist flexor stretch",
+  "section": "Flexibility"
+ },
+ {
+  "name": "Wrist extensor stretch",
+  "section": "Flexibility"
+ },
+ {
+  "name": "Foam roll quadriceps",
+  "section": "Recovery"
+ },
+ {
+  "name": "Foam roll calves",
+  "section": "Recovery"
+ },
+ {
+  "name": "Foam roll upper back",
+  "section": "Recovery"
+ },
+ {
+  "name": "Lacrosse ball glute release",
+  "section": "Recovery"
+ },
+ {
+  "name": "Diaphragmatic breathing",
+  "section": "Recovery"
+ },
+ {
+  "name": "Supine 90/90 breathing",
+  "section": "Recovery"
+ },
+ {
+  "name": "Easy recovery walk",
+  "section": "Recovery"
+ },
+ {
+  "name": "Gentle stationary cycling",
+  "section": "Recovery"
+ },
+ {
+  "name": "Entity / field",
+  "section": "Recovery"
+ },
+ {
+  "name": "Muscle",
+  "section": "Recovery"
+ },
+ {
+  "name": "MovementPattern",
+  "section": "Recovery"
+ },
+ {
+  "name": "MediaAsset",
+  "section": "Recovery"
+ },
+ {
+  "name": "Recommended search filters",
+  "section": "Recovery"
+ },
+ {
+  "name": "s Assign immutable UUIDs to every exercise and variation.",
+  "section": "Recovery"
+ },
+ {
+  "name": "search quality over a large but unreliable count.",
+  "section": "Recovery"
+ }
+]

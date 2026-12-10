@@ -34,6 +34,12 @@ interface CatalogRow {
   load_increment_kg: number | string | null;
   harder_variation_id: string | null;
   easier_variation_id: string | null;
+  modes?: string[] | null;
+  level?: string | null;
+  equipment_list?: string[] | null;
+  joint_load?: Record<string, string> | null;
+  inversion?: boolean | null;
+  min_age_ok?: number | null;
 }
 
 const CATALOG_COLUMNS =
@@ -54,6 +60,7 @@ function toEntry(r: CatalogRow, namesById: Record<string, string>): CatalogEntry
     loadIncrementKg: r.load_increment_kg === null ? null : Number(r.load_increment_kg),
     harderVariationName: r.harder_variation_id ? namesById[r.harder_variation_id] ?? null : null,
     easierVariationName: r.easier_variation_id ? namesById[r.easier_variation_id] ?? null : null,
+    ...(r.modes ? { modes: r.modes, level: r.level as CatalogEntry['level'], equipmentList: r.equipment_list ?? undefined, jointLoad: r.joint_load ?? undefined, inversion: !!r.inversion, minAgeOk: r.min_age_ok ?? null } : {}),
   };
 }
 
@@ -81,17 +88,15 @@ export async function getCatalog(names: string[]): Promise<Catalog> {
  * (NG PHASE 3.4). The filtering by equipment, injuries and today's session is `swapCandidates`.
  */
 export async function getSwapPool(primaryMuscle: string, movementPattern: string): Promise<CatalogEntry[]> {
-  const { data, error } = await supabase
-    .from('exercises')
-    .select(CATALOG_COLUMNS)
-    .eq('modality', 'strength')
-    .eq('primary_muscle', primaryMuscle)
-    .eq('movement_pattern', movementPattern);
+  const q = (cols: string) => supabase.from('exercises').select(cols).eq('modality', 'strength').eq('primary_muscle', primaryMuscle).eq('movement_pattern', movementPattern);
+  // The v2 columns exist only after the plan 5 SQL is applied; before that, fall back to the old columns.
+  let { data, error } = await q(`${CATALOG_COLUMNS}, modes, level, equipment_list, joint_load, inversion, min_age_ok`);
+  if (error) ({ data, error } = await q(CATALOG_COLUMNS));
   if (error) {
     warn('Failed to load swap candidates', error);
     return [];
   }
-  return ((data ?? []) as CatalogRow[]).map((r) => toEntry(r, {}));
+  return ((data ?? []) as unknown as CatalogRow[]).map((r) => toEntry(r, {}));
 }
 
 /** Modality (strength, cardio, mobility, yoga) of each exercise name, so the player knows which ones are done against a clock. */

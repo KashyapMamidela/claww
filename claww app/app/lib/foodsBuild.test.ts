@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 // @ts-ignore build script is plain ESM JavaScript
 import { resolveFood, type Food } from './foodLookup';
+import { foodsForLookup } from './foodsFixture';
 import { buildSql, dishPer100g, loadFoods, parseCsv, validate } from '../../database/foods/build_foods.mjs';
 
 // The build script's checks, run on TEST FIXTURES (not nutrition data), plus the committed CSVs.
@@ -94,26 +95,7 @@ describe('the committed CSVs', () => {
     expect((d.ingredients as { source: string }[]).every((r) => r.source.length > 0)).toBe(true);
   });
   it('"chicken fried rice", "2 roti", "1 katori dal" and "chai" resolve with units and nutrients (NG PHASE 4 acceptance)', () => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const d: any = loadFoods();
-    const byName = new Map(d.ingredients.map((r: { name: string }) => [r.name, r]));
-    const num = (v: string) => (v === '' || v === undefined ? null : Number(v));
-    const foods: Food[] = [];
-    const add = (row: Record<string, string>, kind: 'ingredient' | 'dish', n: Record<string, number | null>, id: number) => {
-      foods.push({
-        id, name: row.name, aliases: row.aliases ? row.aliases.split('|') : [], kind, cuisine: row.cuisine || null, diet: row.diet as Food['diet'], jainOk: row.jain_ok === 'true',
-        kcal100g: n.kcal_100g ?? 0, protein100g: n.protein_100g ?? 0, carbs100g: n.carbs_100g ?? 0, fat100g: n.fat_100g ?? 0,
-        fibre100g: n.fibre_100g ?? null, ironMg100g: n.iron_mg_100g ?? null, calciumMg100g: n.calcium_mg_100g ?? null, vitcMg100g: n.vitc_mg_100g ?? null,
-        b12Ug100g: n.b12_ug_100g ?? null, sodiumMg100g: n.sodium_mg_100g ?? null, sugar100g: n.sugar_100g ?? null, costInr100g: null,
-        units: d.units.filter((u: { food: string }) => u.food === row.name).map((u: { unit: string; grams: string; is_default: string }) => ({ unit: u.unit, grams: Number(u.grams), isDefault: u.is_default === 'true' })),
-        reviewed: false,
-      });
-    };
-    d.ingredients.forEach((r: Record<string, string>, i: number) => add(r, 'ingredient', Object.fromEntries(Object.keys(r).filter((k) => k.endsWith('_100g')).map((k) => [k, num(r[k])])), i + 1));
-    d.dishes.forEach((r: Record<string, string>, i: number) => {
-      const { per100g } = dishPer100g(d.items.filter((x: { dish: string }) => x.dish === r.name), byName) as unknown as { per100g: Record<string, number | null> };
-      add(r, 'dish', per100g, 1000 + i);
-    });
+    const foods = foodsForLookup(loadFoods());
     const rice = resolveFood(foods, 'chicken fried rice')!;
     expect(rice.food.name).toBe('Chicken fried rice');
     expect(rice.nutrients.kcal).toBeGreaterThan(300);
@@ -125,8 +107,131 @@ describe('the committed CSVs', () => {
     expect(dal.nutrients.grams).toBe(150);
     expect(dal.nutrients.ironMg).not.toBeNull();
     const chai = resolveFood(foods, 'chai')!;
-    expect(chai.food.name).toBe('Chai with sugar');
+    expect(chai.food.name).toBe('Chai');
     expect(chai.unit).toBe('cup');
     expect(chai.nutrients.calciumMg).not.toBeNull();
+  });
+});
+
+// Task 5a: the master list. The checks run on the committed CSVs, and on fixtures for the failure cases.
+// @ts-ignore build script is plain ESM JavaScript
+import { CATEGORY_KCAL, masterToRows, normName } from '../../database/foods/build_foods.mjs';
+
+describe('master list (Plan 5, task 5a)', () => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const data: any = loadFoods();
+  const dishes: Record<string, string>[] = data.dishes.filter((d: { source: string }) => d.source === 'breakdown');
+
+  it('has at least 3,000 dishes and the committed data passes every check', () => {
+    expect(dishes.length).toBeGreaterThanOrEqual(3000);
+    expect(validate(data)).toEqual([]);
+  });
+
+  it('gives every master dish exactly one default unit, a diet and a breakdown', () => {
+    const defaults = new Map<string, number>();
+    for (const u of data.units) if (u.is_default === 'true') defaults.set(u.food, (defaults.get(u.food) ?? 0) + 1);
+    const withItems = new Set(data.items.map((i: { dish: string }) => i.dish));
+    for (const d of dishes) {
+      expect(defaults.get(d.name), d.name).toBe(1);
+      expect(['veg', 'egg', 'nonveg', 'vegan']).toContain(d.diet);
+      expect(withItems.has(d.name), d.name).toBe(true);
+    }
+    expect(data.items.every((i: { grams: string }) => Number(i.grams) > 0)).toBe(true);
+  });
+
+  it('marks every master dish estimated, built from a breakdown, with draft translations', () => {
+    for (const d of dishes) { expect(d.confidence).toBe('estimated'); expect(d.source).toBe('breakdown'); }
+    expect(dishes.some((d) => d.name_hi)).toBe(true);
+    expect(CATEGORY_KCAL.drink[1]).toBeLessThanOrEqual(300);
+  });
+
+  it('rejects a dish whose kcal is outside its category, a duplicate after normalising, and a missing ingredient', () => {
+    const fat = data.ingredients.find((i: { name: string }) => i.name === 'Ghee')!;
+    const mk = (name: string, category: string, item: string) => masterToRows(
+      [{ name, aliases: '', name_hi: '', name_te: '', category, region: 'north', diet: 'veg', typical_unit: 'serving', typical_grams: '100', extra_units: '' }],
+      [{ dish: name, ingredient: item, household_qty: '100', household_unit: 'g', grams: '100' }],
+      new Map([[fat.name, fat]]),
+    );
+    const one = mk('Ghee Drink', 'drink', 'Ghee');
+    const unitFor = [{ food: 'Ghee', unit: 'g', grams: '1', is_default: 'true' }];
+    const errs = validate({ ingredients: [fat], dishes: one.dishes, items: one.items, units: [...one.units, ...unitFor] });
+    expect(errs.some((e: string) => /outside 0-300 for drink/.test(e))).toBe(true);
+    const dup = validate({ ingredients: [fat], dishes: [...one.dishes, { ...one.dishes[0], name: 'ghee  drink' }], items: one.items, units: [...one.units, ...unitFor] });
+    expect(dup.some((e: string) => /same as/.test(e))).toBe(true);
+    const missing = mk('Mystery Dish', 'curry', 'Unobtainium');
+    expect(validate({ ingredients: [fat], dishes: missing.dishes, items: missing.items, units: [...missing.units, ...unitFor] }).some((e: string) => /Unobtainium/.test(e))).toBe(true);
+    expect(normName('Chai, (sweet)!')).toBe('chai sweet');
+  });
+
+  it('resolves "a cup of chai", "2 roti" and "1 katori sambar"', () => {
+    const foods = foodsForLookup(data);
+    expect(resolveFood(foods, '1 cup chai')!.food.name).toBe('Chai');
+    expect(resolveFood(foods, '2 roti')!.nutrients.grams).toBe(80);
+    const sambar = resolveFood(foods, '1 katori sambar')!;
+    expect(sambar.food.name).toMatch(/Sambar/);
+    expect(sambar.unit).toBe('katori');
+  });
+});
+
+describe('packaged and base foods (Plan 5, task 5)', () => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const data: any = loadFoods();
+  it('keeps Open Food Facts rows complete, packaged, with a barcode', () => {
+    const off = data.ingredients.filter((r: { source: string }) => r.source === 'off');
+    expect(off.length).toBeGreaterThan(100);
+    for (const r of off) {
+      expect(r.state).toBe('packaged');
+      expect(/^\d+$/.test(r.source_ref)).toBe(true);
+      for (const k of ['kcal_100g', 'protein_100g', 'carbs_100g', 'fat_100g']) expect(r[k], r.name).not.toBe('');
+    }
+  });
+  it('flags energy the macros do not explain, and a missing state', () => {
+    const row = { ...data.ingredients[0], name: 'Odd', kcal_100g: '900', protein_100g: '1', carbs_100g: '1', fat_100g: '1', state: 'cooked' };
+    expect(validate({ ...data, ingredients: [row], dishes: [], items: [], units: [{ food: 'Odd', unit: 'g', grams: '1', is_default: 'true' }] }).some((e: string) => /explain/.test(e))).toBe(true);
+    const nostate = { ...row, kcal_100g: '30', state: '' };
+    expect(validate({ ...data, ingredients: [nostate], dishes: [], items: [], units: [{ food: 'Odd', unit: 'g', grams: '1', is_default: 'true' }] }).some((e: string) => /state/.test(e))).toBe(true);
+  });
+  it('lists the ODbL attribution in SOURCES.md', () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const s = require('node:fs').readFileSync(require('node:path').join(__dirname, '../../database/foods/SOURCES.md'), 'utf8');
+    expect(s).toMatch(/ODbL/);
+  });
+});
+
+describe('serving sizes and fixes (Opus spot-check, 2026-12-10)', () => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const data: any = loadFoods();
+  const by = new Map(data.ingredients.map((r: { name: string }) => [r.name, r]));
+  const defaultG = (n: string) => Number(data.units.find((u: { food: string; is_default: string }) => u.food === n && u.is_default === 'true').grams);
+  const kcalServing = (n: string) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const r: any = dishPer100g(data.items.filter((i: { dish: string }) => i.dish === n), by as never);
+    return { per100: r.per100g.kcal_100g as number, serving: (r.per100g.kcal_100g * defaultG(n)) / 100 };
+  };
+  it('keeps every default portion inside its category range, and rejects a pot-sized curry', () => {
+    expect(validate(data).filter((e: string) => /portion/.test(e))).toEqual([]);
+    const row = data.dishes.find((d: { category: string }) => d.category === 'curry');
+    const units = data.units.map((u: { food: string }) => (u.food === row.name ? { ...u, grams: '400' } : u));
+    expect(validate({ ...data, units }).some((e: string) => /default portion 400 g is outside 100-200 g for curry/.test(e))).toBe(true);
+  });
+  it('gives a curry one katori of 150 g, not the whole pot', () => {
+    expect(defaultG('Aloo Masala')).toBe(150);
+    expect(kcalServing('Aloo Masala').serving).toBeLessThan(200);
+  });
+  it('splits chicken biryani into home (~170) and restaurant (~220) kcal per 100 g, home first', () => {
+    expect(kcalServing('Chicken biryani (home)').per100).toBeGreaterThan(155);
+    expect(kcalServing('Chicken biryani (home)').per100).toBeLessThan(185);
+    expect(kcalServing('Chicken biryani (restaurant)').per100).toBeGreaterThan(205);
+    expect(kcalServing('Chicken biryani (restaurant)').per100).toBeLessThan(235);
+    expect(resolveFood(foodsForLookup(data), 'chicken biryani')!.food.name).toBe('Chicken biryani (home)');
+  });
+  it('makes one masala dosa with potato filling 350 to 400 kcal', () => {
+    const k = kcalServing('Masala dosa').serving;
+    expect(k).toBeGreaterThanOrEqual(350);
+    expect(k).toBeLessThanOrEqual(400);
+  });
+  it('gives no Telugu or Tamil local name to a North Indian dish', () => {
+    const row = data.dishes.find((d: { name: string }) => d.name === 'Aloo Masala');
+    expect(row.aliases).not.toMatch(/urulai|bangaladumpa/);
   });
 });

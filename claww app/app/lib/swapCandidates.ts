@@ -3,6 +3,7 @@
 
 import { deriveAllowedEquipment, excludeInjuredExercises, isExerciseAllowed, type Injury } from './engine';
 import type { CatalogEntry } from './muscleRecovery';
+import { eligible, type EligibilityUser } from '../../supabase/functions/_shared/eligibility';
 
 export const MAX_SWAP_CANDIDATES = 6;
 
@@ -15,6 +16,8 @@ export interface SwapOptions {
   injuriesText: string | null;
   /** NG PHASE 5: the structured injuries from the profile (body part and severity). */
   injuries?: Injury[];
+  /** Plan 5: mode, level, equipment, age and injuries; every candidate must pass `eligible`. */
+  eligibility?: EligibilityUser;
   limit?: number;
 }
 
@@ -38,7 +41,8 @@ export function swapCandidates(current: CatalogEntry, pool: CatalogEntry[], opts
       !taken.has(e.name.trim().toLowerCase()) &&
       allowed.includes(e.equipment ?? 'gym')
   );
-  const safe = excludeInjuredExercises(matches, opts.injuriesText).filter((e) =>
+  const fit = opts.eligibility ? matches.filter((e) => eligible({ name: e.name, modes: e.modes, level: e.level, equipment_list: e.equipmentList, joint_load: e.jointLoad, inversion: e.inversion, min_age_ok: e.minAgeOk }, opts.eligibility!)) : matches;
+  const safe = excludeInjuredExercises(fit, opts.injuriesText).filter((e) =>
     isExerciseAllowed({ name: e.name, movement_pattern: e.movementPattern, stimulus_type: e.stimulusType ?? null }, opts.injuries ?? [])
   );
   const rank = (e: CatalogEntry) => (e.role === current.role ? 0 : 1) * 2 + (e.equipment === current.equipment ? 0 : 1);

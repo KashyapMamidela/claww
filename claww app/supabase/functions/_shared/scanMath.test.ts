@@ -122,7 +122,8 @@ describe('matching what the model heard to foods', () => {
   });
 
   it('something that is not in the database does not match', () => {
-    expect(matchFood('quinoa tabbouleh', FOODS)).toBeNull();
+    // quinoa is in the database now (USDA, cooked), so the absent food here is one it still does not hold
+    expect(matchFood('durian tabbouleh', FOODS)).toBeNull();
     expect(matchFood('', FOODS)).toBeNull();
   });
   it('household units convert to grams, and an unknown unit falls back to the default', () => {

@@ -69,7 +69,10 @@ function singular(word: string): string {
 
 const FRACTIONS: Record<string, number> = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3 };
 
+const NUMBER_WORDS: Record<string, number> = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, half: 0.5, quarter: 0.25 };
+
 function parseNumber(token: string): number | null {
+  if (NUMBER_WORDS[token.toLowerCase()] !== undefined) return NUMBER_WORDS[token.toLowerCase()];
   if (FRACTIONS[token] !== undefined) return FRACTIONS[token];
   const mixed = token.match(/^(\d+)([½¼¾⅓⅔])$/);
   if (mixed) return Number(mixed[1]) + FRACTIONS[mixed[2]];
@@ -103,8 +106,48 @@ export function parseQuery(input: string): ParsedQuery {
   const rest = tokens.slice(1);
   if (rest.length === 0) return { qty, unitWord: null, text: '' };
   const unitWord = singular(normalise(rest[0]));
-  const textTokens = rest.length > 1 ? rest.slice(1) : rest;
-  return { qty, unitWord: unitWord || null, text: normalise(textTokens.join(' ')) };
+  // Only a real measure word is dropped from the search ("1 katori dal" -> dal); "3 idli sambar" keeps idli.
+  const textTokens = rest.length > 1 && (MEASURE_WORDS.has(unitWord) || unitWord === 'g') ? rest.slice(1) : rest;
+  return { qty, unitWord: unitWord || null, text: stripFiller(normalise(textTokens.join(' '))) };
+}
+
+const MEASURE_WORDS = new Set(['katori', 'bowl', 'cup', 'glass', 'plate', 'piece', 'slice', 'tsp', 'tbsp', 'spoon', 'scoop', 'serving', 'handful', 'ml', 'gram', 'kg', 'litre', 'liter', 'pack', 'packet', 'bottle', 'can', 'small', 'large', 'medium', 'big']);
+const SIZE_WORDS = new Set(['a', 'an', 'one', 'two', 'three', 'four', 'half', 'full', 'some', 'little', 'small', 'big', 'large', 'medium', 'quarter']);
+const FILLER = new Set(['of', 'the', 'with', 'and', 'in', 'a', 'an']);
+
+/** "a cup of chai" -> "chai", "half plate maggi" -> "maggi", "handful of almonds" -> "almonds", "pesarattu with upma" -> "pesarattu upma". */
+export function stripFiller(text: string): string {
+  const words = text.split(' ').filter(Boolean);
+  let i = 0;
+  while (i < words.length - 1 && (SIZE_WORDS.has(words[i]) || MEASURE_WORDS.has(singular(words[i])) || FILLER.has(words[i]))) i++;
+  return words.slice(i).filter((w, k) => k === 0 || !FILLER.has(w)).join(' ');
+}
+
+/** Spelling-insensitive form: aa/ee/oo/ii shorten, doubled letters collapse, aspirates drop their h, w is v, a trailing y/i/e/ai blur. "paalak" = "palak", "gobhi" = "gobi", "paneer" = "panir". */
+export function fold(word: string): string {
+  return word
+    .replace(/(.)\1+/g, '$1')
+    .replace(/([bdgk])h/g, '$1')
+    .replace(/w/g, 'v')
+    .replace(/iy/g, 'i');
+}
+
+/** Edit distance, stopping early once it passes `max`. */
+export function within(a: string, b: string, max: number): boolean {
+  if (Math.abs(a.length - b.length) > max) return false;
+  // one swapped neighbour pair ("panner" for "paneer") counts as one slip
+  if (max >= 1 && a.length === b.length) {
+    const d = [...a].map((c, i) => (c === b[i] ? -1 : i)).filter((i) => i >= 0);
+    if (d.length === 2 && d[1] === d[0] + 1 && a[d[0]] === b[d[1]] && a[d[1]] === b[d[0]]) return true;
+  }
+  const prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    let cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (Math.min(...cur) > max) return false;
+    for (let j = 0; j <= b.length; j++) prev[j] = cur[j];
+  }
+  return prev[b.length] <= max;
 }
 
 /**
@@ -135,12 +178,93 @@ export function matchScore(food: Food, query: string): number {
   return best + lengthBonus + kindBonus;
 }
 
+const foldText = (t: string) => t.split(' ').map(fold).join(' ');
+const vocabCache = new WeakMap<Food[], Map<string, string>>();
+
+/** Every word of every name and alias, folded -> the most common spelling of it. */
+function vocabularyOf(foods: Food[]): Map<string, string> {
+  let v = vocabCache.get(foods);
+  if (v) return v;
+  const counts = new Map<string, number>();
+  for (const f of foods) for (const t of [f.name, ...f.aliases]) for (const w of normalise(t).split(' ')) if (w.length >= 2) counts.set(w, (counts.get(w) ?? 0) + 1);
+  v = new Map();
+  for (const [w, c] of [...counts].sort((a, b) => b[1] - a[1])) if (!v.has(fold(w))) v.set(fold(w), w);
+  // Keep the exact spellings too, so a word that exists is never "corrected".
+  for (const w of counts.keys()) if (!v.has(w)) v.set(w, w);
+  vocabCache.set(foods, v);
+  return v;
+}
+
+/** Fixes each unknown word of 5+ letters that is one edit from a known word ("chiken" -> "chicken"). Known and short words are left alone. */
+export function correctQuery(foods: Food[], q: string): string {
+  const vocab = vocabularyOf(foods);
+  const known = new Set(vocab.values());
+  return q
+    .split(' ')
+    .map((w) => {
+      if (w.length < 5 || known.has(w)) return w;
+      const f = vocab.get(fold(w));
+      if (f) return f;
+      for (const k of known) if (k.length >= 5 && within(w, k, 1)) return k;
+      return w;
+    })
+    .join(' ');
+}
+
+const nameCache = new WeakMap<Food, { names: string[]; folded: string[]; squashed: string[] }>();
+function namesOf(f: Food) {
+  let c = nameCache.get(f);
+  if (!c) {
+    const names = [f.name, ...f.aliases].map(normalise);
+    c = { names, folded: names.map(foldText), squashed: names.map((n) => n.replace(/ /g, '')) };
+    nameCache.set(f, c);
+  }
+  return c;
+}
+
+function rank(foods: Food[], q: string, useCounts: Record<number, number>) {
+  const folded = foldText(q);
+  const squashed = q.replace(/ /g, '');
+  return foods
+    .map((f) => {
+      let s = matchScore(f, q);
+      if (s === 0) {
+        // Same word spelled differently ("paalak paneer"), or run together ("vadapav").
+        const c = namesOf(f);
+        if (c.folded.some((n) => n === folded)) s = 88;
+        else if (squashed.length >= 5 && c.squashed.some((n) => n === squashed)) s = 86;
+        else if (c.folded.some((n) => n.startsWith(folded) || folded.split(' ').every((w) => n.split(' ').some((t) => t.startsWith(w))))) s = 40;
+      }
+      return { f, s };
+    })
+    .filter((x) => x.s > 0);
+}
+
+/** Last resort: foods that share some of the words, the first word counting double ("pesarattu upma" finds Pesarattu). */
+function partial(foods: Food[], q: string) {
+  const words = foldText(q).split(' ').filter((w) => w.length >= 3);
+  if (words.length < 2) return [];
+  return foods
+    .map((f) => {
+      const hay = [f.name, ...f.aliases].map((t) => foldText(normalise(t)).split(' '));
+      let best = 0;
+      for (const tokens of hay) {
+        const hit = words.reduce((acc, w, i) => acc + (tokens.some((t) => t === w) ? (i === 0 ? 2 : 1) : 0), 0);
+        const miss = tokens.filter((t) => !words.includes(t)).length;
+        best = Math.max(best, hit * 10 - miss);
+      }
+      return { f, s: best > 0 ? 1 + best / 100 : 0 };
+    })
+    .filter((x) => x.s > 1);
+}
+
 export function searchFoods(foods: Food[], query: string, limit = 8, useCounts: Record<number, number> = {}): Food[] {
   const { text } = parseQuery(query);
-  const q = text || normalise(query);
-  return foods
-    .map((f) => ({ f, s: matchScore(f, q) }))
-    .filter((x) => x.s > 0)
+  // Unknown words of 5+ letters that are one slip from a known word are fixed first ("panner" -> "paneer").
+  const q = correctQuery(foods, stripFiller(text || normalise(query)));
+  let hits = rank(foods, q, useCounts);
+  if (hits.length === 0) hits = partial(foods, q);
+  return hits
     .sort((a, b) => b.s - a.s || (useCounts[b.f.id] ?? 0) - (useCounts[a.f.id] ?? 0) || a.f.name.localeCompare(b.f.name))
     .slice(0, limit)
     .map((x) => x.f);

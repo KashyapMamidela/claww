@@ -26,6 +26,13 @@ export interface CatalogEntry {
   loadIncrementKg: number | null;
   harderVariationName: string | null;
   easierVariationName: string | null;
+  /** Library v2 (plan 5); absent until the v2 seed is applied. */
+  modes?: string[];
+  level?: 'beginner' | 'intermediate' | 'advanced';
+  equipmentList?: string[];
+  jointLoad?: Record<string, string>;
+  inversion?: boolean;
+  minAgeOk?: number | null;
 }
 
 export type Catalog = Record<string, CatalogEntry>;

@@ -1,0 +1,179 @@
+food,unit,grams,is_default
+"Rice, white, cooked",g,1,true
+"Rice, brown, cooked",g,1,true
+"Pasta, cooked",g,1,true
+"Noodles, egg, cooked",g,1,true
+"Oats, cooked",g,1,true
+"Toor dal, cooked",g,1,true
+"Moong dal, cooked",g,1,true
+"Masoor dal, cooked",g,1,true
+"Chana, cooked",g,1,true
+"Rajma, cooked",g,1,true
+"Black beans, cooked",g,1,true
+"Green gram whole, sprouted raw",g,1,true
+"Potato, boiled",g,1,true
+"Potato, boiled",potato,150,false
+"Potato, fried",g,1,true
+"Egg, boiled",g,1,true
+"Egg, boiled",egg,50,false
+"Egg, fried",g,1,true
+"Egg, fried",egg,46,false
+"Egg, scrambled",g,1,true
+"Egg, scrambled",egg,60,false
+Egg yolk,g,1,true
+Egg yolk,yolk,17,false
+"Chicken breast, cooked",g,1,true
+"Chicken breast, cooked",piece,120,false
+"Chicken thigh, cooked",g,1,true
+"Chicken thigh, cooked",piece,90,false
+"Chicken drumstick, cooked",g,1,true
+"Chicken drumstick, cooked",piece,80,false
+"Mutton, cooked",g,1,true
+"Beef, cooked",g,1,true
+"Pork, cooked",g,1,true
+"Bacon, cooked",g,1,true
+Ham,g,1,true
+"Salmon, cooked",g,1,true
+"Rohu, cooked",g,1,true
+"Pomfret, cooked",g,1,true
+"Mackerel, cooked",g,1,true
+"Sardine, canned",g,1,true
+"Crab, cooked",g,1,true
+"Squid, cooked",g,1,true
+"Shrimp, cooked",g,1,true
+"Cottage cheese, low fat",g,1,true
+Mozzarella cheese,g,1,true
+Parmesan cheese,g,1,true
+Cream cheese,g,1,true
+"Yogurt, Greek",g,1,true
+"Yogurt, Greek",katori,120,false
+"Yogurt, low fat",g,1,true
+"Yogurt, low fat",katori,120,false
+"Milk, skim",g,1,true
+"Milk, skim",glass,250,false
+"Milk, low fat",g,1,true
+"Milk, low fat",glass,250,false
+Condensed milk,g,1,true
+"Khoa substitute, whole milk powder",g,1,true
+Whipping cream,g,1,true
+Soy milk,g,1,true
+Soy milk,glass,250,false
+Almond milk,g,1,true
+Almond milk,glass,250,false
+"Soybeans, cooked",g,1,true
+"Peas, green, cooked",g,1,true
+"Corn, sweet, cooked",g,1,true
+"Spinach, cooked",g,1,true
+"Cabbage, cooked",g,1,true
+"Cauliflower, cooked",g,1,true
+"Carrot, cooked",g,1,true
+"Okra, cooked",g,1,true
+"Brinjal, cooked",g,1,true
+"Pumpkin, cooked",g,1,true
+"Sweet potato, cooked",g,1,true
+"Mushroom, cooked",g,1,true
+"Mixed vegetables, frozen cooked",g,1,true
+"Spring onion, raw",g,1,true
+Leek,g,1,true
+Turnip,g,1,true
+"Yam, elephant foot",g,1,true
+"Colocasia, taro",g,1,true
+"Cassava, tapioca",g,1,true
+Raw banana,g,1,true
+Ash gourd,g,1,true
+Ivy gourd,g,1,true
+French beans,g,1,true
+Mint leaves,g,1,true
+Basil leaves,g,1,true
+Parsley,g,1,true
+Lime,g,1,true
+Lime,lime,44,false
+Lemon,g,1,true
+Lemon,lemon,58,false
+"Mosambi, sweet lime",g,1,true
+Pear,g,1,true
+Pear,pear,180,false
+Peach,g,1,true
+Peach,peach,150,false
+Plum,g,1,true
+Plum,plum,65,false
+Strawberry,g,1,true
+Blueberry,g,1,true
+Kiwi,g,1,true
+Kiwi,kiwi,70,false
+Litchi,g,1,true
+Custard apple,g,1,true
+Jamun,g,1,true
+"Fig, fresh",g,1,true
+"Fig, dried",g,1,true
+"Apricot, dried",g,1,true
+Prunes,g,1,true
+"Coconut, dried",g,1,true
+"Peanuts, roasted",g,1,true
+Pumpkin seeds,g,1,true
+Sunflower seeds,g,1,true
+Flax seeds,g,1,true
+Hazelnuts,g,1,true
+Pecans,g,1,true
+Macadamia,g,1,true
+Brazil nuts,g,1,true
+Pine nuts,g,1,true
+Cocoa powder,g,1,true
+Cocoa powder,tsp,3,false
+Dark chocolate,g,1,true
+Dark chocolate,piece,10,false
+Honey,g,1,true
+Honey,tsp,7,false
+Maple syrup,g,1,true
+Tomato ketchup,g,1,true
+Tomato ketchup,tbsp,17,false
+Vinegar,g,1,true
+Vinegar,tsp,5,false
+"Mustard, prepared",g,1,true
+"Mustard, prepared",tsp,5,false
+Tahini,g,1,true
+Baking powder,g,1,true
+"Yeast, dry",g,1,true
+"Corn flour, starch",g,1,true
+"Ragi, finger millet",g,1,true
+"Quinoa, cooked",g,1,true
+"Barley, pearled, cooked",g,1,true
+Corn tortilla,g,1,true
+Corn tortilla,tortilla,25,false
+Pita bread,g,1,true
+Pita bread,pita,60,false
+Burger bun,g,1,true
+Burger bun,bun,45,false
+"Cracker, plain",g,1,true
+"Biscuit, sweet",g,1,true
+"Biscuit, sweet",biscuit,8,false
+Rusk,g,1,true
+Rusk,slice,12,false
+Popcorn,g,1,true
+Popcorn,cup,8,false
+Potato chips,g,1,true
+Potato chips,packet,30,false
+Cola,g,1,true
+Cola,glass,250,false
+Orange juice,g,1,true
+Orange juice,glass,250,false
+Apple juice,g,1,true
+Apple juice,glass,250,false
+"Coffee, brewed",g,1,true
+"Coffee, brewed",cup,150,false
+"Tea, brewed",g,1,true
+"Tea, brewed",cup,150,false
+"Green tea, brewed",g,1,true
+"Green tea, brewed",cup,150,false
+Beer,g,1,true
+Beer,glass,330,false
+"Wine, red",g,1,true
+"Wine, red",glass,150,false
+Whisky,g,1,true
+Whisky,peg,30,false
+Peanut oil,g,1,true
+Peanut oil,tsp,5,false
+Olive oil,g,1,true
+Olive oil,tsp,5,false
+Margarine,g,1,true
+Margarine,tsp,5,false

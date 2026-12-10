@@ -1,0 +1,22 @@
+Queries people type whose food is not in the list yet (found while building search_cases.csv):
+veg fried rice -> Veg fried rice
+fried rice -> Veg fried rice
+dal chawal -> Dal rice
+dal rice -> Dal rice
+veg thali -> Veg thali
+curd -> Curd
+dahi -> Curd
+yogurt -> Curd
+greek yogurt -> Greek yogurt
+peanuts -> Peanuts
+roasted peanuts -> Peanuts
+groundnut -> Peanuts
+cashew -> Cashew nuts
+kaju -> Cashew nuts
+haldi milk -> Turmeric milk
+turmeric milk -> Turmeric milk
+ice cream -> Ice cream
+chikki -> Chikki
+biscuits -> Biscuits
+marie biscuit -> Biscuits
+brown bread -> Bread, brown

@@ -72,7 +72,13 @@ function foodIndex(foods) {
     const { per100g } = dishPer100g(items, ing);
     per100.set(name, { diet: d.diet, jain: d.jain_ok === 'true', n: per100g });
   }
-  return { per100, units };
+  const breakdowns = new Map(); const dishGrams = new Map();
+  for (const [name] of dishes) {
+    const items = foods.items.filter((i) => i.dish === name);
+    breakdowns.set(name, items.map((i) => ({ ingredient: i.item, grams: Number(i.grams) })));
+    dishGrams.set(name, items.reduce((a, i) => a + Number(i.grams), 0));
+  }
+  return { per100, units, breakdowns, dishGrams };
 }
 
 /** One template item with every number computed from its food. */
@@ -84,6 +90,8 @@ export function computeItem(idx, food, qty) {
   const f = (k, d) => round(p.n[k] === null || p.n[k] === undefined ? null : (p.n[k] * grams) / 100, d);
   return {
     food, unit: u.unit, qty, grams: round(grams, 0),
+    // what the dish is made of, scaled to the grams eaten (an ingredient has none)
+    breakdown: idx.breakdowns.has(food) ? idx.breakdowns.get(food).map((b) => ({ ingredient: b.ingredient, grams: round((b.grams * grams) / idx.dishGrams.get(food), 1) })) : undefined,
     kcal: f('kcal_100g', 0), protein: f('protein_100g', 1), carbs: f('carbs_100g', 1), fat: f('fat_100g', 1),
     fibreG: f('fibre_100g', 1), ironMg: f('iron_mg_100g', 2), calciumMg: f('calcium_mg_100g', 0), vitcMg: f('vitc_mg_100g', 1),
     b12Ug: f('b12_ug_100g', 2), sodiumMg: f('sodium_mg_100g', 0),

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { knownWorkoutSteps, stepStates, workoutStepIds } from './journey';
 import { ANSWERS, experienceLabel, isKnown, valueLabel, type AnswerId } from './answers';
 import { knownFacts } from './knownFacts';
 import { nextAsk, type AskInput } from './askQueue';
@@ -6,9 +7,24 @@ import { nextAsk, type AskInput } from './askQueue';
 const profile = (o: Record<string, unknown> = {}) => ({ id: 'u', name: 'A', email: '', age: 20, gender: 'male', height: 175, weight: 68, goal: 'muscle_gain', experience_level: 'intermediate', equipment: 'gym', personalization_profile: { workoutDefaults: { daysPerWeek: 4, styles: ['upper_lower'] } }, notifications_enabled: true, notification_prompt_shown_at: null, rating_prompt_shown_at: null, training_months: 12, session_minutes: 60, injuries: [], ...o }) as never;
 const resources = (o: Record<string, unknown> = {}) => ({ sources: ['mess'], cookWith: ['kettle'], diet: 'eggetarian', budgetInrDay: 150, planStyle: 'same', availability: { eggs: 'yes' }, avoid: [], ...o }) as never;
 
+describe('equipment step (plan 5, R70)', () => {
+  const withPlace = (equipment: string | null, own?: string[]) => profile({ equipment, personalization_profile: { workoutDefaults: { daysPerWeek: 4, styles: [] }, ...(own ? { equipment: own } : {}) } });
+  it('home with no equipment answer makes the equipment step current; gym skips it', () => {
+    const home = workoutStepIds(false, 'home');
+    expect(stepStates(home, knownWorkoutSteps(withPlace('home')), null).equipment).toBe('current');
+    expect(workoutStepIds(false, 'gym')).not.toContain('equipment');
+    expect(workoutStepIds(false, 'none')).not.toContain('equipment');
+  });
+  it('knows the equipment once it is saved', () => {
+    expect(isKnown('equipment', { profile: withPlace('home', ['dumbbells']), resources: null })).toBe(true);
+    expect(isKnown('equipment', { profile: withPlace('home'), resources: null })).toBe(false);
+    expect(knownWorkoutSteps(withPlace('home', ['bands'])).has('equipment')).toBe(true);
+  });
+});
+
 describe('answers registry', () => {
   it('every AnswerId has a definition that says where it is asked', () => {
-    const ids: AnswerId[] = ['name', 'age', 'sex', 'height', 'weight', 'goal', 'train_style', 'place', 'days', 'experience', 'minutes', 'hard', 'hurts', 'food_source', 'cook_with', 'diet', 'food_availability', 'budget', 'sleep_or_connect', 'favourite_foods', 'fasting_days'];
+    const ids: AnswerId[] = ['name', 'age', 'sex', 'height', 'weight', 'goal', 'train_style', 'place', 'equipment', 'days', 'experience', 'minutes', 'hard', 'hurts', 'food_source', 'cook_with', 'diet', 'food_availability', 'budget', 'sleep_or_connect', 'favourite_foods', 'fasting_days'];
     expect(Object.keys(ANSWERS).sort()).toEqual([...ids].sort());
     for (const id of ids) { expect(ANSWERS[id].id).toBe(id); expect(ANSWERS[id].askedIn.length).toBeGreaterThan(0); }
   });
