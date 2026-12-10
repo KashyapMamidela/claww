@@ -1,3 +1,4 @@
+import { withoutRetired } from './retired';
 import { lastNightSleep } from './sleepTarget';
 import { recoveryKnown } from './dailyGoal';
 import type { FoodProfile } from './foodProfile';
@@ -1140,15 +1141,20 @@ export interface CatalogExercise {
  */
 export async function searchExercises(query: string, equipment: Equipment, modality?: Modality): Promise<CatalogExercise[]> {
   const allowed = EQUIPMENT_TIERS[equipment] ?? EQUIPMENT_TIERS.gym;
-  let q = supabase.from('exercises').select('id, name, modality, muscle_group, equipment').in('equipment', allowed).limit(30);
-  if (modality) q = q.eq('modality', modality);
-  if (query.trim()) q = q.ilike('name', `%${query.trim()}%`);
-  const { data, error } = await q.order('name', { ascending: true });
+  const run = (cols: string) => {
+    let q = supabase.from('exercises').select(cols).in('equipment', allowed).limit(60);
+    if (modality) q = q.eq('modality', modality);
+    if (query.trim()) q = q.ilike('name', `%${query.trim()}%`);
+    return q.order('name', { ascending: true });
+  };
+  // Retired rows (plan 5b) are hidden; the column exists only after docs/v2-pending-5b.sql is applied, so fall back without it.
+  let { data, error } = await run('id, name, modality, muscle_group, equipment, retired');
+  if (error) ({ data, error } = await run('id, name, modality, muscle_group, equipment'));
   if (error) {
     console.warn('[Claww] Failed to search exercises:', error.message);
     return [];
   }
-  return data ?? [];
+  return withoutRetired((data ?? []) as unknown as (CatalogExercise & { retired?: boolean | null })[]).slice(0, 30);
 }
 
 /** Appends an exercise to a specific day of an already-generated plan — the

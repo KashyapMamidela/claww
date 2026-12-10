@@ -12,7 +12,8 @@
 // ghee are separate items), so a dish can never disagree with its ingredients. A dish may state its own
 // kcal_100g in dishes.csv to cross-check against a published figure; the build fails if the two differ by more than 5 %.
 
-import { breakdownNutrition } from '../../supabase/functions/_shared/recipeMath.ts';
+import { breakdownNutrition, yieldHint } from '../../supabase/functions/_shared/recipeMath.ts';
+import { isBatterDish } from './tools/master/methods.mjs';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -105,12 +106,14 @@ export function masterToRows(masterRows, breakdownRows, ingredientByName) {
       source: 'breakdown', source_ref: 'Built from its ingredient rows; quantities are an authored estimate of a typical serving; needs nutritionist review',
       category: m.category, name_hi: m.name_hi, name_te: m.name_te, state: 'cooked', confidence: 'estimated',
     });
-    for (const r of rows) items.push({ dish: m.name, item: r.ingredient, grams: r.grams, household_qty: r.household_qty, household_unit: r.household_unit });
+    for (const r of rows) items.push({ dish: m.name, item: r.ingredient, grams: r.grams, household_qty: r.household_qty, household_unit: r.household_unit, method: r.method ?? '' });
     units.push({ food: m.name, unit: m.typical_unit, grams: m.typical_grams, is_default: 'true' });
     for (const x of list(m.extra_units)) { const [u, gr] = x.split('='); units.push({ food: m.name, unit: u, grams: gr, is_default: 'false' }); }
   }
   return { dishes, items, units };
 }
+
+import { completeUnits } from './units_plan.mjs';
 
 export function loadFoods(dir = here) {
   const read = (f) => (exists(dir, f) ? parseCsv(readFileSync(join(dir, f), 'utf8')) : []);
@@ -124,29 +127,41 @@ export function loadFoods(dir = here) {
   // aliases_extra.csv: spellings and regional names added to a food by name, without touching its recipe (hand-made, master or packaged).
   const extra = new Map(read('aliases_extra.csv').map((r) => [r.food, r.aliases]));
   const notes = new Map(read('review_notes.csv').map((r) => [r.food, r.needs_review_note]));
-  const withExtra0 = (r) => (notes.has(r.name) ? { ...r, needs_review_note: notes.get(r.name) } : r);
+  // retired.csv: rows hidden from search and plans (never deleted); merged_into adds the retired name as an alias of the kept food.
+  const retired = new Map(read('retired.csv').map((r) => [r.food, r]));
+  const mergedAliases = new Map();
+  for (const r of retired.values()) if (r.merged_into) mergedAliases.set(r.merged_into, [...(mergedAliases.get(r.merged_into) ?? []), r.food.toLowerCase()]);
+  const withExtra0 = (r) => {
+    const o = notes.has(r.name) ? { ...r, needs_review_note: notes.get(r.name) } : { ...r };
+    if (mergedAliases.has(r.name)) o.aliases = [...new Set([...(r.aliases ? r.aliases.split('|') : []), ...mergedAliases.get(r.name)])].join('|');
+    o.retired = retired.has(r.name) ? 'true' : 'false';
+    return o;
+  };
   const withExtra = (r) => withExtra0(extra.has(r.name) ? { ...r, aliases: [...new Set([...(r.aliases ? r.aliases.split('|') : []), ...extra.get(r.name).split('|')])].join('|') } : r);
   const base = read('dishes.csv').map((d) => ({ ...d, state: 'cooked', confidence: 'estimated' }));
+  const allDishes = [...base, ...master.dishes].map(withExtra);
+  const ingredientsOut = ingredients.map(withExtra);
   return {
-    ingredients: ingredients.map(withExtra),
-    dishes: [...base, ...master.dishes].map(withExtra),
+    ingredients: ingredientsOut,
+    dishes: allDishes,
     items: [...read('dish_items.csv'), ...master.items],
-    units: [...read('units.csv'), ...read('units_usda.csv'), ...read('units_off.csv'), ...master.units],
+    units: completeUnits([...read('units.csv'), ...read('units_usda.csv'), ...read('units_off.csv'), ...master.units], [...ingredientsOut, ...allDishes]),
   };
 }
 
 /** Per-100 g nutrients of a dish: the sum of its items' contribution, scaled to 100 g of the dish. */
-export function dishPer100g(itemRows, ingredientByName) {
+export function dishPer100g(itemRows, ingredientByName, dishName = itemRows[0]?.dish ?? '') {
   // The sum itself lives in recipeMath.ts, shared with the app and the functions. An unknown ingredient gives null
   // nutrients here; validate() reports it by name.
   const nullRow = Object.fromEntries(NUTRIENTS.map((n) => [n, null]));
   const items = itemRows.map((it) => {
     const ing = ingredientByName.get(it.item);
-    return { name: it.item, grams: Number(it.grams), per100: ing ? Object.fromEntries(NUTRIENTS.map((n) => [n, num(ing[n])])) : nullRow };
+    return { name: it.item, grams: Number(it.grams), method: it.method || null, per100: ing ? Object.fromEntries(NUTRIENTS.map((n) => [n, num(ing[n])])) : nullRow };
   });
+  const hints = items.map((i) => (i.method ? yieldHint(i.name, i.method, isBatterDish(dishName)) : undefined));
   const grams = items.reduce((a, i) => a + i.grams, 0);
   if (grams <= 0) return { per100g: nullRow, grams };
-  const { per100g } = breakdownNutrition(items, grams);
+  const { per100g } = breakdownNutrition(items, grams, hints);
   return { per100g: Object.fromEntries(NUTRIENTS.map((n) => [n, per100g[n] ?? null])), grams };
 }
 
@@ -272,7 +287,7 @@ const arr = (a) => `ARRAY[${a.map(q).join(', ')}]::text[]`;
 
 const opt = (v) => (v ? q(v) : 'NULL');
 /** state, confidence, name_hi, name_te, needs_review_note. name_review stays at its default 'draft' and is never overwritten. */
-const extra = (r) => `${opt(r.state)}, ${opt(r.confidence)}, ${opt(r.name_hi)}, ${opt(r.name_te)}, ${opt(r.needs_review_note)}`;
+const extra = (r) => `${opt(r.state)}, ${opt(r.confidence)}, ${opt(r.name_hi)}, ${opt(r.name_te)}, ${opt(r.needs_review_note)}, ${bool(r.retired)}`;
 
 export function buildSql(data) {
   const ingredientByName = new Map(data.ingredients.map((r) => [r.name, r]));
@@ -297,8 +312,8 @@ export function buildSql(data) {
     );
   }
 
-  const cols = `name, aliases, kind, cuisine, diet, jain_ok, ${NUTRIENTS.join(', ')}, source, source_ref, state, confidence, name_hi, name_te, needs_review_note`;
-  const updates = ['aliases', 'kind', 'cuisine', 'diet', 'jain_ok', ...NUTRIENTS, 'source', 'source_ref', 'state', 'confidence', 'name_hi', 'name_te', 'needs_review_note']
+  const cols = `name, aliases, kind, cuisine, diet, jain_ok, ${NUTRIENTS.join(', ')}, source, source_ref, state, confidence, name_hi, name_te, needs_review_note, retired`;
+  const updates = ['aliases', 'kind', 'cuisine', 'diet', 'jain_ok', ...NUTRIENTS, 'source', 'source_ref', 'state', 'confidence', 'name_hi', 'name_te', 'needs_review_note', 'retired']
     .map((c) => `${c} = EXCLUDED.${c}`).join(',\n  ');
 
   const unitRows = data.units.map((u) => `  (${q(u.food)}, ${q(u.unit)}, ${Number(u.grams)}, ${bool(u.is_default)})`);
@@ -321,7 +336,7 @@ ${foodRows.length === 0 ? '\n-- No food rows yet.\n' : '\n' + block(
     `INSERT INTO foods (${cols}) VALUES\n${foodRows.join(',\n')}\nON CONFLICT (name) DO UPDATE SET\n  ${updates};`
   )}${unitRows.length === 0 ? '' : '\n' + block(
     '',
-    `INSERT INTO food_units (food_id, unit, grams, is_default)\nSELECT f.id, v.unit, v.grams, v.is_default FROM (VALUES\n${unitRows.join(',\n')}\n) AS v(food, unit, grams, is_default)\nJOIN foods f ON f.name = v.food\nON CONFLICT (food_id, unit) DO UPDATE SET grams = EXCLUDED.grams, is_default = EXCLUDED.is_default;`
+    `WITH v(food, unit, grams, is_default) AS (VALUES\n${unitRows.join(',\n')}\n),\nins AS (\n  INSERT INTO food_units (food_id, unit, grams, is_default)\n  SELECT f.id, v.unit, v.grams, v.is_default FROM v JOIN foods f ON f.name = v.food\n  ON CONFLICT (food_id, unit) DO UPDATE SET grams = EXCLUDED.grams, is_default = EXCLUDED.is_default\n  RETURNING 1\n)\n-- A unit that was renamed ("katori" is now "small bowl (katori)") stays in the table but stops being the default; nothing is deleted.\nUPDATE food_units fu SET is_default = false FROM foods f\nWHERE fu.food_id = f.id AND fu.is_default AND f.name IN (SELECT food FROM v)\n  AND NOT EXISTS (SELECT 1 FROM v WHERE v.food = f.name AND v.unit = fu.unit);`
   )}${itemRows.length === 0 ? '' : '\n' + block(
     '',
     `INSERT INTO dish_items (dish_id, item_id, grams)\nSELECT d.id, i.id, v.grams FROM (VALUES\n${itemRows.join(',\n')}\n) AS v(dish, item, grams)\nJOIN foods d ON d.name = v.dish\nJOIN foods i ON i.name = v.item\nON CONFLICT (dish_id, item_id) DO UPDATE SET grams = EXCLUDED.grams;`

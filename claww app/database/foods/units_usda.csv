@@ -109,19 +109,26 @@ Jamun,g,1,true
 "Apricot, dried",g,1,true
 Prunes,g,1,true
 "Coconut, dried",g,1,true
-"Peanuts, roasted",g,1,true
-Pumpkin seeds,g,1,true
-Sunflower seeds,g,1,true
-Flax seeds,g,1,true
-Hazelnuts,g,1,true
+"Peanuts, roasted",g,1,false
+"Peanuts, roasted",handful,28,true
+Pumpkin seeds,g,1,false
+Pumpkin seeds,tbsp,10,true
+Sunflower seeds,g,1,false
+Sunflower seeds,tbsp,10,true
+Flax seeds,g,1,false
+Flax seeds,tbsp,10,true
+Hazelnuts,g,1,false
+Hazelnuts,handful,28,true
 Pecans,g,1,true
 Macadamia,g,1,true
-Brazil nuts,g,1,true
-Pine nuts,g,1,true
+Brazil nuts,g,1,false
+Brazil nuts,piece,5,true
+Pine nuts,g,1,false
+Pine nuts,tbsp,9,true
 Cocoa powder,g,1,true
 Cocoa powder,tsp,3,false
-Dark chocolate,g,1,true
-Dark chocolate,piece,10,false
+Dark chocolate,g,1,false
+Dark chocolate,piece,10,true
 Honey,g,1,true
 Honey,tsp,7,false
 Maple syrup,g,1,true
@@ -144,23 +151,25 @@ Pita bread,g,1,true
 Pita bread,pita,60,false
 Burger bun,g,1,true
 Burger bun,bun,45,false
-"Cracker, plain",g,1,true
-"Biscuit, sweet",g,1,true
-"Biscuit, sweet",biscuit,8,false
-Rusk,g,1,true
+"Cracker, plain",g,1,false
+"Cracker, plain",piece,5,true
+"Biscuit, sweet",g,1,false
+"Biscuit, sweet",biscuit,8,true
+Rusk,g,1,false
 Rusk,slice,12,false
+Rusk,piece,10,true
 Popcorn,g,1,true
 Popcorn,cup,8,false
-Potato chips,g,1,true
-Potato chips,packet,30,false
+Potato chips,g,1,false
+Potato chips,packet,30,true
 Cola,g,1,true
 Cola,glass,250,false
-Orange juice,g,1,true
-Orange juice,glass,250,false
-Apple juice,g,1,true
-Apple juice,glass,250,false
-"Coffee, brewed",g,1,true
-"Coffee, brewed",cup,150,false
+Orange juice,g,1,false
+Orange juice,glass,200,true
+Apple juice,g,1,false
+Apple juice,glass,200,true
+"Coffee, brewed",g,1,false
+"Coffee, brewed",cup,150,true
 "Tea, brewed",g,1,true
 "Tea, brewed",cup,150,false
 "Green tea, brewed",g,1,true

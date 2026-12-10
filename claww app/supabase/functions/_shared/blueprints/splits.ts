@@ -160,10 +160,15 @@ function slotFor(goal: BlueprintGoal, spec: Spec): BlueprintSlot {
   return slot;
 }
 
+/** Bodyweight sets use 10-20 reps (low-rep ranges need load a body cannot add). */
+function bodyweightReps(slot: BlueprintSlot): BlueprintSlot {
+  return slot.repRange[0] < 10 ? { ...slot, repRange: [10, 20] } : slot;
+}
+
 export function splitBlueprint(split: Split, days: number, goal: BlueprintGoal, place: BlueprintPlace): Blueprint | null {
   const template = SPLITS[split]?.[days];
   if (!template) return null;
-  const outDays: BlueprintDay[] = template.map((d) => ({ name: d.name, slots: d.slots.map((s) => slotFor(goal, s)) }));
+  const outDays: BlueprintDay[] = template.map((d) => ({ name: d.name, slots: d.slots.map((s) => (place === 'none' ? bodyweightReps(slotFor(goal, s)) : slotFor(goal, s))) }));
   const placeTitle = place === 'gym' ? 'gym' : place === 'home' ? 'home' : 'no equipment';
   return {
     id: `${goal}-${place}-${split.toLowerCase()}-${days}d`,
@@ -173,7 +178,7 @@ export function splitBlueprint(split: Split, days: number, goal: BlueprintGoal, 
     goal,
     place,
     daysPerWeek: days,
-    minMonths: 0,
+    minMonths: 0, // a style the user picked is honoured at any experience (the beginner ramp eases them in)
     split,
     rationale:
       split === 'BRO' || (split === 'PPL' && days <= 3)

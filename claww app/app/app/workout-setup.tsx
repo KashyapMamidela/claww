@@ -7,7 +7,7 @@ import { COLORS, FONT, BG, bg } from '../lib/theme';
 import { useAppState } from '../lib/appState';
 import { basicsSummary, hasBasics, profileBasics, useProfile } from '../lib/profile';
 import { saveWorkoutIntake, type Equipment, type Goal, type SplitPreference, type WorkoutIntensity } from '../lib/data';
-import { INJURY_PARTS, SEVERITIES, SPLIT_BLURBS, SPLIT_DAYS, SPLIT_IDS, SPLIT_LABELS, cleanTrainStyles, type Injury, type InjuryPart, type Severity, type Split } from '../lib/engine';
+import { INJURY_PARTS, SEEK_HELP_LINE, SEVERITIES, SPLIT_BLURBS, SPLIT_DAYS, SPLIT_IDS, SPLIT_LABELS, cleanTrainStyles, type Injury, type InjuryPart, type Severity, type Split } from '../lib/engine';
 import { planCard, planBarLine } from '../lib/planCard';
 import { knownWorkoutSteps, stepStates, workoutStepIds } from '../lib/journey';
 import { checkBodyStat, parseBodyNumber } from '../lib/bodyStats';
@@ -426,6 +426,9 @@ export default function WorkoutSetup() {
                 </Surface>
               </PressScale>
             ))}
+            {injuryOf(sheetPart)?.severity === 'severe' ? (
+              <Text style={{ color: COLORS.textMuted, fontSize: 13, lineHeight: 18, fontFamily: BG[400] }}>{SEEK_HELP_LINE}</Text>
+            ) : null}
             {injuryOf(sheetPart) ? (
               <Button variant="secondary" size="md" fullWidth onPress={() => setSeverity(sheetPart, null)}>
                 Remove {INJURY_PARTS.find((p) => p.part === sheetPart)!.label.toLowerCase()}

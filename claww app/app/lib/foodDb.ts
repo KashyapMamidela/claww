@@ -5,6 +5,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import NetInfo from '@react-native-community/netinfo';
 import { supabase } from './supabase';
+import { fetchAllPages } from './paging';
+import { withoutRetired } from './retired';
 import { chooseFoodList, pickCacheSet, resolveFood, searchFoods, type Food, type Resolved } from './foodLookup';
 
 const CACHE_KEY = 'claww.foodCache.v1';
@@ -47,6 +49,7 @@ interface FoodRow {
   fibre_100g: number | null; iron_mg_100g: number | null; calcium_mg_100g: number | null; vitc_mg_100g: number | null;
   b12_ug_100g: number | null; sodium_mg_100g: number | null; sugar_100g: number | null; cost_inr_100g: number | null;
   reviewed_by: string | null;
+  retired?: boolean | null;
   food_units: { unit: string; grams: number; is_default: boolean | null }[] | null;
 }
 
@@ -88,8 +91,13 @@ export async function loadFoods(): Promise<Food[]> {
   if (memory) return memory;
   // Offline: don't hammer the network on every keystroke; try the full list again after a short pause.
   if (fallback && Date.now() - fallback.at < RETRY_AFTER_MS) return fallback.foods;
-  const { data, error } = await supabase.from('foods').select(COLUMNS).order('name').limit(2000);
-  const online = !error && data ? (data as unknown as FoodRow[]).map(toFood) : null;
+  // Retired rows (junk combinations, merged duplicates) stay in the table but are hidden here. An older database has no column yet.
+  // Supabase returns 1,000 rows per request at most, so the table is read in pages (name is unique, so the order is stable).
+  const readAll = (cols: string) => fetchAllPages<FoodRow>((from, to) => supabase.from('foods').select(cols).order('name').range(from, to) as unknown as PromiseLike<{ data: FoodRow[] | null; error: unknown }>);
+  let res = await readAll(COLUMNS + ', retired');
+  if (res.error) res = await readAll(COLUMNS);
+  const { data, error } = res;
+  const online = !error && data ? withoutRetired(data as unknown as FoodRow[]).map(toFood) : null;
   const cached = online ? null : (await readCache())?.foods ?? null;
   const foods = chooseFoodList({ online, cached });
   if (!online) {

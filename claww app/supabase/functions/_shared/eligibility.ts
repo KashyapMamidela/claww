@@ -31,7 +31,7 @@ export interface EligibilityUser {
 
 /** Which joint's load an injured body part rules out. */
 export const INJURY_JOINT: Record<InjuryPart, string> = {
-  knee: 'knee', lower_back: 'spine', shoulder: 'shoulder', wrist: 'wrist', ankle: 'ankle', hip: 'hip', elbow: 'elbow', neck: 'neck',
+  knee: 'knee', lower_back: 'spine', shoulder: 'shoulder', wrist: 'wrist', ankle: 'ankle', hip: 'hip', elbow: 'elbow', neck: 'neck', foot: 'ankle', hamstring: 'hip', chest: 'shoulder', upper_back: 'spine', groin: 'hip',
 };
 
 export function eligible(ex: LibraryExercise, u: EligibilityUser): boolean {

@@ -6,7 +6,7 @@ import { ALL_BLUEPRINTS as BLUEPRINTS } from '../_shared/blueprints/all.ts';
 import { buildStyledPlan, cleanStyles, needsStyledPlan } from '../_shared/stylePlan.ts';
 import { injuriesFromText, parseInjuries } from '../_shared/injuryRules.ts';
 import {
-  applyBlockWeek, applyIntensity, applyRegenerationReason, fillBlueprint, fitPlan, INTENSITIES, nextBlockState, pickBlueprint, splitFromPreference, toPlan,
+  applyBeginnerRamp, applyBlockWeek, applyIntensity, applyRegenerationReason, fillBlueprint, fitPlan, INTENSITIES, nextBlockState, pickBlueprint, splitFromPreference, toPlan,
   type BlockState, type Intensity, type CatalogRow, type PlanOut,
 } from '../_shared/planTree.ts';
 import { eligibilityFor } from '../_shared/eligibility.ts';
@@ -193,7 +193,7 @@ Deno.serve(async (req: Request) => {
         variant: reason === 'wrong_focus' ? Math.floor(Date.now() / 1000) : 0,
       });
       const fitted = fitPlan(filled, planProfile, picked.blueprint.goal);
-      const adjusted = applyBlockWeek(applyRegenerationReason(fitted.plan, reason), block.blockWeek);
+      const adjusted = applyBlockWeek(applyBeginnerRamp(applyRegenerationReason(fitted.plan, reason), planProfile.trainingMonths, block.blockNumber, block.blockWeek), block.blockWeek);
       if (adjusted.days.length === 0) {
         console.error('[generate-plan] FELL BACK: the blueprint filled with no sessions.');
         await logGenerationFailure(supabase, user.id, 'generate-plan', 'grounding_emptied', `blueprint ${picked.blueprint.id} filled with no sessions`);

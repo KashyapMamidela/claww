@@ -18,8 +18,8 @@
           "role": "main",
           "sets": 3,
           "repRange": [
-            8,
-            12
+            10,
+            20
           ],
           "rir": 2,
           "restSec": 120
@@ -29,8 +29,8 @@
           "role": "main",
           "sets": 3,
           "repRange": [
-            8,
-            12
+            10,
+            20
           ],
           "rir": 2,
           "restSec": 120
@@ -40,8 +40,8 @@
           "role": "main",
           "sets": 3,
           "repRange": [
-            8,
-            12
+            10,
+            20
           ],
           "rir": 2,
           "restSec": 120
@@ -78,8 +78,8 @@
           "role": "main",
           "sets": 3,
           "repRange": [
-            8,
-            12
+            10,
+            20
           ],
           "rir": 2,
           "restSec": 120
@@ -89,8 +89,8 @@
           "role": "main",
           "sets": 3,
           "repRange": [
-            8,
-            12
+            10,
+            20
           ],
           "rir": 2,
           "restSec": 120
@@ -100,8 +100,8 @@
           "role": "main",
           "sets": 3,
           "repRange": [
-            8,
-            12
+            10,
+            20
           ],
           "rir": 2,
           "restSec": 120

@@ -2,6 +2,7 @@
 // and lets lib/trackerMath.ts do all the arithmetic, so switching a chart's
 // range never refetches.
 
+import { fetchAllPages } from './paging';
 import { supabase } from './supabase';
 import { TTL, cachedQuery } from './requestCache';
 import { localDay, tableKey } from './cacheKeys';
@@ -28,17 +29,21 @@ const YEAR_MS = 365 * 24 * 3_600_000;
 export async function loadTrackerData(userId: string): Promise<TrackerData> {
   const since = new Date(Date.now() - YEAR_MS).toISOString();
   const [setsRes, mealsRes, sleepRes, profile, recentSets] = await Promise.all([
+    // Pages of 1,000: one request never returns more, whatever .limit() says.
     cachedQuery(tableKey('workout_logs', userId, 'tracker-year', localDay()), TTL.day, () =>
-      supabase
-        .from('workout_logs')
-        .select('exercise_name, reps_achieved, reps_prescribed, weight_achieved, weight_prescribed, completed_at')
-        .eq('user_id', userId)
-        .gte('completed_at', since)
-        .order('completed_at', { ascending: false })
-        .limit(5000)
+      fetchAllPages((from, to) =>
+        supabase
+          .from('workout_logs')
+          .select('exercise_name, reps_achieved, reps_prescribed, weight_achieved, weight_prescribed, completed_at')
+          .eq('user_id', userId)
+          .gte('completed_at', since)
+          .order('completed_at', { ascending: false })
+          .order('id')
+          .range(from, to)
+      )
     ),
-    cachedQuery(tableKey('meal_logs', userId, 'tracker-year', localDay()), TTL.day, () => supabase.from('meal_logs').select('calories, protein_g, logged_at').eq('user_id', userId).gte('logged_at', since).limit(4000)),
-    cachedQuery(tableKey('sleep_logs', userId, 'tracker-year', localDay()), TTL.day, () => supabase.from('sleep_logs').select('hours, logged_at').eq('user_id', userId).gte('logged_at', since).limit(1000)),
+    cachedQuery(tableKey('meal_logs', userId, 'tracker-year', localDay()), TTL.day, () => fetchAllPages((from, to) => supabase.from('meal_logs').select('calories, protein_g, logged_at').eq('user_id', userId).gte('logged_at', since).order('logged_at').order('id').range(from, to))),
+    cachedQuery(tableKey('sleep_logs', userId, 'tracker-year', localDay()), TTL.day, () => fetchAllPages((from, to) => supabase.from('sleep_logs').select('hours, logged_at').eq('user_id', userId).gte('logged_at', since).order('logged_at').order('id').range(from, to))),
     getProfile(userId),
     getRecentLoggedSets(userId),
   ]);

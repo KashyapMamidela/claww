@@ -180,7 +180,7 @@ Jowar roti,roti,45,true
 Bajra roti,roti,45,true
 "Rice, cooked",katori,150,true
 "Rice, cooked",plate,300,false
-Curd rice,katori,180,true
+Curd rice,katori,150,true
 Jeera rice,katori,150,true
 Jeera rice,plate,300,false
 Lemon rice,katori,150,true
@@ -190,13 +190,13 @@ Tamarind rice,plate,300,false
 Vegetable pulao,plate,300,true
 Chicken biryani (home),plate,300,true
 Chicken biryani (restaurant),plate,300,true
-Vegetable biryani,plate,330,true
-Egg biryani,plate,330,true
+Vegetable biryani,plate,300,true
+Egg biryani,plate,300,true
 Chicken fried rice,plate,300,true
 Egg fried rice,plate,280,true
 Vegetable fried rice,plate,280,true
 "Hakka noodles, veg",plate,250,true
-Khichdi,katori,200,true
+Khichdi,katori,150,true
 Dal tadka,katori,150,true
 Moong dal,katori,150,true
 Masoor dal,katori,150,true
@@ -207,67 +207,67 @@ Rajma masala,katori,150,true
 Chole masala,katori,150,true
 Dal makhani,katori,150,true
 Lobia curry,katori,150,true
-"Sundal, chana",katori,120,true
+"Sundal, chana",katori,150,true
 Sprouts salad,katori,150,true
 Soya chunks curry,katori,150,true
-Soya chunks fry,katori,100,true
+Soya chunks fry,katori,150,true
 Kadhi,katori,150,true
 Aloo gobi,katori,150,true
-Aloo sabzi,katori,120,true
-Bhindi fry,katori,124,true
-Baingan bharta,katori,169,true
-Cabbage poriyal,katori,116,true
-Beans poriyal,katori,114,true
+Aloo sabzi,katori,150,true
+Bhindi fry,katori,150,true
+Baingan bharta,katori,150,true
+Cabbage poriyal,katori,150,true
+Beans poriyal,katori,150,true
 Mixed vegetable curry,katori,150,true
-"Palak, spinach sabzi",katori,120,true
+"Palak, spinach sabzi",katori,150,true
 Tomato curry,katori,150,true
-Pumpkin sabzi,katori,120,true
-Coconut chutney,tbsp,30,true
+Pumpkin sabzi,katori,150,true
+Coconut chutney,2 tbsp,30,true
 Coconut chutney,katori,60,false
-Peanut chutney,tbsp,30,true
-Raita,katori,121,true
-Egg bhurji,serving,154,true
+Peanut chutney,2 tbsp,30,true
+Raita,katori,150,true
+Egg bhurji,serving,155,true
 Omelette,serving,120,true
 Egg curry,serving,220,true
 Boiled eggs,egg,50,true
-Chicken curry,katori,233,true
-Chicken fry,serving,158,true
-Grilled chicken breast,serving,172,true
-Fish curry,katori,200,true
-Fish fry,serving,134,true
-Mutton curry,katori,203,true
-Prawn fry,serving,128,true
+Chicken curry,katori,150,true
+Chicken fry,serving,160,true
+Grilled chicken breast,serving,170,true
+Fish curry,katori,150,true
+Fish fry,serving,135,true
+Mutton curry,katori,150,true
+Prawn fry,serving,130,true
 Idli,idli,40,true
 Plain dosa,dosa,80,true
-Masala dosa,dosa,264,true
+Masala dosa,dosa,265,true
 Uttapam,uttapam,120,true
 Upma,katori,150,true
 Poha,katori,150,true
 Ven pongal,katori,150,true
 Medu vada,vada,50,true
 Besan chilla,chilla,90,true
-Oats porridge with milk,katori,250,true
-Bread omelette,serving,172,true
+Oats porridge with milk,katori,150,true
+Bread omelette,serving,170,true
 Samosa,samosa,80,true
 Vada pav,vada pav,150,true
 Pav bhaji,plate,300,true
-Peanut chaat,katori,100,true
+Peanut chaat,katori,150,true
 Roasted peanuts,handful,30,true
 "Papad, roasted",papad,12,true
-Turmeric milk,glass,200,true
+Turmeric milk,glass,250,true
 Chai with sugar,cup,150,true
 Chai without sugar,cup,150,true
 Coffee with milk and sugar,cup,150,true
 Sweet lassi,glass,250,true
 Masala buttermilk,glass,250,true
-Banana shake,glass,305,true
-Whey protein shake with water,glass,280,true
-Whey protein shake with milk,glass,280,true
-"Avocado",g,1,true
-"Avocado",piece,136,false
-"Avocado",slice,20,false
-"Lettuce and salad greens",g,1,true
-"Lettuce and salad greens",handful,30,false
+Banana shake,glass,250,true
+Whey protein shake with water,glass,250,true
+Whey protein shake with milk,glass,250,true
+Avocado,g,1,true
+Avocado,piece,136,false
+Avocado,slice,20,false
+Lettuce and salad greens,g,1,true
+Lettuce and salad greens,handful,30,false
 "Capsicum, red",g,1,true
 "Capsicum, red",piece,120,false
 "Capsicum, yellow",g,1,true
@@ -285,9 +285,9 @@ Curry leaves,g,1,true
 Ragi flour,g,1,true
 "Cream, heavy",g,1,true
 "Cream, heavy",tbsp,15,false
-Almonds,g,1,true
+Almonds,g,1,false
 Almonds,piece,1.2,false
-Almonds,handful,28,false
+Almonds,handful,28,true
 Bottle gourd,g,1,true
 Ridge gourd,g,1,true
 "Plantain, raw",g,1,true
@@ -300,8 +300,8 @@ Jackfruit,g,1,true
 Muskmelon,g,1,true
 Coconut water,ml,1,false
 Coconut water,glass,250,true
-Pistachios,g,1,true
-Pistachios,handful,28,false
+Pistachios,g,1,false
+Pistachios,handful,28,true
 Sprouted moong,g,1,true
 Rava dosa,dosa,110.0,true
 Pesarattu,dosa,110.0,true
@@ -319,25 +319,25 @@ Avial,katori,150.0,true
 Kootu,katori,150.0,true
 Chicken chettinad,plate,200.0,true
 Prawn masala,plate,220.0,true
-Mutton biryani,plate,400.0,true
-Masala vada,vada,35.2,true
+Mutton biryani,plate,300,true
+Masala vada,vada,35,true
 Potato bonda,bonda,55.0,true
-Payasam,katori,190.3,true
+Payasam,katori,150,true
 Ragi dosa,dosa,110.0,true
 Ragi mudde,ball,160.0,true
 Lemon rice with peanuts,plate,240.0,true
 Pappu annam,plate,300.0,true
-Butter chicken,plate,268.0,true
-Chicken tikka,piece,33.3,true
-Tandoori chicken,piece,116.0,true
+Butter chicken,katori,150,true
+Chicken tikka,piece,35,true
+Tandoori chicken,piece,115,true
 Chicken 65,plate,170.0,true
-Paneer butter masala,plate,229.5,true
-Palak paneer,plate,276.5,true
+Paneer butter masala,katori,150,true
+Palak paneer,katori,150,true
 Paneer bhurji,plate,200.0,true
-Matar paneer,plate,253.5,true
-Kadai paneer,plate,245.0,true
-Paneer tikka,piece,36.7,true
-Mushroom masala,plate,241.5,true
+Matar paneer,katori,150,true
+Kadai paneer,katori,150,true
+Paneer tikka,piece,35,true
+Mushroom masala,plate,240,true
 Bhatura,bhatura,105.0,true
 Kulcha,kulcha,100.0,true
 Missi roti,roti,70.0,true
@@ -346,32 +346,32 @@ Paneer paratha,paratha,100.0,true
 Methi paratha,paratha,90.0,true
 Tandoori roti,roti,55.0,true
 Butter naan,naan,110.0,true
-Aloo matar,plate,231.5,true
+Aloo matar,plate,230,true
 Jeera aloo,plate,170.0,true
 Lauki sabzi,katori,150.0,true
 Mutton rogan josh,plate,250.0,true
-Mutton keema,plate,251.0,true
+Mutton keema,plate,250,true
 Matar pulao,plate,260.0,true
 Salted lassi,glass,250.0,true
-Mango lassi,glass,310.0,true
-Nimbu pani,glass,240.0,true
+Mango lassi,glass,250,true
+Nimbu pani,glass,250,true
 Gulab jamun,piece,50.0,true
-Jalebi,piece,36.7,true
-Kheer,katori,245.3,true
-Suji halwa,katori,200.0,true
-Gajar halwa,katori,212.0,true
-Besan ladoo,piece,32.5,true
+Jalebi,piece,35,true
+Kheer,katori,150,true
+Suji halwa,katori,100,true
+Gajar halwa,katori,100,true
+Besan ladoo,piece,35,true
 Dahi vada,plate,170.0,true
 Dhokla,piece,30.0,true
-Thepla,thepla,80.0,true
+Thepla,thepla,43,true
 Egg roll,roll,190.0,true
 Bread toast with butter,slice,30.0,true
-Veg sandwich,sandwich,151.0,true
+Veg sandwich,sandwich,150,true
 Peanut butter toast,slice,40.0,true
 Gobi manchurian,plate,220.0,true
 Chicken hakka noodles,plate,350.0,true
 Sprouts curry,katori,150.0,true
-Fruit bowl,katori,200.0,true
+Fruit bowl,katori,150,true
 Kale,g,1,true
 Kale,handful,25,false
 Arugula,g,1,true
@@ -399,61 +399,62 @@ Cheese slice,g,1,true
 Cheese slice,slice,20,false
 Mayonnaise,g,1,true
 Mayonnaise,tbsp,14,false
-"Chocolate, dark",g,1,true
-"Chocolate, dark",piece,10,false
-"Ice cream, vanilla",g,1,true
-"Ice cream, vanilla",scoop,66,false
-French fries,g,1,true
+"Chocolate, dark",g,1,false
+"Chocolate, dark",piece,10,true
+"Ice cream, vanilla",g,1,false
+"Ice cream, vanilla",scoop,66,true
+French fries,g,1,false
 French fries,portion,117,false
+French fries,small,80,true
 Cornflakes,g,1,true
 Cornflakes,bowl,30,false
 Sambar rice,plate,300.0,true
 Rasam rice,plate,300.0,true
 Lemon sevai,plate,220.0,true
 Egg dosa,dosa,160.0,true
-Set dosa,set,50.0,true
+Set dosa,set,150,true
 Neer dosa,dosa,60.0,true
 Kothu parotta,plate,300.0,true
-Tomato pappu,katori,170.0,true
+Tomato pappu,katori,150,true
 Mirchi bajji,piece,40.0,true
 Onion pakoda,plate,100.0,true
-Aloo tikki,piece,62.2,true
+Aloo tikki,piece,60,true
 Pani puri,piece,25.0,true
 Bhel puri,plate,150.0,true
 Kachori,piece,70.0,true
-Dal fry,katori,170.0,true
-Shahi paneer,katori,180.0,true
+Dal fry,katori,150,true
+Shahi paneer,katori,150,true
 Malai kofta,plate,220.0,true
-Baingan masala,katori,167.2,true
+Baingan masala,katori,150,true
 Chicken korma,plate,240.0,true
 Keema pav,plate,300.0,true
 Seekh kebab,piece,50.0,true
-Fish tikka,plate,179.2,true
-Paneer biryani,plate,380.0,true
+Fish tikka,plate,180,true
+Paneer biryani,plate,300,true
 Chole bhature plate,plate,360.0,true
 Rasgulla,piece,50.0,true
-Kulfi,piece,90.2,true
-Khakhra,piece,12.5,true
+Kulfi,piece,60,true
+Khakhra,piece,10,true
 Sabudana khichdi,plate,200.0,true
-Roasted makhana,bowl,30.3,true
+Roasted makhana,bowl,30,true
 Dalia porridge,bowl,280.0,true
 Masala oats,bowl,260.0,true
 Egg sandwich,sandwich,150.0,true
 Cheese sandwich,sandwich,130.0,true
 Chicken sandwich,sandwich,190.0,true
-Veg burger,burger,201.0,true
+Veg burger,burger,200,true
 Chicken burger,burger,230.0,true
-French fries portion,portion,117.0,true
+French fries portion,portion,115,true
 Pizza slice,slice,110.0,true
 Veg momos,piece,25.0,true
-Chicken momos,piece,26.7,true
+Chicken momos,piece,25,true
 Chilli chicken,plate,220.0,true
 Chilli paneer,plate,200.0,true
 Sweet corn soup,bowl,250.0,true
 Filter coffee,cup,150.0,true
 Cold coffee,glass,250.0,true
-Green tea,cup,200.0,true
-Black coffee,cup,200.0,true
+Green tea,cup,150,true
+Black coffee,cup,150,true
 Fruit salad,bowl,250.0,true
 Chicken salad,plate,280.0,true
 Tuna sandwich,sandwich,170.0,true

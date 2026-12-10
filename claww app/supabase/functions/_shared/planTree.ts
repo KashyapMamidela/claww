@@ -127,6 +127,8 @@ export interface CatalogRow {
   id?: string;
   name: string;
   modality: string;
+  /** Retired rows (plan 5b) never fill a slot. */
+  retired?: boolean | null;
   equipment: string;
   primary_muscle?: string | null;
   movement_pattern?: string | null;
@@ -211,6 +213,8 @@ const SUBSTITUTES: Record<string, string[]> = {
   horizontal_push: ['vertical_push'],
   knee_flexion: ['hinge'],
   knee_extension: ['lunge'],
+  core_flexion: ['core_anti_extension'],
+  core_anti_rotation: ['core_anti_extension'],
 };
 
 export function fillBlueprint(blueprint: Blueprint, catalog: CatalogRow[], opts: FillOptions): FilledPlan {
@@ -218,7 +222,7 @@ export function fillBlueprint(blueprint: Blueprint, catalog: CatalogRow[], opts:
   const block = opts.blockNumber ?? 1;
   const variant = opts.variant ?? 0;
   const pool = catalog.filter(
-    (e) => e.modality === 'strength' && opts.allowedEquipment.includes(e.equipment) && !!e.movement_pattern && !dislikes.has(e.name.trim().toLowerCase()) && (!opts.eligibility || eligible(e, opts.eligibility))
+    (e) => e.modality === 'strength' && e.retired !== true && opts.allowedEquipment.includes(e.equipment) && !!e.movement_pattern && !dislikes.has(e.name.trim().toLowerCase()) && (!opts.eligibility || eligible(e, opts.eligibility))
   );
   const banned = contraindicatedPatterns(opts.injuries);
   const loadedMains = (opts.trainingMonths ?? 0) >= 12 && opts.allowedEquipment.includes('gym');
@@ -369,6 +373,10 @@ export function excusedMuscles(injuries: Injury[]): Set<string> {
     if (TWICE_A_WEEK.includes(m.primary)) excused.add(m.primary);
     for (const sec of m.secondary) if (sec === 'glutes') excused.add(sec);
   }
+  // A wrist that hurts takes push-ups away, which can be the only chest work with no equipment (trainer pre-review).
+  if (injuries.some((i) => i.part === 'wrist' && i.severity !== 'mild')) excused.add('chest');
+  // Dips are the only bodyweight shoulder work a severe elbow leaves out of reach.
+  if (injuries.some((i) => i.part === 'elbow' && i.severity === 'severe')) excused.add('shoulders');
   return excused;
 }
 
@@ -519,6 +527,17 @@ export function nextBlockState(previous: (BlockState & { createdAtMs: number }) 
   const weeks = Math.max(0, Math.floor((nowMs - previous.createdAtMs) / (7 * 24 * 60 * 60 * 1000)));
   const index = (previous.blockNumber - 1) * BLOCK_WEEKS + (previous.blockWeek - 1) + weeks;
   return { blockNumber: Math.floor(index / BLOCK_WEEKS) + 1, blockWeek: (index % BLOCK_WEEKS) + 1 };
+}
+
+/**
+ * Beginners (under 6 months of training) ease in during the first block: 2 sets per exercise in weeks 1-2, 3 in weeks 3-4,
+ * then the template's sets. It only ever lowers sets. Months unknown counts as experienced (the profile default is 12).
+ */
+export function applyBeginnerRamp(plan: FilledPlan, trainingMonths: number | null | undefined, blockNumber: number, blockWeek: number): FilledPlan {
+  if (trainingMonths == null || trainingMonths >= 6 || blockNumber !== 1 || blockWeek > 4) return plan;
+  const cap = blockWeek <= 2 ? 2 : 3;
+  const days = plan.days.map((d) => ({ ...d, slots: d.slots.map((s) => ({ ...s, sets: Math.min(s.sets, cap) })) }));
+  return { ...plan, days, adjustments: [...plan.adjustments, `Weeks ${blockWeek <= 2 ? '1-2' : '3-4'}: ${cap} sets per exercise while you ease in`] };
 }
 
 /** Week 6 is lighter: one set fewer on every slot (never below 1). */
