@@ -3,7 +3,7 @@ import { ScrollView, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { COLORS, FONT, BG, bg } from '../../lib/theme';
 import { useAppState, type MealLogRow, type MealType } from '../../lib/appState';
-import { searchFoodDb, recordFoodUse } from '../../lib/foodDb';
+import { searchFoodDb, recordFoodUse, breakDownFood } from '../../lib/foodDb';
 import { defaultUnit, gramsFor, nutrientsFor, parseQuery, unitsFor, type Food } from '../../lib/foodLookup';
 import { BottomSheet } from '../ui/BottomSheet';
 import { Skeleton } from '../ui/Skeleton';
@@ -88,6 +88,8 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [asked, setAsked] = useState<string | null>(null);
+  const [breaking, setBreaking] = useState(false);
+  const [breakMsg, setBreakMsg] = useState<string | null>(null);
 
   useEffect(() => {
     if (visible && initialQuery) setQuery(initialQuery);
@@ -115,6 +117,21 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
       clearTimeout(t);
     };
   }, [query, visible]);
+
+  const breakDown = async () => {
+    const q = query.trim();
+    setBreaking(true);
+    setBreakMsg(null);
+    const r = await breakDownFood(q);
+    setBreaking(false);
+    if (r.ok && r.saved) {
+      const found = await searchFoodDb(q, 8);
+      setResults(found);
+      if (found.length === 0) setBreakMsg('Saved. Search again in a moment.');
+      return;
+    }
+    setBreakMsg(r.message ?? "We couldn't break that one down.");
+  };
 
   const reset = () => {
     setQuery('');
@@ -296,7 +313,13 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
               ))}
               {query.trim().length >= 2 && !searching && results.length === 0 ? (
                 <View style={{ paddingVertical: 14, gap: 10 }}>
-                  <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[400] }}>Nothing found for "{query.trim()}". Try one word, or describe it instead.</Text>
+                  <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[400] }}>Not in our list yet · Break it down</Text>
+                  {!onPickFood ? (
+                    <Button variant="primary" accent={G} size="lg" fullWidth saving={breaking} onPress={breakDown}>
+                      Break it down
+                    </Button>
+                  ) : null}
+                  {breakMsg ? <Text style={{ color: COLORS.textMuted, fontSize: 14, fontFamily: BG[400] }}>{breakMsg}</Text> : null}
                   {/* v2 plan 3 (X1): a search with no result always has a next step */}
                   {onPickFood ? (
                     <Button variant="primary" accent={G} size="lg" fullWidth onPress={close}>

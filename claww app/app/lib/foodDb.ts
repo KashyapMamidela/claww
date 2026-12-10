@@ -3,6 +3,7 @@
 // favourites stay in that set. The search, units and nutrient maths are in lib/foodLookup.ts.
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import NetInfo from '@react-native-community/netinfo';
 import { supabase } from './supabase';
 import { chooseFoodList, pickCacheSet, resolveFood, searchFoods, type Food, type Resolved } from './foodLookup';
 
@@ -112,6 +113,23 @@ export async function searchFoodDb(query: string, limit = 8): Promise<Food[]> {
 
 export async function resolveFoodDb(input: string): Promise<Resolved | null> {
   return resolveFood(await loadFoods(), input, await readUses());
+}
+
+/** Asks the breakdown-food function to build a food from its ingredients. The numbers come from the foods table, never the model. */
+export async function breakDownFood(query: string): Promise<{ ok: true; saved: boolean; message?: string } | { ok: false; offline?: boolean; message: string }> {
+  const net = await NetInfo.fetch().catch(() => null);
+  if (net && net.isConnected === false) return { ok: false, offline: true, message: 'Breaking a food down needs a connection. You can add your own instead.' };
+  try {
+    const { data, error } = await supabase.functions.invoke('breakdown-food', { body: { query } });
+    if (error) return { ok: false, message: "We couldn't break that one down. Try again, or add your own." };
+    if (data?.saved) {
+      clearFoodMemory();
+      return { ok: true, saved: true };
+    }
+    return { ok: true, saved: false, message: data?.reason ?? (data?.duplicate ? 'We already have that one.' : undefined) };
+  } catch {
+    return { ok: false, message: "We couldn't break that one down. Try again, or add your own." };
+  }
 }
 
 /** Forget the in-memory copy (sign-out, or after a seed change in development). */
