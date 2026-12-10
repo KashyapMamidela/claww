@@ -45,7 +45,8 @@
   "met_value": 2.2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "ab-wheel-rollout",
@@ -97,7 +98,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "adductor-rock-back",
@@ -143,7 +145,8 @@
   "met_value": 2.5,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "aerial-yoga-flow",
@@ -197,7 +200,8 @@
   "source": "catalog_v1",
   "source_ref": null,
   "retired": true,
-  "retired_reason": "needs an aerial hammock and an instructor."
+  "retired_reason": "needs an aerial hammock and an instructor.",
+  "cue_source": "catalog"
  },
  {
   "slug": "agility-ladder-drills",
@@ -255,7 +259,8 @@
   "met_value": 8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "alternate-foot-jump-rope",
@@ -309,7 +314,8 @@
   "met_value": 7,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "alternating-dumbbell-curl",
@@ -349,15 +355,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Stand or sit tall with the dumbbells in hand and your elbows pinned to your sides.",
-   "Curl up until your forearms are vertical, without swinging.",
-   "Lower slowly until your arms are straight."
+   "Stand tall with a dumbbell in each hand, palms forward and elbows tucked at your sides.",
+   "Curl one dumbbell up while turning the palm toward your shoulder, then lower it fully.",
+   "Alternate arms in a slow rhythm and keep your upper arms still."
   ],
-  "common_mistake": "Swinging the body to lift the weight.",
+  "common_mistake": "Swinging the torso to lift the weight.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "ankle-knee-to-wall-mobilization",
@@ -403,7 +410,8 @@
   "met_value": 2.5,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "ankle-mobility-drill",
@@ -447,7 +455,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "archer-pull-up",
@@ -493,15 +502,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Grip the bar with your shoulders pulled down and your chest up.",
-   "Pull your elbows down toward your ribs until your chin clears the bar or hands reach your chest.",
-   "Lower slowly until your arms are straight again."
+   "Grip the bar wide with your arms straight and your shoulders pulled down.",
+   "Pull toward one hand while the other arm stays straight out to the side.",
+   "Lower under control, then pull toward the other side on the next rep."
   ],
-  "common_mistake": "Swinging the body or stopping short of a full stretch.",
+  "common_mistake": "Kicking or swinging to get over the bar.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "archer-push-up",
@@ -558,7 +568,8 @@
   "met_value": 3.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "arm-circles",
@@ -605,7 +616,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "arnold-press",
@@ -650,15 +662,16 @@
    "shoulder"
   ],
   "form_steps": [
-   "Brace your core and hold the dumbbells at shoulder height, ribs down.",
-   "Press straight overhead until your arms are fully extended.",
-   "Lower under control back to your shoulders without arching your back."
+   "Hold dumbbells at chin height with your palms facing you and elbows in front.",
+   "Press up while rotating your palms to face forward at the top.",
+   "Reverse the turn as you lower, ending with palms facing you again."
   ],
-  "common_mistake": "Arching the lower back to push the weight up.",
+  "common_mistake": "Arching your back to press the weights up.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "assault-bike",
@@ -712,7 +725,8 @@
   "met_value": 10,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "assisted-chest-dip",
@@ -756,15 +770,16 @@
    "shoulder"
   ],
   "form_steps": [
-   "Set your shoulders down and back, and hold the handles at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Set the assist weight, grip the handles and hold your body up with straight arms.",
+   "Lean slightly forward and lower until your elbows reach about 90 degrees.",
+   "Press back up without locking your elbows hard."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Dropping fast and letting the shoulders roll forward.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "assisted-pull-up",
@@ -806,15 +821,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Grip the handles with your shoulders pulled down and your chest up.",
-   "Pull your elbows down toward your ribs until your chin clears the bar or hands reach your chest.",
-   "Lower slowly until your arms are straight again."
+   "Set the assist weight, grip the bar wider than your shoulders and kneel on the pad.",
+   "Pull your chest toward the bar by driving your elbows down.",
+   "Lower slowly until your arms are straight."
   ],
-  "common_mistake": "Swinging the body or stopping short of a full stretch.",
+  "common_mistake": "Using the legs to push off the pad instead of your back.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "assisted-stretch-machine",
@@ -861,7 +877,8 @@
   "source": "catalog_v1",
   "source_ref": null,
   "retired": true,
-  "retired_reason": "not a defined exercise."
+  "retired_reason": "not a defined exercise.",
+  "cue_source": "catalog"
  },
  {
   "slug": "back-extension",
@@ -907,15 +924,16 @@
    "lower back"
   ],
   "form_steps": [
-   "Lie face down or set up on the bench with your hips supported and your body straight.",
-   "Lift your chest by squeezing your lower back and glutes, until your body is straight.",
-   "Lower slowly and stop before you over-arch your back."
+   "Lie face down on the bench or floor with your hips supported and hands crossed on your chest.",
+   "Raise your chest by squeezing your glutes and lower back until your body is straight.",
+   "Lower slowly and stop before you arch past a straight line."
   ],
-  "common_mistake": "Over-arching at the top and cranking the neck up.",
+  "common_mistake": "Swinging up with momentum and over-arching the lower back.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "band-assisted-hip-opener",
@@ -963,7 +981,8 @@
   "met_value": 2.2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "band-assisted-pull-up",
@@ -1006,15 +1025,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the band-assisted pull-up: grip the bar with your shoulders pulled down and your chest up.",
-   "Pull your elbows down toward your ribs until your chin clears the bar or hands reach your chest.",
-   "Lower slowly until your arms are straight again."
+   "Loop a band over the bar and under one knee, then grip the bar a little wider than your shoulders.",
+   "Pull your chest toward the bar, driving your elbows down.",
+   "Lower slowly until your arms are straight, keeping the band under control."
   ],
-  "common_mistake": "Swinging the body or stopping short of a full stretch.",
+  "common_mistake": "Kicking out of the band instead of pulling with your back.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "band-chest-press",
@@ -1055,15 +1075,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Set your shoulders down and back, and hold the band at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Anchor the band behind you, hold the handles at chest height and step forward.",
+   "Press both hands straight out until your arms are nearly straight.",
+   "Return slowly, keeping the tension on the band the whole way."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Letting the shoulders shrug forward as you press.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "band-explosive-pulldown",
@@ -1105,15 +1126,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Grip the band with your shoulders pulled down and your chest up.",
-   "Pull your elbows down toward your ribs until your chin clears the bar or hands reach your chest.",
-   "Lower slowly until your arms are straight again."
+   "Anchor the band overhead, kneel or stand, and grip it with straight arms.",
+   "Pull the band down to your chest fast, driving your elbows to your ribs.",
+   "Let it up slowly, resisting the band all the way back."
   ],
-  "common_mistake": "Swinging the body or stopping short of a full stretch.",
+  "common_mistake": "Leaning back to yank the band instead of pulling with the lats.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "band-face-pull",
@@ -1151,15 +1173,16 @@
   "alternatives": [],
   "contraindications": [],
   "form_steps": [
-   "Set your chest tall and shoulders down, and grip the band with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Anchor the band at face height and hold the ends with your arms straight.",
+   "Pull toward your face, splitting your hands apart beside your ears.",
+   "Return slowly with your elbows high and your neck relaxed."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Pulling with the hands only and shrugging your shoulders.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "band-front-squat",
@@ -1213,7 +1236,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "band-incline-press",
@@ -1254,15 +1278,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the band incline press: set your shoulders down and back, and hold the band at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Anchor the band low behind you and hold the handles at your chest.",
+   "Press up and forward at about 45 degrees until your arms are straight.",
+   "Lower slowly under tension without letting the band snap back."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Pressing straight out and losing the incline angle.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "band-lat-pulldown",
@@ -1304,15 +1329,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the band lat pulldown: grip the band with your shoulders pulled down and your chest up.",
-   "Pull your elbows down toward your ribs until your chin clears the bar or hands reach your chest.",
-   "Lower slowly until your arms are straight again."
+   "Anchor the band overhead, kneel and grip it wider than your shoulders.",
+   "Pull your hands down to your upper chest by driving your elbows down.",
+   "Let the band up slowly until your arms are straight again."
   ],
-  "common_mistake": "Swinging the body or stopping short of a full stretch.",
+  "common_mistake": "Leaning back and pulling the band behind your head.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "band-overhead-anti-rotation-press",
@@ -1364,7 +1390,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "band-overhead-press",
@@ -1406,15 +1433,16 @@
    "shoulder"
   ],
   "form_steps": [
-   "Brace your core and hold the band at shoulder height, ribs down.",
+   "Stand on the band with your hands at shoulder height and your core braced.",
    "Press straight overhead until your arms are fully extended.",
-   "Lower under control back to your shoulders without arching your back."
+   "Lower back to your shoulders slowly, keeping your ribs down."
   ],
-  "common_mistake": "Arching the lower back to push the weight up.",
+  "common_mistake": "Leaning back to push the band overhead.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "band-pallof-press",
@@ -1464,7 +1492,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "band-pull-apart",
@@ -1506,15 +1535,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the band pull-apart: set your chest tall and shoulders down, and grip the band with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Hold a band in front of you at chest height with straight arms.",
+   "Pull your hands apart until the band touches your chest.",
+   "Return slowly with your shoulders down and your elbows soft."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Shrugging and arching the lower back as you pull.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "band-pull-through-hinge",
@@ -1557,15 +1587,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Stand with feet hip width apart, a soft bend in your knees and the band ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Face away from the anchor with the band between your legs, hands at your hips.",
+   "Hinge back with a flat back so the band stretches behind you.",
+   "Drive your hips forward and squeeze your glutes to stand tall."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Squatting down instead of pushing the hips back.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "band-renegade-row",
@@ -1615,7 +1646,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "band-resisted-archer-push-up",
@@ -1660,15 +1692,16 @@
    "wrist"
   ],
   "form_steps": [
-   "For the band-resisted archer push-up: set your shoulders down and back, and hold the band at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Place a band across your back, hold the ends under your hands and set up wide.",
+   "Lower toward one hand while the other arm stays straight.",
+   "Press back up against the band and switch sides."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Letting the hips sag or twist as you shift sideways.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "band-resisted-pike-push-up",
@@ -1712,15 +1745,16 @@
    "shoulder"
   ],
   "form_steps": [
-   "For the band-resisted pike push-up: brace your core and hold the band at shoulder height, ribs down.",
-   "Press straight overhead until your arms are fully extended.",
-   "Lower under control back to your shoulders without arching your back."
+   "Set up in a pike with your hips high and the band across your back under your hands.",
+   "Bend your elbows to lower your head toward the floor between your hands.",
+   "Press back up against the band until your arms are straight."
   ],
-  "common_mistake": "Arching the lower back to push the weight up.",
+  "common_mistake": "Letting the hips drop so it turns into a regular push-up.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "band-resisted-push-up",
@@ -1765,15 +1799,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the band-resisted push-up: set your shoulders down and back, and hold the band at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Place a band across your back and hold the ends under your hands in a plank.",
+   "Lower your chest toward the floor with your elbows about 45 degrees from your body.",
+   "Press back up against the band until your arms are straight."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Sagging at the hips or flaring your elbows wide.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "band-resisted-single-leg-hip-thrust",
@@ -1813,15 +1848,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the band-resisted single-leg hip thrust: stand with feet hip width apart, a soft bend in your knees and the band ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Sit with your upper back on a bench, a band across your hips and one foot planted.",
+   "Lift your hips by pressing through the planted heel, other leg held up.",
+   "Lower under control and switch sides after your set."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Arching the lower back at the top instead of squeezing the glute.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "band-romanian-deadlift",
@@ -1865,15 +1901,16 @@
    "lower back"
   ],
   "form_steps": [
-   "For the band romanian deadlift: stand with feet hip width apart, a soft bend in your knees and the band ready.",
+   "Stand on a band holding the other end at your hips, feet hip width apart.",
    "Push your hips back with a flat back until you feel your hamstrings stretch.",
    "Drive your hips forward to stand tall and squeeze your glutes."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Rounding the lower back to reach further down.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "band-wood-chop",
@@ -1928,7 +1965,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "banded-bulgarian-split-squat",
@@ -1981,7 +2019,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "banded-good-morning",
@@ -2023,15 +2062,16 @@
    "lower back"
   ],
   "form_steps": [
-   "For the banded good morning: stand with feet hip width apart, a soft bend in your knees and the band ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Stand on the band and loop the other end over your shoulders, knees soft.",
+   "Push your hips back with a flat back until your torso is nearly parallel to the floor.",
+   "Drive your hips forward to stand upright."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Bending the knees into a squat instead of hinging.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "banded-hip-thrust",
@@ -2073,15 +2113,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the banded hip thrust: stand with feet hip width apart, a soft bend in your knees and the band ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Sit with your upper back on a bench and a band across your hips, feet flat.",
+   "Drive through your heels to lift your hips until your body is flat from knees to shoulders.",
+   "Lower slowly without letting the band pull you down fast."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Over-arching the lower back at the top.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "banded-jump-squat",
@@ -2136,7 +2177,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "banded-lateral-walk",
@@ -2181,7 +2223,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "banded-shoulder-dislocates",
@@ -2222,15 +2265,16 @@
    "shoulder"
   ],
   "form_steps": [
-   "Move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Hold a light band with a wide grip and your arms straight in front of you.",
+   "Lift it overhead and move it back behind you in one smooth arc.",
+   "Return the same way slowly, widening your grip if it pinches."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Using a grip so narrow that the elbows bend or the ribs flare.",
   "met_value": 2.5,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "banded-single-leg-deadlift",
@@ -2273,15 +2317,16 @@
    "lower back"
   ],
   "form_steps": [
-   "For the banded single-leg deadlift: stand with feet hip width apart, a soft bend in your knees and the band ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Stand on one foot on the band, holding its other end at your hip.",
+   "Hinge forward with a flat back while the free leg reaches behind you.",
+   "Drive through the standing heel to return upright."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Twisting the hips open as you reach back.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "banded-split-squat",
@@ -2332,7 +2377,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "banded-sumo-squat",
@@ -2385,7 +2431,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "barbell-back-squat",
@@ -2444,7 +2491,8 @@
   "met_value": 5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "barbell-front-squat",
@@ -2503,7 +2551,8 @@
   "met_value": 5.2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "barbell-hip-thrust",
@@ -2546,15 +2595,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Stand with feet hip width apart, a soft bend in your knees and the bar ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Sit with your upper back on a bench and the bar over your hips, feet flat.",
+   "Drive through your heels to lift your hips until your body is straight.",
+   "Lower slowly and keep your chin tucked."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Over-arching the lower back at the top instead of squeezing the glutes.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "barbell-shrug",
@@ -2597,15 +2647,16 @@
    "neck"
   ],
   "form_steps": [
-   "Set your chest tall and shoulders down, and grip the bar with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Stand tall holding a bar in front of your thighs, hands shoulder width apart.",
+   "Lift your shoulders straight up toward your ears and pause for a second.",
+   "Lower slowly, keeping your arms straight and your neck relaxed."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Rolling the shoulders or bending the elbows to lift.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "battle-ropes",
@@ -2661,7 +2712,8 @@
   "met_value": 8.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "bayesian-cable-curl",
@@ -2700,15 +2752,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Stand or sit tall with the cable handle in hand and your elbows pinned to your sides.",
-   "Curl up until your forearms are vertical, without swinging.",
-   "Lower slowly until your arms are straight."
+   "Face away from a low cable, handle in one hand, with your arm back behind your body.",
+   "Curl the handle up and forward until your forearm is vertical.",
+   "Lower slowly to a full stretch behind you and repeat."
   ],
-  "common_mistake": "Swinging the body to lift the weight.",
+  "common_mistake": "Letting the elbow drift forward and losing the stretch.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "bear-crawl",
@@ -2757,7 +2810,8 @@
   "met_value": 5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "bear-crawl-hold",
@@ -2807,7 +2861,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "bench-dip",
@@ -2863,7 +2918,8 @@
   "met_value": 3.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "bench-press",
@@ -2920,7 +2976,8 @@
   "met_value": 5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "bent-knee-soleus-stretch",
@@ -2958,15 +3015,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the bent-knee soleus stretch: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Stand facing a wall with one foot back and your heel flat on the floor.",
+   "Bend both knees and lean forward until you feel the stretch low in the calf.",
+   "Hold the position, breathing steadily, then switch legs."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Letting the back heel lift off the floor.",
   "met_value": 2.5,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "bent-over-dumbbell-reverse-fly",
@@ -3008,15 +3066,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Set your chest tall and shoulders down, and grip the dumbbells with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Hinge forward with a flat back and a dumbbell in each hand hanging down.",
+   "Lift both arms out to the sides until they reach shoulder height.",
+   "Lower slowly and keep a slight bend in your elbows."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Using momentum or shrugging the traps.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "bent-over-row",
@@ -3072,7 +3131,8 @@
   "met_value": 5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "bicycle-crunch",
@@ -3122,7 +3182,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "bird-dog",
@@ -3178,7 +3239,8 @@
   "met_value": 2.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "boat-pose",
@@ -3224,7 +3286,8 @@
   "met_value": 2.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "bodyweight-dip",
@@ -3284,7 +3347,8 @@
   "met_value": 4,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "bodyweight-good-morning",
@@ -3329,15 +3393,16 @@
    "lower back"
   ],
   "form_steps": [
-   "Stand with feet hip width apart, a soft bend in your knees and ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Stand with feet hip width apart and hands behind your head, knees soft.",
+   "Push your hips back with a flat back until your torso is nearly parallel to the floor.",
+   "Drive your hips forward to stand tall."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Rounding the back or squatting down instead of hinging.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "bodyweight-lunge",
@@ -3394,7 +3459,8 @@
   "met_value": 3.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "bodyweight-squat",
@@ -3450,7 +3516,8 @@
   "met_value": 3.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "bow-pose",
@@ -3500,7 +3567,8 @@
   "met_value": 2.3,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "box-jump",
@@ -3557,7 +3625,8 @@
   "met_value": 8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "boxing-bag-rounds",
@@ -3611,7 +3680,8 @@
   "met_value": 7,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "bridge-pose",
@@ -3657,7 +3727,8 @@
   "met_value": 2.2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "brisk-walking",
@@ -3712,7 +3783,8 @@
   "met_value": 3.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "broad-jumps",
@@ -3770,7 +3842,8 @@
   "met_value": 7,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "bulgarian-split-squat",
@@ -3828,7 +3901,8 @@
   "met_value": 4,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "burpee",
@@ -3884,7 +3958,8 @@
   "met_value": 8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "burpee-cardio-circuit",
@@ -3942,7 +4017,8 @@
   "met_value": 10,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "butt-kicks",
@@ -4000,7 +4076,8 @@
   "met_value": 8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "butterfly-stretch",
@@ -4048,7 +4125,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "cable-crunch",
@@ -4098,7 +4176,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "cable-curl",
@@ -4137,15 +4216,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the cable curl: stand or sit tall with the cable handle in hand and your elbows pinned to your sides.",
-   "Curl up until your forearms are vertical, without swinging.",
-   "Lower slowly until your arms are straight."
+   "Stand facing the low cable with a bar or handle and your elbows at your sides.",
+   "Curl the handle up toward your shoulders, squeezing your biceps.",
+   "Lower slowly until your arms are straight again."
   ],
-  "common_mistake": "Swinging the body to lift the weight.",
+  "common_mistake": "Leaning back to swing the weight.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "cable-external-rotation",
@@ -4185,15 +4265,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Stand tall with the cable handle at your sides, shoulders relaxed and a soft bend in your elbows.",
-   "Raise your arms out to the side until they reach shoulder height.",
-   "Lower slowly, keeping the weight light and your neck relaxed."
+   "Set the cable at elbow height, hold the handle with your elbow bent 90 degrees at your side.",
+   "Rotate your forearm outward, keeping your elbow against your body.",
+   "Return slowly with a light weight and steady control."
   ],
-  "common_mistake": "Shrugging and swinging the weight with the body.",
+  "common_mistake": "Using too much weight and letting the elbow drift away.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "cable-front-raise",
@@ -4234,15 +4315,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Set your chest tall and shoulders down, and grip the cable handle with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Face away from a low cable, handle in one hand with your arm straight down.",
+   "Raise your arm forward to shoulder height with a soft elbow.",
+   "Lower slowly under control without swinging."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Leaning back and lifting with momentum.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "cable-glute-kickback",
@@ -4283,15 +4365,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Stand with feet hip width apart, a soft bend in your knees and the cable handle ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Strap the cable to one ankle and hold the machine, slightly leaning forward.",
+   "Kick that leg straight back, squeezing your glute at the end.",
+   "Return slowly without letting your lower back arch."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Swinging the leg and arching your back to get it higher.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "cable-hip-adduction",
@@ -4332,15 +4415,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the cable hip adduction: stand with feet hip width apart, a soft bend in your knees and the cable handle ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Strap the cable to your inner ankle and stand sideways to the machine, holding on.",
+   "Sweep that leg across in front of the other, squeezing your inner thigh.",
+   "Return slowly and finish all reps before switching legs."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Leaning sideways instead of moving only the leg.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "cable-pull-through",
@@ -4382,15 +4466,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the cable pull-through: stand with feet hip width apart, a soft bend in your knees and the cable handle ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
+   "Face away from a low cable with the rope between your legs, hands at your hips.",
+   "Push your hips back with a flat back until the rope stretches behind you.",
    "Drive your hips forward to stand tall and squeeze your glutes."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Squatting down instead of hinging at the hips.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "cable-reverse-fly",
@@ -4431,15 +4516,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the cable reverse fly: set your chest tall and shoulders down, and grip the cable handle with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Stand between two high cables, crossing them so each hand holds the opposite handle.",
+   "Pull both arms out and back until they are level with your shoulders.",
+   "Return slowly with soft elbows and relaxed shoulders."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Pulling with the arms bent and shrugging.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "cable-row",
@@ -4493,7 +4579,8 @@
   "met_value": 4.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "cable-shrug",
@@ -4536,15 +4623,16 @@
    "neck"
   ],
   "form_steps": [
-   "For the cable shrug: set your chest tall and shoulders down, and grip the cable handle with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Stand holding a low cable bar or two handles at your sides with straight arms.",
+   "Lift your shoulders straight up toward your ears and pause.",
+   "Lower slowly to a full stretch, keeping your arms straight."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Rolling the shoulders or pulling with the elbows.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "cable-triceps-pushdown",
@@ -4585,15 +4673,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Keep your upper arms still and your elbows pointing the way they started, holding the cable handle.",
-   "Straighten your elbows fully, squeezing the back of your arms.",
-   "Bend back slowly until you feel a stretch, keeping the elbows steady."
+   "Stand facing the high cable with your elbows pinned to your sides.",
+   "Push the bar down until your arms are fully straight.",
+   "Let it rise slowly until your forearms are just above parallel."
   ],
-  "common_mistake": "Letting the elbows flare or the shoulders move.",
+  "common_mistake": "Letting the elbows flare or leaning over the bar.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "calf-raise",
@@ -4645,7 +4734,8 @@
   "met_value": 2.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "calf-stretch",
@@ -4691,7 +4781,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "camel-pose",
@@ -4741,7 +4832,8 @@
   "met_value": 2.3,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "cat-cow-stretch",
@@ -4790,7 +4882,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "cat-cow-yoga-flow",
@@ -4838,7 +4931,8 @@
   "source": "catalog_v1",
   "source_ref": null,
   "retired": true,
-  "retired_reason": "duplicate of Cat-Cow Stretch."
+  "retired_reason": "duplicate of Cat-Cow Stretch.",
+  "cue_source": "catalog"
  },
  {
   "slug": "chair-pose",
@@ -4887,7 +4981,8 @@
   "met_value": 2.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "chaturanga-dips-flow",
@@ -4927,15 +5022,16 @@
    "wrist"
   ],
   "form_steps": [
-   "Come into the pose slowly and breathe in as you lengthen your spine.",
-   "Hold the shape with steady breathing and relaxed shoulders.",
-   "Come out slowly and rest before the next pose."
+   "Start in a high plank with your wrists under your shoulders and your core braced.",
+   "Lower slowly with your elbows hugging your ribs until your upper arms are parallel to the floor.",
+   "Press up into the plank or cobra, keeping your body in one line."
   ],
-  "common_mistake": "Holding your breath or forcing the stretch.",
+  "common_mistake": "Letting the shoulders dip below the elbows or the hips sag.",
   "met_value": 2.5,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "chest-opener-stretch",
@@ -4979,7 +5075,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "chest-supported-dumbbell-row",
@@ -5023,15 +5120,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the chest-supported dumbbell row: set your chest tall and shoulders down, and grip the dumbbells with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Lie face down on an incline bench with a dumbbell in each hand, arms hanging.",
+   "Row both dumbbells up toward your hips, squeezing your shoulder blades.",
+   "Lower slowly until your arms are straight."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Lifting your chest off the bench to help the pull.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "childs-pose",
@@ -5071,15 +5169,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the child's pose: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Kneel on the mat with your big toes together and your knees apart.",
+   "Sit your hips back toward your heels and reach your arms forward.",
+   "Rest your forehead down and breathe slowly into your back."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Forcing the hips down when the knees are sore.",
   "met_value": 2.5,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "childs-pose-rest",
@@ -5124,7 +5223,8 @@
   "source": "catalog_v1",
   "source_ref": null,
   "retired": true,
-  "retired_reason": "duplicate of Child's pose."
+  "retired_reason": "duplicate of Child's pose.",
+  "cue_source": "catalog"
  },
  {
   "slug": "chin-up",
@@ -5181,7 +5281,8 @@
   "met_value": 3.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "chin-up-supinated",
@@ -5234,7 +5335,8 @@
   "source": "master_pdf",
   "source_ref": "master_243",
   "retired": true,
-  "retired_reason": "duplicate of Chin-Up."
+  "retired_reason": "duplicate of Chin-Up.",
+  "cue_source": "catalog"
  },
  {
   "slug": "close-grip-bench-press",
@@ -5275,15 +5377,16 @@
    "elbow"
   ],
   "form_steps": [
-   "Keep your upper arms still and your elbows pointing the way they started, holding the bar.",
-   "Straighten your elbows fully, squeezing the back of your arms.",
-   "Bend back slowly until you feel a stretch, keeping the elbows steady."
+   "Lie on a bench and grip the bar about shoulder width apart, feet flat.",
+   "Lower the bar to your lower chest, keeping your elbows close to your sides.",
+   "Press up until your arms are straight, squeezing your triceps."
   ],
-  "common_mistake": "Letting the elbows flare or the shoulders move.",
+  "common_mistake": "Flaring the elbows wide or gripping so narrow that the wrists bend.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "cobra-pose",
@@ -5332,7 +5435,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "concentration-curl",
@@ -5373,15 +5477,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the concentration curl: stand or sit tall with the dumbbells in hand and your elbows pinned to your sides.",
-   "Curl up until your forearms are vertical, without swinging.",
-   "Lower slowly until your arms are straight."
+   "Sit on a bench with your elbow braced against the inside of your thigh, dumbbell hanging.",
+   "Curl the dumbbell up toward your shoulder, squeezing your biceps.",
+   "Lower slowly until your arm is straight, then repeat before switching."
   ],
-  "common_mistake": "Swinging the body to lift the weight.",
+  "common_mistake": "Swinging the shoulder or the torso to lift.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "copenhagen-plank",
@@ -5433,7 +5538,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "corpse-pose",
@@ -5478,7 +5584,8 @@
   "met_value": 1.3,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "cossack-squat",
@@ -5537,7 +5644,8 @@
   "met_value": 3.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "couch-stretch",
@@ -5579,15 +5687,16 @@
    "knee"
   ],
   "form_steps": [
-   "For the couch stretch: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Kneel with one foot against a wall behind you and your other foot planted in front.",
+   "Lift your chest and tuck your tailbone until you feel the front of the back-leg thigh stretch.",
+   "Hold, breathing slowly, then switch legs."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Arching the lower back instead of tucking the pelvis.",
   "met_value": 2.5,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "cross-body-hammer-curl",
@@ -5628,15 +5737,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the cross-body hammer curl: stand or sit tall with the dumbbells in hand and your elbows pinned to your sides.",
-   "Curl up until your forearms are vertical, without swinging.",
-   "Lower slowly until your arms are straight."
+   "Stand with a dumbbell in each hand, palms facing your thighs.",
+   "Curl one dumbbell diagonally across your body toward the opposite shoulder.",
+   "Lower slowly and alternate arms."
   ],
-  "common_mistake": "Swinging the body to lift the weight.",
+  "common_mistake": "Swinging the weight with your back.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "crow-pose",
@@ -5688,7 +5798,8 @@
   "met_value": 2.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "crunch",
@@ -5738,7 +5849,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "cycling",
@@ -5792,7 +5904,8 @@
   "met_value": 7.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "cyclist-squat",
@@ -5846,7 +5959,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dance-cardio",
@@ -5906,7 +6020,8 @@
   "met_value": 6,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "dead-bug",
@@ -5956,7 +6071,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dead-hang",
@@ -6007,7 +6123,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "deadlift",
@@ -6057,7 +6174,8 @@
   "met_value": 6,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "decline-barbell-bench-press",
@@ -6102,15 +6220,16 @@
    "shoulder"
   ],
   "form_steps": [
-   "Set your shoulders down and back, and hold the bench at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Lie on a decline bench with your feet secured and the bar over your lower chest.",
+   "Lower the bar to your lower chest under control.",
+   "Press up until your arms are straight with a spotter or safety pins set."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Bouncing the bar or lifting without a spotter.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "decline-dumbbell-press",
@@ -6154,15 +6273,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Set your shoulders down and back, and hold the dumbbells at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Lie on a decline bench with dumbbells at the sides of your lower chest.",
+   "Press the dumbbells up until your arms are straight and they nearly touch.",
+   "Lower slowly to a stretch in the chest."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Letting the dumbbells drift wide and the wrists bend.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "decline-push-up",
@@ -6218,7 +6338,8 @@
   "met_value": 4.2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "decline-push-up-hands-elevated",
@@ -6270,7 +6391,8 @@
   "source": "master_pdf",
   "source_ref": "master_243",
   "retired": true,
-  "retired_reason": "hands elevated is an incline push-up, a duplicate of Incline Push-Up."
+  "retired_reason": "hands elevated is an incline push-up, a duplicate of Incline Push-Up.",
+  "cue_source": "catalog"
  },
  {
   "slug": "decline-sit-up",
@@ -6321,7 +6443,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "decline-smith-machine-press",
@@ -6364,15 +6487,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the decline smith machine press: set your shoulders down and back, and hold the handles at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Lie on a decline bench under the Smith bar with your feet secured and hands just wider than your shoulders.",
+   "Unhook the bar and lower it to your lower chest.",
+   "Press up until your arms are straight, then re-hook it when done."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Setting the bench so far back the bar hits your face.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "deep-goddess-squat-hold",
@@ -6412,15 +6536,16 @@
    "knee"
   ],
   "form_steps": [
-   "For the deep goddess squat hold: come into the pose slowly and breathe in as you lengthen your spine.",
-   "Hold the shape with steady breathing and relaxed shoulders.",
-   "Come out slowly and rest before the next pose."
+   "Stand wide with your toes turned out and your arms at your chest.",
+   "Sink into a deep squat with your knees tracking over your toes.",
+   "Hold steady, breathing slowly with your chest tall."
   ],
-  "common_mistake": "Holding your breath or forcing the stretch.",
+  "common_mistake": "Letting the knees cave inward or the heels lift.",
   "met_value": 2.5,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "deep-squat-hold",
@@ -6470,7 +6595,8 @@
   "met_value": 2.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "deep-squat-pry",
@@ -6506,15 +6632,16 @@
   "alternatives": [],
   "contraindications": [],
   "form_steps": [
-   "For the deep squat pry: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Sink into a deep squat with your feet a little wider than your hips.",
+   "Press your elbows against your inner knees and push them out gently.",
+   "Shift your weight side to side while holding the stretch."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Rounding the back or forcing the knees past the pain point.",
   "met_value": 2.5,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "diamond-push-up",
@@ -6571,7 +6698,8 @@
   "met_value": 4,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "diaphragmatic-breathing",
@@ -6609,15 +6737,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the diaphragmatic breathing: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Lie on your back with your knees bent and one hand on your belly.",
+   "Breathe in slowly through your nose so your belly rises under your hand.",
+   "Breathe out slowly through pursed lips, letting the belly fall."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Lifting the chest and shoulders instead of the belly.",
   "met_value": 2.5,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dolphin-pose",
@@ -6668,7 +6797,8 @@
   "met_value": 2.3,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "donkey-calf-raise",
@@ -6710,15 +6840,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Stand or sit with the balls of your feet on the support and your heels free.",
-   "Rise onto your toes as high as you can and pause for a second.",
-   "Lower your heels slowly below the support to stretch your calves."
+   "Set up on the machine with the balls of your feet on the step and your hips loaded.",
+   "Rise as high as you can onto your toes and pause.",
+   "Lower your heels slowly below the step for a full stretch."
   ],
-  "common_mistake": "Bouncing quickly and shortening the range.",
+  "common_mistake": "Bouncing and cutting the range short.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "double-under-jump-rope",
@@ -6768,7 +6899,8 @@
   "met_value": 7,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "downward-dog-flow",
@@ -6821,7 +6953,8 @@
   "met_value": 2.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "dragon-flag-negative",
@@ -6873,7 +7006,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dragon-roll-drill",
@@ -6918,7 +7052,8 @@
   "source": "claww_draft",
   "source_ref": null,
   "retired": true,
-  "retired_reason": "not a standard exercise; can't be coached from 3 steps."
+  "retired_reason": "not a standard exercise; can't be coached from 3 steps.",
+  "cue_source": "catalog"
  },
  {
   "slug": "dumbbell-bent-over-row",
@@ -6973,7 +7108,8 @@
   "met_value": 4.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "dumbbell-bicep-curl",
@@ -7021,7 +7157,8 @@
   "met_value": 3.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "dumbbell-bulgarian-split-squat-heavy",
@@ -7075,7 +7212,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-chest-press",
@@ -7127,7 +7265,8 @@
   "met_value": 4.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "dumbbell-floor-glute-bridge",
@@ -7178,7 +7317,8 @@
   "source": "claww_draft",
   "source_ref": null,
   "retired": true,
-  "retired_reason": "duplicate of Dumbbell glute bridge."
+  "retired_reason": "duplicate of Dumbbell glute bridge.",
+  "cue_source": "catalog"
  },
  {
   "slug": "dumbbell-floor-press",
@@ -7219,15 +7359,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the dumbbell floor press: set your shoulders down and back, and hold the dumbbells at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Lie on the floor with knees bent and a dumbbell in each hand over your chest.",
+   "Lower until your upper arms touch the floor.",
+   "Press back up until your arms are straight."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Letting the elbows flare out and hit the floor hard.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-front-raise",
@@ -7269,15 +7410,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the dumbbell front raise: set your chest tall and shoulders down, and grip the dumbbells with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Stand tall with dumbbells in front of your thighs, palms facing you.",
+   "Raise both arms forward to shoulder height with a soft elbow.",
+   "Lower slowly and keep your torso still."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Swinging the dumbbells up by leaning back.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-front-squat",
@@ -7331,7 +7473,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-glute-bridge",
@@ -7375,15 +7518,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Stand with feet hip width apart, a soft bend in your knees and the dumbbells ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Lie on your back with your knees bent and a dumbbell on your hips.",
+   "Drive through your heels to lift your hips until your body is straight.",
+   "Lower slowly and squeeze your glutes at the top."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Arching the lower back instead of using the glutes.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-goblet-squat",
@@ -7439,7 +7583,8 @@
   "met_value": 4.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "dumbbell-good-morning",
@@ -7483,15 +7628,16 @@
    "lower back"
   ],
   "form_steps": [
-   "For the dumbbell good morning: stand with feet hip width apart, a soft bend in your knees and the dumbbells ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Hold one dumbbell at your chest or two on your shoulders, feet hip width apart.",
+   "Push your hips back with a flat back until your torso is nearly parallel to the floor.",
+   "Drive your hips forward to stand tall."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Rounding the back or bending the knees too much.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-gorilla-row",
@@ -7533,15 +7679,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the dumbbell gorilla row: set your chest tall and shoulders down, and grip the dumbbells with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Stand wide over two dumbbells with a flat back and your hands on the handles.",
+   "Row one dumbbell up to your ribs while the other stays on the floor.",
+   "Lower it back, then row with the other arm."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Rotating the torso to heave the weight up.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-lateral-raise",
@@ -7582,15 +7729,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Stand tall with the dumbbells at your sides, shoulders relaxed and a soft bend in your elbows.",
-   "Raise your arms out to the side until they reach shoulder height.",
-   "Lower slowly, keeping the weight light and your neck relaxed."
+   "Stand tall with dumbbells at your sides and a soft bend in your elbows.",
+   "Raise both arms out to the sides until they reach shoulder height.",
+   "Lower slowly, keeping your neck relaxed."
   ],
-  "common_mistake": "Shrugging and swinging the weight with the body.",
+  "common_mistake": "Shrugging and swinging the weights up.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-lunge",
@@ -7644,7 +7792,8 @@
   "met_value": 4.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "dumbbell-overhead-triceps-extension",
@@ -7684,15 +7833,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Keep your upper arms still and your elbows pointing the way they started, holding the dumbbells.",
-   "Straighten your elbows fully, squeezing the back of your arms.",
-   "Bend back slowly until you feel a stretch, keeping the elbows steady."
+   "Hold one dumbbell with both hands overhead and your elbows pointing forward.",
+   "Lower the weight behind your head by bending only your elbows.",
+   "Straighten your arms back overhead, squeezing your triceps."
   ],
-  "common_mistake": "Letting the elbows flare or the shoulders move.",
+  "common_mistake": "Letting the elbows flare wide or the back arch.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-pistol-squat",
@@ -7745,7 +7895,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-pullover",
@@ -7787,15 +7938,16 @@
    "shoulder"
   ],
   "form_steps": [
-   "Grip the dumbbells with your shoulders pulled down and your chest up.",
-   "Pull your elbows down toward your ribs until your chin clears the bar or hands reach your chest.",
-   "Lower slowly until your arms are straight again."
+   "Lie on a bench with one dumbbell held over your chest in both hands.",
+   "Lower it back over your head with soft elbows until you feel a chest stretch.",
+   "Pull it back over your chest using your lats and chest."
   ],
-  "common_mistake": "Swinging the body or stopping short of a full stretch.",
+  "common_mistake": "Bending the elbows so far it becomes a triceps extension.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-push-press",
@@ -7837,15 +7989,16 @@
    "shoulder"
   ],
   "form_steps": [
-   "For the dumbbell push press: brace your core and hold the dumbbells at shoulder height, ribs down.",
-   "Press straight overhead until your arms are fully extended.",
-   "Lower under control back to your shoulders without arching your back."
+   "Hold dumbbells at your shoulders with your knees slightly bent.",
+   "Dip your knees a little, then drive up and press the weights overhead.",
+   "Lower them back to your shoulders under control."
   ],
-  "common_mistake": "Arching the lower back to push the weight up.",
+  "common_mistake": "Pressing before the legs drive, or arching the back.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-renegade-push-up",
@@ -7889,15 +8042,16 @@
    "wrist"
   ],
   "form_steps": [
-   "For the dumbbell renegade push-up: set your shoulders down and back, and hold the dumbbells at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Hold a high plank with your hands on two dumbbells and your feet wide.",
+   "Do a push-up, then row one dumbbell to your hip without twisting.",
+   "Return it, then row the other side on the next rep."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Twisting the hips open as you row.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-reverse-lunge",
@@ -7949,7 +8103,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-romanian-deadlift",
@@ -8005,7 +8160,8 @@
   "met_value": 4.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "dumbbell-russian-twist",
@@ -8057,7 +8213,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-seal-row",
@@ -8100,15 +8257,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the dumbbell seal row: set your chest tall and shoulders down, and grip the dumbbells with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Lie face down on a high bench with dumbbells hanging below.",
+   "Row both dumbbells up toward your ribs, squeezing your shoulder blades.",
+   "Lower slowly until your arms are straight."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Lifting your chest off the bench to cheat the pull.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-shoulder-press",
@@ -8163,7 +8321,8 @@
   "met_value": 4.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "dumbbell-shrug",
@@ -8207,15 +8366,16 @@
    "neck"
   ],
   "form_steps": [
-   "For the dumbbell shrug: set your chest tall and shoulders down, and grip the dumbbells with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Stand tall holding a dumbbell in each hand at your sides.",
+   "Lift your shoulders straight up toward your ears and pause.",
+   "Lower slowly to a full stretch with your arms straight."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Rolling the shoulders or bending your elbows.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-side-bend",
@@ -8264,7 +8424,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-single-arm-push-press",
@@ -8306,15 +8467,16 @@
    "shoulder"
   ],
   "form_steps": [
-   "For the dumbbell single-arm push press: brace your core and hold the dumbbells at shoulder height, ribs down.",
-   "Press straight overhead until your arms are fully extended.",
-   "Lower under control back to your shoulders without arching your back."
+   "Hold one dumbbell at your shoulder with your knees slightly bent.",
+   "Dip your knees, then drive up and press the weight overhead.",
+   "Lower it back to your shoulder under control, then switch sides."
   ],
-  "common_mistake": "Arching the lower back to push the weight up.",
+  "common_mistake": "Leaning sideways and arching the lower back to finish.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-snatch",
@@ -8354,15 +8516,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the dumbbell snatch: stand with feet hip width apart, a soft bend in your knees and the dumbbells ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Stand over a dumbbell with feet wide, hinge down and grip it with one hand.",
+   "Drive your hips forward and pull the dumbbell up in one fast motion overhead.",
+   "Lock out overhead, then lower it back to the floor under control."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Pulling with the arm instead of driving with the hips.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-step-up",
@@ -8418,7 +8581,8 @@
   "met_value": 4.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "dumbbell-stiff-leg-deadlift",
@@ -8462,15 +8626,16 @@
    "lower back"
   ],
   "form_steps": [
-   "For the dumbbell stiff-leg deadlift: stand with feet hip width apart, a soft bend in your knees and the dumbbells ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Stand holding dumbbells in front of your thighs with your knees almost straight.",
+   "Push your hips back and slide the weights down your legs with a flat back.",
+   "Drive your hips forward to stand tall."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Rounding the back or locking the knees hard.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-tricep-extension",
@@ -8518,7 +8683,8 @@
   "source": "catalog_v1",
   "source_ref": null,
   "retired": true,
-  "retired_reason": "duplicate of Dumbbell overhead triceps extension."
+  "retired_reason": "duplicate of Dumbbell overhead triceps extension.",
+  "cue_source": "catalog"
  },
  {
   "slug": "dumbbell-turkish-get-up",
@@ -8569,7 +8735,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-weighted-sit-up",
@@ -8620,7 +8787,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-windmill",
@@ -8669,7 +8837,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dumbbell-woodchop",
@@ -8724,7 +8893,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "dynamic-hug",
@@ -8774,7 +8944,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "eagle-pose",
@@ -8825,7 +8996,8 @@
   "met_value": 2.3,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "easy-recovery-walk",
@@ -8863,15 +9035,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the easy recovery walk: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Walk at an easy pace where you could chat comfortably.",
+   "Let your arms swing naturally with your shoulders loose.",
+   "Keep going for the planned time, breathing easily."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Walking so fast that it stops being recovery.",
   "met_value": 2.5,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "elliptical-machine",
@@ -8926,7 +9099,8 @@
   "met_value": 5.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "extended-side-angle",
@@ -8973,7 +9147,8 @@
   "met_value": 2.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "ez-bar-curl",
@@ -9011,15 +9186,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Stand or sit tall with the bar in hand and your elbows pinned to your sides.",
-   "Curl up until your forearms are vertical, without swinging.",
+   "Hold an EZ bar with an underhand grip on the angled parts, elbows at your sides.",
+   "Curl the bar up to your shoulders, squeezing your biceps.",
    "Lower slowly until your arms are straight."
   ],
-  "common_mistake": "Swinging the body to lift the weight.",
+  "common_mistake": "Swinging the hips to lift the bar.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "face-pull",
@@ -9060,15 +9236,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the face pull: set your chest tall and shoulders down, and grip the cable handle with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Set the rope at face height and hold it with your thumbs toward you, step back.",
+   "Pull the rope toward your face, splitting your hands beside your ears.",
+   "Return slowly with your elbows high."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Pulling low and shrugging instead of pulling to your face.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "farmers-carry",
@@ -9118,7 +9295,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "fartlek-running",
@@ -9172,7 +9350,8 @@
   "met_value": 9,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "feet-elevated-push-up",
@@ -9224,7 +9403,8 @@
   "source": "master_pdf",
   "source_ref": "master_243",
   "retired": true,
-  "retired_reason": "duplicate of Decline Push-Up (same exercise)."
+  "retired_reason": "duplicate of Decline Push-Up (same exercise).",
+  "cue_source": "catalog"
  },
  {
   "slug": "feet-elevated-table-row",
@@ -9267,15 +9447,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Set your chest tall and shoulders down, and grip with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Lie under a sturdy table, grip its edge and put your heels up on a chair.",
+   "Pull your chest up to the table edge, squeezing your shoulder blades.",
+   "Lower slowly until your arms are straight."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Letting the hips sag as you pull.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "figure-four-stretch",
@@ -9323,7 +9504,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "firefly-pose",
@@ -9357,15 +9539,16 @@
   "alternatives": [],
   "contraindications": [],
   "form_steps": [
-   "For the firefly pose: come into the pose slowly and breathe in as you lengthen your spine.",
-   "Hold the shape with steady breathing and relaxed shoulders.",
-   "Come out slowly and rest before the next pose."
+   "Squat low with your hands on the mat and your knees high on your upper arms.",
+   "Lean forward and lift your feet, straightening your legs if you can.",
+   "Hold steady, breathing slowly, then lower under control."
   ],
-  "common_mistake": "Holding your breath or forcing the stretch.",
+  "common_mistake": "Leaning so far forward that you tip onto your face.",
   "met_value": 2.5,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "fish-pose",
@@ -9413,7 +9596,8 @@
   "met_value": 1.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "flat-dumbbell-bench-press",
@@ -9455,15 +9639,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the flat dumbbell bench press: set your shoulders down and back, and hold the dumbbells at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Lie on a bench with a dumbbell in each hand at your chest, feet flat.",
+   "Press the dumbbells up until your arms are straight above your chest.",
+   "Lower slowly to a stretch, elbows about 45 degrees from your body."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Letting the dumbbells drift wide or bouncing off the chest.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "flat-dumbbell-fly",
@@ -9506,15 +9691,16 @@
    "shoulder"
   ],
   "form_steps": [
-   "For the flat dumbbell fly: set your shoulders down and back, and hold the dumbbells at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Lie on a bench with dumbbells pressed above your chest and palms facing in.",
+   "Open your arms out wide in an arc with a soft bend in the elbows.",
+   "Bring the dumbbells back together over your chest."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Straightening the arms and dropping too low.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "foam-roll-calves",
@@ -9552,15 +9738,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the foam roll calves: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Sit with the foam roller under your calves and your hands behind you.",
+   "Lift your hips and roll slowly from the ankle to just below the knee.",
+   "Pause on a tight spot for a few breaths, then switch legs."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Rolling fast or rolling directly over the knee joint.",
   "met_value": 2.5,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "foam-roll-quadriceps",
@@ -9598,15 +9785,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the foam roll quadriceps: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Lie face down with the foam roller under your thighs and your forearms on the floor.",
+   "Roll slowly from just above the knee up to the hip.",
+   "Pause on a tight spot for a few breaths, then switch legs."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Rolling fast or over the kneecap.",
   "met_value": 2.5,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "foam-roller-it-band-release",
@@ -9654,7 +9842,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "foam-roller-lat-release",
@@ -9690,15 +9879,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the foam roller lat release: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Lie on your side with the foam roller under your armpit area and your arm extended.",
+   "Roll slowly along the side of your back, a few inches at a time.",
+   "Pause on tight spots and breathe, then switch sides."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Rolling onto your lower back or neck.",
   "met_value": 2.5,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "foam-roller-thoracic-extension",
@@ -9747,7 +9937,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "foam-rolling",
@@ -9793,7 +9984,8 @@
   "source": "catalog_v1",
   "source_ref": null,
   "retired": true,
-  "retired_reason": "too vague; the specific foam-roll rows cover it."
+  "retired_reason": "too vague; the specific foam-roll rows cover it.",
+  "cue_source": "catalog"
  },
  {
   "slug": "frog-stretch",
@@ -9833,15 +10025,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the frog stretch: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Kneel on all fours and widen your knees, keeping your ankles in line behind them.",
+   "Lower down onto your forearms and sit your hips back toward your heels.",
+   "Hold the stretch, breathing slowly, without forcing the hips."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Pushing into a sharp pinch in the knees or groin.",
   "met_value": 2.5,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "gentle-stationary-cycling",
@@ -9889,7 +10082,8 @@
   "met_value": 7,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "glute-bridge",
@@ -9945,7 +10139,8 @@
   "met_value": 3,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "glute-ham-raise",
@@ -9989,15 +10184,16 @@
    "knee"
   ],
   "form_steps": [
-   "Stand with feet hip width apart, a soft bend in your knees and the handles ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Set your feet in the footplate with your knees just behind the pad and your hands crossed on your chest.",
+   "Lower your torso forward with a straight line from knees to head.",
+   "Curl yourself back up with your hamstrings and glutes."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Bending at the hips instead of keeping a straight body.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "groin-stretch",
@@ -10045,7 +10241,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "hack-squat",
@@ -10097,7 +10294,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "half-moon-pose",
@@ -10147,7 +10345,8 @@
   "met_value": 2.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "hammer-curl",
@@ -10188,15 +10387,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the hammer curl: stand or sit tall with the dumbbells in hand and your elbows pinned to your sides.",
-   "Curl up until your forearms are vertical, without swinging.",
+   "Stand with dumbbells at your sides and palms facing your thighs.",
+   "Curl the dumbbells up without turning your wrists, thumbs on top.",
    "Lower slowly until your arms are straight."
   ],
-  "common_mistake": "Swinging the body to lift the weight.",
+  "common_mistake": "Swinging the weights with your back.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "hamstring-stretch",
@@ -10243,7 +10443,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "hanging-knee-raise",
@@ -10298,7 +10499,8 @@
   "met_value": 3.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "hanging-leg-raise",
@@ -10355,7 +10557,8 @@
   "met_value": 3.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "hanging-shoulder-opener",
@@ -10395,15 +10598,16 @@
    "shoulder"
   ],
   "form_steps": [
-   "For the hanging shoulder opener: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Grip a bar with both hands and let your body hang with your feet lightly touching or off the floor.",
+   "Let your shoulders stretch up toward your ears while your arms stay straight.",
+   "Hold, breathing slowly, and step down when your grip tires."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Letting go suddenly or hanging with a sharp pinch in the shoulder.",
   "met_value": 2.5,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "happy-baby-pose",
@@ -10447,7 +10651,8 @@
   "met_value": 1.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "headstand",
@@ -10498,7 +10703,8 @@
   "source": "claww_draft",
   "source_ref": null,
   "retired": true,
-  "retired_reason": "neck-loading risk without a coach present."
+  "retired_reason": "neck-loading risk without a coach present.",
+  "cue_source": "catalog"
  },
  {
   "slug": "high-knees",
@@ -10556,7 +10762,8 @@
   "met_value": 8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "high-lunge-flow",
@@ -10607,7 +10814,8 @@
   "met_value": 2.7,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "high-to-low-cable-fly",
@@ -10647,15 +10855,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Set your shoulders down and back, and hold the cable handle at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Set the pulleys high, hold one handle in each hand and step forward with a slight lean.",
+   "Sweep your hands down and together in front of your hips.",
+   "Return slowly in a wide arc to a chest stretch."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Bending the elbows and pressing instead of sweeping.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "hiking",
@@ -10704,7 +10913,8 @@
   "met_value": 7,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "hill-sprints",
@@ -10762,7 +10972,8 @@
   "met_value": 13,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "hip-abduction-machine",
@@ -10803,15 +11014,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the hip abduction machine: stand with feet hip width apart, a soft bend in your knees and the handles ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Sit on the machine with the pads on the outside of your knees and your back supported.",
+   "Press your legs apart as wide as you can, squeezing your outer hips.",
+   "Bring them back slowly without letting the weights drop."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Leaning forward and using momentum.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "hip-adduction-machine",
@@ -10852,15 +11064,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the hip adduction machine: stand with feet hip width apart, a soft bend in your knees and the handles ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Sit on the machine with the pads on the inside of your knees and your back supported.",
+   "Squeeze your legs together, feeling your inner thighs work.",
+   "Open them back slowly with control."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Using a heavy weight and snapping the legs together.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "hip-circles",
@@ -10908,7 +11121,8 @@
   "met_value": 2.2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "hip-flexor-stretch",
@@ -10958,7 +11172,8 @@
   "met_value": 2.3,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "hollow-body-hold",
@@ -11012,7 +11227,8 @@
   "met_value": 3,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "home-cardio-circuit",
@@ -11065,7 +11281,8 @@
   "source": "catalog_v1",
   "source_ref": null,
   "retired": true,
-  "retired_reason": "not a defined exercise; build circuits from real exercises."
+  "retired_reason": "not a defined exercise; build circuits from real exercises.",
+  "cue_source": "catalog"
  },
  {
   "slug": "home-elliptical",
@@ -11119,7 +11336,8 @@
   "source": "catalog_v1",
   "source_ref": null,
   "retired": true,
-  "retired_reason": "duplicate of Elliptical Machine."
+  "retired_reason": "duplicate of Elliptical Machine.",
+  "cue_source": "catalog"
  },
  {
   "slug": "hot-yoga-studio-flow",
@@ -11168,7 +11386,8 @@
   "source": "catalog_v1",
   "source_ref": null,
   "retired": true,
-  "retired_reason": "that's a class, not an exercise."
+  "retired_reason": "that's a class, not an exercise.",
+  "cue_source": "catalog"
  },
  {
   "slug": "inchworm",
@@ -11215,7 +11434,8 @@
   "met_value": 3,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "incline-bench-press",
@@ -11269,7 +11489,8 @@
   "met_value": 5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "incline-dumbbell-curl",
@@ -11310,15 +11531,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the incline dumbbell curl: stand or sit tall with the dumbbells in hand and your elbows pinned to your sides.",
-   "Curl up until your forearms are vertical, without swinging.",
-   "Lower slowly until your arms are straight."
+   "Sit back on an incline bench with your arms hanging straight down and palms forward.",
+   "Curl both dumbbells up without moving your upper arms.",
+   "Lower slowly to a full stretch."
   ],
-  "common_mistake": "Swinging the body to lift the weight.",
+  "common_mistake": "Letting the elbows drift forward.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "incline-dumbbell-press",
@@ -11363,15 +11585,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the incline dumbbell press: set your shoulders down and back, and hold the dumbbells at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Lie on an incline bench with dumbbells at your upper chest.",
+   "Press them up until your arms are straight above your shoulders.",
+   "Lower slowly to a stretch, elbows about 45 degrees from your body."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Flaring the elbows wide or arching your back off the bench.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "incline-dumbbell-squeeze-press",
@@ -11415,15 +11638,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the incline dumbbell squeeze press: set your shoulders down and back, and hold the dumbbells at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Lie on an incline bench holding two dumbbells pressed together over your chest.",
+   "Keep squeezing them together as you lower to your upper chest.",
+   "Press back up, still squeezing, until your arms are straight."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Letting the dumbbells drift apart.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "incline-push-up",
@@ -11479,7 +11703,8 @@
   "met_value": 3.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "incline-smith-machine-press",
@@ -11523,15 +11748,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the incline smith machine press: set your shoulders down and back, and hold the handles at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Set the bench at a low incline under the Smith bar and grip just wider than your shoulders.",
+   "Unhook the bar and lower it to your upper chest.",
+   "Press up until your arms are straight, then re-hook when done."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Setting the bench so steep that the shoulders do all the work.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "incline-treadmill-walking",
@@ -11579,7 +11805,8 @@
   "met_value": 7,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "inverted-row",
@@ -11636,7 +11863,8 @@
   "met_value": 3.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "it-band-stretch",
@@ -11683,7 +11911,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "jefferson-curl-drill",
@@ -11726,7 +11955,8 @@
   "source": "claww_draft",
   "source_ref": null,
   "retired": true,
-  "retired_reason": "loaded spinal flexion; not for an unsupervised app."
+  "retired_reason": "loaded spinal flexion; not for an unsupervised app.",
+  "cue_source": "catalog"
  },
  {
   "slug": "jogging",
@@ -11780,7 +12010,8 @@
   "met_value": 7,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "jump-rope",
@@ -11835,7 +12066,8 @@
   "met_value": 11,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "jump-squat",
@@ -11894,7 +12126,8 @@
   "met_value": 6,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "jumping-jacks",
@@ -11952,7 +12185,8 @@
   "met_value": 7,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "kettlebell-swing",
@@ -12008,7 +12242,8 @@
   "met_value": 6.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "kickboxing-cardio",
@@ -12063,7 +12298,8 @@
   "met_value": 8.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "kneeling-cable-crunch",
@@ -12112,7 +12348,8 @@
   "source": "claww_draft",
   "source_ref": null,
   "retired": true,
-  "retired_reason": "duplicate of Cable crunch."
+  "retired_reason": "duplicate of Cable crunch.",
+  "cue_source": "catalog"
  },
  {
   "slug": "l-sit-hold",
@@ -12165,7 +12402,8 @@
   "met_value": 3.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "lacrosse-ball-glute-release",
@@ -12215,7 +12453,8 @@
   "met_value": 1.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "lat-pulldown",
@@ -12268,7 +12507,8 @@
   "met_value": 4.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "lat-stretch",
@@ -12315,7 +12555,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "lateral-bounds",
@@ -12373,7 +12614,8 @@
   "met_value": 7.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "lateral-raise-partials",
@@ -12415,15 +12657,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the lateral raise partials: stand tall with the dumbbells at your sides, shoulders relaxed and a soft bend in your elbows.",
-   "Raise your arms out to the side until they reach shoulder height.",
-   "Lower slowly, keeping the weight light and your neck relaxed."
+   "Stand tall with light dumbbells at your sides and a soft bend in your elbows.",
+   "Raise your arms out to the sides only from the middle to the top of the range.",
+   "Lower back to the middle and repeat without resting at the bottom."
   ],
-  "common_mistake": "Shrugging and swinging the weight with the body.",
+  "common_mistake": "Using weights too heavy so you swing them.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "lean-away-cable-lateral-raise",
@@ -12463,15 +12706,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the lean-away cable lateral raise: stand tall with the cable handle at your sides, shoulders relaxed and a soft bend in your elbows.",
-   "Raise your arms out to the side until they reach shoulder height.",
-   "Lower slowly, keeping the weight light and your neck relaxed."
+   "Hold a pillar with one hand and lean away, a low cable handle in your other hand.",
+   "Raise your free arm out to the side to shoulder height.",
+   "Lower slowly while staying leaned away."
   ],
-  "common_mistake": "Shrugging and swinging the weight with the body.",
+  "common_mistake": "Shrugging the shoulder up and swinging the arm.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "leg-curl-machine",
@@ -12520,7 +12764,8 @@
   "met_value": 4,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "leg-extension-machine",
@@ -12574,7 +12819,8 @@
   "met_value": 4,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "leg-press",
@@ -12629,7 +12875,8 @@
   "met_value": 5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "leg-press-calf-raise",
@@ -12669,15 +12916,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the leg press calf raise: stand or sit with the balls of your feet on the support and your heels free.",
-   "Rise onto your toes as high as you can and pause for a second.",
-   "Lower your heels slowly below the support to stretch your calves."
+   "Sit on the leg press with your toes on the lower edge of the platform and your legs straight.",
+   "Press up onto your toes as high as you can and pause.",
+   "Let your heels sink slowly for a full stretch."
   ],
-  "common_mistake": "Bouncing quickly and shortening the range.",
+  "common_mistake": "Bending the knees or bouncing out of the bottom.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "leg-swings",
@@ -12725,7 +12973,8 @@
   "met_value": 2.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "legs-up-the-wall",
@@ -12770,7 +13019,8 @@
   "met_value": 1.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "locust-pose",
@@ -12819,7 +13069,8 @@
   "met_value": 2.2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "low-lunge-flow",
@@ -12868,7 +13119,8 @@
   "met_value": 2.6,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "low-to-high-cable-fly",
@@ -12908,15 +13160,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the low-to-high cable fly: set your shoulders down and back, and hold the cable handle at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Set the pulleys low, hold the handles and step forward with a slight lean.",
+   "Sweep your hands up and together to eye level in front of your chest.",
+   "Lower slowly in a wide arc to a chest stretch."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Bending the elbows and turning it into a press.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "lying-ez-bar-triceps-extension",
@@ -12954,15 +13207,16 @@
    "elbow"
   ],
   "form_steps": [
-   "For the lying ez-bar triceps extension: keep your upper arms still and your elbows pointing the way they started, holding the bar.",
-   "Straighten your elbows fully, squeezing the back of your arms.",
-   "Bend back slowly until you feel a stretch, keeping the elbows steady."
+   "Lie on a bench holding an EZ bar over your chest with straight arms.",
+   "Bend your elbows to lower the bar toward your forehead, upper arms still.",
+   "Straighten your arms back up, squeezing your triceps."
   ],
-  "common_mistake": "Letting the elbows flare or the shoulders move.",
+  "common_mistake": "Letting the elbows flare or drift back.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "lying-leg-raise",
@@ -13017,7 +13271,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "lying-straight-leg-raise",
@@ -13069,7 +13324,8 @@
   "source": "master_pdf",
   "source_ref": "master_243",
   "retired": true,
-  "retired_reason": "duplicate of Lying Leg Raise."
+  "retired_reason": "duplicate of Lying Leg Raise.",
+  "cue_source": "catalog"
  },
  {
   "slug": "machine-abdominal-crunch",
@@ -13117,7 +13373,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "machine-chest-press",
@@ -13157,15 +13414,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the machine chest press: set your shoulders down and back, and hold the handles at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Sit with your back against the pad and the handles at mid-chest height.",
+   "Press the handles forward until your arms are nearly straight.",
+   "Return slowly until you feel a stretch across your chest."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Letting the shoulders roll forward as you press.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "machine-hip-thrust",
@@ -13206,15 +13464,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the machine hip thrust: stand with feet hip width apart, a soft bend in your knees and the handles ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Sit with your upper back on the pad and the belt or bar across your hips, feet flat.",
+   "Drive through your heels to lift your hips until your body is flat.",
+   "Lower slowly and squeeze your glutes at the top."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Over-arching the lower back at the top.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "machine-lateral-raise",
@@ -13254,15 +13513,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Stand tall with the handles at your sides, shoulders relaxed and a soft bend in your elbows.",
-   "Raise your arms out to the side until they reach shoulder height.",
-   "Lower slowly, keeping the weight light and your neck relaxed."
+   "Sit with your upper arms against the pads and your elbows at your sides.",
+   "Raise your arms out to the sides until they reach shoulder height.",
+   "Lower slowly without letting the weight stack touch down."
   ],
-  "common_mistake": "Shrugging and swinging the weight with the body.",
+  "common_mistake": "Shrugging and using momentum.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "machine-row",
@@ -13303,15 +13563,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Set your chest tall and shoulders down, and grip the handles with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Sit with your chest against the pad and your feet planted, arms reaching forward.",
+   "Pull the handles to your ribs, squeezing your shoulder blades together.",
+   "Return slowly until your arms are straight."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Leaning back and jerking the weight.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "massage-ball-foot-rolling",
@@ -13353,7 +13614,8 @@
   "met_value": 1.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "meadows-row",
@@ -13396,15 +13658,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the meadows row: set your chest tall and shoulders down, and grip with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Stand sideways to a landmine bar with a staggered stance and grip the end of the bar.",
+   "Row the end up toward your hip, keeping your torso steady.",
+   "Lower slowly until your arm is straight, then repeat before switching."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Twisting the torso to heave the bar.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "mid-height-cable-fly",
@@ -13444,15 +13707,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the mid-height cable fly: set your shoulders down and back, and hold the cable handle at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Set the pulleys at chest height, hold the handles and step forward with a slight lean.",
+   "Sweep your hands together in front of your chest with soft elbows.",
+   "Return slowly in a wide arc to a chest stretch."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Bending the elbows and pressing instead of sweeping.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "mountain-climber",
@@ -13503,7 +13767,8 @@
   "source": "master_pdf",
   "source_ref": "master_243",
   "retired": true,
-  "retired_reason": "duplicate of Mountain Climbers."
+  "retired_reason": "duplicate of Mountain Climbers.",
+  "cue_source": "catalog"
  },
  {
   "slug": "mountain-climbers",
@@ -13560,7 +13825,8 @@
   "met_value": 6,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "muscle-up",
@@ -13603,15 +13869,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the muscle-up: grip the bar with your shoulders pulled down and your chest up.",
-   "Pull your elbows down toward your ribs until your chin clears the bar or hands reach your chest.",
-   "Lower slowly until your arms are straight again."
+   "Grip the bar slightly wider than your shoulders and hang with a strong pull.",
+   "Pull explosively so your chest rises above the bar and transition over it.",
+   "Press up to straight arms, then lower slowly back to hanging."
   ],
-  "common_mistake": "Swinging the body or stopping short of a full stretch.",
+  "common_mistake": "Kipping wildly and straining the elbows with no pull-up base.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "neck-rolls",
@@ -13657,7 +13924,8 @@
   "met_value": 1.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "negative-pull-up",
@@ -13712,7 +13980,8 @@
   "met_value": 3.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "neutral-grip-lat-pulldown",
@@ -13752,15 +14021,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Grip the cable handle with your shoulders pulled down and your chest up.",
-   "Pull your elbows down toward your ribs until your chin clears the bar or hands reach your chest.",
-   "Lower slowly until your arms are straight again."
+   "Sit with your thighs under the pad and hold the neutral-grip handle with your palms facing each other.",
+   "Pull the handle to your upper chest, driving your elbows down.",
+   "Let the bar rise slowly until your arms are straight."
   ],
-  "common_mistake": "Swinging the body or stopping short of a full stretch.",
+  "common_mistake": "Leaning far back and swinging the weight.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "nordic-curl-negative",
@@ -13815,7 +14085,8 @@
   "source": "catalog_v1",
   "source_ref": null,
   "retired": true,
-  "retired_reason": "duplicate of Nordic hamstring curl."
+  "retired_reason": "duplicate of Nordic hamstring curl.",
+  "cue_source": "catalog"
  },
  {
   "slug": "nordic-hamstring-curl",
@@ -13860,15 +14131,16 @@
    "knee"
   ],
   "form_steps": [
-   "Set up with your hips fixed and your legs in position for the curl.",
-   "Curl your heels toward your glutes, squeezing the back of your thighs.",
-   "Lower slowly back to the start without letting the hips lift."
+   "Kneel on a pad with your feet anchored and your body straight from knees to head.",
+   "Lower your body forward as slowly as you can, using your hamstrings to resist.",
+   "Catch yourself with your hands and push back up."
   ],
-  "common_mistake": "Using momentum or lifting the hips to finish the rep.",
+  "common_mistake": "Folding at the hips instead of keeping a straight body.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "one-arm-towel-row",
@@ -13911,15 +14183,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the one-arm towel row: set your chest tall and shoulders down, and grip with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Loop a towel around a sturdy post or door handle and hold both ends with one hand, leaning back.",
+   "Pull your body toward the towel, driving your elbow past your ribs.",
+   "Lower slowly until your arm is straight, then switch sides."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Twisting your torso to pull.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "open-book-thoracic-rotation",
@@ -13957,15 +14230,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the open book thoracic rotation: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Lie on your side with your knees bent and your arms straight out in front.",
+   "Open your top arm up and over, rotating your chest toward the ceiling.",
+   "Return slowly to the start and switch sides."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Letting the knees slide apart as you rotate.",
   "met_value": 2.5,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "overhead-cable-triceps-extension",
@@ -14003,15 +14277,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Overhead cable extension: keep your upper arms still and elbows pointing ahead, holding the cable handle.",
-   "Straighten your elbows fully, squeezing the back of your arms.",
-   "Bend back slowly until you feel a stretch, keeping the elbows steady."
+   "Face away from a high cable with the rope behind your head and your elbows pointing forward.",
+   "Straighten your elbows to push your hands out in front of you.",
+   "Return slowly behind your head, keeping your upper arms still."
   ],
-  "common_mistake": "Letting the elbows flare or the shoulders move while you extend.",
+  "common_mistake": "Letting the elbows flare or the back arch.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "overhead-press",
@@ -14066,7 +14341,8 @@
   "met_value": 5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "pallof-press",
@@ -14114,7 +14390,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "peacock-pose",
@@ -14159,7 +14436,8 @@
   "source": "claww_draft",
   "source_ref": null,
   "retired": true,
-  "retired_reason": "high wrist and elbow risk for little training value."
+  "retired_reason": "high wrist and elbow risk for little training value.",
+  "cue_source": "catalog"
  },
  {
   "slug": "pec-deck-fly",
@@ -14199,15 +14477,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the pec deck fly: set your shoulders down and back, and hold the handles at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Sit with your back on the pad and your forearms or hands on the pads at chest height.",
+   "Bring the pads together in front of your chest.",
+   "Open back slowly until you feel a chest stretch."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Letting the shoulders roll forward as you close.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "pendlay-row",
@@ -14250,15 +14529,16 @@
    "lower back"
   ],
   "form_steps": [
-   "For the pendlay row: set your chest tall and shoulders down, and grip the bar with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Hinge forward with a flat back and the bar on the floor, hands just outside your knees.",
+   "Pull the bar explosively to your lower chest, keeping your back parallel to the floor.",
+   "Lower it back to the floor fully and reset before each rep."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Standing up as you pull and using the legs to heave it.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "pigeon-pose-hold",
@@ -14310,7 +14590,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "pike-push-up",
@@ -14367,7 +14648,8 @@
   "met_value": 4,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "piriformis-stretch",
@@ -14415,7 +14697,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "pistol-squat",
@@ -14473,7 +14756,8 @@
   "met_value": 5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "plank",
@@ -14528,7 +14812,8 @@
   "met_value": 3,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "plate-front-raise",
@@ -14571,15 +14856,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the plate front raise: set your chest tall and shoulders down, and grip with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Hold a weight plate at its sides in front of your thighs with straight arms.",
+   "Raise it forward to shoulder height with a soft elbow.",
+   "Lower slowly and keep your torso still."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Leaning back and swinging the plate up.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "plate-pinch-hold",
@@ -14629,7 +14915,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "plow-pose",
@@ -14680,7 +14967,8 @@
   "source": "catalog_v1",
   "source_ref": null,
   "retired": true,
-  "retired_reason": "neck-loading risk without a coach present."
+  "retired_reason": "neck-loading risk without a coach present.",
+  "cue_source": "catalog"
  },
  {
   "slug": "pool-walking-mobility",
@@ -14726,7 +15014,8 @@
   "source": "catalog_v1",
   "source_ref": null,
   "retired": true,
-  "retired_reason": "needs a pool and isn't a defined movement."
+  "retired_reason": "needs a pool and isn't a defined movement.",
+  "cue_source": "catalog"
  },
  {
   "slug": "power-walking",
@@ -14779,7 +15068,8 @@
   "met_value": 4.3,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "preacher-curl",
@@ -14821,15 +15111,16 @@
    "elbow"
   ],
   "form_steps": [
-   "Stand or sit tall with the bench in hand and your elbows pinned to your sides.",
-   "Curl up until your forearms are vertical, without swinging.",
-   "Lower slowly until your arms are straight."
+   "Sit at the preacher bench with your upper arms flat on the pad and hold the bar underhand.",
+   "Curl the bar up toward your shoulders, squeezing your biceps.",
+   "Lower slowly until your arms are almost straight."
   ],
-  "common_mistake": "Swinging the body to lift the weight.",
+  "common_mistake": "Dropping fast at the bottom and stressing the elbow.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "prone-cobra-hold",
@@ -14871,15 +15162,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the prone cobra hold: lie face down or set up on the bench with your hips supported and your body straight.",
-   "Lift your chest by squeezing your lower back and glutes, until your body is straight.",
-   "Lower slowly and stop before you over-arch your back."
+   "Lie face down with your arms by your sides and your palms facing down.",
+   "Lift your chest and arms off the floor, squeezing your shoulder blades together.",
+   "Hold steady, looking at the floor, then lower slowly."
   ],
-  "common_mistake": "Over-arching at the top and cranking the neck up.",
+  "common_mistake": "Cranking your neck up to look forward.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "prone-t-raise",
@@ -14922,15 +15214,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the prone t raise: set your chest tall and shoulders down, and grip with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Lie face down with your arms out to the sides in a T, thumbs up.",
+   "Lift your arms off the floor by squeezing your shoulder blades together.",
+   "Lower slowly and keep your neck long."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Shrugging the shoulders toward your ears.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "prone-y-raise",
@@ -14973,15 +15266,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the prone y raise: set your chest tall and shoulders down, and grip with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Lie face down with your arms overhead in a Y, thumbs up.",
+   "Lift your arms off the floor, squeezing the muscles between your shoulder blades.",
+   "Lower slowly and keep your forehead down."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Arching the lower back to lift higher.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "pseudo-planche-push-up",
@@ -15038,7 +15332,8 @@
   "met_value": 3.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "psoas-march",
@@ -15088,7 +15383,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "pull-up",
@@ -15145,7 +15441,8 @@
   "met_value": 3.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "push-up",
@@ -15201,7 +15498,8 @@
   "met_value": 3.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "push-up-plus",
@@ -15244,15 +15542,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Set your shoulders down and back, and hold at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Start in a high plank with your hands under your shoulders.",
+   "Do a push-up, then at the top push the floor away so your upper back rounds slightly.",
+   "Release and repeat, keeping your hips level."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Skipping the extra push and sagging the hips.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "quad-stretch",
@@ -15300,7 +15599,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "reclined-twist",
@@ -15344,7 +15644,8 @@
   "met_value": 1.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "recumbent-cycling",
@@ -15392,7 +15693,8 @@
   "met_value": 7,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "renegade-row",
@@ -15448,7 +15750,8 @@
   "met_value": 5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "resistance-band-row",
@@ -15500,7 +15803,8 @@
   "met_value": 3.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "resistance-band-shoulder-mobility",
@@ -15550,7 +15854,8 @@
   "met_value": 2.2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "resistance-band-squat",
@@ -15603,7 +15908,8 @@
   "met_value": 3.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "restorative-yoga-with-bolster",
@@ -15649,7 +15955,8 @@
   "source": "catalog_v1",
   "source_ref": null,
   "retired": true,
-  "retired_reason": "needs a bolster; it's a session, not an exercise."
+  "retired_reason": "needs a bolster; it's a session, not an exercise.",
+  "cue_source": "catalog"
  },
  {
   "slug": "reverse-crunch",
@@ -15700,7 +16007,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "reverse-curl",
@@ -15742,15 +16050,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the reverse curl: stand or sit tall with the bar in hand and your elbows pinned to your sides.",
-   "Curl up until your forearms are vertical, without swinging.",
+   "Hold a bar with an overhand grip, hands shoulder width apart, elbows at your sides.",
+   "Curl the bar up toward your shoulders, keeping your wrists straight.",
    "Lower slowly until your arms are straight."
   ],
-  "common_mistake": "Swinging the body to lift the weight.",
+  "common_mistake": "Letting the wrists bend back and swinging the hips.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "reverse-grip-barbell-bench-press",
@@ -15798,7 +16107,8 @@
   "source": "master_pdf",
   "source_ref": "master_243",
   "retired": true,
-  "retired_reason": "niche lift that needs a spotter and stresses the wrists; little value for this app."
+  "retired_reason": "niche lift that needs a spotter and stresses the wrists; little value for this app.",
+  "cue_source": "catalog"
  },
  {
   "slug": "reverse-lunge",
@@ -15856,7 +16166,8 @@
   "met_value": 3.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "reverse-pec-deck",
@@ -15897,15 +16208,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the reverse pec deck: set your chest tall and shoulders down, and grip the handles with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Sit facing the pad with your arms out in front, hands on the handles.",
+   "Pull your arms out and back until they are in line with your shoulders.",
+   "Return slowly without letting the weights crash."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Shrugging and pulling with the hands instead of the rear shoulders.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "reverse-warrior",
@@ -15956,7 +16268,8 @@
   "met_value": 2.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "reverse-wrist-curl",
@@ -15998,15 +16311,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the reverse wrist curl: stand or sit tall with the dumbbells in hand and your elbows pinned to your sides.",
-   "Curl up until your forearms are vertical, without swinging.",
-   "Lower slowly until your arms are straight."
+   "Sit with your forearms on your thighs, palms down, dumbbells hanging past your knees.",
+   "Lift your hands up by extending your wrists only.",
+   "Lower slowly and keep your forearms still on your thighs."
   ],
-  "common_mistake": "Swinging the body to lift the weight.",
+  "common_mistake": "Using heavy weights that make the whole arm lift.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "revolved-chair-pose",
@@ -16044,15 +16358,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the revolved chair pose: come into the pose slowly and breathe in as you lengthen your spine.",
-   "Hold the shape with steady breathing and relaxed shoulders.",
-   "Come out slowly and rest before the next pose."
+   "Sit into chair pose with your hands together at your chest.",
+   "Twist your torso and hook your top elbow outside the opposite knee.",
+   "Hold with your chest open and breathe slowly, then switch sides."
   ],
-  "common_mistake": "Holding your breath or forcing the stretch.",
+  "common_mistake": "Letting the knees drift apart or the chest collapse.",
   "met_value": 2.5,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "revolved-triangle-pose",
@@ -16099,7 +16414,8 @@
   "met_value": 2.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "roman-chair-extension",
@@ -16145,7 +16461,8 @@
   "source": "master_pdf",
   "source_ref": "master_243",
   "retired": true,
-  "retired_reason": "duplicate of Back extension."
+  "retired_reason": "duplicate of Back extension.",
+  "cue_source": "catalog"
  },
  {
   "slug": "romanian-deadlift",
@@ -16201,7 +16518,8 @@
   "met_value": 5.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "rope-pushdown",
@@ -16242,15 +16560,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the rope pushdown: keep your upper arms still and your elbows pointing the way they started, holding the cable handle.",
-   "Straighten your elbows fully, squeezing the back of your arms.",
-   "Bend back slowly until you feel a stretch, keeping the elbows steady."
+   "Stand facing a high cable with the rope and your elbows pinned to your sides.",
+   "Push down and split the rope apart at the bottom, straightening your arms.",
+   "Let it rise slowly until your forearms are just above parallel."
   ],
-  "common_mistake": "Letting the elbows flare or the shoulders move.",
+  "common_mistake": "Leaning over the rope or flaring the elbows.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "rowing-machine",
@@ -16302,7 +16621,8 @@
   "met_value": 7,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "running",
@@ -16358,7 +16678,8 @@
   "met_value": 9.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "russian-twist",
@@ -16411,7 +16732,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "scaption-raise",
@@ -16453,15 +16775,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the scaption raise: stand tall with the dumbbells at your sides, shoulders relaxed and a soft bend in your elbows.",
-   "Raise your arms out to the side until they reach shoulder height.",
-   "Lower slowly, keeping the weight light and your neck relaxed."
+   "Stand with light dumbbells at your sides, palms facing in.",
+   "Raise your arms diagonally forward and out, thumbs up, to shoulder height.",
+   "Lower slowly under control."
   ],
-  "common_mistake": "Shrugging and swinging the weight with the body.",
+  "common_mistake": "Shrugging or lifting above shoulder height.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "scapular-pull-up-drill",
@@ -16497,15 +16820,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the scapular pull-up drill: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Hang from a bar with your arms straight and your shoulders relaxed up.",
+   "Pull your shoulder blades down without bending your elbows.",
+   "Release slowly back to the full hang."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Bending the elbows and turning it into a pull-up.",
   "met_value": 2.5,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "scapular-push-up",
@@ -16548,15 +16872,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the scapular push-up: set your shoulders down and back, and hold at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Start in a high plank with your arms straight.",
+   "Let your chest sink between your shoulder blades, then push the floor away to spread them.",
+   "Repeat the small movement with straight arms."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Bending the elbows instead of moving the shoulder blades.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "scorpion-stretch",
@@ -16602,7 +16927,8 @@
   "met_value": 2.3,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "seated-banded-hip-flexion",
@@ -16651,7 +16977,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "seated-calf-raise",
@@ -16693,15 +17020,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the seated calf raise: stand or sit with the balls of your feet on the support and your heels free.",
-   "Rise onto your toes as high as you can and pause for a second.",
-   "Lower your heels slowly below the support to stretch your calves."
+   "Sit on the machine with the pad on your lower thighs and your toes on the step.",
+   "Press up onto your toes as high as you can and pause.",
+   "Lower your heels slowly for a full stretch."
   ],
-  "common_mistake": "Bouncing quickly and shortening the range.",
+  "common_mistake": "Bouncing and cutting the range short.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "seated-dumbbell-lateral-raise",
@@ -16742,15 +17070,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the seated dumbbell lateral raise: stand tall with the dumbbells at your sides, shoulders relaxed and a soft bend in your elbows.",
-   "Raise your arms out to the side until they reach shoulder height.",
-   "Lower slowly, keeping the weight light and your neck relaxed."
+   "Sit tall holding dumbbells at your sides, elbows slightly bent.",
+   "Raise both arms out to the sides until they reach shoulder height.",
+   "Lower slowly while staying upright."
   ],
-  "common_mistake": "Shrugging and swinging the weight with the body.",
+  "common_mistake": "Swaying to swing the weights up.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "seated-forward-fold",
@@ -16797,7 +17126,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "seated-shoulder-press-machine",
@@ -16851,7 +17181,8 @@
   "met_value": 4.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "seated-straddle-fold-drill",
@@ -16885,15 +17216,16 @@
   "alternatives": [],
   "contraindications": [],
   "form_steps": [
-   "For the seated straddle fold drill: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Sit with your legs wide apart and your knees pointing up.",
+   "Hinge forward from your hips, walking your hands out in front of you.",
+   "Hold at the point of a gentle stretch and breathe slowly."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Rounding the back to reach further.",
   "met_value": 2.5,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "seated-tibialis-raise",
@@ -16935,15 +17267,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the seated tibialis raise: stand or sit with the balls of your feet on the support and your heels free.",
-   "Rise onto your toes as high as you can and pause for a second.",
-   "Lower your heels slowly below the support to stretch your calves."
+   "Sit on a chair with your feet flat and your heels on the floor.",
+   "Lift your toes up toward your shins as high as you can.",
+   "Lower slowly and repeat without letting the heels move."
   ],
-  "common_mistake": "Bouncing quickly and shortening the range.",
+  "common_mistake": "Lifting the knees or sliding the feet.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "seated-twist",
@@ -16987,7 +17320,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "seated-wrist-curl",
@@ -17028,15 +17362,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the seated wrist curl: stand or sit tall with the dumbbells in hand and your elbows pinned to your sides.",
-   "Curl up until your forearms are vertical, without swinging.",
-   "Lower slowly until your arms are straight."
+   "Sit with your forearms on your thighs, palms up, dumbbells hanging past your knees.",
+   "Curl your hands up by bending your wrists only.",
+   "Lower slowly and keep your forearms still on your thighs."
   ],
-  "common_mistake": "Swinging the body to lift the weight.",
+  "common_mistake": "Lifting the elbows and swinging the weights.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "segmented-spine-roll",
@@ -17070,15 +17405,16 @@
   "alternatives": [],
   "contraindications": [],
   "form_steps": [
-   "For the segmented spine roll: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Sit tall with your legs crossed or extended and your arms by your sides.",
+   "Roll down slowly one vertebra at a time, starting from your head.",
+   "Roll back up the same way, stacking your spine one bone at a time."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Dropping down in one block or holding your breath.",
   "met_value": 2.5,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "shadow-boxing",
@@ -17132,7 +17468,8 @@
   "met_value": 7.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "shin-box-switch",
@@ -17173,15 +17510,16 @@
    "knee"
   ],
   "form_steps": [
-   "For the shin box switch: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Sit on the mat with both knees bent at 90 degrees, one leg in front and one to the side.",
+   "Rotate your hips to switch both legs to the other side.",
+   "Pause tall, then switch again at a steady pace."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Leaning back on your hands and rounding your spine.",
   "met_value": 2.5,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "shoulder-cars",
@@ -17219,15 +17557,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the shoulder cars: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Stand tall, make a loose fist and lift one arm forward in front of you.",
+   "Trace the biggest slow circle you can, up, back and down without moving your torso.",
+   "Reverse the direction, then switch arms."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Leaning the body to make the circle bigger.",
   "met_value": 2.5,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "shoulder-circles",
@@ -17276,7 +17615,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "shoulder-stand",
@@ -17328,7 +17668,8 @@
   "source": "catalog_v1",
   "source_ref": null,
   "retired": true,
-  "retired_reason": "neck-loading risk without a coach present."
+  "retired_reason": "neck-loading risk without a coach present.",
+  "cue_source": "catalog"
  },
  {
   "slug": "shoulder-tap-drill",
@@ -17379,7 +17720,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "shrimp-squat",
@@ -17436,7 +17778,8 @@
   "met_value": 4,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "side-lunge",
@@ -17490,7 +17833,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "side-lying-external-rotation",
@@ -17532,15 +17876,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "Stand tall with at your sides, shoulders relaxed and a soft bend in your elbows.",
-   "Raise your arms out to the side until they reach shoulder height.",
-   "Lower slowly, keeping the weight light and your neck relaxed."
+   "Lie on your side with a light dumbbell in the top hand, elbow bent at 90 degrees against your ribs.",
+   "Rotate your forearm up toward the ceiling, keeping your elbow on your ribs.",
+   "Lower slowly with a light weight, then switch sides."
   ],
-  "common_mistake": "Shrugging and swinging the weight with the body.",
+  "common_mistake": "Lifting the elbow away from your side.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "side-lying-hip-abduction",
@@ -17583,15 +17928,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the side-lying hip abduction: stand with feet hip width apart, a soft bend in your knees and ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Lie on your side with your legs straight and your hips stacked.",
+   "Lift your top leg toward the ceiling, keeping your toes pointing forward.",
+   "Lower slowly without rolling your hips back."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Rolling the hips backward and swinging the leg.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "side-plank",
@@ -17648,7 +17994,8 @@
   "met_value": 3.2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "single-arm-band-row-heavy",
@@ -17690,15 +18037,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the single-arm band row heavy: set your chest tall and shoulders down, and grip the band with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Anchor a band at chest height, hold the handle with one hand and step back.",
+   "Pull your elbow past your ribs, squeezing your shoulder blade back.",
+   "Return slowly with your torso still, then switch sides."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Twisting the torso to pull the band.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "single-arm-cable-lateral-raise",
@@ -17738,15 +18086,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the single-arm cable lateral raise: stand tall with the cable handle at your sides, shoulders relaxed and a soft bend in your elbows.",
-   "Raise your arms out to the side until they reach shoulder height.",
-   "Lower slowly, keeping the weight light and your neck relaxed."
+   "Stand sideways to a low cable with the handle in your far hand.",
+   "Raise your arm out to the side to shoulder height.",
+   "Lower slowly under control without swaying."
   ],
-  "common_mistake": "Shrugging and swinging the weight with the body.",
+  "common_mistake": "Shrugging the shoulder and leaning.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "single-arm-cable-pushdown",
@@ -17787,15 +18136,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the single-arm cable pushdown: keep your upper arms still and your elbows pointing the way they started, holding the cable handle.",
-   "Straighten your elbows fully, squeezing the back of your arms.",
-   "Bend back slowly until you feel a stretch, keeping the elbows steady."
+   "Face a high cable and hold the handle in one hand, elbow pinned to your side.",
+   "Push down until your arm is fully straight.",
+   "Let the handle rise slowly until your forearm is just above parallel."
   ],
-  "common_mistake": "Letting the elbows flare or the shoulders move.",
+  "common_mistake": "Letting the elbow flare or the shoulder shrug.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "single-arm-kneeling-cable-pulldown",
@@ -17836,15 +18186,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the single-arm kneeling cable pulldown: grip the cable handle with your shoulders pulled down and your chest up.",
-   "Pull your elbows down toward your ribs until your chin clears the bar or hands reach your chest.",
-   "Lower slowly until your arms are straight again."
+   "Kneel facing a high cable and hold the handle in one hand with your arm up.",
+   "Pull your elbow down to your side, keeping your chest tall.",
+   "Let your arm rise slowly to a full stretch, then switch sides."
   ],
-  "common_mistake": "Swinging the body or stopping short of a full stretch.",
+  "common_mistake": "Leaning back to yank the handle down.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "single-leg-bodyweight-calf-raise",
@@ -17882,15 +18233,16 @@
   "alternatives": [],
   "contraindications": [],
   "form_steps": [
-   "For the single-leg bodyweight calf raise: stand or sit with the balls of your feet on the support and your heels free.",
-   "Rise onto your toes as high as you can and pause for a second.",
-   "Lower your heels slowly below the support to stretch your calves."
+   "Stand on one foot on a step edge with your heel hanging off, holding a wall for balance.",
+   "Rise as high as you can onto your toes and pause.",
+   "Lower your heel below the step for a full stretch."
   ],
-  "common_mistake": "Bouncing quickly and shortening the range.",
+  "common_mistake": "Bouncing and bending the knee to cheat.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "single-leg-dumbbell-romanian-deadlift",
@@ -17933,15 +18285,16 @@
    "lower back"
   ],
   "form_steps": [
-   "For the single-leg dumbbell romanian deadlift: stand with feet hip width apart, a soft bend in your knees and the dumbbells ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Stand on one leg holding a dumbbell in the opposite hand, knee soft.",
+   "Hinge forward with a flat back while the free leg reaches behind you.",
+   "Drive through the standing heel to return upright."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Twisting the hips open or rounding the back.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "single-leg-glute-bridge",
@@ -17997,7 +18350,8 @@
   "met_value": 3.2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "single-leg-romanian-deadlift-bodyweight",
@@ -18042,15 +18396,16 @@
    "lower back"
   ],
   "form_steps": [
-   "For the single-leg romanian deadlift (bodyweight): stand with feet hip width apart, a soft bend in your knees and ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Stand on one leg with a soft knee and your arms by your sides.",
+   "Hinge forward with a flat back while the free leg reaches behind you.",
+   "Drive through the standing heel to return upright."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Letting the hips twist open as you reach back.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "sissy-squat",
@@ -18104,7 +18459,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "skandasana-side-lunge-pose",
@@ -18142,15 +18498,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the skandasana side lunge pose: come into the pose slowly and breathe in as you lengthen your spine.",
-   "Hold the shape with steady breathing and relaxed shoulders.",
-   "Come out slowly and rest before the next pose."
+   "Stand wide, shift your weight to one side and bend that knee into a deep side lunge.",
+   "Keep the other leg straight with the toes pointing up.",
+   "Hold with your chest tall and breathe slowly, then switch sides."
   ],
-  "common_mistake": "Holding your breath or forcing the stretch.",
+  "common_mistake": "Letting the bent knee cave in or the heel lift.",
   "met_value": 2.5,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "skater-jumps",
@@ -18208,7 +18565,8 @@
   "met_value": 7.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "ski-erg",
@@ -18259,7 +18617,8 @@
   "met_value": 8.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "sled-pull",
@@ -18307,7 +18666,8 @@
   "met_value": 7,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "sled-push",
@@ -18361,7 +18721,8 @@
   "met_value": 10,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "smith-machine-bench-press",
@@ -18401,15 +18762,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the smith machine bench press: set your shoulders down and back, and hold the handles at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Lie on a bench under the Smith bar with your feet flat and hands just wider than your shoulders.",
+   "Unhook the bar and lower it to your mid chest.",
+   "Press up until your arms are straight, then re-hook it when done."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Positioning the bench so the bar lowers toward your neck.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "sphinx-pose",
@@ -18458,7 +18820,8 @@
   "met_value": 1.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "spiderman-lunge",
@@ -18506,7 +18869,8 @@
   "met_value": 3,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "spin-bike-intervals",
@@ -18561,7 +18925,8 @@
   "met_value": 8.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "spinal-wave-drill",
@@ -18605,7 +18970,8 @@
   "met_value": 2.5,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "sprint-intervals",
@@ -18665,7 +19031,8 @@
   "met_value": 12,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "sprint-shuttles",
@@ -18723,7 +19090,8 @@
   "met_value": 11,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "stair-climber",
@@ -18773,7 +19141,8 @@
   "met_value": 8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "stair-sprints",
@@ -18826,7 +19195,8 @@
   "met_value": 10,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "standing-band-hip-abduction",
@@ -18868,15 +19238,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the standing band hip abduction: stand with feet hip width apart, a soft bend in your knees and the band ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Loop a band around your ankles and stand tall, holding a support.",
+   "Lift one leg out to the side, keeping your toes pointing forward.",
+   "Lower slowly and finish all reps before switching legs."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Leaning the torso sideways to lift the leg.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "standing-barbell-curl",
@@ -18916,15 +19287,16 @@
    "elbow"
   ],
   "form_steps": [
-   "For the standing barbell curl: stand or sit tall with the bar in hand and your elbows pinned to your sides.",
-   "Curl up until your forearms are vertical, without swinging.",
+   "Stand tall holding a barbell with an underhand grip at thigh level.",
+   "Curl the bar up to your shoulders, keeping your elbows at your sides.",
    "Lower slowly until your arms are straight."
   ],
-  "common_mistake": "Swinging the body to lift the weight.",
+  "common_mistake": "Swinging the hips to lift the bar.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "standing-cable-hip-flexion",
@@ -18972,7 +19344,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "standing-forward-fold",
@@ -19020,7 +19393,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "standing-side-bend",
@@ -19067,7 +19441,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "standing-single-leg-curl",
@@ -19107,15 +19482,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the standing single-leg curl: set up with your hips fixed and your legs in position for the curl.",
-   "Curl your heels toward your glutes, squeezing the back of your thighs.",
-   "Lower slowly back to the start without letting the hips lift."
+   "Stand facing the machine, pad behind your ankle and hands on the handles.",
+   "Curl your heel toward your glutes by bending your knee.",
+   "Lower slowly without letting the weight crash down."
   ],
-  "common_mistake": "Using momentum or lifting the hips to finish the rep.",
+  "common_mistake": "Arching the lower back to lift higher.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "standing-split-pose",
@@ -19162,7 +19538,8 @@
   "met_value": 2.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "stationary-bike",
@@ -19217,7 +19594,8 @@
   "met_value": 6.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "step-aerobics",
@@ -19277,7 +19655,8 @@
   "met_value": 6.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "step-up",
@@ -19333,7 +19712,8 @@
   "met_value": 4,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "step-up-glute-emphasis",
@@ -19380,7 +19760,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "stiff-leg-deadlift",
@@ -19423,15 +19804,16 @@
    "lower back"
   ],
   "form_steps": [
-   "For the stiff-leg deadlift: stand with feet hip width apart, a soft bend in your knees and the bar ready.",
-   "Push your hips back with a flat back until you feel your hamstrings stretch.",
-   "Drive your hips forward to stand tall and squeeze your glutes."
+   "Stand holding a bar in front of your thighs with your knees almost straight.",
+   "Push your hips back and slide the bar down your legs with a flat back.",
+   "Drive your hips forward to stand tall."
   ],
-  "common_mistake": "Rounding the lower back or bending the knees too much.",
+  "common_mistake": "Rounding the back or locking the knees hard.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "straight-arm-cable-pulldown",
@@ -19472,15 +19854,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the straight-arm cable pulldown: grip the cable handle with your shoulders pulled down and your chest up.",
-   "Pull your elbows down toward your ribs until your chin clears the bar or hands reach your chest.",
-   "Lower slowly until your arms are straight again."
+   "Face a high cable, hold the bar with straight arms, hinged slightly forward.",
+   "Push the bar down in an arc to your thighs, keeping your arms straight.",
+   "Let it rise slowly until you feel a stretch under your arms."
   ],
-  "common_mistake": "Swinging the body or stopping short of a full stretch.",
+  "common_mistake": "Bending the elbows and turning it into a triceps pushdown.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "suitcase-carry",
@@ -19529,7 +19912,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "sun-salutation-flow",
@@ -19582,7 +19966,8 @@
   "met_value": 3,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "superman",
@@ -19635,7 +20020,8 @@
   "met_value": 2.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "superman-pull",
@@ -19678,15 +20064,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the superman pull: set your chest tall and shoulders down, and grip with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Lie face down with your arms stretched out in front of you.",
+   "Lift your chest and legs off the floor, then pull your elbows back toward your ribs.",
+   "Reach forward again and lower slowly."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Cranking your neck up to look forward.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "supine-90-90-breathing",
@@ -19724,15 +20111,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the supine 90/90 breathing: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Lie on your back with your calves resting on a chair or couch, knees bent at 90 degrees.",
+   "Breathe in slowly through your nose so your belly rises.",
+   "Breathe out fully through your mouth, letting your ribs drop."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Lifting the shoulders and chest instead of the belly.",
   "met_value": 2.5,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "swimming-backstroke",
@@ -19781,7 +20169,8 @@
   "met_value": 7,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "swimming-breaststroke",
@@ -19830,7 +20219,8 @@
   "met_value": 7,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "swimming-laps",
@@ -19882,7 +20272,8 @@
   "met_value": 9,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "t-bar-row",
@@ -19925,15 +20316,16 @@
    "lower back"
   ],
   "form_steps": [
-   "For the t-bar row: set your chest tall and shoulders down, and grip the bar with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Straddle the bar, hinge forward with a flat back and grip the handle.",
+   "Row the bar up to your lower chest, squeezing your shoulder blades.",
+   "Lower slowly until your arms are straight."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Standing up as you pull and jerking the weight.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "tate-press",
@@ -19979,15 +20371,16 @@
    "elbow"
   ],
   "form_steps": [
-   "For the tate press: keep your upper arms still and your elbows pointing the way they started, holding the dumbbells.",
-   "Straighten your elbows fully, squeezing the back of your arms.",
-   "Bend back slowly until you feel a stretch, keeping the elbows steady."
+   "Lie on a bench with dumbbells over your chest and your palms facing your feet.",
+   "Bend your elbows so the weights lower to your chest, elbows pointing out.",
+   "Straighten your arms back up, squeezing your triceps."
   ],
-  "common_mistake": "Letting the elbows flare or the shoulders move.",
+  "common_mistake": "Using heavy weights that could land on your chest.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "thoracic-reach-through",
@@ -20023,15 +20416,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the thoracic reach-through: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Start on all fours with your hips over your knees and one hand behind your head.",
+   "Rotate and thread your other arm under your chest, then twist back and open it up.",
+   "Move slowly through each side and breathe out as you rotate."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Moving from the lower back instead of the upper back.",
   "met_value": 2.5,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "thoracic-spine-rotation",
@@ -20078,7 +20472,8 @@
   "met_value": 2.2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "thread-the-needle",
@@ -20116,15 +20511,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the thread the needle: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Start on all fours and slide one arm under your body, palm up, resting your shoulder on the floor.",
+   "Sink your hips back gently until you feel the stretch in the upper back.",
+   "Hold, breathing slowly, then switch sides."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Forcing the shoulder to the floor.",
   "met_value": 2.5,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "tibialis-raise",
@@ -20166,15 +20562,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the tibialis raise: stand or sit with the balls of your feet on the support and your heels free.",
-   "Rise onto your toes as high as you can and pause for a second.",
-   "Lower your heels slowly below the support to stretch your calves."
+   "Lean against a wall with your feet a step in front of you and your heels on the floor.",
+   "Lift your toes up toward your shins as high as you can.",
+   "Lower slowly and repeat without moving your heels."
   ],
-  "common_mistake": "Bouncing quickly and shortening the range.",
+  "common_mistake": "Bending the knees to lift the toes.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "towel-door-row",
@@ -20217,15 +20614,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the towel door row: set your chest tall and shoulders down, and grip with arms long.",
-   "Pull toward your ribs by squeezing your shoulder blades together.",
-   "Let your arms straighten slowly without rounding your back."
+   "Loop a towel around a closed sturdy door's handle and hold both ends, leaning back.",
+   "Pull your chest toward the door, squeezing your shoulder blades.",
+   "Lower slowly until your arms are straight."
   ],
-  "common_mistake": "Shrugging up and using momentum instead of the back.",
+  "common_mistake": "Using a door that opens toward you or a weak handle.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "treadmill-jog",
@@ -20278,7 +20676,8 @@
   "met_value": 7,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "treadmill-sprints",
@@ -20335,7 +20734,8 @@
   "met_value": 12,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "treadmill-walk",
@@ -20390,7 +20790,8 @@
   "met_value": 4.3,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "tree-pose",
@@ -20435,7 +20836,8 @@
   "met_value": 2.2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "triangle-pose",
@@ -20485,7 +20887,8 @@
   "met_value": 2.3,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "tuck-jumps",
@@ -20543,7 +20946,8 @@
   "met_value": 8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "v-up",
@@ -20595,7 +20999,8 @@
   "met_value": 4,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "versaclimber",
@@ -20645,7 +21050,8 @@
   "met_value": 9.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "walking-knee-hugs",
@@ -20693,7 +21099,8 @@
   "met_value": 2.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "walking-lunges-cardio",
@@ -20748,7 +21155,8 @@
   "met_value": 6,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "walking-quad-stretch",
@@ -20794,7 +21202,8 @@
   "met_value": 2.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "wall-angel-shoulder-combo",
@@ -20830,15 +21239,16 @@
   "alternatives": [],
   "contraindications": [],
   "form_steps": [
-   "For the wall angel shoulder combo: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Stand with your back, head and arms against a wall, elbows bent at 90 degrees.",
+   "Slide your arms up the wall, then lower them, keeping contact with the wall.",
+   "Repeat slowly with your ribs down and your neck relaxed."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Arching the lower back or lifting the arms off the wall.",
   "met_value": 2.5,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "wall-assisted-yoga-flow",
@@ -20885,7 +21295,8 @@
   "source": "catalog_v1",
   "source_ref": null,
   "retired": true,
-  "retired_reason": "not a defined exercise."
+  "retired_reason": "not a defined exercise.",
+  "cue_source": "catalog"
  },
  {
   "slug": "wall-handstand-hold",
@@ -20942,7 +21353,8 @@
   "met_value": 3.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "wall-sit",
@@ -21001,7 +21413,8 @@
   "met_value": 3.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "wall-slide-with-reach",
@@ -21051,7 +21464,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "wall-slides",
@@ -21097,7 +21511,8 @@
   "met_value": 2.5,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "warrior-sequence",
@@ -21150,7 +21565,8 @@
   "met_value": 2.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "weighted-hanging-knee-raise",
@@ -21201,7 +21617,8 @@
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "weighted-pull-up",
@@ -21245,15 +21662,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the weighted pull-up: grip the bar with your shoulders pulled down and your chest up.",
-   "Pull your elbows down toward your ribs until your chin clears the bar or hands reach your chest.",
-   "Lower slowly until your arms are straight again."
+   "Hang from the bar with a weight on a belt and your hands wider than your shoulders.",
+   "Pull your chest toward the bar, driving your elbows down.",
+   "Lower fully under control until your arms are straight."
   ],
-  "common_mistake": "Swinging the body or stopping short of a full stretch.",
+  "common_mistake": "Swinging or bouncing out of the bottom with too much weight.",
   "met_value": 4,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "weighted-push-up",
@@ -21296,15 +21714,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the weighted push-up: set your shoulders down and back, and hold at chest level.",
-   "Press out until your arms are nearly straight, without shrugging.",
-   "Lower slowly until your elbows are just below your chest."
+   "Wear a weighted vest or have a plate on your upper back, in a high plank.",
+   "Lower your chest toward the floor with your elbows about 45 degrees from your body.",
+   "Press back up with your body in one straight line."
   ],
-  "common_mistake": "Flaring the elbows wide or letting the shoulders roll forward.",
+  "common_mistake": "Letting the hips sag under the added weight.",
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "wide-grip-seated-row",
@@ -21356,7 +21775,8 @@
   "source": "master_pdf",
   "source_ref": "master_243",
   "retired": true,
-  "retired_reason": "equipment 'none' can't work for a seated row; Cable Row and Resistance Band Row cover it."
+  "retired_reason": "equipment 'none' can't work for a seated row; Cable Row and Resistance Band Row cover it.",
+  "cue_source": "catalog"
  },
  {
   "slug": "wide-legged-forward-fold",
@@ -21404,7 +21824,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "windmill-stretch",
@@ -21448,7 +21869,8 @@
   "met_value": 2.3,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "wood-chop",
@@ -21502,7 +21924,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "worlds-greatest-lunge-with-reach",
@@ -21549,7 +21972,8 @@
   "source": "master_pdf",
   "source_ref": "master_243",
   "retired": true,
-  "retired_reason": "duplicate of World's Greatest Stretch."
+  "retired_reason": "duplicate of World's Greatest Stretch.",
+  "cue_source": "catalog"
  },
  {
   "slug": "worlds-greatest-stretch",
@@ -21599,7 +22023,8 @@
   "met_value": 2.5,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "wrist-conditioning-rock",
@@ -21635,15 +22060,16 @@
   "alternatives": [],
   "contraindications": [],
   "form_steps": [
-   "For the wrist conditioning rock: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Start on all fours with your fingers pointing forward and your palms flat.",
+   "Rock your weight gently forward and back over your wrists.",
+   "Repeat slowly, then turn your fingers backward and rock again."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Pushing into sharp wrist pain instead of a mild stretch.",
   "met_value": 2.5,
   "source": "claww_draft",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "wrist-extensor-stretch",
@@ -21681,15 +22107,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the wrist extensor stretch: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Reach one arm straight out with your palm facing down.",
+   "Use your other hand to gently press your fingers toward the floor.",
+   "Hold the stretch, breathing slowly, then switch arms."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Pressing hard enough to cause pain in the wrist.",
   "met_value": 2.5,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "wrist-flexor-stretch",
@@ -21727,15 +22154,16 @@
   ],
   "contraindications": [],
   "form_steps": [
-   "For the wrist flexor stretch: move into the position slowly and breathe out as you settle in.",
-   "Hold a comfortable stretch, without bouncing or forcing it.",
-   "Release slowly and repeat on the other side if the move has two sides."
+   "Reach one arm straight out with your palm facing up.",
+   "Use your other hand to gently pull your fingers down toward the floor.",
+   "Hold the stretch, breathing slowly, then switch arms."
   ],
-  "common_mistake": "Pushing into sharp pain instead of a gentle stretch.",
+  "common_mistake": "Pulling hard enough to cause pain in the wrist.",
   "met_value": 2.5,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "wrist-mobility-drill",
@@ -21781,7 +22209,8 @@
   "met_value": 1.8,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "wrist-roller",
@@ -21831,7 +22260,8 @@
   "met_value": 4,
   "source": "master_pdf",
   "source_ref": "master_243",
-  "retired": false
+  "retired": false,
+  "cue_source": "hand"
  },
  {
   "slug": "yoga-strap-hamstring-stretch",
@@ -21880,7 +22310,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "yoga-strap-stretch-sequence",
@@ -21927,7 +22358,8 @@
   "met_value": 2,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  },
  {
   "slug": "yoga-with-block-support-flow",
@@ -21974,6 +22406,7 @@
   "met_value": 2.3,
   "source": "catalog_v1",
   "source_ref": null,
-  "retired": false
+  "retired": false,
+  "cue_source": "catalog"
  }
 ]

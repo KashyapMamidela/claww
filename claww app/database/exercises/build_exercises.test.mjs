@@ -92,3 +92,17 @@ describe('plan 5b task 2 data rules', () => {
     expect(buildSql(lib)).toMatch(/retired = EXCLUDED\.retired/);
   });
 });
+
+describe('form cues are written per exercise (plan 5b)', () => {
+  const GENERIC = ['Press out until your arms are nearly straight, without shrugging.', 'Pull toward your ribs by squeezing your shoulder blades together.', 'Move through the full range in a slow, controlled way.', 'Hold a comfortable stretch, without bouncing or forcing it.'];
+  it('no live exercise carries a pattern-generated cue set', () => {
+    for (const e of lib.filter((x) => !x.retired)) {
+      expect(e.cue_source, e.slug).not.toBe('generated');
+      expect(GENERIC.includes(e.form_steps[1]), e.slug).toBe(false);
+      expect(e.form_steps[0].startsWith('For the '), e.slug).toBe(false);
+    }
+  });
+  it('a shrug is not coached as a row', () => {
+    for (const e of lib.filter((x) => /shrug/i.test(x.name))) expect(e.form_steps.join(' ')).not.toMatch(/ribs|row/i);
+  });
+});
