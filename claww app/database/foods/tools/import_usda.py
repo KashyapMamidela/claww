@@ -187,7 +187,7 @@ ING_UNITS = {
 # jain_ok and diet are derived from the items. extra units: [(unit, grams)].
 RECIPES = [
     # --- breads ---
-    ('Roti', 'chapati|phulka|fulka', 'North Indian', ('roti', 40), [('Wheat flour, atta', 32)], []),
+    ('Roti', 'chapati|phulka|fulka', 'North Indian', ('roti', 40), [('Wheat flour, atta', 27), ('Oil, groundnut', 3)], []),
     ('Roti with ghee', 'ghee roti|ghee chapati', 'North Indian', ('roti', 45), [('Wheat flour, atta', 32), ('Ghee', 5)], []),
     ('Paratha, plain', 'plain paratha|paratha', 'North Indian', ('paratha', 70), [('Wheat flour, atta', 50), ('Oil, sunflower', 6)], []),
     ('Aloo paratha', 'potato paratha', 'North Indian', ('paratha', 110), [('Wheat flour, atta', 50), ('Potato', 40), ('Oil, sunflower', 7), ('Green chilli', 2), ('Salt', 1)], []),
@@ -216,7 +216,7 @@ RECIPES = [
     ('Moong dal', 'moong dal curry|pesara pappu', 'North Indian', ('katori', 150), [('Moong dal, raw', 25), ('Oil, sunflower', 4), ('Cumin seeds', 0.5), ('Turmeric powder', 0.5), ('Tomato', 15), ('Salt', 1)], []),
     ('Masoor dal', 'red lentil dal', 'North Indian', ('katori', 150), [('Masoor dal, raw', 25), ('Oil, sunflower', 4), ('Onion', 10), ('Tomato', 15), ('Turmeric powder', 0.5), ('Salt', 1)], []),
     ('Palak dal', 'dal palak|spinach dal|pappu koora', 'Andhra/Telangana', ('katori', 150), [('Toor dal, raw', 22), ('Spinach', 30), ('Oil, sunflower', 4), ('Garlic', 2), ('Turmeric powder', 0.5), ('Salt', 1)], []),
-    ('Sambar', 'sambhar|sambar', 'South Indian', ('katori', 150), [('Toor dal, raw', 20), ('Tomato', 20), ('Onion', 15), ('Brinjal, eggplant', 15), ('Tamarind', 4), ('Oil, groundnut', 3), ('Mustard seeds', 0.5), ('Curry powder', 1.5), ('Turmeric powder', 0.5), ('Salt', 1)], []),
+    ('Sambar', 'sambhar|sambar', 'South Indian', ('katori', 150), [('Toor dal, raw', 14), ('Tomato', 20), ('Onion', 15), ('Brinjal, eggplant', 15), ('Tamarind', 3), ('Oil, groundnut', 2), ('Mustard seeds', 0.5), ('Curry powder', 1.5), ('Turmeric powder', 0.5), ('Salt', 1)], []),
     ('Rasam', 'charu|saaru|pepper rasam', 'South Indian', ('katori', 150), [('Toor dal, raw', 6), ('Tomato', 25), ('Tamarind', 4), ('Oil, groundnut', 2), ('Mustard seeds', 0.5), ('Black pepper', 0.5), ('Cumin seeds', 0.5), ('Salt', 1)], []),
     ('Rajma masala', 'rajma|rajma curry|kidney bean curry', 'North Indian', ('katori', 150), [('Rajma, kidney beans raw', 30), ('Onion', 25), ('Tomato', 30), ('Oil, sunflower', 6), ('Ginger', 2), ('Garlic', 2), ('Curry powder', 2), ('Salt', 1)], []),
     ('Chole masala', 'chana masala|chole|chickpea curry', 'North Indian', ('katori', 150), [('Chana, chickpeas raw', 35), ('Onion', 25), ('Tomato', 30), ('Oil, sunflower', 6), ('Ginger', 2), ('Garlic', 2), ('Curry powder', 2), ('Salt', 1)], []),

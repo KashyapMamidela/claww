@@ -69,7 +69,10 @@ function singular(word: string): string {
 
 const FRACTIONS: Record<string, number> = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3 };
 
+const NUMBER_WORDS: Record<string, number> = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, half: 0.5, quarter: 0.25 };
+
 function parseNumber(token: string): number | null {
+  if (NUMBER_WORDS[token.toLowerCase()] !== undefined) return NUMBER_WORDS[token.toLowerCase()];
   if (FRACTIONS[token] !== undefined) return FRACTIONS[token];
   const mixed = token.match(/^(\d+)([½¼¾⅓⅔])$/);
   if (mixed) return Number(mixed[1]) + FRACTIONS[mixed[2]];

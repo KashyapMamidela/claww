@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-ignore build script is plain ESM JavaScript
 import { loadFoods, normName, parseCsv } from '../../database/foods/build_foods.mjs';
-import { searchFoods, type Food } from './foodLookup';
+import { resolveFood, searchFoods, type Food } from './foodLookup';
 import { foodsForLookup } from './foodsFixture';
 
 // Plan 5, task 6c: 300 real-style queries (Hinglish, typos, regional names, quantities) against the real food data.
@@ -25,4 +25,22 @@ describe('search cases', () => {
     console.log(`SEARCH SCORE ${score}/${cases.length}\n${misses.join('\n')}`);
     expect(score / cases.length).toBeGreaterThanOrEqual(0.95);
   }, 60000);
+});
+
+describe('quantity words on the real data (task 7)', () => {
+  const foods: Food[] = foodsForLookup(loadFoods());
+  it('"a cup of chai" is Chai, cup, 1', () => {
+    const r = resolveFood(foods, 'a cup of chai')!;
+    expect([normName(r.food.name), r.unit, r.qty]).toEqual(['chai', 'cup', 1]);
+  });
+  it('"one katori dal" is 1 katori and "2 roti" is 2 roti', () => {
+    const d = resolveFood(foods, 'one katori dal')!;
+    expect([d.unit, d.qty]).toEqual(['katori', 1]);
+    const r = resolveFood(foods, '2 roti')!;
+    expect([normName(r.food.name), r.unit, r.qty]).toEqual(['roti', 'roti', 2]);
+  });
+  it('flags roti and sambar for the nutritionist with the corrected values', () => {
+    const d = loadFoods();
+    for (const n of ['Roti', 'Sambar']) expect(d.dishes.find((x: { name: string }) => x.name === n).needs_review_note).toMatch(/Nutritionist to confirm/);
+  });
 });

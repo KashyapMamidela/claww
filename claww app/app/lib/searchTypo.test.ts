@@ -37,3 +37,18 @@ describe('filler words', () => {
     expect(stripFiller('chicken biryani')).toBe('chicken biryani');
   });
 });
+
+import { parseQuery } from './foodLookup';
+describe('quantity words (task 7)', () => {
+  it('reads "a cup of chai" as 1 cup of chai', () => {
+    expect(parseQuery('a cup of chai')).toMatchObject({ qty: 1, unitWord: 'cup', text: 'chai' });
+  });
+  it('reads "one katori dal" as 1 katori of dal, and "half plate maggi" as half a plate', () => {
+    expect(parseQuery('one katori dal')).toMatchObject({ qty: 1, unitWord: 'katori', text: 'dal' });
+    expect(parseQuery('half plate maggi')).toMatchObject({ qty: 0.5, unitWord: 'plate', text: 'maggi' });
+  });
+  it('leaves "2 roti" and "200g paneer" unchanged', () => {
+    expect(parseQuery('2 roti')).toMatchObject({ qty: 2, unitWord: 'roti', text: 'roti' });
+    expect(parseQuery('200g paneer')).toMatchObject({ qty: 200, unitWord: 'g', text: 'paneer' });
+  });
+});

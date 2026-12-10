@@ -1,6 +1,7 @@
 dish,item,grams
-Roti,"Wheat flour, atta",32
-Roti,Water,8
+Roti,"Wheat flour, atta",27
+Roti,"Oil, groundnut",3
+Roti,Water,10
 Roti with ghee,"Wheat flour, atta",32
 Roti with ghee,Ghee,5
 Roti with ghee,Water,8
@@ -185,17 +186,17 @@ Palak dal,Garlic,2
 Palak dal,Turmeric powder,0.5
 Palak dal,Salt,1
 Palak dal,Water,90.5
-Sambar,"Toor dal, raw",20
+Sambar,"Toor dal, raw",14
 Sambar,Tomato,20
 Sambar,Onion,15
 Sambar,"Brinjal, eggplant",15
-Sambar,Tamarind,4
-Sambar,"Oil, groundnut",3
+Sambar,Tamarind,3
+Sambar,"Oil, groundnut",2
 Sambar,Mustard seeds,0.5
 Sambar,Curry powder,1.5
 Sambar,Turmeric powder,0.5
 Sambar,Salt,1
-Sambar,Water,69.5
+Sambar,Water,77.5
 Rasam,"Toor dal, raw",6
 Rasam,Tomato,25
 Rasam,Tamarind,4

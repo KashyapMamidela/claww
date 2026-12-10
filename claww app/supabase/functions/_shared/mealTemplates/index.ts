@@ -61,7 +61,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 20
+      "grams": 14
      },
      {
       "ingredient": "Tomato",
@@ -77,11 +77,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 4
+      "grams": 3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 2
      },
      {
       "ingredient": "Mustard seeds",
@@ -101,19 +101,19 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 69.5
+      "grams": 77.5
      }
     ],
-    "kcal": 127,
-    "protein": 5.3,
-    "carbs": 19.4,
-    "fat": 3.8,
-    "fibreG": 5.1,
-    "ironMg": 1.89,
-    "calciumMg": 46,
-    "vitcMg": 4.4,
+    "kcal": 95,
+    "protein": 4,
+    "carbs": 15,
+    "fat": 2.7,
+    "fibreG": 4.2,
+    "ironMg": 1.55,
+    "calciumMg": 38,
+    "vitcMg": 4.3,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 394
    },
    {
     "food": "Coconut chutney",
@@ -158,10 +158,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 394
    }
   ],
-  "kcal": 428,
-  "protein": 12.1,
-  "carbs": 60.4,
-  "fat": 16.5,
+  "kcal": 396,
+  "protein": 10.8,
+  "carbs": 56,
+  "fat": 15.4,
   "costInr": null,
   "reviewed": false
  },
@@ -227,7 +227,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 20
+      "grams": 14
      },
      {
       "ingredient": "Tomato",
@@ -243,11 +243,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 4
+      "grams": 3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 2
      },
      {
       "ingredient": "Mustard seeds",
@@ -267,19 +267,19 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 69.5
+      "grams": 77.5
      }
     ],
-    "kcal": 127,
-    "protein": 5.3,
-    "carbs": 19.4,
-    "fat": 3.8,
-    "fibreG": 5.1,
-    "ironMg": 1.89,
-    "calciumMg": 46,
-    "vitcMg": 4.4,
+    "kcal": 95,
+    "protein": 4,
+    "carbs": 15,
+    "fat": 2.7,
+    "fibreG": 4.2,
+    "ironMg": 1.55,
+    "calciumMg": 38,
+    "vitcMg": 4.3,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 394
    },
    {
     "food": "Peanut chutney",
@@ -324,10 +324,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 393
    }
   ],
-  "kcal": 618,
-  "protein": 19.3,
-  "carbs": 75.6,
-  "fat": 28.3,
+  "kcal": 586,
+  "protein": 18,
+  "carbs": 71.2,
+  "fat": 27.2,
   "costInr": null,
   "reviewed": false
  },
@@ -794,7 +794,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 20
+      "grams": 14
      },
      {
       "ingredient": "Tomato",
@@ -810,11 +810,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 4
+      "grams": 3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 2
      },
      {
       "ingredient": "Mustard seeds",
@@ -834,25 +834,25 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 69.5
+      "grams": 77.5
      }
     ],
-    "kcal": 127,
-    "protein": 5.3,
-    "carbs": 19.4,
-    "fat": 3.8,
-    "fibreG": 5.1,
-    "ironMg": 1.89,
-    "calciumMg": 46,
-    "vitcMg": 4.4,
+    "kcal": 95,
+    "protein": 4,
+    "carbs": 15,
+    "fat": 2.7,
+    "fibreG": 4.2,
+    "ironMg": 1.55,
+    "calciumMg": 38,
+    "vitcMg": 4.3,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 394
    }
   ],
-  "kcal": 500,
-  "protein": 18,
-  "carbs": 69,
-  "fat": 18,
+  "kcal": 468,
+  "protein": 16.7,
+  "carbs": 64.6,
+  "fat": 16.9,
   "costInr": null,
   "reviewed": false
  },
@@ -1016,29 +1016,33 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
    }
   ],
-  "kcal": 421,
-  "protein": 21.6,
-  "carbs": 50.5,
-  "fat": 16.2,
+  "kcal": 440,
+  "protein": 20.2,
+  "carbs": 43.3,
+  "fat": 22,
   "costInr": null,
   "reviewed": false
  },
@@ -1552,7 +1556,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 20
+      "grams": 14
      },
      {
       "ingredient": "Tomato",
@@ -1568,11 +1572,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 4
+      "grams": 3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 2
      },
      {
       "ingredient": "Mustard seeds",
@@ -1592,19 +1596,19 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 69.5
+      "grams": 77.5
      }
     ],
-    "kcal": 127,
-    "protein": 5.3,
-    "carbs": 19.4,
-    "fat": 3.8,
-    "fibreG": 5.1,
-    "ironMg": 1.89,
-    "calciumMg": 46,
-    "vitcMg": 4.4,
+    "kcal": 95,
+    "protein": 4,
+    "carbs": 15,
+    "fat": 2.7,
+    "fibreG": 4.2,
+    "ironMg": 1.55,
+    "calciumMg": 38,
+    "vitcMg": 4.3,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 394
    },
    {
     "food": "Coconut chutney",
@@ -1649,10 +1653,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 394
    }
   ],
-  "kcal": 551,
-  "protein": 19.2,
-  "carbs": 54.2,
-  "fat": 30.9,
+  "kcal": 519,
+  "protein": 17.9,
+  "carbs": 49.8,
+  "fat": 29.8,
   "costInr": null,
   "reviewed": false
  },
@@ -1725,7 +1729,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 20
+      "grams": 14
      },
      {
       "ingredient": "Tomato",
@@ -1741,11 +1745,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 4
+      "grams": 3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 2
      },
      {
       "ingredient": "Mustard seeds",
@@ -1765,25 +1769,25 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 69.5
+      "grams": 77.5
      }
     ],
-    "kcal": 127,
-    "protein": 5.3,
-    "carbs": 19.4,
-    "fat": 3.8,
-    "fibreG": 5.1,
-    "ironMg": 1.89,
-    "calciumMg": 46,
-    "vitcMg": 4.4,
+    "kcal": 95,
+    "protein": 4,
+    "carbs": 15,
+    "fat": 2.7,
+    "fibreG": 4.2,
+    "ironMg": 1.55,
+    "calciumMg": 38,
+    "vitcMg": 4.3,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 394
    }
   ],
-  "kcal": 472,
-  "protein": 13.5,
-  "carbs": 73.3,
-  "fat": 14.5,
+  "kcal": 440,
+  "protein": 12.2,
+  "carbs": 68.9,
+  "fat": 13.4,
   "costInr": null,
   "reviewed": false
  },
@@ -2059,7 +2063,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 20
+      "grams": 14
      },
      {
       "ingredient": "Tomato",
@@ -2075,11 +2079,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 4
+      "grams": 3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 2
      },
      {
       "ingredient": "Mustard seeds",
@@ -2099,19 +2103,19 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 69.5
+      "grams": 77.5
      }
     ],
-    "kcal": 127,
-    "protein": 5.3,
-    "carbs": 19.4,
-    "fat": 3.8,
-    "fibreG": 5.1,
-    "ironMg": 1.89,
-    "calciumMg": 46,
-    "vitcMg": 4.4,
+    "kcal": 95,
+    "protein": 4,
+    "carbs": 15,
+    "fat": 2.7,
+    "fibreG": 4.2,
+    "ironMg": 1.55,
+    "calciumMg": 38,
+    "vitcMg": 4.3,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 394
    },
    {
     "food": "Coconut chutney",
@@ -2156,10 +2160,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 394
    }
   ],
-  "kcal": 428,
-  "protein": 12.1,
-  "carbs": 60.4,
-  "fat": 16.5,
+  "kcal": 396,
+  "protein": 10.8,
+  "carbs": 56,
+  "fat": 15.4,
   "costInr": null,
   "reviewed": false
  },
@@ -2223,7 +2227,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 20
+      "grams": 14
      },
      {
       "ingredient": "Tomato",
@@ -2239,11 +2243,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 4
+      "grams": 3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 2
      },
      {
       "ingredient": "Mustard seeds",
@@ -2263,19 +2267,19 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 69.5
+      "grams": 77.5
      }
     ],
-    "kcal": 127,
-    "protein": 5.3,
-    "carbs": 19.4,
-    "fat": 3.8,
-    "fibreG": 5.1,
-    "ironMg": 1.89,
-    "calciumMg": 46,
-    "vitcMg": 4.4,
+    "kcal": 95,
+    "protein": 4,
+    "carbs": 15,
+    "fat": 2.7,
+    "fibreG": 4.2,
+    "ironMg": 1.55,
+    "calciumMg": 38,
+    "vitcMg": 4.3,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 394
    },
    {
     "food": "Peanut chutney",
@@ -2320,10 +2324,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 393
    }
   ],
-  "kcal": 618,
-  "protein": 19.3,
-  "carbs": 75.6,
-  "fat": 28.3,
+  "kcal": 586,
+  "protein": 18,
+  "carbs": 71.2,
+  "fat": 27.2,
   "costInr": null,
   "reviewed": false
  },
@@ -2773,7 +2777,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 20
+      "grams": 14
      },
      {
       "ingredient": "Tomato",
@@ -2789,11 +2793,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 4
+      "grams": 3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 2
      },
      {
       "ingredient": "Mustard seeds",
@@ -2813,25 +2817,25 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 69.5
+      "grams": 77.5
      }
     ],
-    "kcal": 127,
-    "protein": 5.3,
-    "carbs": 19.4,
-    "fat": 3.8,
-    "fibreG": 5.1,
-    "ironMg": 1.89,
-    "calciumMg": 46,
-    "vitcMg": 4.4,
+    "kcal": 95,
+    "protein": 4,
+    "carbs": 15,
+    "fat": 2.7,
+    "fibreG": 4.2,
+    "ironMg": 1.55,
+    "calciumMg": 38,
+    "vitcMg": 4.3,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 394
    }
   ],
-  "kcal": 500,
-  "protein": 18,
-  "carbs": 69,
-  "fat": 18,
+  "kcal": 468,
+  "protein": 16.7,
+  "carbs": 64.6,
+  "fat": 16.9,
   "costInr": null,
   "reviewed": false
  },
@@ -2911,29 +2915,33 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
    }
   ],
-  "kcal": 421,
-  "protein": 21.6,
-  "carbs": 50.5,
-  "fat": 16.2,
+  "kcal": 440,
+  "protein": 20.2,
+  "carbs": 43.3,
+  "fat": 22,
   "costInr": null,
   "reviewed": false
  },
@@ -3337,7 +3345,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 20
+      "grams": 14
      },
      {
       "ingredient": "Tomato",
@@ -3353,11 +3361,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 4
+      "grams": 3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 2
      },
      {
       "ingredient": "Mustard seeds",
@@ -3377,19 +3385,19 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 69.5
+      "grams": 77.5
      }
     ],
-    "kcal": 127,
-    "protein": 5.3,
-    "carbs": 19.4,
-    "fat": 3.8,
-    "fibreG": 5.1,
-    "ironMg": 1.89,
-    "calciumMg": 46,
-    "vitcMg": 4.4,
+    "kcal": 95,
+    "protein": 4,
+    "carbs": 15,
+    "fat": 2.7,
+    "fibreG": 4.2,
+    "ironMg": 1.55,
+    "calciumMg": 38,
+    "vitcMg": 4.3,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 394
    },
    {
     "food": "Coconut chutney",
@@ -3434,10 +3442,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 394
    }
   ],
-  "kcal": 551,
-  "protein": 19.2,
-  "carbs": 54.2,
-  "fat": 30.9,
+  "kcal": 519,
+  "protein": 17.9,
+  "carbs": 49.8,
+  "fat": 29.8,
   "costInr": null,
   "reviewed": false
  },
@@ -3508,7 +3516,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 20
+      "grams": 14
      },
      {
       "ingredient": "Tomato",
@@ -3524,11 +3532,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 4
+      "grams": 3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 2
      },
      {
       "ingredient": "Mustard seeds",
@@ -3548,25 +3556,25 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 69.5
+      "grams": 77.5
      }
     ],
-    "kcal": 127,
-    "protein": 5.3,
-    "carbs": 19.4,
-    "fat": 3.8,
-    "fibreG": 5.1,
-    "ironMg": 1.89,
-    "calciumMg": 46,
-    "vitcMg": 4.4,
+    "kcal": 95,
+    "protein": 4,
+    "carbs": 15,
+    "fat": 2.7,
+    "fibreG": 4.2,
+    "ironMg": 1.55,
+    "calciumMg": 38,
+    "vitcMg": 4.3,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 394
    }
   ],
-  "kcal": 472,
-  "protein": 13.5,
-  "carbs": 73.3,
-  "fat": 14.5,
+  "kcal": 440,
+  "protein": 12.2,
+  "carbs": 68.9,
+  "fat": 13.4,
   "costInr": null,
   "reviewed": false
  },
@@ -3836,7 +3844,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 20
+      "grams": 14
      },
      {
       "ingredient": "Tomato",
@@ -3852,11 +3860,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 4
+      "grams": 3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 2
      },
      {
       "ingredient": "Mustard seeds",
@@ -3876,19 +3884,19 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 69.5
+      "grams": 77.5
      }
     ],
-    "kcal": 127,
-    "protein": 5.3,
-    "carbs": 19.4,
-    "fat": 3.8,
-    "fibreG": 5.1,
-    "ironMg": 1.89,
-    "calciumMg": 46,
-    "vitcMg": 4.4,
+    "kcal": 95,
+    "protein": 4,
+    "carbs": 15,
+    "fat": 2.7,
+    "fibreG": 4.2,
+    "ironMg": 1.55,
+    "calciumMg": 38,
+    "vitcMg": 4.3,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 394
    },
    {
     "food": "Coconut chutney",
@@ -3933,10 +3941,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 394
    }
   ],
-  "kcal": 428,
-  "protein": 12.1,
-  "carbs": 60.4,
-  "fat": 16.5,
+  "kcal": 396,
+  "protein": 10.8,
+  "carbs": 56,
+  "fat": 15.4,
   "costInr": null,
   "reviewed": false
  },
@@ -3998,7 +4006,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 20
+      "grams": 14
      },
      {
       "ingredient": "Tomato",
@@ -4014,11 +4022,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 4
+      "grams": 3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 2
      },
      {
       "ingredient": "Mustard seeds",
@@ -4038,19 +4046,19 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 69.5
+      "grams": 77.5
      }
     ],
-    "kcal": 127,
-    "protein": 5.3,
-    "carbs": 19.4,
-    "fat": 3.8,
-    "fibreG": 5.1,
-    "ironMg": 1.89,
-    "calciumMg": 46,
-    "vitcMg": 4.4,
+    "kcal": 95,
+    "protein": 4,
+    "carbs": 15,
+    "fat": 2.7,
+    "fibreG": 4.2,
+    "ironMg": 1.55,
+    "calciumMg": 38,
+    "vitcMg": 4.3,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 394
    },
    {
     "food": "Peanut chutney",
@@ -4095,10 +4103,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 393
    }
   ],
-  "kcal": 618,
-  "protein": 19.3,
-  "carbs": 75.6,
-  "fat": 28.3,
+  "kcal": 586,
+  "protein": 18,
+  "carbs": 71.2,
+  "fat": 27.2,
   "costInr": null,
   "reviewed": false
  },
@@ -4540,7 +4548,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 20
+      "grams": 14
      },
      {
       "ingredient": "Tomato",
@@ -4556,11 +4564,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 4
+      "grams": 3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 2
      },
      {
       "ingredient": "Mustard seeds",
@@ -4580,25 +4588,25 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 69.5
+      "grams": 77.5
      }
     ],
-    "kcal": 127,
-    "protein": 5.3,
-    "carbs": 19.4,
-    "fat": 3.8,
-    "fibreG": 5.1,
-    "ironMg": 1.89,
-    "calciumMg": 46,
-    "vitcMg": 4.4,
+    "kcal": 95,
+    "protein": 4,
+    "carbs": 15,
+    "fat": 2.7,
+    "fibreG": 4.2,
+    "ironMg": 1.55,
+    "calciumMg": 38,
+    "vitcMg": 4.3,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 394
    }
   ],
-  "kcal": 500,
-  "protein": 18,
-  "carbs": 69,
-  "fat": 18,
+  "kcal": 468,
+  "protein": 16.7,
+  "carbs": 64.6,
+  "fat": 16.9,
   "costInr": null,
   "reviewed": false
  },
@@ -4754,29 +4762,33 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
    }
   ],
-  "kcal": 421,
-  "protein": 21.6,
-  "carbs": 50.5,
-  "fat": 16.2,
+  "kcal": 440,
+  "protein": 20.2,
+  "carbs": 43.3,
+  "fat": 22,
   "costInr": null,
   "reviewed": false
  },
@@ -4897,7 +4909,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 20
+      "grams": 14
      },
      {
       "ingredient": "Tomato",
@@ -4913,11 +4925,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 4
+      "grams": 3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 2
      },
      {
       "ingredient": "Mustard seeds",
@@ -4937,25 +4949,25 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 69.5
+      "grams": 77.5
      }
     ],
-    "kcal": 127,
-    "protein": 5.3,
-    "carbs": 19.4,
-    "fat": 3.8,
-    "fibreG": 5.1,
-    "ironMg": 1.89,
-    "calciumMg": 46,
-    "vitcMg": 4.4,
+    "kcal": 95,
+    "protein": 4,
+    "carbs": 15,
+    "fat": 2.7,
+    "fibreG": 4.2,
+    "ironMg": 1.55,
+    "calciumMg": 38,
+    "vitcMg": 4.3,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 394
    }
   ],
-  "kcal": 713,
-  "protein": 19,
-  "carbs": 92.7,
-  "fat": 31.8,
+  "kcal": 681,
+  "protein": 17.7,
+  "carbs": 88.3,
+  "fat": 30.7,
   "costInr": null,
   "reviewed": false
  },
@@ -5074,7 +5086,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 20
+      "grams": 14
      },
      {
       "ingredient": "Tomato",
@@ -5090,11 +5102,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 4
+      "grams": 3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 2
      },
      {
       "ingredient": "Mustard seeds",
@@ -5114,25 +5126,25 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 69.5
+      "grams": 77.5
      }
     ],
-    "kcal": 127,
-    "protein": 5.3,
-    "carbs": 19.4,
-    "fat": 3.8,
-    "fibreG": 5.1,
-    "ironMg": 1.89,
-    "calciumMg": 46,
-    "vitcMg": 4.4,
+    "kcal": 95,
+    "protein": 4,
+    "carbs": 15,
+    "fat": 2.7,
+    "fibreG": 4.2,
+    "ironMg": 1.55,
+    "calciumMg": 38,
+    "vitcMg": 4.3,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 394
    }
   ],
-  "kcal": 713,
-  "protein": 19,
-  "carbs": 92.7,
-  "fat": 31.8,
+  "kcal": 681,
+  "protein": 17.7,
+  "carbs": 88.3,
+  "fat": 30.7,
   "costInr": null,
   "reviewed": false
  },
@@ -5249,7 +5261,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 20
+      "grams": 14
      },
      {
       "ingredient": "Tomato",
@@ -5265,11 +5277,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 4
+      "grams": 3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 2
      },
      {
       "ingredient": "Mustard seeds",
@@ -5289,25 +5301,25 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 69.5
+      "grams": 77.5
      }
     ],
-    "kcal": 127,
-    "protein": 5.3,
-    "carbs": 19.4,
-    "fat": 3.8,
-    "fibreG": 5.1,
-    "ironMg": 1.89,
-    "calciumMg": 46,
-    "vitcMg": 4.4,
+    "kcal": 95,
+    "protein": 4,
+    "carbs": 15,
+    "fat": 2.7,
+    "fibreG": 4.2,
+    "ironMg": 1.55,
+    "calciumMg": 38,
+    "vitcMg": 4.3,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 394
    }
   ],
-  "kcal": 713,
-  "protein": 19,
-  "carbs": 92.7,
-  "fat": 31.8,
+  "kcal": 681,
+  "protein": 17.7,
+  "carbs": 88.3,
+  "fat": 30.7,
   "costInr": null,
   "reviewed": false
  },
@@ -6486,20 +6498,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 96
+      "grams": 81
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 9
      },
      {
       "ingredient": "Water",
-      "grams": 24
+      "grams": 30
      }
     ],
-    "kcal": 326,
-    "protein": 12.7,
-    "carbs": 69.1,
-    "fat": 2.4,
-    "fibreG": 10.3,
-    "ironMg": 3.46,
-    "calciumMg": 33,
+    "kcal": 355,
+    "protein": 10.7,
+    "carbs": 58.3,
+    "fat": 11,
+    "fibreG": 8.7,
+    "ironMg": 2.92,
+    "calciumMg": 28,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 2
@@ -6597,10 +6613,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 318
    }
   ],
-  "kcal": 571,
-  "protein": 24.5,
-  "carbs": 98.5,
-  "fat": 12.3,
+  "kcal": 600,
+  "protein": 22.5,
+  "carbs": 87.7,
+  "fat": 20.9,
   "costInr": null,
   "reviewed": false
  },
@@ -6658,7 +6674,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 30
+      "grams": 21
      },
      {
       "ingredient": "Tomato",
@@ -6674,11 +6690,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 6
+      "grams": 4.5
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4.5
+      "grams": 3
      },
      {
       "ingredient": "Mustard seeds",
@@ -6698,19 +6714,19 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 104.3
+      "grams": 116.3
      }
     ],
-    "kcal": 191,
-    "protein": 8,
-    "carbs": 29.1,
-    "fat": 5.7,
-    "fibreG": 7.7,
-    "ironMg": 2.84,
-    "calciumMg": 69,
+    "kcal": 143,
+    "protein": 6,
+    "carbs": 22.6,
+    "fat": 4.1,
+    "fibreG": 6.3,
+    "ironMg": 2.32,
+    "calciumMg": 56,
     "vitcMg": 6.5,
     "b12Ug": 0,
-    "sodiumMg": 592
+    "sodiumMg": 591
    },
    {
     "food": "Cabbage poriyal",
@@ -6797,10 +6813,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 209
    }
   ],
-  "kcal": 694,
-  "protein": 23.4,
-  "carbs": 110.6,
-  "fat": 18.5,
+  "kcal": 646,
+  "protein": 21.4,
+  "carbs": 104.1,
+  "fat": 16.9,
   "costInr": null,
   "reviewed": false
  },
@@ -7317,20 +7333,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -7382,10 +7402,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 395
    }
   ],
-  "kcal": 507,
-  "protein": 25.7,
-  "carbs": 62.8,
-  "fat": 19.8,
+  "kcal": 526,
+  "protein": 24.3,
+  "carbs": 55.6,
+  "fat": 25.6,
   "costInr": null,
   "reviewed": false
  },
@@ -7464,20 +7484,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -7509,10 +7533,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 3
    }
   ],
-  "kcal": 574,
-  "protein": 32,
-  "carbs": 98.3,
-  "fat": 8.4,
+  "kcal": 593,
+  "protein": 30.6,
+  "carbs": 91.1,
+  "fat": 14.2,
   "costInr": null,
   "reviewed": false
  },
@@ -7745,20 +7769,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -7780,10 +7808,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 414,
-  "protein": 17.7,
-  "carbs": 71.1,
-  "fat": 9.2,
+  "kcal": 433,
+  "protein": 16.3,
+  "carbs": 63.9,
+  "fat": 15,
   "costInr": null,
   "reviewed": false
  },
@@ -8383,20 +8411,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 96
+      "grams": 81
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 9
      },
      {
       "ingredient": "Water",
-      "grams": 24
+      "grams": 30
      }
     ],
-    "kcal": 326,
-    "protein": 12.7,
-    "carbs": 69.1,
-    "fat": 2.4,
-    "fibreG": 10.3,
-    "ironMg": 3.46,
-    "calciumMg": 33,
+    "kcal": 355,
+    "protein": 10.7,
+    "carbs": 58.3,
+    "fat": 11,
+    "fibreG": 8.7,
+    "ironMg": 2.92,
+    "calciumMg": 28,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 2
@@ -8456,10 +8488,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 644,
-  "protein": 25.9,
-  "carbs": 101.4,
-  "fat": 19.1,
+  "kcal": 673,
+  "protein": 23.9,
+  "carbs": 90.6,
+  "fat": 27.7,
   "costInr": null,
   "reviewed": false
  },
@@ -8787,20 +8819,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 96
+      "grams": 81
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 9
      },
      {
       "ingredient": "Water",
-      "grams": 24
+      "grams": 30
      }
     ],
-    "kcal": 326,
-    "protein": 12.7,
-    "carbs": 69.1,
-    "fat": 2.4,
-    "fibreG": 10.3,
-    "ironMg": 3.46,
-    "calciumMg": 33,
+    "kcal": 355,
+    "protein": 10.7,
+    "carbs": 58.3,
+    "fat": 11,
+    "fibreG": 8.7,
+    "ironMg": 2.92,
+    "calciumMg": 28,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 2
@@ -8898,10 +8934,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 318
    }
   ],
-  "kcal": 571,
-  "protein": 24.5,
-  "carbs": 98.5,
-  "fat": 12.3,
+  "kcal": 600,
+  "protein": 22.5,
+  "carbs": 87.7,
+  "fat": 20.9,
   "costInr": null,
   "reviewed": false
  },
@@ -8957,7 +8993,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 30
+      "grams": 21
      },
      {
       "ingredient": "Tomato",
@@ -8973,11 +9009,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 6
+      "grams": 4.5
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4.5
+      "grams": 3
      },
      {
       "ingredient": "Mustard seeds",
@@ -8997,19 +9033,19 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 104.3
+      "grams": 116.3
      }
     ],
-    "kcal": 191,
-    "protein": 8,
-    "carbs": 29.1,
-    "fat": 5.7,
-    "fibreG": 7.7,
-    "ironMg": 2.84,
-    "calciumMg": 69,
+    "kcal": 143,
+    "protein": 6,
+    "carbs": 22.6,
+    "fat": 4.1,
+    "fibreG": 6.3,
+    "ironMg": 2.32,
+    "calciumMg": 56,
     "vitcMg": 6.5,
     "b12Ug": 0,
-    "sodiumMg": 592
+    "sodiumMg": 591
    },
    {
     "food": "Cabbage poriyal",
@@ -9096,10 +9132,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 209
    }
   ],
-  "kcal": 694,
-  "protein": 23.4,
-  "carbs": 110.6,
-  "fat": 18.5,
+  "kcal": 646,
+  "protein": 21.4,
+  "carbs": 104.1,
+  "fat": 16.9,
   "costInr": null,
   "reviewed": false
  },
@@ -9481,20 +9517,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -9546,10 +9586,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 395
    }
   ],
-  "kcal": 507,
-  "protein": 25.7,
-  "carbs": 62.8,
-  "fat": 19.8,
+  "kcal": 526,
+  "protein": 24.3,
+  "carbs": 55.6,
+  "fat": 25.6,
   "costInr": null,
   "reviewed": false
  },
@@ -9626,20 +9666,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -9671,10 +9715,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 3
    }
   ],
-  "kcal": 574,
-  "protein": 32,
-  "carbs": 98.3,
-  "fat": 8.4,
+  "kcal": 593,
+  "protein": 30.6,
+  "carbs": 91.1,
+  "fat": 14.2,
   "costInr": null,
   "reviewed": false
  },
@@ -9903,20 +9947,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -9938,10 +9986,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 414,
-  "protein": 17.7,
-  "carbs": 71.1,
-  "fat": 9.2,
+  "kcal": 433,
+  "protein": 16.3,
+  "carbs": 63.9,
+  "fat": 15,
   "costInr": null,
   "reviewed": false
  },
@@ -10233,20 +10281,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -10290,10 +10342,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 71
    }
   ],
-  "kcal": 937,
-  "protein": 33.7,
-  "carbs": 150.9,
-  "fat": 23.7,
+  "kcal": 956,
+  "protein": 32.3,
+  "carbs": 143.7,
+  "fat": 29.5,
   "costInr": null,
   "reviewed": false
  },
@@ -10452,20 +10504,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -10533,10 +10589,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 390
    }
   ],
-  "kcal": 1031,
-  "protein": 47,
-  "carbs": 161.1,
-  "fat": 25.3,
+  "kcal": 1050,
+  "protein": 45.6,
+  "carbs": 153.9,
+  "fat": 31.1,
   "costInr": null,
   "reviewed": false
  },
@@ -10614,20 +10670,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 96
+      "grams": 81
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 9
      },
      {
       "ingredient": "Water",
-      "grams": 24
+      "grams": 30
      }
     ],
-    "kcal": 326,
-    "protein": 12.7,
-    "carbs": 69.1,
-    "fat": 2.4,
-    "fibreG": 10.3,
-    "ironMg": 3.46,
-    "calciumMg": 33,
+    "kcal": 355,
+    "protein": 10.7,
+    "carbs": 58.3,
+    "fat": 11,
+    "fibreG": 8.7,
+    "ironMg": 2.92,
+    "calciumMg": 28,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 2
@@ -10687,10 +10747,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 644,
-  "protein": 25.9,
-  "carbs": 101.4,
-  "fat": 19.1,
+  "kcal": 673,
+  "protein": 23.9,
+  "carbs": 90.6,
+  "fat": 27.7,
   "costInr": null,
   "reviewed": false
  },
@@ -11012,20 +11072,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 96
+      "grams": 81
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 9
      },
      {
       "ingredient": "Water",
-      "grams": 24
+      "grams": 30
      }
     ],
-    "kcal": 326,
-    "protein": 12.7,
-    "carbs": 69.1,
-    "fat": 2.4,
-    "fibreG": 10.3,
-    "ironMg": 3.46,
-    "calciumMg": 33,
+    "kcal": 355,
+    "protein": 10.7,
+    "carbs": 58.3,
+    "fat": 11,
+    "fibreG": 8.7,
+    "ironMg": 2.92,
+    "calciumMg": 28,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 2
@@ -11123,10 +11187,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 318
    }
   ],
-  "kcal": 571,
-  "protein": 24.5,
-  "carbs": 98.5,
-  "fat": 12.3,
+  "kcal": 600,
+  "protein": 22.5,
+  "carbs": 87.7,
+  "fat": 20.9,
   "costInr": null,
   "reviewed": false
  },
@@ -11180,7 +11244,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 30
+      "grams": 21
      },
      {
       "ingredient": "Tomato",
@@ -11196,11 +11260,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 6
+      "grams": 4.5
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4.5
+      "grams": 3
      },
      {
       "ingredient": "Mustard seeds",
@@ -11220,19 +11284,19 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 104.3
+      "grams": 116.3
      }
     ],
-    "kcal": 191,
-    "protein": 8,
-    "carbs": 29.1,
-    "fat": 5.7,
-    "fibreG": 7.7,
-    "ironMg": 2.84,
-    "calciumMg": 69,
+    "kcal": 143,
+    "protein": 6,
+    "carbs": 22.6,
+    "fat": 4.1,
+    "fibreG": 6.3,
+    "ironMg": 2.32,
+    "calciumMg": 56,
     "vitcMg": 6.5,
     "b12Ug": 0,
-    "sodiumMg": 592
+    "sodiumMg": 591
    },
    {
     "food": "Cabbage poriyal",
@@ -11319,10 +11383,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 209
    }
   ],
-  "kcal": 694,
-  "protein": 23.4,
-  "carbs": 110.6,
-  "fat": 18.5,
+  "kcal": 646,
+  "protein": 21.4,
+  "carbs": 104.1,
+  "fat": 16.9,
   "costInr": null,
   "reviewed": false
  },
@@ -11823,20 +11887,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -11888,10 +11956,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 395
    }
   ],
-  "kcal": 507,
-  "protein": 25.7,
-  "carbs": 62.8,
-  "fat": 19.8,
+  "kcal": 526,
+  "protein": 24.3,
+  "carbs": 55.6,
+  "fat": 25.6,
   "costInr": null,
   "reviewed": false
  },
@@ -12116,20 +12184,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -12151,10 +12223,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 414,
-  "protein": 17.7,
-  "carbs": 71.1,
-  "fat": 9.2,
+  "kcal": 433,
+  "protein": 16.3,
+  "carbs": 63.9,
+  "fat": 15,
   "costInr": null,
   "reviewed": false
  },
@@ -13108,20 +13180,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -13219,10 +13295,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 318
    }
   ],
-  "kcal": 496,
-  "protein": 20.4,
-  "carbs": 79.6,
-  "fat": 13.4,
+  "kcal": 515,
+  "protein": 19,
+  "carbs": 72.4,
+  "fat": 19.2,
   "costInr": null,
   "reviewed": false
  },
@@ -13253,20 +13329,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -13364,10 +13444,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 318
    }
   ],
-  "kcal": 496,
-  "protein": 20.4,
-  "carbs": 79.6,
-  "fat": 13.4,
+  "kcal": 515,
+  "protein": 19,
+  "carbs": 72.4,
+  "fat": 19.2,
   "costInr": null,
   "reviewed": false
  },
@@ -13396,20 +13476,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -13507,10 +13591,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 318
    }
   ],
-  "kcal": 496,
-  "protein": 20.4,
-  "carbs": 79.6,
-  "fat": 13.4,
+  "kcal": 515,
+  "protein": 19,
+  "carbs": 72.4,
+  "fat": 19.2,
   "costInr": null,
   "reviewed": false
  },
@@ -13917,20 +14001,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -13968,10 +14056,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 530,
-  "protein": 43.7,
-  "carbs": 60.6,
-  "fat": 15,
+  "kcal": 549,
+  "protein": 42.3,
+  "carbs": 53.4,
+  "fat": 20.8,
   "costInr": null,
   "reviewed": false
  },
@@ -14050,20 +14138,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -14101,10 +14193,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 530,
-  "protein": 43.7,
-  "carbs": 60.6,
-  "fat": 15,
+  "kcal": 549,
+  "protein": 42.3,
+  "carbs": 53.4,
+  "fat": 20.8,
   "costInr": null,
   "reviewed": false
  },
@@ -14751,20 +14843,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -14862,10 +14958,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 318
    }
   ],
-  "kcal": 655,
-  "protein": 30.4,
-  "carbs": 63.7,
-  "fat": 33.4,
+  "kcal": 674,
+  "protein": 29,
+  "carbs": 56.5,
+  "fat": 39.2,
   "costInr": null,
   "reviewed": false
  },
@@ -14895,20 +14991,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -15006,10 +15106,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 318
    }
   ],
-  "kcal": 655,
-  "protein": 30.4,
-  "carbs": 63.7,
-  "fat": 33.4,
+  "kcal": 674,
+  "protein": 29,
+  "carbs": 56.5,
+  "fat": 39.2,
   "costInr": null,
   "reviewed": false
  },
@@ -15092,20 +15192,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -15157,10 +15261,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 393
    }
   ],
-  "kcal": 549,
-  "protein": 27.8,
-  "carbs": 67.3,
-  "fat": 20.6,
+  "kcal": 568,
+  "protein": 26.4,
+  "carbs": 60.1,
+  "fat": 26.4,
   "costInr": null,
   "reviewed": false
  },
@@ -15193,20 +15297,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 96
+      "grams": 81
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 9
      },
      {
       "ingredient": "Water",
-      "grams": 24
+      "grams": 30
      }
     ],
-    "kcal": 326,
-    "protein": 12.7,
-    "carbs": 69.1,
-    "fat": 2.4,
-    "fibreG": 10.3,
-    "ironMg": 3.46,
-    "calciumMg": 33,
+    "kcal": 355,
+    "protein": 10.7,
+    "carbs": 58.3,
+    "fat": 11,
+    "fibreG": 8.7,
+    "ironMg": 2.92,
+    "calciumMg": 28,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 2
@@ -15296,10 +15404,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 396
    }
   ],
-  "kcal": 552,
-  "protein": 20.7,
-  "carbs": 94.4,
-  "fat": 14.2,
+  "kcal": 581,
+  "protein": 18.7,
+  "carbs": 83.6,
+  "fat": 22.8,
   "costInr": null,
   "reviewed": false
  },
@@ -15373,20 +15481,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -15450,10 +15562,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 412
    }
   ],
-  "kcal": 600,
-  "protein": 46,
-  "carbs": 62.8,
-  "fat": 20.1,
+  "kcal": 619,
+  "protein": 44.6,
+  "carbs": 55.6,
+  "fat": 25.9,
   "costInr": null,
   "reviewed": false
  },
@@ -15543,20 +15655,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -15578,10 +15694,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 639,
-  "protein": 31.1,
-  "carbs": 60.1,
-  "fat": 32.9,
+  "kcal": 658,
+  "protein": 29.7,
+  "carbs": 52.9,
+  "fat": 38.7,
   "costInr": null,
   "reviewed": false
  },
@@ -15948,20 +16064,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -16025,10 +16145,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 395
    }
   ],
-  "kcal": 523,
-  "protein": 34.2,
-  "carbs": 76.1,
-  "fat": 12.7,
+  "kcal": 542,
+  "protein": 32.8,
+  "carbs": 68.9,
+  "fat": 18.5,
   "costInr": null,
   "reviewed": false
  },
@@ -16089,7 +16209,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 30
+      "grams": 21
      },
      {
       "ingredient": "Tomato",
@@ -16105,11 +16225,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 6
+      "grams": 4.5
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4.5
+      "grams": 3
      },
      {
       "ingredient": "Mustard seeds",
@@ -16129,25 +16249,25 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 104.3
+      "grams": 116.3
      }
     ],
-    "kcal": 191,
-    "protein": 8,
-    "carbs": 29.1,
-    "fat": 5.7,
-    "fibreG": 7.7,
-    "ironMg": 2.84,
-    "calciumMg": 69,
+    "kcal": 143,
+    "protein": 6,
+    "carbs": 22.6,
+    "fat": 4.1,
+    "fibreG": 6.3,
+    "ironMg": 2.32,
+    "calciumMg": 56,
     "vitcMg": 6.5,
     "b12Ug": 0,
-    "sodiumMg": 592
+    "sodiumMg": 591
    }
   ],
-  "kcal": 421,
-  "protein": 15.5,
-  "carbs": 76.9,
-  "fat": 6.3,
+  "kcal": 373,
+  "protein": 13.5,
+  "carbs": 70.4,
+  "fat": 4.7,
   "costInr": null,
   "reviewed": false
  },
@@ -16212,7 +16332,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 20
+      "grams": 14
      },
      {
       "ingredient": "Tomato",
@@ -16228,11 +16348,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 4
+      "grams": 3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 2
      },
      {
       "ingredient": "Mustard seeds",
@@ -16252,19 +16372,19 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 69.5
+      "grams": 77.5
      }
     ],
-    "kcal": 127,
-    "protein": 5.3,
-    "carbs": 19.4,
-    "fat": 3.8,
-    "fibreG": 5.1,
-    "ironMg": 1.89,
-    "calciumMg": 46,
-    "vitcMg": 4.4,
+    "kcal": 95,
+    "protein": 4,
+    "carbs": 15,
+    "fat": 2.7,
+    "fibreG": 4.2,
+    "ironMg": 1.55,
+    "calciumMg": 38,
+    "vitcMg": 4.3,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 394
    },
    {
     "food": "Coconut chutney",
@@ -16309,10 +16429,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 394
    }
   ],
-  "kcal": 564,
-  "protein": 14.1,
-  "carbs": 73.9,
-  "fat": 24.7,
+  "kcal": 532,
+  "protein": 12.8,
+  "carbs": 69.5,
+  "fat": 23.6,
   "costInr": null,
   "reviewed": false
  },
@@ -16858,20 +16978,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -16893,10 +17017,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 445,
-  "protein": 17.4,
-  "carbs": 77.4,
-  "fat": 10.2,
+  "kcal": 464,
+  "protein": 16,
+  "carbs": 70.2,
+  "fat": 16,
   "costInr": null,
   "reviewed": false
  },
@@ -16974,20 +17098,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 96
+      "grams": 81
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 9
      },
      {
       "ingredient": "Water",
-      "grams": 24
+      "grams": 30
      }
     ],
-    "kcal": 326,
-    "protein": 12.7,
-    "carbs": 69.1,
-    "fat": 2.4,
-    "fibreG": 10.3,
-    "ironMg": 3.46,
-    "calciumMg": 33,
+    "kcal": 355,
+    "protein": 10.7,
+    "carbs": 58.3,
+    "fat": 11,
+    "fibreG": 8.7,
+    "ironMg": 2.92,
+    "calciumMg": 28,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 2
@@ -17039,10 +17167,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 395
    }
   ],
-  "kcal": 536,
-  "protein": 20.4,
-  "carbs": 93.7,
-  "fat": 12.4,
+  "kcal": 565,
+  "protein": 18.4,
+  "carbs": 82.9,
+  "fat": 21,
   "costInr": null,
   "reviewed": false
  },
@@ -17118,20 +17246,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -17153,10 +17285,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 351,
-  "protein": 17.1,
-  "carbs": 61.7,
-  "fat": 6.8,
+  "kcal": 370,
+  "protein": 15.7,
+  "carbs": 54.5,
+  "fat": 12.6,
   "costInr": null,
   "reviewed": false
  },
@@ -17238,20 +17370,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -17273,10 +17409,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 497,
-  "protein": 33.2,
-  "carbs": 57.8,
-  "fat": 16.8,
+  "kcal": 516,
+  "protein": 31.8,
+  "carbs": 50.6,
+  "fat": 22.6,
   "costInr": null,
   "reviewed": false
  },
@@ -17357,20 +17493,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -17422,10 +17562,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 393
    }
   ],
-  "kcal": 549,
-  "protein": 27.8,
-  "carbs": 67.3,
-  "fat": 20.6,
+  "kcal": 568,
+  "protein": 26.4,
+  "carbs": 60.1,
+  "fat": 26.4,
   "costInr": null,
   "reviewed": false
  },
@@ -17456,20 +17596,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 96
+      "grams": 81
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 9
      },
      {
       "ingredient": "Water",
-      "grams": 24
+      "grams": 30
      }
     ],
-    "kcal": 326,
-    "protein": 12.7,
-    "carbs": 69.1,
-    "fat": 2.4,
-    "fibreG": 10.3,
-    "ironMg": 3.46,
-    "calciumMg": 33,
+    "kcal": 355,
+    "protein": 10.7,
+    "carbs": 58.3,
+    "fat": 11,
+    "fibreG": 8.7,
+    "ironMg": 2.92,
+    "calciumMg": 28,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 2
@@ -17559,10 +17703,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 396
    }
   ],
-  "kcal": 552,
-  "protein": 20.7,
-  "carbs": 94.4,
-  "fat": 14.2,
+  "kcal": 581,
+  "protein": 18.7,
+  "carbs": 83.6,
+  "fat": 22.8,
   "costInr": null,
   "reviewed": false
  },
@@ -17634,20 +17778,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -17711,10 +17859,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 412
    }
   ],
-  "kcal": 600,
-  "protein": 46,
-  "carbs": 62.8,
-  "fat": 20.1,
+  "kcal": 619,
+  "protein": 44.6,
+  "carbs": 55.6,
+  "fat": 25.9,
   "costInr": null,
   "reviewed": false
  },
@@ -17802,20 +17950,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -17837,10 +17989,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 639,
-  "protein": 31.1,
-  "carbs": 60.1,
-  "fat": 32.9,
+  "kcal": 658,
+  "protein": 29.7,
+  "carbs": 52.9,
+  "fat": 38.7,
   "costInr": null,
   "reviewed": false
  },
@@ -18198,20 +18350,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -18275,10 +18431,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 395
    }
   ],
-  "kcal": 523,
-  "protein": 34.2,
-  "carbs": 76.1,
-  "fat": 12.7,
+  "kcal": 542,
+  "protein": 32.8,
+  "carbs": 68.9,
+  "fat": 18.5,
   "costInr": null,
   "reviewed": false
  },
@@ -18337,7 +18493,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 30
+      "grams": 21
      },
      {
       "ingredient": "Tomato",
@@ -18353,11 +18509,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 6
+      "grams": 4.5
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4.5
+      "grams": 3
      },
      {
       "ingredient": "Mustard seeds",
@@ -18377,25 +18533,25 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 104.3
+      "grams": 116.3
      }
     ],
-    "kcal": 191,
-    "protein": 8,
-    "carbs": 29.1,
-    "fat": 5.7,
-    "fibreG": 7.7,
-    "ironMg": 2.84,
-    "calciumMg": 69,
+    "kcal": 143,
+    "protein": 6,
+    "carbs": 22.6,
+    "fat": 4.1,
+    "fibreG": 6.3,
+    "ironMg": 2.32,
+    "calciumMg": 56,
     "vitcMg": 6.5,
     "b12Ug": 0,
-    "sodiumMg": 592
+    "sodiumMg": 591
    }
   ],
-  "kcal": 421,
-  "protein": 15.5,
-  "carbs": 76.9,
-  "fat": 6.3,
+  "kcal": 373,
+  "protein": 13.5,
+  "carbs": 70.4,
+  "fat": 4.7,
   "costInr": null,
   "reviewed": false
  },
@@ -18458,7 +18614,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 20
+      "grams": 14
      },
      {
       "ingredient": "Tomato",
@@ -18474,11 +18630,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 4
+      "grams": 3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 2
      },
      {
       "ingredient": "Mustard seeds",
@@ -18498,19 +18654,19 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 69.5
+      "grams": 77.5
      }
     ],
-    "kcal": 127,
-    "protein": 5.3,
-    "carbs": 19.4,
-    "fat": 3.8,
-    "fibreG": 5.1,
-    "ironMg": 1.89,
-    "calciumMg": 46,
-    "vitcMg": 4.4,
+    "kcal": 95,
+    "protein": 4,
+    "carbs": 15,
+    "fat": 2.7,
+    "fibreG": 4.2,
+    "ironMg": 1.55,
+    "calciumMg": 38,
+    "vitcMg": 4.3,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 394
    },
    {
     "food": "Coconut chutney",
@@ -18555,10 +18711,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 394
    }
   ],
-  "kcal": 564,
-  "protein": 14.1,
-  "carbs": 73.9,
-  "fat": 24.7,
+  "kcal": 532,
+  "protein": 12.8,
+  "carbs": 69.5,
+  "fat": 23.6,
   "costInr": null,
   "reviewed": false
  },
@@ -19096,20 +19252,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -19131,10 +19291,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 445,
-  "protein": 17.4,
-  "carbs": 77.4,
-  "fat": 10.2,
+  "kcal": 464,
+  "protein": 16,
+  "carbs": 70.2,
+  "fat": 16,
   "costInr": null,
   "reviewed": false
  },
@@ -19210,20 +19370,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 96
+      "grams": 81
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 9
      },
      {
       "ingredient": "Water",
-      "grams": 24
+      "grams": 30
      }
     ],
-    "kcal": 326,
-    "protein": 12.7,
-    "carbs": 69.1,
-    "fat": 2.4,
-    "fibreG": 10.3,
-    "ironMg": 3.46,
-    "calciumMg": 33,
+    "kcal": 355,
+    "protein": 10.7,
+    "carbs": 58.3,
+    "fat": 11,
+    "fibreG": 8.7,
+    "ironMg": 2.92,
+    "calciumMg": 28,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 2
@@ -19275,10 +19439,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 395
    }
   ],
-  "kcal": 536,
-  "protein": 20.4,
-  "carbs": 93.7,
-  "fat": 12.4,
+  "kcal": 565,
+  "protein": 18.4,
+  "carbs": 82.9,
+  "fat": 21,
   "costInr": null,
   "reviewed": false
  },
@@ -19355,20 +19519,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -19390,10 +19558,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 351,
-  "protein": 17.1,
-  "carbs": 61.7,
-  "fat": 6.8,
+  "kcal": 370,
+  "protein": 15.7,
+  "carbs": 54.5,
+  "fat": 12.6,
   "costInr": null,
   "reviewed": false
  },
@@ -19425,20 +19593,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 96
+      "grams": 81
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 9
      },
      {
       "ingredient": "Water",
-      "grams": 24
+      "grams": 30
      }
     ],
-    "kcal": 326,
-    "protein": 12.7,
-    "carbs": 69.1,
-    "fat": 2.4,
-    "fibreG": 10.3,
-    "ironMg": 3.46,
-    "calciumMg": 33,
+    "kcal": 355,
+    "protein": 10.7,
+    "carbs": 58.3,
+    "fat": 11,
+    "fibreG": 8.7,
+    "ironMg": 2.92,
+    "calciumMg": 28,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 2
@@ -19592,10 +19764,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 142
    }
   ],
-  "kcal": 933,
-  "protein": 37.2,
-  "carbs": 147.2,
-  "fat": 24.1,
+  "kcal": 962,
+  "protein": 35.2,
+  "carbs": 136.4,
+  "fat": 32.7,
   "costInr": null,
   "reviewed": false
  },
@@ -19628,20 +19800,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 96
+      "grams": 81
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 9
      },
      {
       "ingredient": "Water",
-      "grams": 24
+      "grams": 30
      }
     ],
-    "kcal": 326,
-    "protein": 12.7,
-    "carbs": 69.1,
-    "fat": 2.4,
-    "fibreG": 10.3,
-    "ironMg": 3.46,
-    "calciumMg": 33,
+    "kcal": 355,
+    "protein": 10.7,
+    "carbs": 58.3,
+    "fat": 11,
+    "fibreG": 8.7,
+    "ironMg": 2.92,
+    "calciumMg": 28,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 2
@@ -19835,10 +20011,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 1048,
-  "protein": 49.4,
-  "carbs": 164.1,
-  "fat": 25.9,
+  "kcal": 1077,
+  "protein": 47.4,
+  "carbs": 153.3,
+  "fat": 34.5,
   "costInr": null,
   "reviewed": false
  },
@@ -19918,20 +20094,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -19953,10 +20133,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 497,
-  "protein": 33.2,
-  "carbs": 57.8,
-  "fat": 16.8,
+  "kcal": 516,
+  "protein": 31.8,
+  "carbs": 50.6,
+  "fat": 22.6,
   "costInr": null,
   "reviewed": false
  },
@@ -20035,20 +20215,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -20100,10 +20284,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 393
    }
   ],
-  "kcal": 549,
-  "protein": 27.8,
-  "carbs": 67.3,
-  "fat": 20.6,
+  "kcal": 568,
+  "protein": 26.4,
+  "carbs": 60.1,
+  "fat": 26.4,
   "costInr": null,
   "reviewed": false
  },
@@ -20132,20 +20316,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 96
+      "grams": 81
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 9
      },
      {
       "ingredient": "Water",
-      "grams": 24
+      "grams": 30
      }
     ],
-    "kcal": 326,
-    "protein": 12.7,
-    "carbs": 69.1,
-    "fat": 2.4,
-    "fibreG": 10.3,
-    "ironMg": 3.46,
-    "calciumMg": 33,
+    "kcal": 355,
+    "protein": 10.7,
+    "carbs": 58.3,
+    "fat": 11,
+    "fibreG": 8.7,
+    "ironMg": 2.92,
+    "calciumMg": 28,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 2
@@ -20235,10 +20423,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 396
    }
   ],
-  "kcal": 552,
-  "protein": 20.7,
-  "carbs": 94.4,
-  "fat": 14.2,
+  "kcal": 581,
+  "protein": 18.7,
+  "carbs": 83.6,
+  "fat": 22.8,
   "costInr": null,
   "reviewed": false
  },
@@ -20308,20 +20496,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -20385,10 +20577,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 412
    }
   ],
-  "kcal": 600,
-  "protein": 46,
-  "carbs": 62.8,
-  "fat": 20.1,
+  "kcal": 619,
+  "protein": 44.6,
+  "carbs": 55.6,
+  "fat": 25.9,
   "costInr": null,
   "reviewed": false
  },
@@ -20474,20 +20666,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -20509,10 +20705,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 639,
-  "protein": 31.1,
-  "carbs": 60.1,
-  "fat": 32.9,
+  "kcal": 658,
+  "protein": 29.7,
+  "carbs": 52.9,
+  "fat": 38.7,
   "costInr": null,
   "reviewed": false
  },
@@ -20851,7 +21047,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 20
+      "grams": 14
      },
      {
       "ingredient": "Tomato",
@@ -20867,11 +21063,11 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Tamarind",
-      "grams": 4
+      "grams": 3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 2
      },
      {
       "ingredient": "Mustard seeds",
@@ -20891,19 +21087,19 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Water",
-      "grams": 69.5
+      "grams": 77.5
      }
     ],
-    "kcal": 127,
-    "protein": 5.3,
-    "carbs": 19.4,
-    "fat": 3.8,
-    "fibreG": 5.1,
-    "ironMg": 1.89,
-    "calciumMg": 46,
-    "vitcMg": 4.4,
+    "kcal": 95,
+    "protein": 4,
+    "carbs": 15,
+    "fat": 2.7,
+    "fibreG": 4.2,
+    "ironMg": 1.55,
+    "calciumMg": 38,
+    "vitcMg": 4.3,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 394
    },
    {
     "food": "Sundal, chana",
@@ -20948,10 +21144,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 398
    }
   ],
-  "kcal": 481,
-  "protein": 16.5,
-  "carbs": 78.8,
-  "fat": 12.5,
+  "kcal": 449,
+  "protein": 15.2,
+  "carbs": 74.4,
+  "fat": 11.4,
   "costInr": null,
   "reviewed": false
  },
@@ -21143,20 +21339,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -21274,10 +21474,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 395
    }
   ],
-  "kcal": 728,
-  "protein": 32.8,
-  "carbs": 77.3,
-  "fat": 34.8,
+  "kcal": 747,
+  "protein": 31.4,
+  "carbs": 70.1,
+  "fat": 40.6,
   "costInr": null,
   "reviewed": false
  },
@@ -21307,20 +21507,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -21438,10 +21642,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 395
    }
   ],
-  "kcal": 728,
-  "protein": 32.8,
-  "carbs": 77.3,
-  "fat": 34.8,
+  "kcal": 747,
+  "protein": 31.4,
+  "carbs": 70.1,
+  "fat": 40.6,
   "costInr": null,
   "reviewed": false
  },
@@ -21652,20 +21856,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -21687,10 +21895,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 488,
-  "protein": 16.8,
-  "carbs": 69.5,
-  "fat": 18.7,
+  "kcal": 507,
+  "protein": 15.4,
+  "carbs": 62.3,
+  "fat": 24.5,
   "costInr": null,
   "reviewed": false
  },
@@ -21778,20 +21986,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -21813,10 +22025,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 488,
-  "protein": 16.8,
-  "carbs": 69.5,
-  "fat": 18.7,
+  "kcal": 507,
+  "protein": 15.4,
+  "carbs": 62.3,
+  "fat": 24.5,
   "costInr": null,
   "reviewed": false
  },
@@ -21902,20 +22114,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -21937,10 +22153,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 488,
-  "protein": 16.8,
-  "carbs": 69.5,
-  "fat": 18.7,
+  "kcal": 507,
+  "protein": 15.4,
+  "carbs": 62.3,
+  "fat": 24.5,
   "costInr": null,
   "reviewed": false
  },
@@ -22018,20 +22234,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -22053,10 +22273,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 395,
-  "protein": 16.9,
-  "carbs": 71.4,
-  "fat": 7.4,
+  "kcal": 414,
+  "protein": 15.5,
+  "carbs": 64.2,
+  "fat": 13.2,
   "costInr": null,
   "reviewed": false
  },
@@ -22132,20 +22352,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -22167,10 +22391,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 395,
-  "protein": 16.9,
-  "carbs": 71.4,
-  "fat": 7.4,
+  "kcal": 414,
+  "protein": 15.5,
+  "carbs": 64.2,
+  "fat": 13.2,
   "costInr": null,
   "reviewed": false
  },
@@ -22219,20 +22443,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -22296,10 +22524,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 590
    }
   ],
-  "kcal": 557,
-  "protein": 33.1,
-  "carbs": 72.3,
-  "fat": 19,
+  "kcal": 576,
+  "protein": 31.7,
+  "carbs": 65.1,
+  "fat": 24.8,
   "costInr": null,
   "reviewed": false
  },
@@ -22378,20 +22606,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -22413,10 +22645,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 381,
-  "protein": 16.2,
-  "carbs": 60.3,
-  "fat": 10.9,
+  "kcal": 400,
+  "protein": 14.8,
+  "carbs": 53.1,
+  "fat": 16.7,
   "costInr": null,
   "reviewed": false
  },
@@ -22493,20 +22725,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 64
+      "grams": 54
+     },
+     {
+      "ingredient": "Oil, groundnut",
+      "grams": 6
      },
      {
       "ingredient": "Water",
-      "grams": 16
+      "grams": 20
      }
     ],
-    "kcal": 218,
-    "protein": 8.5,
-    "carbs": 46.1,
-    "fat": 1.6,
-    "fibreG": 6.8,
-    "ironMg": 2.3,
-    "calciumMg": 22,
+    "kcal": 237,
+    "protein": 7.1,
+    "carbs": 38.9,
+    "fat": 7.4,
+    "fibreG": 5.8,
+    "ironMg": 1.94,
+    "calciumMg": 18,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 1
@@ -22528,10 +22764,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 381,
-  "protein": 16.2,
-  "carbs": 60.3,
-  "fat": 10.9,
+  "kcal": 400,
+  "protein": 14.8,
+  "carbs": 53.1,
+  "fat": 16.7,
   "costInr": null,
   "reviewed": false
  }
