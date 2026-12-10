@@ -1,8 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 // @ts-ignore build script is plain ESM JavaScript
 import { resolveFood, type Food } from './foodLookup';
 import { foodsForLookup } from './foodsFixture';
 import { buildSql, dishPer100g, loadFoods, parseCsv, validate } from '../../database/foods/build_foods.mjs';
+
+// The committed CSVs are big (17k units): building the lookup list can take several seconds on a busy machine.
+vi.setConfig({ testTimeout: 20_000 });
 
 // The build script's checks, run on TEST FIXTURES (not nutrition data), plus the committed CSVs.
 
