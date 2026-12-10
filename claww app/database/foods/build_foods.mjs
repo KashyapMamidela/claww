@@ -125,7 +125,16 @@ export function loadFoods(dir = here) {
   // aliases_extra.csv: spellings and regional names added to a food by name, without touching its recipe (hand-made, master or packaged).
   const extra = new Map(read('aliases_extra.csv').map((r) => [r.food, r.aliases]));
   const notes = new Map(read('review_notes.csv').map((r) => [r.food, r.needs_review_note]));
-  const withExtra0 = (r) => (notes.has(r.name) ? { ...r, needs_review_note: notes.get(r.name) } : r);
+  // retired.csv: rows hidden from search and plans (never deleted); merged_into adds the retired name as an alias of the kept food.
+  const retired = new Map(read('retired.csv').map((r) => [r.food, r]));
+  const mergedAliases = new Map();
+  for (const r of retired.values()) if (r.merged_into) mergedAliases.set(r.merged_into, [...(mergedAliases.get(r.merged_into) ?? []), r.food.toLowerCase()]);
+  const withExtra0 = (r) => {
+    const o = notes.has(r.name) ? { ...r, needs_review_note: notes.get(r.name) } : { ...r };
+    if (mergedAliases.has(r.name)) o.aliases = [...new Set([...(r.aliases ? r.aliases.split('|') : []), ...mergedAliases.get(r.name)])].join('|');
+    o.retired = retired.has(r.name) ? 'true' : 'false';
+    return o;
+  };
   const withExtra = (r) => withExtra0(extra.has(r.name) ? { ...r, aliases: [...new Set([...(r.aliases ? r.aliases.split('|') : []), ...extra.get(r.name).split('|')])].join('|') } : r);
   const base = read('dishes.csv').map((d) => ({ ...d, state: 'cooked', confidence: 'estimated' }));
   return {
@@ -274,7 +283,7 @@ const arr = (a) => `ARRAY[${a.map(q).join(', ')}]::text[]`;
 
 const opt = (v) => (v ? q(v) : 'NULL');
 /** state, confidence, name_hi, name_te, needs_review_note. name_review stays at its default 'draft' and is never overwritten. */
-const extra = (r) => `${opt(r.state)}, ${opt(r.confidence)}, ${opt(r.name_hi)}, ${opt(r.name_te)}, ${opt(r.needs_review_note)}`;
+const extra = (r) => `${opt(r.state)}, ${opt(r.confidence)}, ${opt(r.name_hi)}, ${opt(r.name_te)}, ${opt(r.needs_review_note)}, ${bool(r.retired)}`;
 
 export function buildSql(data) {
   const ingredientByName = new Map(data.ingredients.map((r) => [r.name, r]));
@@ -299,8 +308,8 @@ export function buildSql(data) {
     );
   }
 
-  const cols = `name, aliases, kind, cuisine, diet, jain_ok, ${NUTRIENTS.join(', ')}, source, source_ref, state, confidence, name_hi, name_te, needs_review_note`;
-  const updates = ['aliases', 'kind', 'cuisine', 'diet', 'jain_ok', ...NUTRIENTS, 'source', 'source_ref', 'state', 'confidence', 'name_hi', 'name_te', 'needs_review_note']
+  const cols = `name, aliases, kind, cuisine, diet, jain_ok, ${NUTRIENTS.join(', ')}, source, source_ref, state, confidence, name_hi, name_te, needs_review_note, retired`;
+  const updates = ['aliases', 'kind', 'cuisine', 'diet', 'jain_ok', ...NUTRIENTS, 'source', 'source_ref', 'state', 'confidence', 'name_hi', 'name_te', 'needs_review_note', 'retired']
     .map((c) => `${c} = EXCLUDED.${c}`).join(',\n  ');
 
   const unitRows = data.units.map((u) => `  (${q(u.food)}, ${q(u.unit)}, ${Number(u.grams)}, ${bool(u.is_default)})`);

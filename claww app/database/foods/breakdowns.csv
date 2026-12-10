@@ -8428,12 +8428,12 @@ Aloo Kulcha,Potato,67.12,g,67.1,none
 Aloo Kulcha,"Curd, plain",9.59,g,9.6,none
 Aloo Kulcha,Butter,0.96,tsp,4.8,none
 Aloo Kulcha,Salt,0.96,g,1,none
-Aloo Thepla,"Wheat flour, atta",30,g,30,none
-Aloo Thepla,Potato,70,g,70,none
-Aloo Thepla,"Besan, gram flour",5,g,5,none
-Aloo Thepla,"Curd, plain",8,g,8,none
-Aloo Thepla,"Oil, groundnut",1,tsp,5,none
-Aloo Thepla,Salt,1,g,1,none
+Aloo Thepla,"Wheat flour, atta",10.84,g,10.8,none
+Aloo Thepla,Potato,25.29,g,25.3,none
+Aloo Thepla,"Besan, gram flour",1.81,g,1.8,none
+Aloo Thepla,"Curd, plain",2.89,g,2.9,none
+Aloo Thepla,"Oil, groundnut",0.36,tsp,1.8,none
+Aloo Thepla,Salt,0.36,g,0.4,none
 Gobi Roti Roll,"Wheat flour, atta",49.65,g,49.6,none
 Gobi Roti Roll,Cauliflower,69.5,g,69.5,none
 Gobi Roti Roll,Onion,14.89,g,14.9,none
@@ -8444,12 +8444,12 @@ Gobi Kulcha,Cauliflower,67.12,g,67.1,none
 Gobi Kulcha,"Curd, plain",9.59,g,9.6,none
 Gobi Kulcha,Butter,0.96,tsp,4.8,none
 Gobi Kulcha,Salt,0.96,g,1,none
-Gobi Thepla,"Wheat flour, atta",30,g,30,none
-Gobi Thepla,Cauliflower,70,g,70,none
-Gobi Thepla,"Besan, gram flour",5,g,5,none
-Gobi Thepla,"Curd, plain",8,g,8,none
-Gobi Thepla,"Oil, groundnut",1,tsp,5,none
-Gobi Thepla,Salt,1,g,1,none
+Gobi Thepla,"Wheat flour, atta",10.84,g,10.8,none
+Gobi Thepla,Cauliflower,25.29,g,25.3,none
+Gobi Thepla,"Besan, gram flour",1.81,g,1.8,none
+Gobi Thepla,"Curd, plain",2.89,g,2.9,none
+Gobi Thepla,"Oil, groundnut",0.36,tsp,1.8,none
+Gobi Thepla,Salt,0.36,g,0.4,none
 Paneer Roti Roll,"Wheat flour, atta",50,g,50,none
 Paneer Roti Roll,Paneer,50,g,50,none
 Paneer Roti Roll,Onion,15,g,15,none
@@ -8460,12 +8460,12 @@ Paneer Kulcha,Paneer,50,g,50,none
 Paneer Kulcha,"Curd, plain",10,g,10,none
 Paneer Kulcha,Butter,1,tsp,5,none
 Paneer Kulcha,Salt,1,g,1,none
-Paneer Thepla,"Wheat flour, atta",30,g,30,none
-Paneer Thepla,Paneer,50,g,50,none
-Paneer Thepla,"Besan, gram flour",5,g,5,none
-Paneer Thepla,"Curd, plain",8,g,8,none
-Paneer Thepla,"Oil, groundnut",1,tsp,5,none
-Paneer Thepla,Salt,1,g,1,none
+Paneer Thepla,"Wheat flour, atta",13.03,g,13,none
+Paneer Thepla,Paneer,21.72,g,21.7,none
+Paneer Thepla,"Besan, gram flour",2.17,g,2.2,none
+Paneer Thepla,"Curd, plain",3.47,g,3.5,none
+Paneer Thepla,"Oil, groundnut",0.43,tsp,2.2,none
+Paneer Thepla,Salt,0.43,g,0.4,none
 Methi Roti Roll,"Wheat flour, atta",50,g,50,none
 Methi Roti Roll,Fenugreek leaves,40,g,40,none
 Methi Roti Roll,Onion,15,g,15,none
@@ -8476,12 +8476,12 @@ Methi Kulcha,Fenugreek leaves,40,g,40,none
 Methi Kulcha,"Curd, plain",10,g,10,none
 Methi Kulcha,Butter,1,tsp,5,none
 Methi Kulcha,Salt,1,g,1,none
-Methi Thepla,"Wheat flour, atta",30,g,30,none
-Methi Thepla,Fenugreek leaves,40,g,40,none
-Methi Thepla,"Besan, gram flour",5,g,5,none
-Methi Thepla,"Curd, plain",8,g,8,none
-Methi Thepla,"Oil, groundnut",1,tsp,5,none
-Methi Thepla,Salt,1,g,1,none
+Methi Thepla,"Wheat flour, atta",14.49,g,14.5,none
+Methi Thepla,Fenugreek leaves,19.33,g,19.3,none
+Methi Thepla,"Besan, gram flour",2.42,g,2.4,none
+Methi Thepla,"Curd, plain",3.87,g,3.9,none
+Methi Thepla,"Oil, groundnut",0.48,tsp,2.4,none
+Methi Thepla,Salt,0.48,g,0.5,none
 Palak Paratha,"Wheat flour, atta",50,g,50,none
 Palak Paratha,Spinach,50,g,50,none
 Palak Paratha,"Oil, sunflower",1,tsp,5,none
@@ -8497,12 +8497,12 @@ Palak Kulcha,Spinach,50,g,50,none
 Palak Kulcha,"Curd, plain",10,g,10,none
 Palak Kulcha,Butter,1,tsp,5,none
 Palak Kulcha,Salt,1,g,1,none
-Palak Thepla,"Wheat flour, atta",30,g,30,none
-Palak Thepla,Spinach,50,g,50,none
-Palak Thepla,"Besan, gram flour",5,g,5,none
-Palak Thepla,"Curd, plain",8,g,8,none
-Palak Thepla,"Oil, groundnut",1,tsp,5,none
-Palak Thepla,Salt,1,g,1,none
+Palak Thepla,"Wheat flour, atta",13.03,g,13,none
+Palak Thepla,Spinach,21.72,g,21.7,none
+Palak Thepla,"Besan, gram flour",2.17,g,2.2,none
+Palak Thepla,"Curd, plain",3.47,g,3.5,none
+Palak Thepla,"Oil, groundnut",0.43,tsp,2.2,none
+Palak Thepla,Salt,0.43,g,0.4,none
 Mooli Paratha,"Wheat flour, atta",49.65,g,49.6,none
 Mooli Paratha,Radish,59.57,g,59.6,none
 Mooli Paratha,"Oil, sunflower",0.99,tsp,5,none
@@ -8518,12 +8518,12 @@ Mooli Kulcha,Radish,60,g,60,none
 Mooli Kulcha,"Curd, plain",10,g,10,none
 Mooli Kulcha,Butter,1,tsp,5,none
 Mooli Kulcha,Salt,1,g,1,none
-Mooli Thepla,"Wheat flour, atta",30,g,30,none
-Mooli Thepla,Radish,60,g,60,none
-Mooli Thepla,"Besan, gram flour",5,g,5,none
-Mooli Thepla,"Curd, plain",8,g,8,none
-Mooli Thepla,"Oil, groundnut",1,tsp,5,none
-Mooli Thepla,Salt,1,g,1,none
+Mooli Thepla,"Wheat flour, atta",11.83,g,11.8,none
+Mooli Thepla,Radish,23.67,g,23.7,none
+Mooli Thepla,"Besan, gram flour",1.97,g,2,none
+Mooli Thepla,"Curd, plain",3.16,g,3.2,none
+Mooli Thepla,"Oil, groundnut",0.39,tsp,2,none
+Mooli Thepla,Salt,0.39,g,0.4,none
 Onion Paratha,"Wheat flour, atta",49.65,g,49.6,none
 Onion Paratha,Onion,59.57,g,59.6,none
 Onion Paratha,"Oil, sunflower",0.99,tsp,5,none
@@ -8538,12 +8538,12 @@ Onion Kulcha,Onion,60,g,60,none
 Onion Kulcha,"Curd, plain",10,g,10,none
 Onion Kulcha,Butter,1,tsp,5,none
 Onion Kulcha,Salt,1,g,1,none
-Onion Thepla,"Wheat flour, atta",30,g,30,none
-Onion Thepla,Onion,60,g,60,none
-Onion Thepla,"Besan, gram flour",5,g,5,none
-Onion Thepla,"Curd, plain",8,g,8,none
-Onion Thepla,"Oil, groundnut",1,tsp,5,none
-Onion Thepla,Salt,1,g,1,none
+Onion Thepla,"Wheat flour, atta",11.83,g,11.8,none
+Onion Thepla,Onion,23.67,g,23.7,none
+Onion Thepla,"Besan, gram flour",1.97,g,2,none
+Onion Thepla,"Curd, plain",3.16,g,3.2,none
+Onion Thepla,"Oil, groundnut",0.39,tsp,2,none
+Onion Thepla,Salt,0.39,g,0.4,none
 Egg Paratha,"Wheat flour, atta",49.65,g,49.6,none
 Egg Paratha,"Egg, scrambled",59.57,g,59.6,none
 Egg Paratha,"Oil, sunflower",0.99,tsp,5,none
@@ -8559,12 +8559,12 @@ Egg Kulcha,"Egg, scrambled",60,g,60,none
 Egg Kulcha,"Curd, plain",10,g,10,none
 Egg Kulcha,Butter,1,tsp,5,none
 Egg Kulcha,Salt,1,g,1,none
-Egg Thepla,"Wheat flour, atta",30,g,30,none
-Egg Thepla,"Egg, scrambled",60,g,60,none
-Egg Thepla,"Besan, gram flour",5,g,5,none
-Egg Thepla,"Curd, plain",8,g,8,none
-Egg Thepla,"Oil, groundnut",1,tsp,5,none
-Egg Thepla,Salt,1,g,1,none
+Egg Thepla,"Wheat flour, atta",11.83,g,11.8,none
+Egg Thepla,"Egg, scrambled",23.67,g,23.7,none
+Egg Thepla,"Besan, gram flour",1.97,g,2,none
+Egg Thepla,"Curd, plain",3.16,g,3.2,none
+Egg Thepla,"Oil, groundnut",0.39,tsp,2,none
+Egg Thepla,Salt,0.39,g,0.4,none
 Chicken Keema Paratha,"Wheat flour, atta",49.65,g,49.6,none
 Chicken Keema Paratha,"Chicken breast, cooked",59.57,g,59.6,none
 Chicken Keema Paratha,"Oil, sunflower",0.99,tsp,5,none
@@ -8580,12 +8580,12 @@ Chicken Keema Kulcha,"Chicken breast, cooked",60,g,60,none
 Chicken Keema Kulcha,"Curd, plain",10,g,10,none
 Chicken Keema Kulcha,Butter,1,tsp,5,none
 Chicken Keema Kulcha,Salt,1,g,1,none
-Chicken Keema Thepla,"Wheat flour, atta",30,g,30,none
-Chicken Keema Thepla,"Chicken breast, cooked",60,g,60,none
-Chicken Keema Thepla,"Besan, gram flour",5,g,5,none
-Chicken Keema Thepla,"Curd, plain",8,g,8,none
-Chicken Keema Thepla,"Oil, groundnut",1,tsp,5,none
-Chicken Keema Thepla,Salt,1,g,1,none
+Chicken Keema Thepla,"Wheat flour, atta",11.83,g,11.8,none
+Chicken Keema Thepla,"Chicken breast, cooked",23.67,g,23.7,none
+Chicken Keema Thepla,"Besan, gram flour",1.97,g,2,none
+Chicken Keema Thepla,"Curd, plain",3.16,g,3.2,none
+Chicken Keema Thepla,"Oil, groundnut",0.39,tsp,2,none
+Chicken Keema Thepla,Salt,0.39,g,0.4,none
 Mutton Keema Paratha,"Wheat flour, atta",49.65,g,49.6,none
 Mutton Keema Paratha,"Mutton, cooked",59.57,g,59.6,none
 Mutton Keema Paratha,"Oil, sunflower",0.99,tsp,5,none
@@ -8601,12 +8601,12 @@ Mutton Keema Kulcha,"Mutton, cooked",60,g,60,none
 Mutton Keema Kulcha,"Curd, plain",10,g,10,none
 Mutton Keema Kulcha,Butter,1,tsp,5,none
 Mutton Keema Kulcha,Salt,1,g,1,none
-Mutton Keema Thepla,"Wheat flour, atta",30,g,30,none
-Mutton Keema Thepla,"Mutton, cooked",60,g,60,none
-Mutton Keema Thepla,"Besan, gram flour",5,g,5,none
-Mutton Keema Thepla,"Curd, plain",8,g,8,none
-Mutton Keema Thepla,"Oil, groundnut",1,tsp,5,none
-Mutton Keema Thepla,Salt,1,g,1,none
+Mutton Keema Thepla,"Wheat flour, atta",11.83,g,11.8,none
+Mutton Keema Thepla,"Mutton, cooked",23.67,g,23.7,none
+Mutton Keema Thepla,"Besan, gram flour",1.97,g,2,none
+Mutton Keema Thepla,"Curd, plain",3.16,g,3.2,none
+Mutton Keema Thepla,"Oil, groundnut",0.39,tsp,2,none
+Mutton Keema Thepla,Salt,0.39,g,0.4,none
 Soya Paratha,"Wheat flour, atta",50,g,50,none
 Soya Paratha,"Soya chunks, dry",20,g,20,none
 Soya Paratha,"Oil, sunflower",1,tsp,5,none
@@ -8622,12 +8622,12 @@ Soya Kulcha,"Soya chunks, dry",20,g,20,none
 Soya Kulcha,"Curd, plain",10,g,10,none
 Soya Kulcha,Butter,1,tsp,5,none
 Soya Kulcha,Salt,1,g,1,none
-Soya Thepla,"Wheat flour, atta",30,g,30,none
-Soya Thepla,"Soya chunks, dry",20,g,20,none
-Soya Thepla,"Besan, gram flour",5,g,5,none
-Soya Thepla,"Curd, plain",8,g,8,none
-Soya Thepla,"Oil, groundnut",1,tsp,5,none
-Soya Thepla,Salt,1,g,1,none
+Soya Thepla,"Wheat flour, atta",18.7,g,18.7,none
+Soya Thepla,"Soya chunks, dry",12.46,g,12.5,none
+Soya Thepla,"Besan, gram flour",3.12,g,3.1,none
+Soya Thepla,"Curd, plain",4.99,g,5,none
+Soya Thepla,"Oil, groundnut",0.62,tsp,3.1,none
+Soya Thepla,Salt,0.62,g,0.6,none
 Mixed Veg Paratha,"Wheat flour, atta",46.36,g,46.4,none
 Mixed Veg Paratha,"Mixed vegetables, frozen cooked",64.9,g,64.9,none
 Mixed Veg Paratha,"Oil, sunflower",0.93,tsp,4.6,none
@@ -8643,12 +8643,12 @@ Mixed Veg Kulcha,"Mixed vegetables, frozen cooked",67.12,g,67.1,none
 Mixed Veg Kulcha,"Curd, plain",9.59,g,9.6,none
 Mixed Veg Kulcha,Butter,0.96,tsp,4.8,none
 Mixed Veg Kulcha,Salt,0.96,g,1,none
-Mixed Veg Thepla,"Wheat flour, atta",30,g,30,none
-Mixed Veg Thepla,"Mixed vegetables, frozen cooked",70,g,70,none
-Mixed Veg Thepla,"Besan, gram flour",5,g,5,none
-Mixed Veg Thepla,"Curd, plain",8,g,8,none
-Mixed Veg Thepla,"Oil, groundnut",1,tsp,5,none
-Mixed Veg Thepla,Salt,1,g,1,none
+Mixed Veg Thepla,"Wheat flour, atta",10.84,g,10.8,none
+Mixed Veg Thepla,"Mixed vegetables, frozen cooked",25.29,g,25.3,none
+Mixed Veg Thepla,"Besan, gram flour",1.81,g,1.8,none
+Mixed Veg Thepla,"Curd, plain",2.89,g,2.9,none
+Mixed Veg Thepla,"Oil, groundnut",0.36,tsp,1.8,none
+Mixed Veg Thepla,Salt,0.36,g,0.4,none
 Cheese Paratha,"Wheat flour, atta",50,g,50,none
 Cheese Paratha,Cheddar cheese,30,g,30,none
 Cheese Paratha,"Oil, sunflower",1,tsp,5,none
@@ -8664,12 +8664,12 @@ Cheese Kulcha,Cheddar cheese,30,g,30,none
 Cheese Kulcha,"Curd, plain",10,g,10,none
 Cheese Kulcha,Butter,1,tsp,5,none
 Cheese Kulcha,Salt,1,g,1,none
-Cheese Thepla,"Wheat flour, atta",30,g,30,none
-Cheese Thepla,Cheddar cheese,30,g,30,none
-Cheese Thepla,"Besan, gram flour",5,g,5,none
-Cheese Thepla,"Curd, plain",8,g,8,none
-Cheese Thepla,"Oil, groundnut",1,tsp,5,none
-Cheese Thepla,Salt,1,g,1,none
+Cheese Thepla,"Wheat flour, atta",16.33,g,16.3,none
+Cheese Thepla,Cheddar cheese,16.33,g,16.3,none
+Cheese Thepla,"Besan, gram flour",2.72,g,2.7,none
+Cheese Thepla,"Curd, plain",4.35,g,4.4,none
+Cheese Thepla,"Oil, groundnut",0.54,tsp,2.7,none
+Cheese Thepla,Salt,0.54,g,0.5,none
 Paneer Onion Paratha,"Wheat flour, atta",46.36,g,46.4,none
 Paneer Onion Paratha,Paneer,37.09,g,37.1,none
 Paneer Onion Paratha,Onion,27.81,g,27.8,none
@@ -8687,12 +8687,12 @@ Paneer Onion Kulcha,Onion,28.77,g,28.8,none
 Paneer Onion Kulcha,"Curd, plain",9.59,g,9.6,none
 Paneer Onion Kulcha,Butter,0.96,tsp,4.8,none
 Paneer Onion Kulcha,Salt,0.96,g,1,none
-Paneer Onion Thepla,"Wheat flour, atta",30,g,30,none
-Paneer Onion Thepla,Paneer,40,g,40,none
-Paneer Onion Thepla,"Besan, gram flour",5,g,5,none
-Paneer Onion Thepla,"Curd, plain",8,g,8,none
-Paneer Onion Thepla,"Oil, groundnut",1,tsp,5,none
-Paneer Onion Thepla,Salt,1,g,1,none
+Paneer Onion Thepla,"Wheat flour, atta",14.49,g,14.5,none
+Paneer Onion Thepla,Paneer,19.33,g,19.3,none
+Paneer Onion Thepla,"Besan, gram flour",2.42,g,2.4,none
+Paneer Onion Thepla,"Curd, plain",3.87,g,3.9,none
+Paneer Onion Thepla,"Oil, groundnut",0.48,tsp,2.4,none
+Paneer Onion Thepla,Salt,0.48,g,0.5,none
 Dal Paratha,"Wheat flour, atta",49.65,g,49.6,none
 Dal Paratha,"Moong dal, cooked",59.57,g,59.6,none
 Dal Paratha,"Oil, sunflower",0.99,tsp,5,none
@@ -8708,12 +8708,12 @@ Dal Kulcha,"Moong dal, cooked",60,g,60,none
 Dal Kulcha,"Curd, plain",10,g,10,none
 Dal Kulcha,Butter,1,tsp,5,none
 Dal Kulcha,Salt,1,g,1,none
-Dal Thepla,"Wheat flour, atta",30,g,30,none
-Dal Thepla,"Moong dal, cooked",60,g,60,none
-Dal Thepla,"Besan, gram flour",5,g,5,none
-Dal Thepla,"Curd, plain",8,g,8,none
-Dal Thepla,"Oil, groundnut",1,tsp,5,none
-Dal Thepla,Salt,1,g,1,none
+Dal Thepla,"Wheat flour, atta",11.83,g,11.8,none
+Dal Thepla,"Moong dal, cooked",23.67,g,23.7,none
+Dal Thepla,"Besan, gram flour",1.97,g,2,none
+Dal Thepla,"Curd, plain",3.16,g,3.2,none
+Dal Thepla,"Oil, groundnut",0.39,tsp,2,none
+Dal Thepla,Salt,0.39,g,0.4,none
 Sattu Paratha,"Wheat flour, atta",50,g,50,none
 Sattu Paratha,"Besan, gram flour",30,g,30,none
 Sattu Paratha,"Oil, sunflower",1,tsp,5,none
@@ -8729,11 +8729,11 @@ Sattu Kulcha,"Besan, gram flour",30,g,30,none
 Sattu Kulcha,"Curd, plain",10,g,10,none
 Sattu Kulcha,Butter,1,tsp,5,none
 Sattu Kulcha,Salt,1,g,1,none
-Sattu Thepla,"Wheat flour, atta",30,g,30,none
-Sattu Thepla,"Besan, gram flour",35,g,35,none
-Sattu Thepla,"Curd, plain",8,g,8,none
-Sattu Thepla,"Oil, groundnut",1,tsp,5,none
-Sattu Thepla,Salt,1,g,1,none
+Sattu Thepla,"Wheat flour, atta",16.33,g,16.3,none
+Sattu Thepla,"Besan, gram flour",19.05,g,19.1,none
+Sattu Thepla,"Curd, plain",4.35,g,4.4,none
+Sattu Thepla,"Oil, groundnut",0.54,tsp,2.7,none
+Sattu Thepla,Salt,0.54,g,0.5,none
 Carrot Paratha,"Wheat flour, atta",49.65,g,49.6,none
 Carrot Paratha,Carrot,59.57,g,59.6,none
 Carrot Paratha,"Oil, sunflower",0.99,tsp,5,none
@@ -8749,12 +8749,12 @@ Carrot Kulcha,Carrot,60,g,60,none
 Carrot Kulcha,"Curd, plain",10,g,10,none
 Carrot Kulcha,Butter,1,tsp,5,none
 Carrot Kulcha,Salt,1,g,1,none
-Carrot Thepla,"Wheat flour, atta",30,g,30,none
-Carrot Thepla,Carrot,60,g,60,none
-Carrot Thepla,"Besan, gram flour",5,g,5,none
-Carrot Thepla,"Curd, plain",8,g,8,none
-Carrot Thepla,"Oil, groundnut",1,tsp,5,none
-Carrot Thepla,Salt,1,g,1,none
+Carrot Thepla,"Wheat flour, atta",11.83,g,11.8,none
+Carrot Thepla,Carrot,23.67,g,23.7,none
+Carrot Thepla,"Besan, gram flour",1.97,g,2,none
+Carrot Thepla,"Curd, plain",3.16,g,3.2,none
+Carrot Thepla,"Oil, groundnut",0.39,tsp,2,none
+Carrot Thepla,Salt,0.39,g,0.4,none
 Cabbage Paratha,"Wheat flour, atta",49.65,g,49.6,none
 Cabbage Paratha,Cabbage,59.57,g,59.6,none
 Cabbage Paratha,"Oil, sunflower",0.99,tsp,5,none
@@ -8770,12 +8770,12 @@ Cabbage Kulcha,Cabbage,60,g,60,none
 Cabbage Kulcha,"Curd, plain",10,g,10,none
 Cabbage Kulcha,Butter,1,tsp,5,none
 Cabbage Kulcha,Salt,1,g,1,none
-Cabbage Thepla,"Wheat flour, atta",30,g,30,none
-Cabbage Thepla,Cabbage,60,g,60,none
-Cabbage Thepla,"Besan, gram flour",5,g,5,none
-Cabbage Thepla,"Curd, plain",8,g,8,none
-Cabbage Thepla,"Oil, groundnut",1,tsp,5,none
-Cabbage Thepla,Salt,1,g,1,none
+Cabbage Thepla,"Wheat flour, atta",11.83,g,11.8,none
+Cabbage Thepla,Cabbage,23.67,g,23.7,none
+Cabbage Thepla,"Besan, gram flour",1.97,g,2,none
+Cabbage Thepla,"Curd, plain",3.16,g,3.2,none
+Cabbage Thepla,"Oil, groundnut",0.39,tsp,2,none
+Cabbage Thepla,Salt,0.39,g,0.4,none
 Beetroot Paratha,"Wheat flour, atta",49.65,g,49.6,none
 Beetroot Paratha,Beetroot,59.57,g,59.6,none
 Beetroot Paratha,"Oil, sunflower",0.99,tsp,5,none
@@ -8791,12 +8791,12 @@ Beetroot Kulcha,Beetroot,60,g,60,none
 Beetroot Kulcha,"Curd, plain",10,g,10,none
 Beetroot Kulcha,Butter,1,tsp,5,none
 Beetroot Kulcha,Salt,1,g,1,none
-Beetroot Thepla,"Wheat flour, atta",30,g,30,none
-Beetroot Thepla,Beetroot,60,g,60,none
-Beetroot Thepla,"Besan, gram flour",5,g,5,none
-Beetroot Thepla,"Curd, plain",8,g,8,none
-Beetroot Thepla,"Oil, groundnut",1,tsp,5,none
-Beetroot Thepla,Salt,1,g,1,none
+Beetroot Thepla,"Wheat flour, atta",11.83,g,11.8,none
+Beetroot Thepla,Beetroot,23.67,g,23.7,none
+Beetroot Thepla,"Besan, gram flour",1.97,g,2,none
+Beetroot Thepla,"Curd, plain",3.16,g,3.2,none
+Beetroot Thepla,"Oil, groundnut",0.39,tsp,2,none
+Beetroot Thepla,Salt,0.39,g,0.4,none
 Pumpkin Paratha,"Wheat flour, atta",49.65,g,49.6,none
 Pumpkin Paratha,Pumpkin,59.57,g,59.6,none
 Pumpkin Paratha,"Oil, sunflower",0.99,tsp,5,none
@@ -8812,12 +8812,12 @@ Pumpkin Kulcha,Pumpkin,60,g,60,none
 Pumpkin Kulcha,"Curd, plain",10,g,10,none
 Pumpkin Kulcha,Butter,1,tsp,5,none
 Pumpkin Kulcha,Salt,1,g,1,none
-Pumpkin Thepla,"Wheat flour, atta",30,g,30,none
-Pumpkin Thepla,Pumpkin,60,g,60,none
-Pumpkin Thepla,"Besan, gram flour",5,g,5,none
-Pumpkin Thepla,"Curd, plain",8,g,8,none
-Pumpkin Thepla,"Oil, groundnut",1,tsp,5,none
-Pumpkin Thepla,Salt,1,g,1,none
+Pumpkin Thepla,"Wheat flour, atta",11.83,g,11.8,none
+Pumpkin Thepla,Pumpkin,23.67,g,23.7,none
+Pumpkin Thepla,"Besan, gram flour",1.97,g,2,none
+Pumpkin Thepla,"Curd, plain",3.16,g,3.2,none
+Pumpkin Thepla,"Oil, groundnut",0.39,tsp,2,none
+Pumpkin Thepla,Salt,0.39,g,0.4,none
 Peas Paratha,"Wheat flour, atta",49.65,g,49.6,none
 Peas Paratha,"Green peas, raw",59.57,g,59.6,none
 Peas Paratha,"Oil, sunflower",0.99,tsp,5,none
@@ -8833,12 +8833,12 @@ Peas Kulcha,"Green peas, raw",60,g,60,none
 Peas Kulcha,"Curd, plain",10,g,10,none
 Peas Kulcha,Butter,1,tsp,5,none
 Peas Kulcha,Salt,1,g,1,none
-Peas Thepla,"Wheat flour, atta",30,g,30,none
-Peas Thepla,"Green peas, raw",60,g,60,none
-Peas Thepla,"Besan, gram flour",5,g,5,none
-Peas Thepla,"Curd, plain",8,g,8,none
-Peas Thepla,"Oil, groundnut",1,tsp,5,none
-Peas Thepla,Salt,1,g,1,none
+Peas Thepla,"Wheat flour, atta",11.83,g,11.8,none
+Peas Thepla,"Green peas, raw",23.67,g,23.7,none
+Peas Thepla,"Besan, gram flour",1.97,g,2,none
+Peas Thepla,"Curd, plain",3.16,g,3.2,none
+Peas Thepla,"Oil, groundnut",0.39,tsp,2,none
+Peas Thepla,Salt,0.39,g,0.4,none
 Mushroom Paratha,"Wheat flour, atta",49.65,g,49.6,none
 Mushroom Paratha,Mushroom,59.57,g,59.6,none
 Mushroom Paratha,"Oil, sunflower",0.99,tsp,5,none
@@ -8854,12 +8854,12 @@ Mushroom Kulcha,Mushroom,60,g,60,none
 Mushroom Kulcha,"Curd, plain",10,g,10,none
 Mushroom Kulcha,Butter,1,tsp,5,none
 Mushroom Kulcha,Salt,1,g,1,none
-Mushroom Thepla,"Wheat flour, atta",30,g,30,none
-Mushroom Thepla,Mushroom,60,g,60,none
-Mushroom Thepla,"Besan, gram flour",5,g,5,none
-Mushroom Thepla,"Curd, plain",8,g,8,none
-Mushroom Thepla,"Oil, groundnut",1,tsp,5,none
-Mushroom Thepla,Salt,1,g,1,none
+Mushroom Thepla,"Wheat flour, atta",11.83,g,11.8,none
+Mushroom Thepla,Mushroom,23.67,g,23.7,none
+Mushroom Thepla,"Besan, gram flour",1.97,g,2,none
+Mushroom Thepla,"Curd, plain",3.16,g,3.2,none
+Mushroom Thepla,"Oil, groundnut",0.39,tsp,2,none
+Mushroom Thepla,Salt,0.39,g,0.4,none
 Sweet Potato Paratha,"Wheat flour, atta",46.36,g,46.4,none
 Sweet Potato Paratha,Sweet potato,64.9,g,64.9,none
 Sweet Potato Paratha,"Oil, sunflower",0.93,tsp,4.6,none
@@ -8875,12 +8875,12 @@ Sweet Potato Kulcha,Sweet potato,67.12,g,67.1,none
 Sweet Potato Kulcha,"Curd, plain",9.59,g,9.6,none
 Sweet Potato Kulcha,Butter,0.96,tsp,4.8,none
 Sweet Potato Kulcha,Salt,0.96,g,1,none
-Sweet Potato Thepla,"Wheat flour, atta",30,g,30,none
-Sweet Potato Thepla,Sweet potato,70,g,70,none
-Sweet Potato Thepla,"Besan, gram flour",5,g,5,none
-Sweet Potato Thepla,"Curd, plain",8,g,8,none
-Sweet Potato Thepla,"Oil, groundnut",1,tsp,5,none
-Sweet Potato Thepla,Salt,1,g,1,none
+Sweet Potato Thepla,"Wheat flour, atta",10.84,g,10.8,none
+Sweet Potato Thepla,Sweet potato,25.29,g,25.3,none
+Sweet Potato Thepla,"Besan, gram flour",1.81,g,1.8,none
+Sweet Potato Thepla,"Curd, plain",2.89,g,2.9,none
+Sweet Potato Thepla,"Oil, groundnut",0.36,tsp,1.8,none
+Sweet Potato Thepla,Salt,0.36,g,0.4,none
 Ragi Paratha,"Wheat flour, atta",50,g,50,none
 Ragi Paratha,Ragi flour,20,g,20,none
 Ragi Paratha,"Oil, sunflower",1,tsp,5,none
@@ -8896,12 +8896,12 @@ Ragi Kulcha,Ragi flour,20,g,20,none
 Ragi Kulcha,"Curd, plain",10,g,10,none
 Ragi Kulcha,Butter,1,tsp,5,none
 Ragi Kulcha,Salt,1,g,1,none
-Ragi Thepla,"Wheat flour, atta",30,g,30,none
-Ragi Thepla,Ragi flour,20,g,20,none
-Ragi Thepla,"Besan, gram flour",5,g,5,none
-Ragi Thepla,"Curd, plain",8,g,8,none
-Ragi Thepla,"Oil, groundnut",1,tsp,5,none
-Ragi Thepla,Salt,1,g,1,none
+Ragi Thepla,"Wheat flour, atta",18.7,g,18.7,none
+Ragi Thepla,Ragi flour,12.46,g,12.5,none
+Ragi Thepla,"Besan, gram flour",3.12,g,3.1,none
+Ragi Thepla,"Curd, plain",4.99,g,5,none
+Ragi Thepla,"Oil, groundnut",0.62,tsp,3.1,none
+Ragi Thepla,Salt,0.62,g,0.6,none
 Coconut Paratha,"Wheat flour, atta",50,g,50,none
 Coconut Paratha,"Coconut, fresh",25,g,25,none
 Coconut Paratha,Jaggery,10,g,10,none
@@ -8920,12 +8920,12 @@ Coconut Kulcha,Jaggery,10,g,10,none
 Coconut Kulcha,"Curd, plain",10,g,10,none
 Coconut Kulcha,Butter,1,tsp,5,none
 Coconut Kulcha,Salt,1,g,1,none
-Coconut Thepla,"Wheat flour, atta",30,g,30,none
-Coconut Thepla,"Coconut, fresh",25,g,25,none
-Coconut Thepla,"Besan, gram flour",5,g,5,none
-Coconut Thepla,"Curd, plain",8,g,8,none
-Coconut Thepla,"Oil, groundnut",1,tsp,5,none
-Coconut Thepla,Salt,1,g,1,none
+Coconut Thepla,"Wheat flour, atta",17.43,g,17.4,none
+Coconut Thepla,"Coconut, fresh",14.53,g,14.5,none
+Coconut Thepla,"Besan, gram flour",2.91,g,2.9,none
+Coconut Thepla,"Curd, plain",4.65,g,4.6,none
+Coconut Thepla,"Oil, groundnut",0.58,tsp,2.9,none
+Coconut Thepla,Salt,0.58,g,0.6,none
 Jaggery Paratha,"Wheat flour, atta",50,g,50,none
 Jaggery Paratha,Jaggery,20,g,20,none
 Jaggery Paratha,"Oil, sunflower",1,tsp,5,none
@@ -8941,12 +8941,12 @@ Jaggery Kulcha,Jaggery,20,g,20,none
 Jaggery Kulcha,"Curd, plain",10,g,10,none
 Jaggery Kulcha,Butter,1,tsp,5,none
 Jaggery Kulcha,Salt,1,g,1,none
-Jaggery Thepla,"Wheat flour, atta",30,g,30,none
-Jaggery Thepla,Jaggery,20,g,20,none
-Jaggery Thepla,"Besan, gram flour",5,g,5,none
-Jaggery Thepla,"Curd, plain",8,g,8,none
-Jaggery Thepla,"Oil, groundnut",1,tsp,5,none
-Jaggery Thepla,Salt,1,g,1,none
+Jaggery Thepla,"Wheat flour, atta",18.7,g,18.7,none
+Jaggery Thepla,Jaggery,12.46,g,12.5,none
+Jaggery Thepla,"Besan, gram flour",3.12,g,3.1,none
+Jaggery Thepla,"Curd, plain",4.99,g,5,none
+Jaggery Thepla,"Oil, groundnut",0.62,tsp,3.1,none
+Jaggery Thepla,Salt,0.62,g,0.6,none
 Ghee Paratha,"Wheat flour, atta",50,g,50,none
 Ghee Paratha,Ghee,1,tsp,5,none
 Ghee Paratha,Salt,1,g,1,none
@@ -8959,11 +8959,11 @@ Ghee Kulcha,Maida,60,g,60,none
 Ghee Kulcha,"Curd, plain",10,g,10,none
 Ghee Kulcha,Butter,1,tsp,5,none
 Ghee Kulcha,Salt,1,g,1,none
-Ghee Thepla,"Wheat flour, atta",30,g,30,none
-Ghee Thepla,"Besan, gram flour",5,g,5,none
-Ghee Thepla,"Curd, plain",8,g,8,none
-Ghee Thepla,"Oil, groundnut",1,tsp,5,none
-Ghee Thepla,Salt,1,g,1,none
+Ghee Thepla,"Wheat flour, atta",26.33,g,26.3,none
+Ghee Thepla,"Besan, gram flour",4.39,g,4.4,none
+Ghee Thepla,"Curd, plain",7.02,g,7,none
+Ghee Thepla,"Oil, groundnut",0.88,tsp,4.4,none
+Ghee Thepla,Salt,0.88,g,0.9,none
 Butter Paratha,"Wheat flour, atta",50,g,50,none
 Butter Paratha,Butter,10,g,10,none
 Butter Paratha,"Oil, sunflower",1,tsp,5,none
@@ -8978,12 +8978,12 @@ Butter Kulcha,Maida,60,g,60,none
 Butter Kulcha,Butter,15,g,15,none
 Butter Kulcha,"Curd, plain",10,g,10,none
 Butter Kulcha,Salt,1,g,1,none
-Butter Thepla,"Wheat flour, atta",30,g,30,none
-Butter Thepla,Butter,10,g,10,none
-Butter Thepla,"Besan, gram flour",5,g,5,none
-Butter Thepla,"Curd, plain",8,g,8,none
-Butter Thepla,"Oil, groundnut",1,tsp,5,none
-Butter Thepla,Salt,1,g,1,none
+Butter Thepla,"Wheat flour, atta",21.86,g,21.9,none
+Butter Thepla,Butter,7.29,g,7.3,none
+Butter Thepla,"Besan, gram flour",3.64,g,3.6,none
+Butter Thepla,"Curd, plain",5.83,g,5.8,none
+Butter Thepla,"Oil, groundnut",0.73,tsp,3.6,none
+Butter Thepla,Salt,0.73,g,0.7,none
 Plain Paratha,"Wheat flour, atta",50,g,50,none
 Plain Paratha,"Oil, sunflower",1,tsp,5,none
 Plain Paratha,Salt,1,g,1,none
@@ -8996,11 +8996,11 @@ Plain Kulcha,Maida,60,g,60,none
 Plain Kulcha,"Curd, plain",10,g,10,none
 Plain Kulcha,Butter,1,tsp,5,none
 Plain Kulcha,Salt,1,g,1,none
-Plain Thepla,"Wheat flour, atta",30,g,30,none
-Plain Thepla,"Besan, gram flour",5,g,5,none
-Plain Thepla,"Curd, plain",8,g,8,none
-Plain Thepla,"Oil, groundnut",1,tsp,5,none
-Plain Thepla,Salt,1,g,1,none
+Plain Thepla,"Wheat flour, atta",26.33,g,26.3,none
+Plain Thepla,"Besan, gram flour",4.39,g,4.4,none
+Plain Thepla,"Curd, plain",7.02,g,7,none
+Plain Thepla,"Oil, groundnut",0.88,tsp,4.4,none
+Plain Thepla,Salt,0.88,g,0.9,none
 Phulka,"Wheat flour, atta",31.11,g,31.1,none
 Phulka,Water,8.89,g,8.9,none
 Chapati with Oil,"Wheat flour, atta",35,g,35,none
@@ -9652,14 +9652,14 @@ Kuzhi Paniyaram,"Urad dal, raw",10.31,g,10.3,steamed
 Kuzhi Paniyaram,Onion,17.19,g,17.2,none
 Kuzhi Paniyaram,"Oil, sesame",2.58,tsp,12.9,none
 Kuzhi Paniyaram,Salt,0.86,g,0.9,none
-Aloo Bonda,Potato,88.27,g,88.3,none
-Aloo Bonda,"Besan, gram flour",27.59,g,27.6,none
-Aloo Bonda,"Oil, sesame",5.52,tsp,27.6,fried
-Aloo Bonda,Salt,1.1,g,1.1,none
-Banana Bajji,Raw banana,88.27,g,88.3,none
-Banana Bajji,"Besan, gram flour",27.59,g,27.6,none
-Banana Bajji,"Oil, sesame",5.52,tsp,27.6,fried
-Banana Bajji,Salt,1.1,g,1.1,none
+Aloo Bonda,Potato,33.69,g,33.7,none
+Aloo Bonda,"Besan, gram flour",10.53,g,10.5,none
+Aloo Bonda,"Oil, sesame",2.11,tsp,10.5,fried
+Aloo Bonda,Salt,0.42,g,0.4,none
+Banana Bajji,Raw banana,26.95,g,27,none
+Banana Bajji,"Besan, gram flour",8.42,g,8.4,none
+Banana Bajji,"Oil, sesame",1.68,tsp,8.4,fried
+Banana Bajji,Salt,0.34,g,0.3,none
 Egg Bhurji with Pav,"Egg, scrambled",93.75,g,93.8,none
 Egg Bhurji with Pav,Onion,31.25,g,31.3,none
 Egg Bhurji with Pav,Tomato,23.44,g,23.4,none
@@ -10460,7 +10460,7 @@ Haldi Milk,Honey,6.07,g,6.1,none
 Boost / Horlicks Milk,"Milk, whole",232.56,g,232.6,none
 Boost / Horlicks Milk,Sugar,11.63,g,11.6,none
 Boost / Horlicks Milk,Cocoa powder,5.81,g,5.8,none
-Milk,"Milk, whole",250,g,250,none
+Milk,"Milk, toned (2%)",250,g,250,none
 Toned Milk,"Milk, toned (2%)",250,g,250,none
 Skim Milk,"Milk, skim",250,g,250,none
 Salt Lassi,"Curd, plain",149.4,g,149.4,none
@@ -10540,10 +10540,10 @@ Aloo Tikki Chaat,"Curd, plain",40,g,40,none
 Aloo Tikki Chaat,Tamarind,5,g,5,none
 Aloo Tikki Chaat,"Oil, sunflower",3,tsp,15,fried
 Aloo Tikki Chaat,"Chana, cooked",30,g,30,none
-Chole Bhature,"Chana, cooked",107.14,g,107.1,none
-Chole Bhature,Maida,50,g,50,none
-Chole Bhature,Onion,21.43,g,21.4,none
-Chole Bhature,"Oil, sunflower",4.29,tsp,21.4,fried
+Chole Bhature,"Chana, cooked",187.5,g,187.5,none
+Chole Bhature,Maida,87.5,g,87.5,none
+Chole Bhature,Onion,37.5,g,37.5,none
+Chole Bhature,"Oil, sunflower",7.5,tsp,37.5,fried
 Raj Kachori,Maida,41.29,g,41.3,none
 Raj Kachori,"Chana, cooked",41.29,g,41.3,none
 Raj Kachori,"Curd, plain",51.62,g,51.6,none
@@ -10572,9 +10572,9 @@ Mixture / Namkeen,Salt,1,g,1,none
 Chakli,Rice flour,30,g,30,none
 Chakli,"Besan, gram flour",10,g,10,none
 Chakli,"Oil, groundnut",4,tsp,20,none
-Murukku,Rice flour,25.38,g,25.4,none
-Murukku,"Urad dal, raw",4.23,g,4.2,boiled
-Murukku,"Oil, sesame",3.38,tsp,16.9,none
+Murukku,Rice flour,6.92,g,6.9,none
+Murukku,"Urad dal, raw",1.15,g,1.2,boiled
+Murukku,"Oil, sesame",0.92,tsp,4.6,none
 Banana Chips,Raw banana,66.53,g,66.5,none
 Banana Chips,"Oil, coconut",6.65,tsp,33.3,fried
 Banana Chips,Salt,1.33,g,1.3,none
@@ -11259,14 +11259,14 @@ Beetroot Raita,Beetroot,40,g,40,none
 Beetroot Raita,Salt,1,g,1,none
 Plain Raita,"Curd, plain",100,g,100,none
 Plain Raita,Salt,1,g,1,none
-Tomato Chutney,Tomato,80,g,80,none
-Tomato Chutney,Onion,20,g,20,none
-Tomato Chutney,"Oil, groundnut",1,tsp,5,none
-Tomato Chutney,Red chilli powder,2,g,2,none
-Mint Chutney,Mint leaves,20,g,20,none
-Mint Chutney,Coriander leaves,15,g,15,none
-Mint Chutney,Green chilli,3,g,3,none
-Mint Chutney,Lemon juice,5,g,5,none
+Tomato Chutney,Tomato,22.43,g,22.4,none
+Tomato Chutney,Onion,5.61,g,5.6,none
+Tomato Chutney,"Oil, groundnut",0.28,tsp,1.4,none
+Tomato Chutney,Red chilli powder,0.56,g,0.6,none
+Mint Chutney,Mint leaves,13.95,g,14,none
+Mint Chutney,Coriander leaves,10.47,g,10.5,none
+Mint Chutney,Green chilli,2.09,g,2.1,none
+Mint Chutney,Lemon juice,3.49,g,3.5,none
 Tamarind Chutney,Tamarind,15,g,15,none
 Tamarind Chutney,Jaggery,10,g,10,none
 Coriander Chutney,Coriander leaves,30,g,30,none
@@ -25574,3 +25574,73 @@ Black Bean Soup with Rice,Black pepper,0.63,g,0.6,none
 Black Bean Soup with Rice,Salt,1.26,g,1.3,none
 Black Bean Soup with Rice,Water,125.9,g,125.9,none
 Black Bean Soup with Rice,"Rice, white, cooked",113.31,g,113.3,none
+Steamed rice,"Rice, white, cooked",250,g,250,none
+Dal rice,"Rice, white, cooked",144.67,g,144.7,none
+Dal rice,"Toor dal, cooked",99.46,g,99.5,none
+Dal rice,Ghee,0.9,tsp,4.5,none
+Dal rice,Salt,1.36,g,1.4,none
+Veg fried rice,"Rice, white, cooked",168.07,g,168.1,none
+Veg fried rice,Carrot,21.01,g,21,none
+Veg fried rice,Cabbage,21.01,g,21,none
+Veg fried rice,Green beans,16.81,g,16.8,none
+Veg fried rice,Spring onion,8.4,g,8.4,none
+Veg fried rice,"Oil, sunflower",1.68,tsp,8.4,fried
+Veg fried rice,Soy sauce,5.04,g,5,none
+Veg fried rice,Salt,1.26,g,1.3,none
+Veg thali,"Rice, white, cooked",91.3,g,91.3,none
+Veg thali,"Wheat flour, atta",30.43,g,30.4,none
+Veg thali,"Toor dal, cooked",76.09,g,76.1,none
+Veg thali,"Mixed vegetables, frozen cooked",60.87,g,60.9,none
+Veg thali,"Curd, plain",60.87,g,60.9,none
+Veg thali,Cucumber,22.83,g,22.8,none
+Veg thali,"Oil, sunflower",1.52,tsp,7.6,none
+Ragi malt,Ragi flour,19.38,g,19.4,none
+Ragi malt,"Milk, toned (2%)",145.35,g,145.3,none
+Ragi malt,Jaggery,7.75,g,7.8,none
+Ragi malt,Water,77.52,g,77.5,none
+Dal baati churma,"Wheat flour, atta",84.48,g,84.5,none
+Dal baati churma,Ghee,24.14,g,24.1,none
+Dal baati churma,"Toor dal, cooked",156.9,g,156.9,none
+Dal baati churma,Sugar,18.1,g,18.1,none
+Dal baati churma,"Besan, gram flour",18.1,g,18.1,none
+Dal baati churma,Water,48.28,g,48.3,none
+Gatte ki sabzi,"Besan, gram flour",49.18,g,49.2,none
+Gatte ki sabzi,"Curd, plain",49.18,g,49.2,none
+Gatte ki sabzi,"Oil, groundnut",9.84,g,9.8,none
+Gatte ki sabzi,Onion,18.44,g,18.4,none
+Gatte ki sabzi,Tomato,18.44,g,18.4,none
+Gatte ki sabzi,Red chilli powder,1.84,g,1.8,none
+Gatte ki sabzi,Turmeric powder,1.23,g,1.2,none
+Gatte ki sabzi,Salt,1.84,g,1.8,none
+Ker sangri,Green beans,99.06,g,99.1,none
+Ker sangri,"Curd, plain",35.38,g,35.4,none
+Ker sangri,"Oil, groundnut",11.32,g,11.3,none
+Ker sangri,Red chilli powder,2.12,g,2.1,none
+Ker sangri,Salt,2.12,g,2.1,none
+Bajre ki roti,"Bajra, pearl millet",40,g,40,none
+Bajre ki roti,Ghee,3,g,3,none
+Bajre ki roti,Water,25,g,25,none
+Laal maas,"Mutton (goat), raw",89.7,g,89.7,none
+Laal maas,"Oil, groundnut",11.96,g,12,none
+Laal maas,"Curd, plain",19.93,g,19.9,none
+Laal maas,Onion,19.93,g,19.9,none
+Laal maas,Red chilli powder,2.99,g,3,none
+Laal maas,Garlic,3.99,g,4,none
+Laal maas,Salt,1.5,g,1.5,none
+Pyaaz kachori,Maida,36.85,g,36.8,none
+Pyaaz kachori,Onion,26.32,g,26.3,none
+Pyaaz kachori,"Besan, gram flour",5.26,g,5.3,none
+Pyaaz kachori,"Oil, groundnut",12.63,g,12.6,fried
+Pyaaz kachori,Red chilli powder,1.05,g,1.1,none
+Pyaaz kachori,Salt,1.05,g,1.1,none
+Mirchi vada,Green chilli,35.88,g,35.9,none
+Mirchi vada,"Besan, gram flour",25.63,g,25.6,none
+Mirchi vada,"Potato, boiled",20.5,g,20.5,none
+Mirchi vada,"Oil, groundnut",12.3,g,12.3,fried
+Mirchi vada,Salt,1.03,g,1,none
+Egg puff,Maida,40,g,40,none
+Egg puff,Margarine,15,g,15,none
+Egg puff,"Egg, boiled",30,g,30,none
+Egg puff,Onion,15,g,15,none
+Egg puff,Red chilli powder,1,g,1,none
+Egg puff,Salt,1,g,1,none

@@ -31,27 +31,23 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 36
+      "grams": 90
      },
      {
       "ingredient": "Urad dal, raw",
-      "grams": 12
-     },
-     {
-      "ingredient": "Water",
-      "grams": 72
+      "grams": 30
      }
     ],
-    "kcal": 172,
-    "protein": 5.6,
-    "carbs": 35.9,
-    "fat": 0.4,
-    "fibreG": 2.7,
-    "ironMg": 2.46,
-    "calciumMg": 27,
+    "kcal": 196,
+    "protein": 6.4,
+    "carbs": 40.8,
+    "fat": 0.5,
+    "fibreG": 3,
+    "ironMg": 2.8,
+    "calciumMg": 30,
     "vitcMg": 0,
     "b12Ug": 0,
-    "sodiumMg": 6
+    "sodiumMg": 7
    },
    {
     "food": "Sambar",
@@ -117,7 +113,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
    },
    {
     "food": "Coconut chutney",
-    "unit": "tbsp",
+    "unit": "2 tbsp",
     "qty": 2,
     "grams": 60,
     "breakdown": [
@@ -158,10 +154,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 394
    }
   ],
-  "kcal": 396,
-  "protein": 10.8,
-  "carbs": 56,
-  "fat": 15.4,
+  "kcal": 420,
+  "protein": 11.6,
+  "carbs": 60.9,
+  "fat": 15.5,
   "costInr": null,
   "reviewed": false
  },
@@ -193,28 +189,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
+      "grams": 108.1
      },
      {
       "ingredient": "Urad dal, raw",
-      "grams": 16
+      "grams": 34.6
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 8
-     },
-     {
-      "ingredient": "Water",
-      "grams": 86
+      "grams": 17.3
      }
     ],
-    "kcal": 308,
-    "protein": 7.6,
-    "carbs": 49.4,
-    "fat": 8.6,
-    "fibreG": 3.6,
-    "ironMg": 3.38,
-    "calciumMg": 36,
+    "kcal": 321,
+    "protein": 7.9,
+    "carbs": 51.6,
+    "fat": 9,
+    "fibreG": 3.7,
+    "ironMg": 3.52,
+    "calciumMg": 38,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 9
@@ -283,7 +275,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
    },
    {
     "food": "Peanut chutney",
-    "unit": "tbsp",
+    "unit": "2 tbsp",
     "qty": 2,
     "grams": 60,
     "breakdown": [
@@ -324,10 +316,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 393
    }
   ],
-  "kcal": 586,
-  "protein": 18,
-  "carbs": 71.2,
-  "fat": 27.2,
+  "kcal": 599,
+  "protein": 18.3,
+  "carbs": 73.4,
+  "fat": 27.6,
   "costInr": null,
   "reviewed": false
  },
@@ -362,51 +354,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Poha, flattened rice",
-      "grams": 40
+      "grams": 76.9
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 5
+      "grams": 9.6
      },
      {
       "ingredient": "Onion",
-      "grams": 20
+      "grams": 38.5
      },
      {
       "ingredient": "Peanuts, raw",
-      "grams": 8
+      "grams": 15.4
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
-     },
-     {
-      "ingredient": "Turmeric powder",
-      "grams": 0.5
-     },
-     {
-      "ingredient": "Lemon juice",
-      "grams": 3
-     },
-     {
-      "ingredient": "Salt",
       "grams": 1
      },
      {
-      "ingredient": "Water",
-      "grams": 72
+      "ingredient": "Turmeric powder",
+      "grams": 1
+     },
+     {
+      "ingredient": "Lemon juice",
+      "grams": 5.8
+     },
+     {
+      "ingredient": "Salt",
+      "grams": 1.9
      }
     ],
-    "kcal": 248,
-    "protein": 5.3,
-    "carbs": 35.8,
-    "fat": 9.4,
-    "fibreG": 1.7,
-    "ironMg": 2.46,
-    "calciumMg": 26,
-    "vitcMg": 2.7,
+    "kcal": 316,
+    "protein": 6.8,
+    "carbs": 45.5,
+    "fat": 12,
+    "fibreG": 2.2,
+    "ironMg": 3.14,
+    "calciumMg": 33,
+    "vitcMg": 3.4,
     "b12Ug": 0,
-    "sodiumMg": 392
+    "sodiumMg": 498
    },
    {
     "food": "Boiled eggs",
@@ -431,10 +419,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 142
    }
   ],
-  "kcal": 391,
-  "protein": 17.9,
-  "carbs": 36.5,
-  "fat": 18.9,
+  "kcal": 459,
+  "protein": 19.4,
+  "carbs": 46.2,
+  "fat": 21.5,
   "costInr": null,
   "reviewed": false
  },
@@ -470,51 +458,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Poha, flattened rice",
-      "grams": 40
+      "grams": 76.9
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 5
+      "grams": 9.6
      },
      {
       "ingredient": "Onion",
-      "grams": 20
+      "grams": 38.5
      },
      {
       "ingredient": "Peanuts, raw",
-      "grams": 8
+      "grams": 15.4
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
-     },
-     {
-      "ingredient": "Turmeric powder",
-      "grams": 0.5
-     },
-     {
-      "ingredient": "Lemon juice",
-      "grams": 3
-     },
-     {
-      "ingredient": "Salt",
       "grams": 1
      },
      {
-      "ingredient": "Water",
-      "grams": 72
+      "ingredient": "Turmeric powder",
+      "grams": 1
+     },
+     {
+      "ingredient": "Lemon juice",
+      "grams": 5.8
+     },
+     {
+      "ingredient": "Salt",
+      "grams": 1.9
      }
     ],
-    "kcal": 248,
-    "protein": 5.3,
-    "carbs": 35.8,
-    "fat": 9.4,
-    "fibreG": 1.7,
-    "ironMg": 2.46,
-    "calciumMg": 26,
-    "vitcMg": 2.7,
+    "kcal": 316,
+    "protein": 6.8,
+    "carbs": 45.5,
+    "fat": 12,
+    "fibreG": 2.2,
+    "ironMg": 3.14,
+    "calciumMg": 33,
+    "vitcMg": 3.4,
     "b12Ug": 0,
-    "sodiumMg": 392
+    "sodiumMg": 498
    },
    {
     "food": "Roasted peanuts",
@@ -555,10 +539,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 510,
-  "protein": 18.2,
-  "carbs": 47.6,
-  "fat": 29.1,
+  "kcal": 578,
+  "protein": 19.7,
+  "carbs": 57.3,
+  "fat": 31.7,
   "costInr": null,
   "reviewed": false
  },
@@ -595,43 +579,39 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rava, semolina",
-      "grams": 35
+      "grams": 89.7
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 5
+      "grams": 12.8
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 38.5
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 1.3
      },
      {
       "ingredient": "Green chilli",
-      "grams": 2
+      "grams": 5.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 91.5
+      "grams": 2.6
      }
     ],
-    "kcal": 180,
-    "protein": 4.8,
-    "carbs": 27.2,
-    "fat": 5.6,
-    "fibreG": 1.7,
-    "ironMg": 0.54,
-    "calciumMg": 11,
-    "vitcMg": 6,
+    "kcal": 243,
+    "protein": 6.5,
+    "carbs": 36.8,
+    "fat": 7.5,
+    "fibreG": 2.3,
+    "ironMg": 0.72,
+    "calciumMg": 15,
+    "vitcMg": 8.1,
     "b12Ug": 0,
-    "sodiumMg": 389
+    "sodiumMg": 525
    },
    {
     "food": "Boiled eggs",
@@ -672,10 +652,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 1
    }
   ],
-  "kcal": 357,
-  "protein": 12.4,
-  "carbs": 54.6,
-  "fat": 10.8,
+  "kcal": 420,
+  "protein": 14.1,
+  "carbs": 64.2,
+  "fat": 12.7,
   "costInr": null,
   "reviewed": false
  },
@@ -706,47 +686,43 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 30
+      "grams": 81.8
      },
      {
       "ingredient": "Moong dal, raw",
-      "grams": 15
+      "grams": 40.9
      },
      {
       "ingredient": "Ghee",
-      "grams": 5
+      "grams": 13.6
      },
      {
       "ingredient": "Black pepper",
-      "grams": 0.5
+      "grams": 1.4
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.4
      },
      {
       "ingredient": "Cashew nuts, raw",
-      "grams": 3
+      "grams": 8.2
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 95
+      "grams": 2.7
      }
     ],
-    "kcal": 225,
-    "protein": 6.4,
-    "carbs": 34.8,
-    "fat": 6.8,
-    "fibreG": 3.1,
-    "ironMg": 2.9,
-    "calciumMg": 37,
+    "kcal": 243,
+    "protein": 6.9,
+    "carbs": 37.6,
+    "fat": 7.3,
+    "fibreG": 3.4,
+    "ironMg": 3.12,
+    "calciumMg": 40,
     "vitcMg": 0.8,
     "b12Ug": 0,
-    "sodiumMg": 393
+    "sodiumMg": 424
    },
    {
     "food": "Medu vada",
@@ -756,35 +732,31 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Urad dal, raw",
-      "grams": 25
+      "grams": 37.3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 7
+      "grams": 10.4
      },
      {
       "ingredient": "Green chilli",
-      "grams": 1
+      "grams": 1.5
      },
      {
       "ingredient": "Salt",
-      "grams": 0.5
-     },
-     {
-      "ingredient": "Water",
-      "grams": 16.5
+      "grams": 0.7
      }
     ],
-    "kcal": 148,
-    "protein": 6.3,
-    "carbs": 14.8,
-    "fat": 7.4,
-    "fibreG": 4.6,
-    "ironMg": 1.91,
-    "calciumMg": 35,
-    "vitcMg": 2.4,
+    "kcal": 95,
+    "protein": 5.3,
+    "carbs": 12.4,
+    "fat": 3,
+    "fibreG": 3.8,
+    "ironMg": 1.6,
+    "calciumMg": 29,
+    "vitcMg": 2,
     "b12Ug": 0,
-    "sodiumMg": 203
+    "sodiumMg": 171
    },
    {
     "food": "Sambar",
@@ -849,10 +821,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 394
    }
   ],
-  "kcal": 468,
-  "protein": 16.7,
-  "carbs": 64.6,
-  "fat": 16.9,
+  "kcal": 433,
+  "protein": 16.2,
+  "carbs": 65,
+  "fat": 13,
   "costInr": null,
   "reviewed": false
  },
@@ -962,19 +934,19 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Egg bhurji",
     "unit": "serving",
     "qty": 1,
-    "grams": 154,
+    "grams": 155,
     "breakdown": [
      {
       "ingredient": "Egg, whole",
-      "grams": 100
+      "grams": 100.7
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 25.2
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
+      "grams": 20.1
      },
      {
       "ingredient": "Oil, sunflower",
@@ -997,16 +969,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
       "grams": 0.5
      }
     ],
-    "kcal": 203,
-    "protein": 13.1,
+    "kcal": 204,
+    "protein": 13.2,
     "carbs": 4.4,
-    "fat": 14.6,
+    "fat": 14.7,
     "fibreG": 0.8,
-    "ironMg": 2.16,
-    "calciumMg": 65,
-    "vitcMg": 9.4,
-    "b12Ug": 0.89,
-    "sodiumMg": 532
+    "ironMg": 2.17,
+    "calciumMg": 66,
+    "vitcMg": 9.5,
+    "b12Ug": 0.9,
+    "sodiumMg": 537
    },
    {
     "food": "Roti",
@@ -1039,10 +1011,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 1
    }
   ],
-  "kcal": 440,
-  "protein": 20.2,
+  "kcal": 441,
+  "protein": 20.3,
   "carbs": 43.3,
-  "fat": 22,
+  "fat": 22.1,
   "costInr": null,
   "reviewed": false
  },
@@ -1072,39 +1044,39 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Bread omelette",
     "unit": "serving",
     "qty": 1,
-    "grams": 172,
+    "grams": 170,
     "breakdown": [
      {
       "ingredient": "Egg, whole",
-      "grams": 100
+      "grams": 98.8
      },
      {
       "ingredient": "Bread, white",
-      "grams": 56
+      "grams": 55.4
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 5
+      "grams": 4.9
      },
      {
       "ingredient": "Onion",
-      "grams": 10
+      "grams": 9.9
      },
      {
       "ingredient": "Salt",
       "grams": 1
      }
     ],
-    "kcal": 340,
-    "protein": 17.6,
-    "carbs": 29.3,
-    "fat": 16.4,
+    "kcal": 336,
+    "protein": 17.4,
+    "carbs": 29,
+    "fat": 16.2,
     "fibreG": 1.7,
-    "ironMg": 3.8,
-    "calciumMg": 139,
+    "ironMg": 3.76,
+    "calciumMg": 138,
     "vitcMg": 0.7,
-    "b12Ug": 0.89,
-    "sodiumMg": 804
+    "b12Ug": 0.88,
+    "sodiumMg": 796
    },
    {
     "food": "Banana",
@@ -1123,10 +1095,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 1
    }
   ],
-  "kcal": 445,
-  "protein": 18.9,
-  "carbs": 56.3,
-  "fat": 16.8,
+  "kcal": 441,
+  "protein": 18.7,
+  "carbs": 56,
+  "fat": 16.6,
   "costInr": null,
   "reviewed": false
  },
@@ -1160,35 +1132,31 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Oats porridge with milk",
     "unit": "katori",
     "qty": 1,
-    "grams": 250,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Oats, rolled",
-      "grams": 40
+      "grams": 30.9
      },
      {
       "ingredient": "Milk, whole",
-      "grams": 150
+      "grams": 116
      },
      {
       "ingredient": "Sugar",
-      "grams": 4
-     },
-     {
-      "ingredient": "Water",
-      "grams": 56
+      "grams": 3.1
      }
     ],
-    "kcal": 259,
-    "protein": 10,
-    "carbs": 38.3,
-    "fat": 7.5,
-    "fibreG": 4.1,
-    "ironMg": 1.75,
-    "calciumMg": 190,
+    "kcal": 153,
+    "protein": 5.9,
+    "carbs": 22.6,
+    "fat": 4.4,
+    "fibreG": 2.4,
+    "ironMg": 1.03,
+    "calciumMg": 112,
     "vitcMg": 0,
-    "b12Ug": 0.68,
-    "sodiumMg": 67
+    "b12Ug": 0.41,
+    "sodiumMg": 40
    },
    {
     "food": "Banana",
@@ -1229,10 +1197,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 5
    }
   ],
-  "kcal": 534,
-  "protein": 19,
-  "carbs": 70.1,
-  "fat": 22.7,
+  "kcal": 428,
+  "protein": 14.9,
+  "carbs": 54.4,
+  "fat": 19.6,
   "costInr": null,
   "reviewed": false
  },
@@ -1259,31 +1227,31 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Banana shake",
     "unit": "glass",
     "qty": 1,
-    "grams": 305,
+    "grams": 250,
     "breakdown": [
      {
       "ingredient": "Milk, whole",
-      "grams": 200
+      "grams": 163.9
      },
      {
       "ingredient": "Banana",
-      "grams": 100
+      "grams": 82
      },
      {
       "ingredient": "Sugar",
-      "grams": 5
+      "grams": 4.1
      }
     ],
-    "kcal": 230,
-    "protein": 7.4,
-    "carbs": 37.4,
-    "fat": 6.9,
-    "fibreG": 2.6,
-    "ironMg": 0.34,
-    "calciumMg": 231,
-    "vitcMg": 8.7,
-    "b12Ug": 0.92,
-    "sodiumMg": 87
+    "kcal": 189,
+    "protein": 6.1,
+    "carbs": 30.7,
+    "fat": 5.6,
+    "fibreG": 2.1,
+    "ironMg": 0.28,
+    "calciumMg": 189,
+    "vitcMg": 7.1,
+    "b12Ug": 0.75,
+    "sodiumMg": 71
    },
    {
     "food": "Boiled eggs",
@@ -1308,10 +1276,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 142
    }
   ],
-  "kcal": 373,
-  "protein": 20,
-  "carbs": 38.1,
-  "fat": 16.4,
+  "kcal": 332,
+  "protein": 18.7,
+  "carbs": 31.4,
+  "fat": 15.1,
   "costInr": null,
   "reviewed": false
  },
@@ -1339,27 +1307,27 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Whey protein shake with milk",
     "unit": "glass",
     "qty": 1,
-    "grams": 280,
+    "grams": 250,
     "breakdown": [
      {
       "ingredient": "Whey protein isolate",
-      "grams": 30
+      "grams": 26.8
      },
      {
       "ingredient": "Milk, whole",
-      "grams": 250
+      "grams": 223.2
      }
     ],
-    "kcal": 260,
-    "protein": 25.3,
-    "carbs": 20.7,
-    "fat": 8.5,
+    "kcal": 232,
+    "protein": 22.6,
+    "carbs": 18.5,
+    "fat": 7.6,
     "fibreG": 0,
-    "ironMg": 0.45,
-    "calciumMg": 492,
-    "vitcMg": 10.5,
-    "b12Ug": 2.18,
-    "sodiumMg": 219
+    "ironMg": 0.4,
+    "calciumMg": 439,
+    "vitcMg": 9.4,
+    "b12Ug": 1.95,
+    "sodiumMg": 196
    },
    {
     "food": "Banana",
@@ -1400,10 +1368,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 5
    }
   ],
-  "kcal": 535,
-  "protein": 34.3,
-  "carbs": 52.5,
-  "fat": 23.7,
+  "kcal": 507,
+  "protein": 31.6,
+  "carbs": 50.3,
+  "fat": 22.8,
   "costInr": null,
   "reviewed": false
  },
@@ -1518,35 +1486,31 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Urad dal, raw",
-      "grams": 50
+      "grams": 74.6
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 14
+      "grams": 20.9
      },
      {
       "ingredient": "Green chilli",
-      "grams": 2
+      "grams": 3
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 33
+      "grams": 1.5
      }
     ],
-    "kcal": 295,
-    "protein": 12.7,
-    "carbs": 29.7,
-    "fat": 14.8,
-    "fibreG": 9.2,
-    "ironMg": 3.82,
-    "calciumMg": 70,
-    "vitcMg": 4.9,
+    "kcal": 191,
+    "protein": 10.6,
+    "carbs": 24.9,
+    "fat": 6,
+    "fibreG": 7.7,
+    "ironMg": 3.2,
+    "calciumMg": 58,
+    "vitcMg": 4.1,
     "b12Ug": 0,
-    "sodiumMg": 407
+    "sodiumMg": 342
    },
    {
     "food": "Sambar",
@@ -1612,7 +1576,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
    },
    {
     "food": "Coconut chutney",
-    "unit": "tbsp",
+    "unit": "2 tbsp",
     "qty": 2,
     "grams": 60,
     "breakdown": [
@@ -1653,10 +1617,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 394
    }
   ],
-  "kcal": 519,
-  "protein": 17.9,
-  "carbs": 49.8,
-  "fat": 29.8,
+  "kcal": 415,
+  "protein": 15.8,
+  "carbs": 45,
+  "fat": 21,
   "costInr": null,
   "reviewed": false
  },
@@ -1687,39 +1651,35 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
+      "grams": 88.2
      },
      {
       "ingredient": "Urad dal, raw",
-      "grams": 16
+      "grams": 28.2
      },
      {
       "ingredient": "Onion",
-      "grams": 40
+      "grams": 70.6
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
+      "grams": 35.3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 10
-     },
-     {
-      "ingredient": "Water",
-      "grams": 104
+      "grams": 17.7
      }
     ],
-    "kcal": 345,
-    "protein": 8.2,
-    "carbs": 53.9,
-    "fat": 10.7,
-    "fibreG": 4.5,
-    "ironMg": 3.5,
-    "calciumMg": 47,
-    "vitcMg": 5.7,
+    "kcal": 385,
+    "protein": 9.2,
+    "carbs": 60.1,
+    "fat": 11.9,
+    "fibreG": 5,
+    "ironMg": 3.91,
+    "calciumMg": 53,
+    "vitcMg": 6.4,
     "b12Ug": 0,
-    "sodiumMg": 11
+    "sodiumMg": 12
    },
    {
     "food": "Sambar",
@@ -1784,10 +1744,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 394
    }
   ],
-  "kcal": 440,
-  "protein": 12.2,
-  "carbs": 68.9,
-  "fat": 13.4,
+  "kcal": 480,
+  "protein": 13.2,
+  "carbs": 75.1,
+  "fat": 14.6,
   "costInr": null,
   "reviewed": false
  },
@@ -1818,47 +1778,43 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Khichdi",
     "unit": "katori",
     "qty": 1,
-    "grams": 200,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 35
+      "grams": 83.4
      },
      {
       "ingredient": "Moong dal, raw",
-      "grams": 20
+      "grams": 47.6
      },
      {
       "ingredient": "Ghee",
-      "grams": 5
+      "grams": 11.9
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 1
+      "grams": 2.4
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.2
      },
      {
       "ingredient": "Salt",
-      "grams": 1.5
-     },
-     {
-      "ingredient": "Water",
-      "grams": 137
+      "grams": 3.6
      }
     ],
-    "kcal": 246,
-    "protein": 7.5,
-    "carbs": 41.3,
-    "fat": 5.7,
-    "fibreG": 3.9,
-    "ironMg": 3.8,
-    "calciumMg": 47,
-    "vitcMg": 1,
+    "kcal": 222,
+    "protein": 6.8,
+    "carbs": 37.3,
+    "fat": 5.1,
+    "fibreG": 3.6,
+    "ironMg": 3.44,
+    "calciumMg": 42,
+    "vitcMg": 0.9,
     "b12Ug": 0,
-    "sodiumMg": 588
+    "sodiumMg": 533
    },
    {
     "food": "Curd, plain",
@@ -1877,10 +1833,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 338,
-  "protein": 12.7,
-  "carbs": 48.3,
-  "fat": 10.6,
+  "kcal": 314,
+  "protein": 12,
+  "carbs": 44.3,
+  "fat": 10,
   "costInr": null,
   "reviewed": false
  },
@@ -2033,27 +1989,23 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 36
+      "grams": 90
      },
      {
       "ingredient": "Urad dal, raw",
-      "grams": 12
-     },
-     {
-      "ingredient": "Water",
-      "grams": 72
+      "grams": 30
      }
     ],
-    "kcal": 172,
-    "protein": 5.6,
-    "carbs": 35.9,
-    "fat": 0.4,
-    "fibreG": 2.7,
-    "ironMg": 2.46,
-    "calciumMg": 27,
+    "kcal": 196,
+    "protein": 6.4,
+    "carbs": 40.8,
+    "fat": 0.5,
+    "fibreG": 3,
+    "ironMg": 2.8,
+    "calciumMg": 30,
     "vitcMg": 0,
     "b12Ug": 0,
-    "sodiumMg": 6
+    "sodiumMg": 7
    },
    {
     "food": "Sambar",
@@ -2119,7 +2071,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
    },
    {
     "food": "Coconut chutney",
-    "unit": "tbsp",
+    "unit": "2 tbsp",
     "qty": 2,
     "grams": 60,
     "breakdown": [
@@ -2160,10 +2112,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 394
    }
   ],
-  "kcal": 396,
-  "protein": 10.8,
-  "carbs": 56,
-  "fat": 15.4,
+  "kcal": 420,
+  "protein": 11.6,
+  "carbs": 60.9,
+  "fat": 15.5,
   "costInr": null,
   "reviewed": false
  },
@@ -2193,28 +2145,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
+      "grams": 108.1
      },
      {
       "ingredient": "Urad dal, raw",
-      "grams": 16
+      "grams": 34.6
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 8
-     },
-     {
-      "ingredient": "Water",
-      "grams": 86
+      "grams": 17.3
      }
     ],
-    "kcal": 308,
-    "protein": 7.6,
-    "carbs": 49.4,
-    "fat": 8.6,
-    "fibreG": 3.6,
-    "ironMg": 3.38,
-    "calciumMg": 36,
+    "kcal": 321,
+    "protein": 7.9,
+    "carbs": 51.6,
+    "fat": 9,
+    "fibreG": 3.7,
+    "ironMg": 3.52,
+    "calciumMg": 38,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 9
@@ -2283,7 +2231,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
    },
    {
     "food": "Peanut chutney",
-    "unit": "tbsp",
+    "unit": "2 tbsp",
     "qty": 2,
     "grams": 60,
     "breakdown": [
@@ -2324,10 +2272,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 393
    }
   ],
-  "kcal": 586,
-  "protein": 18,
-  "carbs": 71.2,
-  "fat": 27.2,
+  "kcal": 599,
+  "protein": 18.3,
+  "carbs": 73.4,
+  "fat": 27.6,
   "costInr": null,
   "reviewed": false
  },
@@ -2357,51 +2305,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Poha, flattened rice",
-      "grams": 40
+      "grams": 76.9
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 5
+      "grams": 9.6
      },
      {
       "ingredient": "Onion",
-      "grams": 20
+      "grams": 38.5
      },
      {
       "ingredient": "Peanuts, raw",
-      "grams": 8
+      "grams": 15.4
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
-     },
-     {
-      "ingredient": "Turmeric powder",
-      "grams": 0.5
-     },
-     {
-      "ingredient": "Lemon juice",
-      "grams": 3
-     },
-     {
-      "ingredient": "Salt",
       "grams": 1
      },
      {
-      "ingredient": "Water",
-      "grams": 72
+      "ingredient": "Turmeric powder",
+      "grams": 1
+     },
+     {
+      "ingredient": "Lemon juice",
+      "grams": 5.8
+     },
+     {
+      "ingredient": "Salt",
+      "grams": 1.9
      }
     ],
-    "kcal": 248,
-    "protein": 5.3,
-    "carbs": 35.8,
-    "fat": 9.4,
-    "fibreG": 1.7,
-    "ironMg": 2.46,
-    "calciumMg": 26,
-    "vitcMg": 2.7,
+    "kcal": 316,
+    "protein": 6.8,
+    "carbs": 45.5,
+    "fat": 12,
+    "fibreG": 2.2,
+    "ironMg": 3.14,
+    "calciumMg": 33,
+    "vitcMg": 3.4,
     "b12Ug": 0,
-    "sodiumMg": 392
+    "sodiumMg": 498
    },
    {
     "food": "Boiled eggs",
@@ -2426,10 +2370,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 142
    }
   ],
-  "kcal": 391,
-  "protein": 17.9,
-  "carbs": 36.5,
-  "fat": 18.9,
+  "kcal": 459,
+  "protein": 19.4,
+  "carbs": 46.2,
+  "fat": 21.5,
   "costInr": null,
   "reviewed": false
  },
@@ -2460,51 +2404,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Poha, flattened rice",
-      "grams": 40
+      "grams": 76.9
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 5
+      "grams": 9.6
      },
      {
       "ingredient": "Onion",
-      "grams": 20
+      "grams": 38.5
      },
      {
       "ingredient": "Peanuts, raw",
-      "grams": 8
+      "grams": 15.4
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
-     },
-     {
-      "ingredient": "Turmeric powder",
-      "grams": 0.5
-     },
-     {
-      "ingredient": "Lemon juice",
-      "grams": 3
-     },
-     {
-      "ingredient": "Salt",
       "grams": 1
      },
      {
-      "ingredient": "Water",
-      "grams": 72
+      "ingredient": "Turmeric powder",
+      "grams": 1
+     },
+     {
+      "ingredient": "Lemon juice",
+      "grams": 5.8
+     },
+     {
+      "ingredient": "Salt",
+      "grams": 1.9
      }
     ],
-    "kcal": 248,
-    "protein": 5.3,
-    "carbs": 35.8,
-    "fat": 9.4,
-    "fibreG": 1.7,
-    "ironMg": 2.46,
-    "calciumMg": 26,
-    "vitcMg": 2.7,
+    "kcal": 316,
+    "protein": 6.8,
+    "carbs": 45.5,
+    "fat": 12,
+    "fibreG": 2.2,
+    "ironMg": 3.14,
+    "calciumMg": 33,
+    "vitcMg": 3.4,
     "b12Ug": 0,
-    "sodiumMg": 392
+    "sodiumMg": 498
    },
    {
     "food": "Roasted peanuts",
@@ -2545,10 +2485,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 510,
-  "protein": 18.2,
-  "carbs": 47.6,
-  "fat": 29.1,
+  "kcal": 578,
+  "protein": 19.7,
+  "carbs": 57.3,
+  "fat": 31.7,
   "costInr": null,
   "reviewed": false
  },
@@ -2580,43 +2520,39 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rava, semolina",
-      "grams": 35
+      "grams": 89.7
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 5
+      "grams": 12.8
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 38.5
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 1.3
      },
      {
       "ingredient": "Green chilli",
-      "grams": 2
+      "grams": 5.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 91.5
+      "grams": 2.6
      }
     ],
-    "kcal": 180,
-    "protein": 4.8,
-    "carbs": 27.2,
-    "fat": 5.6,
-    "fibreG": 1.7,
-    "ironMg": 0.54,
-    "calciumMg": 11,
-    "vitcMg": 6,
+    "kcal": 243,
+    "protein": 6.5,
+    "carbs": 36.8,
+    "fat": 7.5,
+    "fibreG": 2.3,
+    "ironMg": 0.72,
+    "calciumMg": 15,
+    "vitcMg": 8.1,
     "b12Ug": 0,
-    "sodiumMg": 389
+    "sodiumMg": 525
    },
    {
     "food": "Boiled eggs",
@@ -2657,10 +2593,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 1
    }
   ],
-  "kcal": 357,
-  "protein": 12.4,
-  "carbs": 54.6,
-  "fat": 10.8,
+  "kcal": 420,
+  "protein": 14.1,
+  "carbs": 64.2,
+  "fat": 12.7,
   "costInr": null,
   "reviewed": false
  },
@@ -2689,47 +2625,43 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 30
+      "grams": 81.8
      },
      {
       "ingredient": "Moong dal, raw",
-      "grams": 15
+      "grams": 40.9
      },
      {
       "ingredient": "Ghee",
-      "grams": 5
+      "grams": 13.6
      },
      {
       "ingredient": "Black pepper",
-      "grams": 0.5
+      "grams": 1.4
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.4
      },
      {
       "ingredient": "Cashew nuts, raw",
-      "grams": 3
+      "grams": 8.2
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 95
+      "grams": 2.7
      }
     ],
-    "kcal": 225,
-    "protein": 6.4,
-    "carbs": 34.8,
-    "fat": 6.8,
-    "fibreG": 3.1,
-    "ironMg": 2.9,
-    "calciumMg": 37,
+    "kcal": 243,
+    "protein": 6.9,
+    "carbs": 37.6,
+    "fat": 7.3,
+    "fibreG": 3.4,
+    "ironMg": 3.12,
+    "calciumMg": 40,
     "vitcMg": 0.8,
     "b12Ug": 0,
-    "sodiumMg": 393
+    "sodiumMg": 424
    },
    {
     "food": "Medu vada",
@@ -2739,35 +2671,31 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Urad dal, raw",
-      "grams": 25
+      "grams": 37.3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 7
+      "grams": 10.4
      },
      {
       "ingredient": "Green chilli",
-      "grams": 1
+      "grams": 1.5
      },
      {
       "ingredient": "Salt",
-      "grams": 0.5
-     },
-     {
-      "ingredient": "Water",
-      "grams": 16.5
+      "grams": 0.7
      }
     ],
-    "kcal": 148,
-    "protein": 6.3,
-    "carbs": 14.8,
-    "fat": 7.4,
-    "fibreG": 4.6,
-    "ironMg": 1.91,
-    "calciumMg": 35,
-    "vitcMg": 2.4,
+    "kcal": 95,
+    "protein": 5.3,
+    "carbs": 12.4,
+    "fat": 3,
+    "fibreG": 3.8,
+    "ironMg": 1.6,
+    "calciumMg": 29,
+    "vitcMg": 2,
     "b12Ug": 0,
-    "sodiumMg": 203
+    "sodiumMg": 171
    },
    {
     "food": "Sambar",
@@ -2832,10 +2760,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 394
    }
   ],
-  "kcal": 468,
-  "protein": 16.7,
-  "carbs": 64.6,
-  "fat": 16.9,
+  "kcal": 433,
+  "protein": 16.2,
+  "carbs": 65,
+  "fat": 13,
   "costInr": null,
   "reviewed": false
  },
@@ -2861,19 +2789,19 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Egg bhurji",
     "unit": "serving",
     "qty": 1,
-    "grams": 154,
+    "grams": 155,
     "breakdown": [
      {
       "ingredient": "Egg, whole",
-      "grams": 100
+      "grams": 100.7
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 25.2
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
+      "grams": 20.1
      },
      {
       "ingredient": "Oil, sunflower",
@@ -2896,16 +2824,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
       "grams": 0.5
      }
     ],
-    "kcal": 203,
-    "protein": 13.1,
+    "kcal": 204,
+    "protein": 13.2,
     "carbs": 4.4,
-    "fat": 14.6,
+    "fat": 14.7,
     "fibreG": 0.8,
-    "ironMg": 2.16,
-    "calciumMg": 65,
-    "vitcMg": 9.4,
-    "b12Ug": 0.89,
-    "sodiumMg": 532
+    "ironMg": 2.17,
+    "calciumMg": 66,
+    "vitcMg": 9.5,
+    "b12Ug": 0.9,
+    "sodiumMg": 537
    },
    {
     "food": "Roti",
@@ -2938,10 +2866,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 1
    }
   ],
-  "kcal": 440,
-  "protein": 20.2,
+  "kcal": 441,
+  "protein": 20.3,
   "carbs": 43.3,
-  "fat": 22,
+  "fat": 22.1,
   "costInr": null,
   "reviewed": false
  },
@@ -2969,39 +2897,39 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Bread omelette",
     "unit": "serving",
     "qty": 1,
-    "grams": 172,
+    "grams": 170,
     "breakdown": [
      {
       "ingredient": "Egg, whole",
-      "grams": 100
+      "grams": 98.8
      },
      {
       "ingredient": "Bread, white",
-      "grams": 56
+      "grams": 55.4
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 5
+      "grams": 4.9
      },
      {
       "ingredient": "Onion",
-      "grams": 10
+      "grams": 9.9
      },
      {
       "ingredient": "Salt",
       "grams": 1
      }
     ],
-    "kcal": 340,
-    "protein": 17.6,
-    "carbs": 29.3,
-    "fat": 16.4,
+    "kcal": 336,
+    "protein": 17.4,
+    "carbs": 29,
+    "fat": 16.2,
     "fibreG": 1.7,
-    "ironMg": 3.8,
-    "calciumMg": 139,
+    "ironMg": 3.76,
+    "calciumMg": 138,
     "vitcMg": 0.7,
-    "b12Ug": 0.89,
-    "sodiumMg": 804
+    "b12Ug": 0.88,
+    "sodiumMg": 796
    },
    {
     "food": "Banana",
@@ -3020,10 +2948,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 1
    }
   ],
-  "kcal": 445,
-  "protein": 18.9,
-  "carbs": 56.3,
-  "fat": 16.8,
+  "kcal": 441,
+  "protein": 18.7,
+  "carbs": 56,
+  "fat": 16.6,
   "costInr": null,
   "reviewed": false
  },
@@ -3051,31 +2979,31 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Banana shake",
     "unit": "glass",
     "qty": 1,
-    "grams": 305,
+    "grams": 250,
     "breakdown": [
      {
       "ingredient": "Milk, whole",
-      "grams": 200
+      "grams": 163.9
      },
      {
       "ingredient": "Banana",
-      "grams": 100
+      "grams": 82
      },
      {
       "ingredient": "Sugar",
-      "grams": 5
+      "grams": 4.1
      }
     ],
-    "kcal": 230,
-    "protein": 7.4,
-    "carbs": 37.4,
-    "fat": 6.9,
-    "fibreG": 2.6,
-    "ironMg": 0.34,
-    "calciumMg": 231,
-    "vitcMg": 8.7,
-    "b12Ug": 0.92,
-    "sodiumMg": 87
+    "kcal": 189,
+    "protein": 6.1,
+    "carbs": 30.7,
+    "fat": 5.6,
+    "fibreG": 2.1,
+    "ironMg": 0.28,
+    "calciumMg": 189,
+    "vitcMg": 7.1,
+    "b12Ug": 0.75,
+    "sodiumMg": 71
    },
    {
     "food": "Boiled eggs",
@@ -3100,10 +3028,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 142
    }
   ],
-  "kcal": 373,
-  "protein": 20,
-  "carbs": 38.1,
-  "fat": 16.4,
+  "kcal": 332,
+  "protein": 18.7,
+  "carbs": 31.4,
+  "fat": 15.1,
   "costInr": null,
   "reviewed": false
  },
@@ -3132,27 +3060,27 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Whey protein shake with milk",
     "unit": "glass",
     "qty": 1,
-    "grams": 280,
+    "grams": 250,
     "breakdown": [
      {
       "ingredient": "Whey protein isolate",
-      "grams": 30
+      "grams": 26.8
      },
      {
       "ingredient": "Milk, whole",
-      "grams": 250
+      "grams": 223.2
      }
     ],
-    "kcal": 260,
-    "protein": 25.3,
-    "carbs": 20.7,
-    "fat": 8.5,
+    "kcal": 232,
+    "protein": 22.6,
+    "carbs": 18.5,
+    "fat": 7.6,
     "fibreG": 0,
-    "ironMg": 0.45,
-    "calciumMg": 492,
-    "vitcMg": 10.5,
-    "b12Ug": 2.18,
-    "sodiumMg": 219
+    "ironMg": 0.4,
+    "calciumMg": 439,
+    "vitcMg": 9.4,
+    "b12Ug": 1.95,
+    "sodiumMg": 196
    },
    {
     "food": "Banana",
@@ -3193,10 +3121,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 5
    }
   ],
-  "kcal": 535,
-  "protein": 34.3,
-  "carbs": 52.5,
-  "fat": 23.7,
+  "kcal": 507,
+  "protein": 31.6,
+  "carbs": 50.3,
+  "fat": 22.8,
   "costInr": null,
   "reviewed": false
  },
@@ -3307,35 +3235,31 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Urad dal, raw",
-      "grams": 50
+      "grams": 74.6
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 14
+      "grams": 20.9
      },
      {
       "ingredient": "Green chilli",
-      "grams": 2
+      "grams": 3
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 33
+      "grams": 1.5
      }
     ],
-    "kcal": 295,
-    "protein": 12.7,
-    "carbs": 29.7,
-    "fat": 14.8,
-    "fibreG": 9.2,
-    "ironMg": 3.82,
-    "calciumMg": 70,
-    "vitcMg": 4.9,
+    "kcal": 191,
+    "protein": 10.6,
+    "carbs": 24.9,
+    "fat": 6,
+    "fibreG": 7.7,
+    "ironMg": 3.2,
+    "calciumMg": 58,
+    "vitcMg": 4.1,
     "b12Ug": 0,
-    "sodiumMg": 407
+    "sodiumMg": 342
    },
    {
     "food": "Sambar",
@@ -3401,7 +3325,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
    },
    {
     "food": "Coconut chutney",
-    "unit": "tbsp",
+    "unit": "2 tbsp",
     "qty": 2,
     "grams": 60,
     "breakdown": [
@@ -3442,10 +3366,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 394
    }
   ],
-  "kcal": 519,
-  "protein": 17.9,
-  "carbs": 49.8,
-  "fat": 29.8,
+  "kcal": 415,
+  "protein": 15.8,
+  "carbs": 45,
+  "fat": 21,
   "costInr": null,
   "reviewed": false
  },
@@ -3474,39 +3398,35 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
+      "grams": 88.2
      },
      {
       "ingredient": "Urad dal, raw",
-      "grams": 16
+      "grams": 28.2
      },
      {
       "ingredient": "Onion",
-      "grams": 40
+      "grams": 70.6
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
+      "grams": 35.3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 10
-     },
-     {
-      "ingredient": "Water",
-      "grams": 104
+      "grams": 17.7
      }
     ],
-    "kcal": 345,
-    "protein": 8.2,
-    "carbs": 53.9,
-    "fat": 10.7,
-    "fibreG": 4.5,
-    "ironMg": 3.5,
-    "calciumMg": 47,
-    "vitcMg": 5.7,
+    "kcal": 385,
+    "protein": 9.2,
+    "carbs": 60.1,
+    "fat": 11.9,
+    "fibreG": 5,
+    "ironMg": 3.91,
+    "calciumMg": 53,
+    "vitcMg": 6.4,
     "b12Ug": 0,
-    "sodiumMg": 11
+    "sodiumMg": 12
    },
    {
     "food": "Sambar",
@@ -3571,10 +3491,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 394
    }
   ],
-  "kcal": 440,
-  "protein": 12.2,
-  "carbs": 68.9,
-  "fat": 13.4,
+  "kcal": 480,
+  "protein": 13.2,
+  "carbs": 75.1,
+  "fat": 14.6,
   "costInr": null,
   "reviewed": false
  },
@@ -3600,47 +3520,43 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Khichdi",
     "unit": "katori",
     "qty": 1,
-    "grams": 200,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 35
+      "grams": 83.4
      },
      {
       "ingredient": "Moong dal, raw",
-      "grams": 20
+      "grams": 47.6
      },
      {
       "ingredient": "Ghee",
-      "grams": 5
+      "grams": 11.9
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 1
+      "grams": 2.4
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.2
      },
      {
       "ingredient": "Salt",
-      "grams": 1.5
-     },
-     {
-      "ingredient": "Water",
-      "grams": 137
+      "grams": 3.6
      }
     ],
-    "kcal": 246,
-    "protein": 7.5,
-    "carbs": 41.3,
-    "fat": 5.7,
-    "fibreG": 3.9,
-    "ironMg": 3.8,
-    "calciumMg": 47,
-    "vitcMg": 1,
+    "kcal": 222,
+    "protein": 6.8,
+    "carbs": 37.3,
+    "fat": 5.1,
+    "fibreG": 3.6,
+    "ironMg": 3.44,
+    "calciumMg": 42,
+    "vitcMg": 0.9,
     "b12Ug": 0,
-    "sodiumMg": 588
+    "sodiumMg": 533
    },
    {
     "food": "Curd, plain",
@@ -3659,10 +3575,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 338,
-  "protein": 12.7,
-  "carbs": 48.3,
-  "fat": 10.6,
+  "kcal": 314,
+  "protein": 12,
+  "carbs": 44.3,
+  "fat": 10,
   "costInr": null,
   "reviewed": false
  },
@@ -3814,27 +3730,23 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 36
+      "grams": 90
      },
      {
       "ingredient": "Urad dal, raw",
-      "grams": 12
-     },
-     {
-      "ingredient": "Water",
-      "grams": 72
+      "grams": 30
      }
     ],
-    "kcal": 172,
-    "protein": 5.6,
-    "carbs": 35.9,
-    "fat": 0.4,
-    "fibreG": 2.7,
-    "ironMg": 2.46,
-    "calciumMg": 27,
+    "kcal": 196,
+    "protein": 6.4,
+    "carbs": 40.8,
+    "fat": 0.5,
+    "fibreG": 3,
+    "ironMg": 2.8,
+    "calciumMg": 30,
     "vitcMg": 0,
     "b12Ug": 0,
-    "sodiumMg": 6
+    "sodiumMg": 7
    },
    {
     "food": "Sambar",
@@ -3900,7 +3812,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
    },
    {
     "food": "Coconut chutney",
-    "unit": "tbsp",
+    "unit": "2 tbsp",
     "qty": 2,
     "grams": 60,
     "breakdown": [
@@ -3941,10 +3853,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 394
    }
   ],
-  "kcal": 396,
-  "protein": 10.8,
-  "carbs": 56,
-  "fat": 15.4,
+  "kcal": 420,
+  "protein": 11.6,
+  "carbs": 60.9,
+  "fat": 15.5,
   "costInr": null,
   "reviewed": false
  },
@@ -3972,28 +3884,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
+      "grams": 108.1
      },
      {
       "ingredient": "Urad dal, raw",
-      "grams": 16
+      "grams": 34.6
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 8
-     },
-     {
-      "ingredient": "Water",
-      "grams": 86
+      "grams": 17.3
      }
     ],
-    "kcal": 308,
-    "protein": 7.6,
-    "carbs": 49.4,
-    "fat": 8.6,
-    "fibreG": 3.6,
-    "ironMg": 3.38,
-    "calciumMg": 36,
+    "kcal": 321,
+    "protein": 7.9,
+    "carbs": 51.6,
+    "fat": 9,
+    "fibreG": 3.7,
+    "ironMg": 3.52,
+    "calciumMg": 38,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 9
@@ -4062,7 +3970,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
    },
    {
     "food": "Peanut chutney",
-    "unit": "tbsp",
+    "unit": "2 tbsp",
     "qty": 2,
     "grams": 60,
     "breakdown": [
@@ -4103,10 +4011,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 393
    }
   ],
-  "kcal": 586,
-  "protein": 18,
-  "carbs": 71.2,
-  "fat": 27.2,
+  "kcal": 599,
+  "protein": 18.3,
+  "carbs": 73.4,
+  "fat": 27.6,
   "costInr": null,
   "reviewed": false
  },
@@ -4134,51 +4042,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Poha, flattened rice",
-      "grams": 40
+      "grams": 76.9
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 5
+      "grams": 9.6
      },
      {
       "ingredient": "Onion",
-      "grams": 20
+      "grams": 38.5
      },
      {
       "ingredient": "Peanuts, raw",
-      "grams": 8
+      "grams": 15.4
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
-     },
-     {
-      "ingredient": "Turmeric powder",
-      "grams": 0.5
-     },
-     {
-      "ingredient": "Lemon juice",
-      "grams": 3
-     },
-     {
-      "ingredient": "Salt",
       "grams": 1
      },
      {
-      "ingredient": "Water",
-      "grams": 72
+      "ingredient": "Turmeric powder",
+      "grams": 1
+     },
+     {
+      "ingredient": "Lemon juice",
+      "grams": 5.8
+     },
+     {
+      "ingredient": "Salt",
+      "grams": 1.9
      }
     ],
-    "kcal": 248,
-    "protein": 5.3,
-    "carbs": 35.8,
-    "fat": 9.4,
-    "fibreG": 1.7,
-    "ironMg": 2.46,
-    "calciumMg": 26,
-    "vitcMg": 2.7,
+    "kcal": 316,
+    "protein": 6.8,
+    "carbs": 45.5,
+    "fat": 12,
+    "fibreG": 2.2,
+    "ironMg": 3.14,
+    "calciumMg": 33,
+    "vitcMg": 3.4,
     "b12Ug": 0,
-    "sodiumMg": 392
+    "sodiumMg": 498
    },
    {
     "food": "Boiled eggs",
@@ -4203,10 +4107,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 142
    }
   ],
-  "kcal": 391,
-  "protein": 17.9,
-  "carbs": 36.5,
-  "fat": 18.9,
+  "kcal": 459,
+  "protein": 19.4,
+  "carbs": 46.2,
+  "fat": 21.5,
   "costInr": null,
   "reviewed": false
  },
@@ -4235,51 +4139,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Poha, flattened rice",
-      "grams": 40
+      "grams": 76.9
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 5
+      "grams": 9.6
      },
      {
       "ingredient": "Onion",
-      "grams": 20
+      "grams": 38.5
      },
      {
       "ingredient": "Peanuts, raw",
-      "grams": 8
+      "grams": 15.4
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
-     },
-     {
-      "ingredient": "Turmeric powder",
-      "grams": 0.5
-     },
-     {
-      "ingredient": "Lemon juice",
-      "grams": 3
-     },
-     {
-      "ingredient": "Salt",
       "grams": 1
      },
      {
-      "ingredient": "Water",
-      "grams": 72
+      "ingredient": "Turmeric powder",
+      "grams": 1
+     },
+     {
+      "ingredient": "Lemon juice",
+      "grams": 5.8
+     },
+     {
+      "ingredient": "Salt",
+      "grams": 1.9
      }
     ],
-    "kcal": 248,
-    "protein": 5.3,
-    "carbs": 35.8,
-    "fat": 9.4,
-    "fibreG": 1.7,
-    "ironMg": 2.46,
-    "calciumMg": 26,
-    "vitcMg": 2.7,
+    "kcal": 316,
+    "protein": 6.8,
+    "carbs": 45.5,
+    "fat": 12,
+    "fibreG": 2.2,
+    "ironMg": 3.14,
+    "calciumMg": 33,
+    "vitcMg": 3.4,
     "b12Ug": 0,
-    "sodiumMg": 392
+    "sodiumMg": 498
    },
    {
     "food": "Roasted peanuts",
@@ -4320,10 +4220,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 510,
-  "protein": 18.2,
-  "carbs": 47.6,
-  "fat": 29.1,
+  "kcal": 578,
+  "protein": 19.7,
+  "carbs": 57.3,
+  "fat": 31.7,
   "costInr": null,
   "reviewed": false
  },
@@ -4353,43 +4253,39 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rava, semolina",
-      "grams": 35
+      "grams": 89.7
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 5
+      "grams": 12.8
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 38.5
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 1.3
      },
      {
       "ingredient": "Green chilli",
-      "grams": 2
+      "grams": 5.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 91.5
+      "grams": 2.6
      }
     ],
-    "kcal": 180,
-    "protein": 4.8,
-    "carbs": 27.2,
-    "fat": 5.6,
-    "fibreG": 1.7,
-    "ironMg": 0.54,
-    "calciumMg": 11,
-    "vitcMg": 6,
+    "kcal": 243,
+    "protein": 6.5,
+    "carbs": 36.8,
+    "fat": 7.5,
+    "fibreG": 2.3,
+    "ironMg": 0.72,
+    "calciumMg": 15,
+    "vitcMg": 8.1,
     "b12Ug": 0,
-    "sodiumMg": 389
+    "sodiumMg": 525
    },
    {
     "food": "Boiled eggs",
@@ -4430,10 +4326,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 1
    }
   ],
-  "kcal": 357,
-  "protein": 12.4,
-  "carbs": 54.6,
-  "fat": 10.8,
+  "kcal": 420,
+  "protein": 14.1,
+  "carbs": 64.2,
+  "fat": 12.7,
   "costInr": null,
   "reviewed": false
  },
@@ -4460,47 +4356,43 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 30
+      "grams": 81.8
      },
      {
       "ingredient": "Moong dal, raw",
-      "grams": 15
+      "grams": 40.9
      },
      {
       "ingredient": "Ghee",
-      "grams": 5
+      "grams": 13.6
      },
      {
       "ingredient": "Black pepper",
-      "grams": 0.5
+      "grams": 1.4
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.4
      },
      {
       "ingredient": "Cashew nuts, raw",
-      "grams": 3
+      "grams": 8.2
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 95
+      "grams": 2.7
      }
     ],
-    "kcal": 225,
-    "protein": 6.4,
-    "carbs": 34.8,
-    "fat": 6.8,
-    "fibreG": 3.1,
-    "ironMg": 2.9,
-    "calciumMg": 37,
+    "kcal": 243,
+    "protein": 6.9,
+    "carbs": 37.6,
+    "fat": 7.3,
+    "fibreG": 3.4,
+    "ironMg": 3.12,
+    "calciumMg": 40,
     "vitcMg": 0.8,
     "b12Ug": 0,
-    "sodiumMg": 393
+    "sodiumMg": 424
    },
    {
     "food": "Medu vada",
@@ -4510,35 +4402,31 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Urad dal, raw",
-      "grams": 25
+      "grams": 37.3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 7
+      "grams": 10.4
      },
      {
       "ingredient": "Green chilli",
-      "grams": 1
+      "grams": 1.5
      },
      {
       "ingredient": "Salt",
-      "grams": 0.5
-     },
-     {
-      "ingredient": "Water",
-      "grams": 16.5
+      "grams": 0.7
      }
     ],
-    "kcal": 148,
-    "protein": 6.3,
-    "carbs": 14.8,
-    "fat": 7.4,
-    "fibreG": 4.6,
-    "ironMg": 1.91,
-    "calciumMg": 35,
-    "vitcMg": 2.4,
+    "kcal": 95,
+    "protein": 5.3,
+    "carbs": 12.4,
+    "fat": 3,
+    "fibreG": 3.8,
+    "ironMg": 1.6,
+    "calciumMg": 29,
+    "vitcMg": 2,
     "b12Ug": 0,
-    "sodiumMg": 203
+    "sodiumMg": 171
    },
    {
     "food": "Sambar",
@@ -4603,10 +4491,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 394
    }
   ],
-  "kcal": 468,
-  "protein": 16.7,
-  "carbs": 64.6,
-  "fat": 16.9,
+  "kcal": 433,
+  "protein": 16.2,
+  "carbs": 65,
+  "fat": 13,
   "costInr": null,
   "reviewed": false
  },
@@ -4708,19 +4596,19 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Egg bhurji",
     "unit": "serving",
     "qty": 1,
-    "grams": 154,
+    "grams": 155,
     "breakdown": [
      {
       "ingredient": "Egg, whole",
-      "grams": 100
+      "grams": 100.7
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 25.2
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
+      "grams": 20.1
      },
      {
       "ingredient": "Oil, sunflower",
@@ -4743,16 +4631,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
       "grams": 0.5
      }
     ],
-    "kcal": 203,
-    "protein": 13.1,
+    "kcal": 204,
+    "protein": 13.2,
     "carbs": 4.4,
-    "fat": 14.6,
+    "fat": 14.7,
     "fibreG": 0.8,
-    "ironMg": 2.16,
-    "calciumMg": 65,
-    "vitcMg": 9.4,
-    "b12Ug": 0.89,
-    "sodiumMg": 532
+    "ironMg": 2.17,
+    "calciumMg": 66,
+    "vitcMg": 9.5,
+    "b12Ug": 0.9,
+    "sodiumMg": 537
    },
    {
     "food": "Roti",
@@ -4785,10 +4673,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 1
    }
   ],
-  "kcal": 440,
-  "protein": 20.2,
+  "kcal": 441,
+  "protein": 20.3,
   "carbs": 43.3,
-  "fat": 22,
+  "fat": 22.1,
   "costInr": null,
   "reviewed": false
  },
@@ -4861,7 +4749,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
    },
    {
     "food": "Peanut chutney",
-    "unit": "tbsp",
+    "unit": "2 tbsp",
     "qty": 2,
     "grams": 60,
     "breakdown": [
@@ -5038,7 +4926,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
    },
    {
     "food": "Peanut chutney",
-    "unit": "tbsp",
+    "unit": "2 tbsp",
     "qty": 2,
     "grams": 60,
     "breakdown": [
@@ -5213,7 +5101,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
    },
    {
     "food": "Peanut chutney",
-    "unit": "tbsp",
+    "unit": "2 tbsp",
     "qty": 2,
     "grams": 60,
     "breakdown": [
@@ -5351,47 +5239,43 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Moong dal, raw",
-      "grams": 90
+      "grams": 159.7
      },
      {
       "ingredient": "Rice, white, raw",
-      "grams": 10
+      "grams": 17.7
      },
      {
       "ingredient": "Ginger",
-      "grams": 6
+      "grams": 10.6
      },
      {
       "ingredient": "Green chilli",
-      "grams": 4
+      "grams": 7.1
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 12
+      "grams": 21.3
      },
      {
       "ingredient": "Salt",
-      "grams": 2
-     },
-     {
-      "ingredient": "Water",
-      "grams": 96
+      "grams": 3.5
      }
     ],
-    "kcal": 461,
-    "protein": 22.4,
-    "carbs": 65.8,
-    "fat": 13.2,
-    "fibreG": 15,
-    "ironMg": 6.6,
-    "calciumMg": 124,
-    "vitcMg": 14.3,
+    "kcal": 416,
+    "protein": 20.2,
+    "carbs": 59.3,
+    "fat": 11.9,
+    "fibreG": 13.5,
+    "ironMg": 5.94,
+    "calciumMg": 112,
+    "vitcMg": 12.9,
     "b12Ug": 0,
-    "sodiumMg": 790
+    "sodiumMg": 711
    },
    {
     "food": "Coconut chutney",
-    "unit": "tbsp",
+    "unit": "2 tbsp",
     "qty": 2,
     "grams": 60,
     "breakdown": [
@@ -5448,10 +5332,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 682,
-  "protein": 28.8,
-  "carbs": 77.9,
-  "fat": 30.4,
+  "kcal": 637,
+  "protein": 26.6,
+  "carbs": 71.4,
+  "fat": 29.1,
   "costInr": null,
   "reviewed": false
  },
@@ -5479,47 +5363,43 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Moong dal, raw",
-      "grams": 90
+      "grams": 159.7
      },
      {
       "ingredient": "Rice, white, raw",
-      "grams": 10
+      "grams": 17.7
      },
      {
       "ingredient": "Ginger",
-      "grams": 6
+      "grams": 10.6
      },
      {
       "ingredient": "Green chilli",
-      "grams": 4
+      "grams": 7.1
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 12
+      "grams": 21.3
      },
      {
       "ingredient": "Salt",
-      "grams": 2
-     },
-     {
-      "ingredient": "Water",
-      "grams": 96
+      "grams": 3.5
      }
     ],
-    "kcal": 461,
-    "protein": 22.4,
-    "carbs": 65.8,
-    "fat": 13.2,
-    "fibreG": 15,
-    "ironMg": 6.6,
-    "calciumMg": 124,
-    "vitcMg": 14.3,
+    "kcal": 416,
+    "protein": 20.2,
+    "carbs": 59.3,
+    "fat": 11.9,
+    "fibreG": 13.5,
+    "ironMg": 5.94,
+    "calciumMg": 112,
+    "vitcMg": 12.9,
     "b12Ug": 0,
-    "sodiumMg": 790
+    "sodiumMg": 711
    },
    {
     "food": "Coconut chutney",
-    "unit": "tbsp",
+    "unit": "2 tbsp",
     "qty": 2,
     "grams": 60,
     "breakdown": [
@@ -5576,10 +5456,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 682,
-  "protein": 28.8,
-  "carbs": 77.9,
-  "fat": 30.4,
+  "kcal": 637,
+  "protein": 26.6,
+  "carbs": 71.4,
+  "fat": 29.1,
   "costInr": null,
   "reviewed": false
  },
@@ -5612,43 +5492,39 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rava, semolina",
-      "grams": 35
+      "grams": 89.7
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 5
+      "grams": 12.8
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 38.5
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 1.3
      },
      {
       "ingredient": "Green chilli",
-      "grams": 2
+      "grams": 5.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 91.5
+      "grams": 2.6
      }
     ],
-    "kcal": 180,
-    "protein": 4.8,
-    "carbs": 27.2,
-    "fat": 5.6,
-    "fibreG": 1.7,
-    "ironMg": 0.54,
-    "calciumMg": 11,
-    "vitcMg": 6,
+    "kcal": 243,
+    "protein": 6.5,
+    "carbs": 36.8,
+    "fat": 7.5,
+    "fibreG": 2.3,
+    "ironMg": 0.72,
+    "calciumMg": 15,
+    "vitcMg": 8.1,
     "b12Ug": 0,
-    "sodiumMg": 389
+    "sodiumMg": 525
    },
    {
     "food": "Roasted peanuts",
@@ -5689,10 +5565,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 108
    }
   ],
-  "kcal": 503,
-  "protein": 20.4,
-  "carbs": 44,
-  "fat": 28.6,
+  "kcal": 566,
+  "protein": 22.1,
+  "carbs": 53.6,
+  "fat": 30.5,
   "costInr": null,
   "reviewed": false
  },
@@ -5723,43 +5599,39 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rava, semolina",
-      "grams": 35
+      "grams": 89.7
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 5
+      "grams": 12.8
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 38.5
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 1.3
      },
      {
       "ingredient": "Green chilli",
-      "grams": 2
+      "grams": 5.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 91.5
+      "grams": 2.6
      }
     ],
-    "kcal": 180,
-    "protein": 4.8,
-    "carbs": 27.2,
-    "fat": 5.6,
-    "fibreG": 1.7,
-    "ironMg": 0.54,
-    "calciumMg": 11,
-    "vitcMg": 6,
+    "kcal": 243,
+    "protein": 6.5,
+    "carbs": 36.8,
+    "fat": 7.5,
+    "fibreG": 2.3,
+    "ironMg": 0.72,
+    "calciumMg": 15,
+    "vitcMg": 8.1,
     "b12Ug": 0,
-    "sodiumMg": 389
+    "sodiumMg": 525
    },
    {
     "food": "Roasted peanuts",
@@ -5800,10 +5672,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 108
    }
   ],
-  "kcal": 503,
-  "protein": 20.4,
-  "carbs": 44,
-  "fat": 28.6,
+  "kcal": 566,
+  "protein": 22.1,
+  "carbs": 53.6,
+  "fat": 30.5,
   "costInr": null,
   "reviewed": false
  },
@@ -5832,43 +5704,39 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rava, semolina",
-      "grams": 35
+      "grams": 89.7
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 5
+      "grams": 12.8
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 38.5
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 1.3
      },
      {
       "ingredient": "Green chilli",
-      "grams": 2
+      "grams": 5.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 91.5
+      "grams": 2.6
      }
     ],
-    "kcal": 180,
-    "protein": 4.8,
-    "carbs": 27.2,
-    "fat": 5.6,
-    "fibreG": 1.7,
-    "ironMg": 0.54,
-    "calciumMg": 11,
-    "vitcMg": 6,
+    "kcal": 243,
+    "protein": 6.5,
+    "carbs": 36.8,
+    "fat": 7.5,
+    "fibreG": 2.3,
+    "ironMg": 0.72,
+    "calciumMg": 15,
+    "vitcMg": 8.1,
     "b12Ug": 0,
-    "sodiumMg": 389
+    "sodiumMg": 525
    },
    {
     "food": "Roasted peanuts",
@@ -5909,10 +5777,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 108
    }
   ],
-  "kcal": 503,
-  "protein": 20.4,
-  "carbs": 44,
-  "fat": 28.6,
+  "kcal": 566,
+  "protein": 22.1,
+  "carbs": 53.6,
+  "fat": 30.5,
   "costInr": null,
   "reviewed": false
  },
@@ -6120,47 +5988,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Thepla",
     "unit": "thepla",
     "qty": 2,
-    "grams": 160,
+    "grams": 86,
     "breakdown": [
      {
       "ingredient": "Wheat flour, atta",
-      "grams": 80
+      "grams": 43
      },
      {
       "ingredient": "Besan, gram flour",
-      "grams": 20
+      "grams": 10.8
      },
      {
       "ingredient": "Fenugreek leaves",
-      "grams": 30
+      "grams": 16.1
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 12
+      "grams": 6.4
      },
      {
       "ingredient": "Curd, plain",
-      "grams": 10
+      "grams": 5.4
      },
      {
       "ingredient": "Salt",
-      "grams": 2
+      "grams": 1.1
      },
      {
       "ingredient": "Water",
-      "grams": 6
+      "grams": 3.2
      }
     ],
-    "kcal": 476,
-    "protein": 16.7,
-    "carbs": 71.4,
-    "fat": 15.9,
-    "fibreG": 11.1,
-    "ironMg": 4.43,
-    "calciumMg": 167,
-    "vitcMg": 15.6,
-    "b12Ug": 0.03,
-    "sodiumMg": 817
+    "kcal": 256,
+    "protein": 9,
+    "carbs": 38.4,
+    "fat": 8.6,
+    "fibreG": 5.9,
+    "ironMg": 2.38,
+    "calciumMg": 90,
+    "vitcMg": 8.4,
+    "b12Ug": 0.02,
+    "sodiumMg": 441
    },
    {
     "food": "Curd, plain",
@@ -6179,10 +6047,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 568,
-  "protein": 21.9,
-  "carbs": 78.4,
-  "fat": 20.8,
+  "kcal": 348,
+  "protein": 14.2,
+  "carbs": 45.4,
+  "fat": 13.5,
   "costInr": null,
   "reviewed": false
  },
@@ -6218,47 +6086,43 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Oats, rolled",
-      "grams": 40
+      "grams": 102
      },
      {
       "ingredient": "Onion",
-      "grams": 20
+      "grams": 51
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
+      "grams": 51
      },
      {
       "ingredient": "Carrot",
-      "grams": 15
+      "grams": 38.2
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 10.2
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2
+      "grams": 5.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 158
+      "grams": 2.5
      }
     ],
-    "kcal": 211,
-    "protein": 6.1,
-    "carbs": 32.3,
-    "fat": 7,
-    "fibreG": 6.1,
-    "ironMg": 2.24,
-    "calciumMg": 43,
-    "vitcMg": 5.1,
+    "kcal": 339,
+    "protein": 9.8,
+    "carbs": 51.8,
+    "fat": 11.2,
+    "fibreG": 9.8,
+    "ironMg": 3.59,
+    "calciumMg": 69,
+    "vitcMg": 8.2,
     "b12Ug": 0,
-    "sodiumMg": 403
+    "sodiumMg": 645
    },
    {
     "food": "Boiled eggs",
@@ -6283,10 +6147,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 142
    }
   ],
-  "kcal": 354,
-  "protein": 18.7,
-  "carbs": 33,
-  "fat": 16.5,
+  "kcal": 482,
+  "protein": 22.4,
+  "carbs": 52.5,
+  "fat": 20.7,
   "costInr": null,
   "reviewed": false
  },
@@ -6319,20 +6183,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 75
-     },
-     {
-      "ingredient": "Water",
-      "grams": 150
+      "grams": 225
      }
     ],
-    "kcal": 274,
-    "protein": 5.4,
-    "carbs": 60,
+    "kcal": 293,
+    "protein": 5.7,
+    "carbs": 64.2,
     "fat": 0.5,
     "fibreG": 1,
-    "ironMg": 3.24,
-    "calciumMg": 21,
+    "ironMg": 3.47,
+    "calciumMg": 23,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 4
@@ -6345,55 +6205,51 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 25
+      "grams": 54.8
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 8.8
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 32.9
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
+      "grams": 43.8
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 4.4
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Red chilli powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 81.5
+      "grams": 2.2
      }
     ],
-    "kcal": 139,
-    "protein": 6.1,
-    "carbs": 19.4,
-    "fat": 4.7,
-    "fibreG": 4.6,
-    "ironMg": 2.07,
-    "calciumMg": 48,
-    "vitcMg": 4.9,
+    "kcal": 176,
+    "protein": 7.7,
+    "carbs": 24.5,
+    "fat": 5.9,
+    "fibreG": 5.8,
+    "ironMg": 2.63,
+    "calciumMg": 61,
+    "vitcMg": 6.2,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 501
    },
    {
     "food": "Aloo gobi",
@@ -6462,10 +6318,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 633,
-  "protein": 19.3,
-  "carbs": 100.7,
-  "fat": 17.6,
+  "kcal": 689,
+  "protein": 21.2,
+  "carbs": 110,
+  "fat": 18.8,
   "costInr": null,
   "reviewed": false
  },
@@ -6528,95 +6384,91 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rajma, kidney beans raw",
-      "grams": 30
+      "grams": 45.9
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 38.3
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 45.9
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 6
+      "grams": 9.2
      },
      {
       "ingredient": "Ginger",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 52
+      "grams": 1.5
      }
     ],
-    "kcal": 179,
-    "protein": 8.1,
-    "carbs": 23.6,
-    "fat": 6.6,
-    "fibreG": 9.4,
-    "ironMg": 3.03,
-    "calciumMg": 66,
-    "vitcMg": 8.1,
+    "kcal": 188,
+    "protein": 8.5,
+    "carbs": 24.8,
+    "fat": 7,
+    "fibreG": 9.9,
+    "ironMg": 3.18,
+    "calciumMg": 70,
+    "vitcMg": 8.4,
     "b12Ug": 0,
-    "sodiumMg": 399
+    "sodiumMg": 419
    },
    {
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    }
   ],
-  "kcal": 600,
-  "protein": 22.5,
-  "carbs": 87.7,
-  "fat": 20.9,
+  "kcal": 625,
+  "protein": 23.8,
+  "carbs": 90.3,
+  "fat": 22.1,
   "costInr": null,
   "reviewed": false
  },
@@ -6648,20 +6500,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 75
-     },
-     {
-      "ingredient": "Water",
-      "grams": 150
+      "grams": 225
      }
     ],
-    "kcal": 274,
-    "protein": 5.4,
-    "carbs": 60,
+    "kcal": 293,
+    "protein": 5.7,
+    "carbs": 64.2,
     "fat": 0.5,
     "fibreG": 1,
-    "ironMg": 3.24,
-    "calciumMg": 21,
+    "ironMg": 3.47,
+    "calciumMg": 23,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 4
@@ -6732,47 +6580,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Cabbage poriyal",
     "unit": "katori",
     "qty": 1,
-    "grams": 116,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Cabbage",
-      "grams": 100
+      "grams": 129.3
      },
      {
       "ingredient": "Coconut, fresh",
-      "grams": 8
+      "grams": 10.3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4
+      "grams": 5.2
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 0.7
      },
      {
       "ingredient": "Green chilli",
-      "grams": 2
+      "grams": 2.6
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 0.5
+      "grams": 0.7
      }
     ],
-    "kcal": 92,
-    "protein": 1.7,
-    "carbs": 7.3,
-    "fat": 7,
-    "fibreG": 3.3,
-    "ironMg": 0.74,
-    "calciumMg": 43,
-    "vitcMg": 41.7,
+    "kcal": 119,
+    "protein": 2.2,
+    "carbs": 9.5,
+    "fat": 9,
+    "fibreG": 4.3,
+    "ironMg": 0.96,
+    "calciumMg": 56,
+    "vitcMg": 54,
     "b12Ug": 0,
-    "sodiumMg": 407
+    "sodiumMg": 526
    },
    {
     "food": "Curd, plain",
@@ -6813,10 +6661,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 209
    }
   ],
-  "kcal": 646,
-  "protein": 21.4,
-  "carbs": 104.1,
-  "fat": 16.9,
+  "kcal": 692,
+  "protein": 22.2,
+  "carbs": 110.5,
+  "fat": 18.9,
   "costInr": null,
   "reviewed": false
  },
@@ -6848,20 +6696,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 75
-     },
-     {
-      "ingredient": "Water",
-      "grams": 150
+      "grams": 225
      }
     ],
-    "kcal": 274,
-    "protein": 5.4,
-    "carbs": 60,
+    "kcal": 293,
+    "protein": 5.7,
+    "carbs": 64.2,
     "fat": 0.5,
     "fibreG": 1,
-    "ironMg": 3.24,
-    "calciumMg": 21,
+    "ironMg": 3.47,
+    "calciumMg": 23,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 4
@@ -6870,107 +6714,107 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Chicken curry",
     "unit": "katori",
     "qty": 1,
-    "grams": 233,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Chicken thigh with skin, raw",
-      "grams": 120
+      "grams": 77.3
      },
      {
       "ingredient": "Onion",
-      "grams": 40
+      "grams": 25.8
      },
      {
       "ingredient": "Tomato",
-      "grams": 40
+      "grams": 25.8
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 10
+      "grams": 6.4
      },
      {
       "ingredient": "Curd, plain",
-      "grams": 10
+      "grams": 6.4
      },
      {
       "ingredient": "Ginger",
-      "grams": 3
+      "grams": 1.9
      },
      {
       "ingredient": "Garlic",
-      "grams": 3
+      "grams": 1.9
      },
      {
       "ingredient": "Curry powder",
-      "grams": 3
+      "grams": 1.9
      },
      {
       "ingredient": "Red chilli powder",
-      "grams": 2
+      "grams": 1.3
      },
      {
       "ingredient": "Salt",
-      "grams": 2
+      "grams": 1.3
      }
     ],
-    "kcal": 406,
-    "protein": 21.9,
-    "carbs": 10.4,
-    "fat": 31.2,
-    "fibreG": 3.4,
-    "ironMg": 1.82,
-    "calciumMg": 59,
-    "vitcMg": 11.1,
-    "b12Ug": 0.79,
-    "sodiumMg": 884
+    "kcal": 261,
+    "protein": 14.1,
+    "carbs": 6.7,
+    "fat": 20.1,
+    "fibreG": 2.2,
+    "ironMg": 1.17,
+    "calciumMg": 38,
+    "vitcMg": 7.2,
+    "b12Ug": 0.51,
+    "sodiumMg": 570
    },
    {
     "food": "Beans poriyal",
     "unit": "katori",
     "qty": 1,
-    "grams": 114,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Green beans",
-      "grams": 100
+      "grams": 131.6
      },
      {
       "ingredient": "Coconut, fresh",
-      "grams": 8
+      "grams": 10.5
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4
+      "grams": 5.3
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 0.7
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 0.5
+      "grams": 0.7
      }
     ],
-    "kcal": 97,
-    "protein": 2.2,
-    "carbs": 8.3,
-    "fat": 7.1,
-    "fibreG": 3.5,
-    "ironMg": 1.28,
-    "calciumMg": 40,
-    "vitcMg": 12.5,
+    "kcal": 128,
+    "protein": 2.9,
+    "carbs": 11,
+    "fat": 9.3,
+    "fibreG": 4.6,
+    "ironMg": 1.68,
+    "calciumMg": 52,
+    "vitcMg": 16.4,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 522
    }
   ],
-  "kcal": 777,
-  "protein": 29.5,
-  "carbs": 78.7,
-  "fat": 38.8,
+  "kcal": 682,
+  "protein": 22.7,
+  "carbs": 81.9,
+  "fat": 29.9,
   "costInr": null,
   "reviewed": false
  },
@@ -7003,20 +6847,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 75
-     },
-     {
-      "ingredient": "Water",
-      "grams": 150
+      "grams": 225
      }
     ],
-    "kcal": 274,
-    "protein": 5.4,
-    "carbs": 60,
+    "kcal": 293,
+    "protein": 5.7,
+    "carbs": 64.2,
     "fat": 0.5,
     "fibreG": 1,
-    "ironMg": 3.24,
-    "calciumMg": 21,
+    "ironMg": 3.47,
+    "calciumMg": 23,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 4
@@ -7025,99 +6865,99 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Fish curry",
     "unit": "katori",
     "qty": 1,
-    "grams": 200,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Fish, carp (rohu), raw",
-      "grams": 110
+      "grams": 82.5
      },
      {
       "ingredient": "Onion",
-      "grams": 30
+      "grams": 22.5
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 22.5
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 8
-     },
-     {
-      "ingredient": "Tamarind",
       "grams": 6
      },
      {
+      "ingredient": "Tamarind",
+      "grams": 4.5
+     },
+     {
       "ingredient": "Red chilli powder",
-      "grams": 2
+      "grams": 1.5
      },
      {
       "ingredient": "Salt",
-      "grams": 2
+      "grams": 1.5
      },
      {
       "ingredient": "Water",
-      "grams": 12
+      "grams": 9
      }
     ],
-    "kcal": 249,
-    "protein": 20.6,
-    "carbs": 8.9,
-    "fat": 14.6,
-    "fibreG": 1.7,
-    "ironMg": 1.84,
-    "calciumMg": 63,
-    "vitcMg": 9.8,
-    "b12Ug": 1.68,
-    "sodiumMg": 834
+    "kcal": 186,
+    "protein": 15.5,
+    "carbs": 6.6,
+    "fat": 11,
+    "fibreG": 1.3,
+    "ironMg": 1.38,
+    "calciumMg": 47,
+    "vitcMg": 7.4,
+    "b12Ug": 1.26,
+    "sodiumMg": 626
    },
    {
     "food": "Palak, spinach sabzi",
     "unit": "katori",
     "qty": 1,
-    "grams": 120,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Spinach",
-      "grams": 100
+      "grams": 125
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 5
+      "grams": 6.3
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 2.5
      },
      {
       "ingredient": "Onion",
-      "grams": 10
+      "grams": 12.5
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 2
+      "grams": 2.5
      }
     ],
-    "kcal": 74,
-    "protein": 3.1,
-    "carbs": 5.2,
-    "fat": 5.4,
-    "fibreG": 2.4,
-    "ironMg": 2.77,
-    "calciumMg": 105,
-    "vitcMg": 29.5,
+    "kcal": 93,
+    "protein": 3.9,
+    "carbs": 6.5,
+    "fat": 6.8,
+    "fibreG": 3,
+    "ironMg": 3.47,
+    "calciumMg": 131,
+    "vitcMg": 36.8,
     "b12Ug": 0,
-    "sodiumMg": 467
+    "sodiumMg": 584
    }
   ],
-  "kcal": 597,
-  "protein": 29.1,
-  "carbs": 74.1,
-  "fat": 20.5,
+  "kcal": 572,
+  "protein": 25.1,
+  "carbs": 77.3,
+  "fat": 18.3,
   "costInr": null,
   "reviewed": false
  },
@@ -7150,103 +6990,99 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 75
+      "grams": 96
      },
      {
       "ingredient": "Chicken breast, raw",
-      "grams": 70
+      "grams": 89.5
      },
      {
       "ingredient": "Egg, whole",
-      "grams": 25
+      "grams": 32
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 8
+      "grams": 10.2
      },
      {
       "ingredient": "Onion",
-      "grams": 20
+      "grams": 25.6
      },
      {
       "ingredient": "Carrot",
-      "grams": 15
+      "grams": 19.2
      },
      {
       "ingredient": "Green beans",
-      "grams": 15
+      "grams": 19.2
      },
      {
       "ingredient": "Soy sauce",
-      "grams": 5
+      "grams": 6.4
      },
      {
       "ingredient": "Black pepper",
-      "grams": 0.5
+      "grams": 0.6
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 65.5
+      "grams": 1.3
      }
     ],
-    "kcal": 487,
-    "protein": 25.4,
-    "carbs": 65.1,
-    "fat": 12.8,
-    "fibreG": 2.3,
-    "ironMg": 4.29,
-    "calciumMg": 58,
-    "vitcMg": 4.2,
-    "b12Ug": 0.36,
-    "sodiumMg": 650
+    "kcal": 450,
+    "protein": 23.5,
+    "carbs": 60.2,
+    "fat": 11.9,
+    "fibreG": 2.1,
+    "ironMg": 3.96,
+    "calciumMg": 53,
+    "vitcMg": 3.9,
+    "b12Ug": 0.33,
+    "sodiumMg": 599
    },
    {
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    }
   ],
-  "kcal": 553,
-  "protein": 29.1,
-  "carbs": 70.9,
-  "fat": 16.1,
+  "kcal": 532,
+  "protein": 28.1,
+  "carbs": 67.4,
+  "fat": 16,
   "costInr": null,
   "reviewed": false
  },
@@ -7514,29 +7350,25 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
    }
   ],
-  "kcal": 593,
-  "protein": 30.6,
-  "carbs": 91.1,
-  "fat": 14.2,
+  "kcal": 606,
+  "protein": 30.8,
+  "carbs": 93.9,
+  "fat": 14.3,
   "costInr": null,
   "reviewed": false
  },
@@ -7569,51 +7401,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Chana, chickpeas raw",
-      "grams": 35
+      "grams": 51
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 36.4
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 43.7
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 6
+      "grams": 8.7
      },
      {
       "ingredient": "Ginger",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 47
+      "grams": 1.4
      }
     ],
-    "kcal": 212,
-    "protein": 8.2,
-    "carbs": 27.7,
-    "fat": 8.5,
-    "fibreG": 6.2,
-    "ironMg": 2.07,
-    "calciumMg": 43,
-    "vitcMg": 8.1,
+    "kcal": 204,
+    "protein": 7.9,
+    "carbs": 26.7,
+    "fat": 8.2,
+    "fibreG": 6,
+    "ironMg": 2,
+    "calciumMg": 42,
+    "vitcMg": 7.8,
     "b12Ug": 0,
-    "sodiumMg": 400
+    "sodiumMg": 384
    },
    {
     "food": "Rice, cooked",
@@ -7623,20 +7451,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
@@ -7645,45 +7469,45 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    }
   ],
-  "kcal": 461,
-  "protein": 15.5,
-  "carbs": 73.5,
-  "fat": 12.1,
+  "kcal": 482,
+  "protein": 16.3,
+  "carbs": 76.7,
+  "fat": 12.7,
   "costInr": null,
   "reviewed": false
  },
@@ -7715,51 +7539,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Urad dal, raw",
-      "grams": 25
+      "grams": 41.4
      },
      {
       "ingredient": "Rajma, kidney beans raw",
-      "grams": 5
+      "grams": 8.3
      },
      {
       "ingredient": "Butter",
-      "grams": 8
+      "grams": 13.3
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 24.9
      },
      {
       "ingredient": "Tomato",
-      "grams": 25
+      "grams": 41.4
      },
      {
       "ingredient": "Milk, whole",
-      "grams": 10
+      "grams": 16.6
      },
      {
       "ingredient": "Curry powder",
-      "grams": 1.5
+      "grams": 2.5
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 59.5
+      "grams": 1.7
      }
     ],
-    "kcal": 181,
-    "protein": 8.5,
-    "carbs": 21.4,
-    "fat": 7.5,
-    "fibreG": 7.2,
-    "ironMg": 2.7,
-    "calciumMg": 69,
+    "kcal": 183,
+    "protein": 8.6,
+    "carbs": 21.7,
+    "fat": 7.7,
+    "fibreG": 7.3,
+    "ironMg": 2.73,
+    "calciumMg": 70,
     "vitcMg": 4.8,
     "b12Ug": 0.06,
-    "sodiumMg": 457
+    "sodiumMg": 461
    },
    {
     "food": "Roti",
@@ -7808,10 +7628,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 433,
-  "protein": 16.3,
-  "carbs": 63.9,
-  "fat": 15,
+  "kcal": 435,
+  "protein": 16.4,
+  "carbs": 64.2,
+  "fat": 15.2,
   "costInr": null,
   "reviewed": false
  },
@@ -7839,107 +7659,107 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Vegetable biryani",
     "unit": "plate",
     "qty": 1,
-    "grams": 330,
+    "grams": 300,
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 90
-     },
-     {
-      "ingredient": "Oil, sunflower",
-      "grams": 12
-     },
-     {
-      "ingredient": "Ghee",
-      "grams": 4
+      "grams": 90.3
      },
      {
       "ingredient": "Onion",
-      "grams": 40
-     },
-     {
-      "ingredient": "Carrot",
-      "grams": 25
-     },
-     {
-      "ingredient": "Green peas, raw",
-      "grams": 25
-     },
-     {
-      "ingredient": "Green beans",
-      "grams": 25
+      "grams": 45.2
      },
      {
       "ingredient": "Curd, plain",
-      "grams": 25
+      "grams": 25.8
+     },
+     {
+      "ingredient": "Oil, sunflower",
+      "grams": 10.3
+     },
+     {
+      "ingredient": "Ghee",
+      "grams": 5.2
+     },
+     {
+      "ingredient": "Tomato",
+      "grams": 19.4
      },
      {
       "ingredient": "Curry powder",
-      "grams": 3
+      "grams": 3.9
      },
      {
       "ingredient": "Salt",
-      "grams": 3
+      "grams": 3.2
      },
      {
-      "ingredient": "Water",
-      "grams": 78
+      "ingredient": "Carrot",
+      "grams": 32.3
+     },
+     {
+      "ingredient": "Green peas, raw",
+      "grams": 32.3
+     },
+     {
+      "ingredient": "Green beans",
+      "grams": 32.3
      }
     ],
-    "kcal": 549,
-    "protein": 10.2,
-    "carbs": 86.3,
-    "fat": 18.1,
-    "fibreG": 6.2,
-    "ironMg": 5.25,
-    "calciumMg": 105,
-    "vitcMg": 17.6,
-    "b12Ug": 0.1,
-    "sodiumMg": 1202
+    "kcal": 367,
+    "protein": 7.3,
+    "carbs": 58.7,
+    "fat": 11.6,
+    "fibreG": 5.1,
+    "ironMg": 3.69,
+    "calciumMg": 78,
+    "vitcMg": 16.1,
+    "b12Ug": 0.06,
+    "sodiumMg": 841
    },
    {
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    }
   ],
-  "kcal": 615,
-  "protein": 13.9,
-  "carbs": 92.1,
-  "fat": 21.4,
+  "kcal": 449,
+  "protein": 11.9,
+  "carbs": 65.9,
+  "fat": 15.7,
   "costInr": null,
   "reviewed": false
  },
@@ -7972,107 +7792,95 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 68
-     },
-     {
-      "ingredient": "Chicken thigh with skin, raw",
-      "grams": 78
-     },
-     {
-      "ingredient": "Oil, sunflower",
-      "grams": 3
+      "grams": 88.4
      },
      {
       "ingredient": "Onion",
-      "grams": 35
+      "grams": 44.2
      },
      {
       "ingredient": "Curd, plain",
-      "grams": 20
+      "grams": 25.3
+     },
+     {
+      "ingredient": "Oil, sunflower",
+      "grams": 10.1
+     },
+     {
+      "ingredient": "Ghee",
+      "grams": 5.1
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
-     },
-     {
-      "ingredient": "Ginger",
-      "grams": 3
-     },
-     {
-      "ingredient": "Garlic",
-      "grams": 3
+      "grams": 18.9
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2.5
-     },
-     {
-      "ingredient": "Red chilli powder",
-      "grams": 2
+      "grams": 3.8
      },
      {
       "ingredient": "Salt",
-      "grams": 2.5
+      "grams": 3.2
      },
      {
-      "ingredient": "Water",
-      "grams": 63
+      "ingredient": "Chicken thigh with skin, raw",
+      "grams": 101
      }
     ],
-    "kcal": 498,
-    "protein": 19.8,
-    "carbs": 63.6,
-    "fat": 17.9,
-    "fibreG": 3.7,
-    "ironMg": 4.32,
-    "calciumMg": 81,
-    "vitcMg": 8.1,
-    "b12Ug": 0.57,
-    "sodiumMg": 1050
+    "kcal": 476,
+    "protein": 16.4,
+    "carbs": 51.7,
+    "fat": 22.2,
+    "fibreG": 2.7,
+    "ironMg": 3.51,
+    "calciumMg": 62,
+    "vitcMg": 3.9,
+    "b12Ug": 0.48,
+    "sodiumMg": 866
    },
    {
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    }
   ],
-  "kcal": 564,
-  "protein": 23.5,
-  "carbs": 69.4,
-  "fat": 21.2,
+  "kcal": 558,
+  "protein": 21,
+  "carbs": 58.9,
+  "fat": 26.3,
   "costInr": null,
   "reviewed": false
  },
@@ -8101,99 +7909,99 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Egg biryani",
     "unit": "plate",
     "qty": 1,
-    "grams": 330,
+    "grams": 300,
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 90
-     },
-     {
-      "ingredient": "Egg, whole",
-      "grams": 100
-     },
-     {
-      "ingredient": "Oil, sunflower",
-      "grams": 12
-     },
-     {
-      "ingredient": "Ghee",
-      "grams": 4
+      "grams": 84.8
      },
      {
       "ingredient": "Onion",
-      "grams": 40
+      "grams": 42.4
      },
      {
       "ingredient": "Curd, plain",
-      "grams": 20
+      "grams": 24.2
+     },
+     {
+      "ingredient": "Oil, sunflower",
+      "grams": 9.7
+     },
+     {
+      "ingredient": "Ghee",
+      "grams": 4.8
+     },
+     {
+      "ingredient": "Tomato",
+      "grams": 18.2
      },
      {
       "ingredient": "Curry powder",
-      "grams": 3
+      "grams": 3.6
      },
      {
       "ingredient": "Salt",
       "grams": 3
      },
      {
-      "ingredient": "Water",
-      "grams": 58
+      "ingredient": "Egg, whole",
+      "grams": 109.1
      }
     ],
-    "kcal": 651,
-    "protein": 20.6,
-    "carbs": 79,
-    "fat": 27.2,
-    "fibreG": 3.4,
-    "ironMg": 6.3,
-    "calciumMg": 131,
-    "vitcMg": 3.1,
-    "b12Ug": 0.96,
-    "sodiumMg": 1322
+    "kcal": 425,
+    "protein": 14.4,
+    "carbs": 50.7,
+    "fat": 17.8,
+    "fibreG": 2.6,
+    "ironMg": 4.26,
+    "calciumMg": 97,
+    "vitcMg": 3.8,
+    "b12Ug": 0.69,
+    "sodiumMg": 895
    },
    {
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    }
   ],
-  "kcal": 717,
-  "protein": 24.3,
-  "carbs": 84.8,
-  "fat": 30.5,
+  "kcal": 507,
+  "protein": 19,
+  "carbs": 57.9,
+  "fat": 21.9,
   "costInr": null,
   "reviewed": false
  },
@@ -8225,85 +8033,77 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Curd rice",
     "unit": "katori",
     "qty": 1.5,
-    "grams": 270,
+    "grams": 225,
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 60
+      "grams": 78.3
      },
      {
       "ingredient": "Curd, plain",
-      "grams": 105
+      "grams": 137
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4.5
+      "grams": 5.9
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 1.5
+      "grams": 2
      },
      {
       "ingredient": "Salt",
-      "grams": 1.5
-     },
-     {
-      "ingredient": "Water",
-      "grams": 97.5
+      "grams": 2
      }
     ],
-    "kcal": 330,
-    "protein": 8.3,
-    "carbs": 53.3,
-    "fat": 8.9,
-    "fibreG": 1,
-    "ironMg": 2.78,
-    "calciumMg": 148,
-    "vitcMg": 0.6,
-    "b12Ug": 0.38,
-    "sodiumMg": 633
+    "kcal": 265,
+    "protein": 6.7,
+    "carbs": 42.8,
+    "fat": 7.1,
+    "fibreG": 0.8,
+    "ironMg": 2.23,
+    "calciumMg": 119,
+    "vitcMg": 0.5,
+    "b12Ug": 0.32,
+    "sodiumMg": 506
    },
    {
     "food": "Sundal, chana",
     "unit": "katori",
     "qty": 1,
-    "grams": 120,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Chana, chickpeas raw",
-      "grams": 35
+      "grams": 110.5
      },
      {
       "ingredient": "Coconut, fresh",
-      "grams": 8
+      "grams": 25.3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 9.5
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 72.5
+      "grams": 3.2
      }
     ],
-    "kcal": 190,
-    "protein": 7.6,
-    "carbs": 23.4,
-    "fat": 8,
-    "fibreG": 5.1,
-    "ironMg": 1.75,
-    "calciumMg": 23,
-    "vitcMg": 1.7,
+    "kcal": 285,
+    "protein": 11.3,
+    "carbs": 35.1,
+    "fat": 12,
+    "fibreG": 7.6,
+    "ironMg": 2.63,
+    "calciumMg": 34,
+    "vitcMg": 2.6,
     "b12Ug": 0,
-    "sodiumMg": 398
+    "sodiumMg": 596
    },
    {
     "food": "Papad, roasted",
@@ -8328,10 +8128,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 209
    }
   ],
-  "kcal": 565,
-  "protein": 19,
-  "carbs": 83.9,
-  "fat": 17.3,
+  "kcal": 595,
+  "protein": 21.1,
+  "carbs": 85.1,
+  "fat": 19.5,
   "costInr": null,
   "reviewed": false
  },
@@ -8365,43 +8165,39 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 22
+      "grams": 55.5
      },
      {
       "ingredient": "Spinach",
-      "grams": 30
+      "grams": 75.6
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 10.1
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 5
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.3
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 90.5
+      "grams": 2.5
      }
     ],
-    "kcal": 122,
-    "protein": 5.8,
-    "carbs": 15.9,
-    "fat": 4.5,
-    "fibreG": 4.1,
-    "ironMg": 2.28,
-    "calciumMg": 63,
-    "vitcMg": 9.1,
+    "kcal": 177,
+    "protein": 8.4,
+    "carbs": 23,
+    "fat": 6.5,
+    "fibreG": 6,
+    "ironMg": 3.3,
+    "calciumMg": 91,
+    "vitcMg": 13.1,
     "b12Ug": 0,
-    "sodiumMg": 416
+    "sodiumMg": 602
    },
    {
     "food": "Roti",
@@ -8437,39 +8233,39 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Bhindi fry",
     "unit": "katori",
     "qty": 1,
-    "grams": 124,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Okra, bhindi",
-      "grams": 100
+      "grams": 121
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 7
+      "grams": 8.5
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 18.1
      },
      {
       "ingredient": "Curry powder",
-      "grams": 1
+      "grams": 1.2
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.2
      }
     ],
-    "kcal": 104,
-    "protein": 2.2,
-    "carbs": 9.4,
-    "fat": 7.3,
-    "fibreG": 4,
-    "ironMg": 0.84,
-    "calciumMg": 91,
-    "vitcMg": 24.1,
+    "kcal": 126,
+    "protein": 2.7,
+    "carbs": 11.4,
+    "fat": 8.9,
+    "fibreG": 4.8,
+    "ironMg": 1.02,
+    "calciumMg": 110,
+    "vitcMg": 29.2,
     "b12Ug": 0,
-    "sodiumMg": 396
+    "sodiumMg": 479
    },
    {
     "food": "Curd, plain",
@@ -8488,10 +8284,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 673,
-  "protein": 23.9,
-  "carbs": 90.6,
-  "fat": 27.7,
+  "kcal": 750,
+  "protein": 27,
+  "carbs": 99.7,
+  "fat": 31.3,
   "costInr": null,
   "reviewed": false
  },
@@ -8519,51 +8315,51 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Mutton curry",
     "unit": "katori",
     "qty": 1,
-    "grams": 203,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Mutton (goat), raw",
-      "grams": 110
+      "grams": 81.3
      },
      {
       "ingredient": "Onion",
-      "grams": 40
+      "grams": 29.6
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 22.2
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 12
+      "grams": 8.9
      },
      {
       "ingredient": "Ginger",
-      "grams": 3
+      "grams": 2.2
      },
      {
       "ingredient": "Garlic",
-      "grams": 3
+      "grams": 2.2
      },
      {
       "ingredient": "Curry powder",
-      "grams": 3
+      "grams": 2.2
      },
      {
       "ingredient": "Salt",
-      "grams": 2
+      "grams": 1.5
      }
     ],
-    "kcal": 264,
-    "protein": 24,
-    "carbs": 8.1,
-    "fat": 15.1,
-    "fibreG": 2.8,
-    "ironMg": 3.94,
-    "calciumMg": 49,
-    "vitcMg": 8.2,
-    "b12Ug": 1.24,
-    "sodiumMg": 871
+    "kcal": 195,
+    "protein": 17.8,
+    "carbs": 6,
+    "fat": 11.2,
+    "fibreG": 2,
+    "ironMg": 2.91,
+    "calciumMg": 36,
+    "vitcMg": 6,
+    "b12Ug": 0.92,
+    "sodiumMg": 644
    },
    {
     "food": "Rice, cooked",
@@ -8573,20 +8369,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 75
-     },
-     {
-      "ingredient": "Water",
-      "grams": 150
+      "grams": 225
      }
     ],
-    "kcal": 274,
-    "protein": 5.4,
-    "carbs": 60,
+    "kcal": 293,
+    "protein": 5.7,
+    "carbs": 64.2,
     "fat": 0.5,
     "fibreG": 1,
-    "ironMg": 3.24,
-    "calciumMg": 21,
+    "ironMg": 3.47,
+    "calciumMg": 23,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 4
@@ -8608,10 +8400,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 553,
-  "protein": 30.1,
-  "carbs": 71.7,
-  "fat": 15.7,
+  "kcal": 503,
+  "protein": 24.2,
+  "carbs": 73.8,
+  "fat": 11.8,
   "costInr": null,
   "reviewed": false
  },
@@ -8642,20 +8434,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 75
-     },
-     {
-      "ingredient": "Water",
-      "grams": 150
+      "grams": 225
      }
     ],
-    "kcal": 274,
-    "protein": 5.4,
-    "carbs": 60,
+    "kcal": 293,
+    "protein": 5.7,
+    "carbs": 64.2,
     "fat": 0.5,
     "fibreG": 1,
-    "ironMg": 3.24,
-    "calciumMg": 21,
+    "ironMg": 3.47,
+    "calciumMg": 23,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 4
@@ -8668,55 +8456,51 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 25
+      "grams": 54.8
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 8.8
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 32.9
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
+      "grams": 43.8
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 4.4
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Red chilli powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 81.5
+      "grams": 2.2
      }
     ],
-    "kcal": 139,
-    "protein": 6.1,
-    "carbs": 19.4,
-    "fat": 4.7,
-    "fibreG": 4.6,
-    "ironMg": 2.07,
-    "calciumMg": 48,
-    "vitcMg": 4.9,
+    "kcal": 176,
+    "protein": 7.7,
+    "carbs": 24.5,
+    "fat": 5.9,
+    "fibreG": 5.8,
+    "ironMg": 2.63,
+    "calciumMg": 61,
+    "vitcMg": 6.2,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 501
    },
    {
     "food": "Aloo gobi",
@@ -8785,10 +8569,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 633,
-  "protein": 19.3,
-  "carbs": 100.7,
-  "fat": 17.6,
+  "kcal": 689,
+  "protein": 21.2,
+  "carbs": 110,
+  "fat": 18.8,
   "costInr": null,
   "reviewed": false
  },
@@ -8849,95 +8633,91 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rajma, kidney beans raw",
-      "grams": 30
+      "grams": 45.9
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 38.3
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 45.9
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 6
+      "grams": 9.2
      },
      {
       "ingredient": "Ginger",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 52
+      "grams": 1.5
      }
     ],
-    "kcal": 179,
-    "protein": 8.1,
-    "carbs": 23.6,
-    "fat": 6.6,
-    "fibreG": 9.4,
-    "ironMg": 3.03,
-    "calciumMg": 66,
-    "vitcMg": 8.1,
+    "kcal": 188,
+    "protein": 8.5,
+    "carbs": 24.8,
+    "fat": 7,
+    "fibreG": 9.9,
+    "ironMg": 3.18,
+    "calciumMg": 70,
+    "vitcMg": 8.4,
     "b12Ug": 0,
-    "sodiumMg": 399
+    "sodiumMg": 419
    },
    {
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    }
   ],
-  "kcal": 600,
-  "protein": 22.5,
-  "carbs": 87.7,
-  "fat": 20.9,
+  "kcal": 625,
+  "protein": 23.8,
+  "carbs": 90.3,
+  "fat": 22.1,
   "costInr": null,
   "reviewed": false
  },
@@ -8967,20 +8747,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 75
-     },
-     {
-      "ingredient": "Water",
-      "grams": 150
+      "grams": 225
      }
     ],
-    "kcal": 274,
-    "protein": 5.4,
-    "carbs": 60,
+    "kcal": 293,
+    "protein": 5.7,
+    "carbs": 64.2,
     "fat": 0.5,
     "fibreG": 1,
-    "ironMg": 3.24,
-    "calciumMg": 21,
+    "ironMg": 3.47,
+    "calciumMg": 23,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 4
@@ -9051,47 +8827,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Cabbage poriyal",
     "unit": "katori",
     "qty": 1,
-    "grams": 116,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Cabbage",
-      "grams": 100
+      "grams": 129.3
      },
      {
       "ingredient": "Coconut, fresh",
-      "grams": 8
+      "grams": 10.3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4
+      "grams": 5.2
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 0.7
      },
      {
       "ingredient": "Green chilli",
-      "grams": 2
+      "grams": 2.6
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 0.5
+      "grams": 0.7
      }
     ],
-    "kcal": 92,
-    "protein": 1.7,
-    "carbs": 7.3,
-    "fat": 7,
-    "fibreG": 3.3,
-    "ironMg": 0.74,
-    "calciumMg": 43,
-    "vitcMg": 41.7,
+    "kcal": 119,
+    "protein": 2.2,
+    "carbs": 9.5,
+    "fat": 9,
+    "fibreG": 4.3,
+    "ironMg": 0.96,
+    "calciumMg": 56,
+    "vitcMg": 54,
     "b12Ug": 0,
-    "sodiumMg": 407
+    "sodiumMg": 526
    },
    {
     "food": "Curd, plain",
@@ -9132,10 +8908,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 209
    }
   ],
-  "kcal": 646,
-  "protein": 21.4,
-  "carbs": 104.1,
-  "fat": 16.9,
+  "kcal": 692,
+  "protein": 22.2,
+  "carbs": 110.5,
+  "fat": 18.9,
   "costInr": null,
   "reviewed": false
  },
@@ -9165,20 +8941,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 75
-     },
-     {
-      "ingredient": "Water",
-      "grams": 150
+      "grams": 225
      }
     ],
-    "kcal": 274,
-    "protein": 5.4,
-    "carbs": 60,
+    "kcal": 293,
+    "protein": 5.7,
+    "carbs": 64.2,
     "fat": 0.5,
     "fibreG": 1,
-    "ironMg": 3.24,
-    "calciumMg": 21,
+    "ironMg": 3.47,
+    "calciumMg": 23,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 4
@@ -9187,107 +8959,107 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Chicken curry",
     "unit": "katori",
     "qty": 1,
-    "grams": 233,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Chicken thigh with skin, raw",
-      "grams": 120
+      "grams": 77.3
      },
      {
       "ingredient": "Onion",
-      "grams": 40
+      "grams": 25.8
      },
      {
       "ingredient": "Tomato",
-      "grams": 40
+      "grams": 25.8
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 10
+      "grams": 6.4
      },
      {
       "ingredient": "Curd, plain",
-      "grams": 10
+      "grams": 6.4
      },
      {
       "ingredient": "Ginger",
-      "grams": 3
+      "grams": 1.9
      },
      {
       "ingredient": "Garlic",
-      "grams": 3
+      "grams": 1.9
      },
      {
       "ingredient": "Curry powder",
-      "grams": 3
+      "grams": 1.9
      },
      {
       "ingredient": "Red chilli powder",
-      "grams": 2
+      "grams": 1.3
      },
      {
       "ingredient": "Salt",
-      "grams": 2
+      "grams": 1.3
      }
     ],
-    "kcal": 406,
-    "protein": 21.9,
-    "carbs": 10.4,
-    "fat": 31.2,
-    "fibreG": 3.4,
-    "ironMg": 1.82,
-    "calciumMg": 59,
-    "vitcMg": 11.1,
-    "b12Ug": 0.79,
-    "sodiumMg": 884
+    "kcal": 261,
+    "protein": 14.1,
+    "carbs": 6.7,
+    "fat": 20.1,
+    "fibreG": 2.2,
+    "ironMg": 1.17,
+    "calciumMg": 38,
+    "vitcMg": 7.2,
+    "b12Ug": 0.51,
+    "sodiumMg": 570
    },
    {
     "food": "Beans poriyal",
     "unit": "katori",
     "qty": 1,
-    "grams": 114,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Green beans",
-      "grams": 100
+      "grams": 131.6
      },
      {
       "ingredient": "Coconut, fresh",
-      "grams": 8
+      "grams": 10.5
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4
+      "grams": 5.3
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 0.7
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 0.5
+      "grams": 0.7
      }
     ],
-    "kcal": 97,
-    "protein": 2.2,
-    "carbs": 8.3,
-    "fat": 7.1,
-    "fibreG": 3.5,
-    "ironMg": 1.28,
-    "calciumMg": 40,
-    "vitcMg": 12.5,
+    "kcal": 128,
+    "protein": 2.9,
+    "carbs": 11,
+    "fat": 9.3,
+    "fibreG": 4.6,
+    "ironMg": 1.68,
+    "calciumMg": 52,
+    "vitcMg": 16.4,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 522
    }
   ],
-  "kcal": 777,
-  "protein": 29.5,
-  "carbs": 78.7,
-  "fat": 38.8,
+  "kcal": 682,
+  "protein": 22.7,
+  "carbs": 81.9,
+  "fat": 29.9,
   "costInr": null,
   "reviewed": false
  },
@@ -9318,20 +9090,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 75
-     },
-     {
-      "ingredient": "Water",
-      "grams": 150
+      "grams": 225
      }
     ],
-    "kcal": 274,
-    "protein": 5.4,
-    "carbs": 60,
+    "kcal": 293,
+    "protein": 5.7,
+    "carbs": 64.2,
     "fat": 0.5,
     "fibreG": 1,
-    "ironMg": 3.24,
-    "calciumMg": 21,
+    "ironMg": 3.47,
+    "calciumMg": 23,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 4
@@ -9340,99 +9108,99 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Fish curry",
     "unit": "katori",
     "qty": 1,
-    "grams": 200,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Fish, carp (rohu), raw",
-      "grams": 110
+      "grams": 82.5
      },
      {
       "ingredient": "Onion",
-      "grams": 30
+      "grams": 22.5
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 22.5
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 8
-     },
-     {
-      "ingredient": "Tamarind",
       "grams": 6
      },
      {
+      "ingredient": "Tamarind",
+      "grams": 4.5
+     },
+     {
       "ingredient": "Red chilli powder",
-      "grams": 2
+      "grams": 1.5
      },
      {
       "ingredient": "Salt",
-      "grams": 2
+      "grams": 1.5
      },
      {
       "ingredient": "Water",
-      "grams": 12
+      "grams": 9
      }
     ],
-    "kcal": 249,
-    "protein": 20.6,
-    "carbs": 8.9,
-    "fat": 14.6,
-    "fibreG": 1.7,
-    "ironMg": 1.84,
-    "calciumMg": 63,
-    "vitcMg": 9.8,
-    "b12Ug": 1.68,
-    "sodiumMg": 834
+    "kcal": 186,
+    "protein": 15.5,
+    "carbs": 6.6,
+    "fat": 11,
+    "fibreG": 1.3,
+    "ironMg": 1.38,
+    "calciumMg": 47,
+    "vitcMg": 7.4,
+    "b12Ug": 1.26,
+    "sodiumMg": 626
    },
    {
     "food": "Palak, spinach sabzi",
     "unit": "katori",
     "qty": 1,
-    "grams": 120,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Spinach",
-      "grams": 100
+      "grams": 125
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 5
+      "grams": 6.3
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 2.5
      },
      {
       "ingredient": "Onion",
-      "grams": 10
+      "grams": 12.5
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 2
+      "grams": 2.5
      }
     ],
-    "kcal": 74,
-    "protein": 3.1,
-    "carbs": 5.2,
-    "fat": 5.4,
-    "fibreG": 2.4,
-    "ironMg": 2.77,
-    "calciumMg": 105,
-    "vitcMg": 29.5,
+    "kcal": 93,
+    "protein": 3.9,
+    "carbs": 6.5,
+    "fat": 6.8,
+    "fibreG": 3,
+    "ironMg": 3.47,
+    "calciumMg": 131,
+    "vitcMg": 36.8,
     "b12Ug": 0,
-    "sodiumMg": 467
+    "sodiumMg": 584
    }
   ],
-  "kcal": 597,
-  "protein": 29.1,
-  "carbs": 74.1,
-  "fat": 20.5,
+  "kcal": 572,
+  "protein": 25.1,
+  "carbs": 77.3,
+  "fat": 18.3,
   "costInr": null,
   "reviewed": false
  },
@@ -9696,29 +9464,25 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
    }
   ],
-  "kcal": 593,
-  "protein": 30.6,
-  "carbs": 91.1,
-  "fat": 14.2,
+  "kcal": 606,
+  "protein": 30.8,
+  "carbs": 93.9,
+  "fat": 14.3,
   "costInr": null,
   "reviewed": false
  },
@@ -9749,51 +9513,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Chana, chickpeas raw",
-      "grams": 35
+      "grams": 51
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 36.4
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 43.7
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 6
+      "grams": 8.7
      },
      {
       "ingredient": "Ginger",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 47
+      "grams": 1.4
      }
     ],
-    "kcal": 212,
-    "protein": 8.2,
-    "carbs": 27.7,
-    "fat": 8.5,
-    "fibreG": 6.2,
-    "ironMg": 2.07,
-    "calciumMg": 43,
-    "vitcMg": 8.1,
+    "kcal": 204,
+    "protein": 7.9,
+    "carbs": 26.7,
+    "fat": 8.2,
+    "fibreG": 6,
+    "ironMg": 2,
+    "calciumMg": 42,
+    "vitcMg": 7.8,
     "b12Ug": 0,
-    "sodiumMg": 400
+    "sodiumMg": 384
    },
    {
     "food": "Rice, cooked",
@@ -9803,20 +9563,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
@@ -9825,45 +9581,45 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    }
   ],
-  "kcal": 461,
-  "protein": 15.5,
-  "carbs": 73.5,
-  "fat": 12.1,
+  "kcal": 482,
+  "protein": 16.3,
+  "carbs": 76.7,
+  "fat": 12.7,
   "costInr": null,
   "reviewed": false
  },
@@ -9893,51 +9649,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Urad dal, raw",
-      "grams": 25
+      "grams": 41.4
      },
      {
       "ingredient": "Rajma, kidney beans raw",
-      "grams": 5
+      "grams": 8.3
      },
      {
       "ingredient": "Butter",
-      "grams": 8
+      "grams": 13.3
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 24.9
      },
      {
       "ingredient": "Tomato",
-      "grams": 25
+      "grams": 41.4
      },
      {
       "ingredient": "Milk, whole",
-      "grams": 10
+      "grams": 16.6
      },
      {
       "ingredient": "Curry powder",
-      "grams": 1.5
+      "grams": 2.5
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 59.5
+      "grams": 1.7
      }
     ],
-    "kcal": 181,
-    "protein": 8.5,
-    "carbs": 21.4,
-    "fat": 7.5,
-    "fibreG": 7.2,
-    "ironMg": 2.7,
-    "calciumMg": 69,
+    "kcal": 183,
+    "protein": 8.6,
+    "carbs": 21.7,
+    "fat": 7.7,
+    "fibreG": 7.3,
+    "ironMg": 2.73,
+    "calciumMg": 70,
     "vitcMg": 4.8,
     "b12Ug": 0.06,
-    "sodiumMg": 457
+    "sodiumMg": 461
    },
    {
     "food": "Roti",
@@ -9986,10 +9738,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 433,
-  "protein": 16.3,
-  "carbs": 63.9,
-  "fat": 15,
+  "kcal": 435,
+  "protein": 16.4,
+  "carbs": 64.2,
+  "fat": 15.2,
   "costInr": null,
   "reviewed": false
  },
@@ -10016,85 +9768,77 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Curd rice",
     "unit": "katori",
     "qty": 1.5,
-    "grams": 270,
+    "grams": 225,
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 60
+      "grams": 78.3
      },
      {
       "ingredient": "Curd, plain",
-      "grams": 105
+      "grams": 137
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4.5
+      "grams": 5.9
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 1.5
+      "grams": 2
      },
      {
       "ingredient": "Salt",
-      "grams": 1.5
-     },
-     {
-      "ingredient": "Water",
-      "grams": 97.5
+      "grams": 2
      }
     ],
-    "kcal": 330,
-    "protein": 8.3,
-    "carbs": 53.3,
-    "fat": 8.9,
-    "fibreG": 1,
-    "ironMg": 2.78,
-    "calciumMg": 148,
-    "vitcMg": 0.6,
-    "b12Ug": 0.38,
-    "sodiumMg": 633
+    "kcal": 265,
+    "protein": 6.7,
+    "carbs": 42.8,
+    "fat": 7.1,
+    "fibreG": 0.8,
+    "ironMg": 2.23,
+    "calciumMg": 119,
+    "vitcMg": 0.5,
+    "b12Ug": 0.32,
+    "sodiumMg": 506
    },
    {
     "food": "Sundal, chana",
     "unit": "katori",
     "qty": 1,
-    "grams": 120,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Chana, chickpeas raw",
-      "grams": 35
+      "grams": 110.5
      },
      {
       "ingredient": "Coconut, fresh",
-      "grams": 8
+      "grams": 25.3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 9.5
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 72.5
+      "grams": 3.2
      }
     ],
-    "kcal": 190,
-    "protein": 7.6,
-    "carbs": 23.4,
-    "fat": 8,
-    "fibreG": 5.1,
-    "ironMg": 1.75,
-    "calciumMg": 23,
-    "vitcMg": 1.7,
+    "kcal": 285,
+    "protein": 11.3,
+    "carbs": 35.1,
+    "fat": 12,
+    "fibreG": 7.6,
+    "ironMg": 2.63,
+    "calciumMg": 34,
+    "vitcMg": 2.6,
     "b12Ug": 0,
-    "sodiumMg": 398
+    "sodiumMg": 596
    },
    {
     "food": "Papad, roasted",
@@ -10119,10 +9863,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 209
    }
   ],
-  "kcal": 565,
-  "protein": 19,
-  "carbs": 83.9,
-  "fat": 17.3,
+  "kcal": 595,
+  "protein": 21.1,
+  "carbs": 85.1,
+  "fat": 19.5,
   "costInr": null,
   "reviewed": false
  },
@@ -10155,20 +9899,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 75
-     },
-     {
-      "ingredient": "Water",
-      "grams": 150
+      "grams": 225
      }
     ],
-    "kcal": 274,
-    "protein": 5.4,
-    "carbs": 60,
+    "kcal": 293,
+    "protein": 5.7,
+    "carbs": 64.2,
     "fat": 0.5,
     "fibreG": 1,
-    "ironMg": 3.24,
-    "calciumMg": 21,
+    "ironMg": 3.47,
+    "calciumMg": 23,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 4
@@ -10181,97 +9921,93 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 25
+      "grams": 54.8
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 8.8
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 32.9
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
+      "grams": 43.8
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 4.4
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Red chilli powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 81.5
+      "grams": 2.2
      }
     ],
-    "kcal": 139,
-    "protein": 6.1,
-    "carbs": 19.4,
-    "fat": 4.7,
-    "fibreG": 4.6,
-    "ironMg": 2.07,
-    "calciumMg": 48,
-    "vitcMg": 4.9,
+    "kcal": 176,
+    "protein": 7.7,
+    "carbs": 24.5,
+    "fat": 5.9,
+    "fibreG": 5.8,
+    "ironMg": 2.63,
+    "calciumMg": 61,
+    "vitcMg": 6.2,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 501
    },
    {
     "food": "Aloo sabzi",
     "unit": "katori",
     "qty": 1,
-    "grams": 120,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Potato",
-      "grams": 100
+      "grams": 125
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 7
+      "grams": 8.8
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 0.6
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 0.6
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 11
+      "grams": 13.8
      }
     ],
-    "kcal": 142,
-    "protein": 2.2,
-    "carbs": 18,
-    "fat": 7.2,
-    "fibreG": 2.3,
-    "ironMg": 1.43,
-    "calciumMg": 18,
-    "vitcMg": 19.7,
+    "kcal": 178,
+    "protein": 2.7,
+    "carbs": 22.6,
+    "fat": 9,
+    "fibreG": 2.8,
+    "ironMg": 1.79,
+    "calciumMg": 22,
+    "vitcMg": 24.7,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 493
    },
    {
     "food": "Roti",
@@ -10342,10 +10078,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 71
    }
   ],
-  "kcal": 956,
-  "protein": 32.3,
-  "carbs": 143.7,
-  "fat": 29.5,
+  "kcal": 1048,
+  "protein": 34.7,
+  "carbs": 157.6,
+  "fat": 32.5,
   "costInr": null,
   "reviewed": false
  },
@@ -10378,20 +10114,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 75
-     },
-     {
-      "ingredient": "Water",
-      "grams": 150
+      "grams": 225
      }
     ],
-    "kcal": 274,
-    "protein": 5.4,
-    "carbs": 60,
+    "kcal": 293,
+    "protein": 5.7,
+    "carbs": 64.2,
     "fat": 0.5,
     "fibreG": 1,
-    "ironMg": 3.24,
-    "calciumMg": 21,
+    "ironMg": 3.47,
+    "calciumMg": 23,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 4
@@ -10404,97 +10136,93 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 25
+      "grams": 54.8
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 8.8
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 32.9
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
+      "grams": 43.8
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 4.4
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Red chilli powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 81.5
+      "grams": 2.2
      }
     ],
-    "kcal": 139,
-    "protein": 6.1,
-    "carbs": 19.4,
-    "fat": 4.7,
-    "fibreG": 4.6,
-    "ironMg": 2.07,
-    "calciumMg": 48,
-    "vitcMg": 4.9,
+    "kcal": 176,
+    "protein": 7.7,
+    "carbs": 24.5,
+    "fat": 5.9,
+    "fibreG": 5.8,
+    "ironMg": 2.63,
+    "calciumMg": 61,
+    "vitcMg": 6.2,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 501
    },
    {
     "food": "Aloo sabzi",
     "unit": "katori",
     "qty": 1,
-    "grams": 120,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Potato",
-      "grams": 100
+      "grams": 125
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 7
+      "grams": 8.8
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 0.6
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 0.6
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 11
+      "grams": 13.8
      }
     ],
-    "kcal": 142,
-    "protein": 2.2,
-    "carbs": 18,
-    "fat": 7.2,
-    "fibreG": 2.3,
-    "ironMg": 1.43,
-    "calciumMg": 18,
-    "vitcMg": 19.7,
+    "kcal": 178,
+    "protein": 2.7,
+    "carbs": 22.6,
+    "fat": 9,
+    "fibreG": 2.8,
+    "ironMg": 1.79,
+    "calciumMg": 22,
+    "vitcMg": 24.7,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 493
    },
    {
     "food": "Roti",
@@ -10546,53 +10274,53 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Soya chunks fry",
     "unit": "katori",
     "qty": 1,
-    "grams": 100,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Soya chunks, dry",
-      "grams": 30
+      "grams": 45
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 6
+      "grams": 9
      },
      {
       "ingredient": "Onion",
-      "grams": 20
+      "grams": 30
      },
      {
       "ingredient": "Green chilli",
-      "grams": 3
+      "grams": 4.5
      },
      {
       "ingredient": "Curry powder",
-      "grams": 1.5
+      "grams": 2.3
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.5
      },
      {
       "ingredient": "Water",
-      "grams": 38.5
+      "grams": 57.8
      }
     ],
-    "kcal": 166,
-    "protein": 19.6,
-    "carbs": 10.6,
-    "fat": 6.4,
-    "fibreG": 2.8,
-    "ironMg": 3.6,
-    "calciumMg": 122,
-    "vitcMg": 8.8,
+    "kcal": 248,
+    "protein": 29.4,
+    "carbs": 15.9,
+    "fat": 9.6,
+    "fibreG": 4.2,
+    "ironMg": 5.4,
+    "calciumMg": 183,
+    "vitcMg": 13.2,
     "b12Ug": 0,
-    "sodiumMg": 390
+    "sodiumMg": 585
    }
   ],
-  "kcal": 1050,
-  "protein": 45.6,
-  "carbs": 153.9,
-  "fat": 31.1,
+  "kcal": 1224,
+  "protein": 57.8,
+  "carbs": 173.1,
+  "fat": 37.3,
   "costInr": null,
   "reviewed": false
  },
@@ -10624,43 +10352,39 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 22
+      "grams": 55.5
      },
      {
       "ingredient": "Spinach",
-      "grams": 30
+      "grams": 75.6
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 10.1
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 5
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.3
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 90.5
+      "grams": 2.5
      }
     ],
-    "kcal": 122,
-    "protein": 5.8,
-    "carbs": 15.9,
-    "fat": 4.5,
-    "fibreG": 4.1,
-    "ironMg": 2.28,
-    "calciumMg": 63,
-    "vitcMg": 9.1,
+    "kcal": 177,
+    "protein": 8.4,
+    "carbs": 23,
+    "fat": 6.5,
+    "fibreG": 6,
+    "ironMg": 3.3,
+    "calciumMg": 91,
+    "vitcMg": 13.1,
     "b12Ug": 0,
-    "sodiumMg": 416
+    "sodiumMg": 602
    },
    {
     "food": "Roti",
@@ -10696,39 +10420,39 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Bhindi fry",
     "unit": "katori",
     "qty": 1,
-    "grams": 124,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Okra, bhindi",
-      "grams": 100
+      "grams": 121
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 7
+      "grams": 8.5
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 18.1
      },
      {
       "ingredient": "Curry powder",
-      "grams": 1
+      "grams": 1.2
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.2
      }
     ],
-    "kcal": 104,
-    "protein": 2.2,
-    "carbs": 9.4,
-    "fat": 7.3,
-    "fibreG": 4,
-    "ironMg": 0.84,
-    "calciumMg": 91,
-    "vitcMg": 24.1,
+    "kcal": 126,
+    "protein": 2.7,
+    "carbs": 11.4,
+    "fat": 8.9,
+    "fibreG": 4.8,
+    "ironMg": 1.02,
+    "calciumMg": 110,
+    "vitcMg": 29.2,
     "b12Ug": 0,
-    "sodiumMg": 396
+    "sodiumMg": 479
    },
    {
     "food": "Curd, plain",
@@ -10747,10 +10471,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 673,
-  "protein": 23.9,
-  "carbs": 90.6,
-  "fat": 27.7,
+  "kcal": 750,
+  "protein": 27,
+  "carbs": 99.7,
+  "fat": 31.3,
   "costInr": null,
   "reviewed": false
  },
@@ -10776,51 +10500,51 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Mutton curry",
     "unit": "katori",
     "qty": 1,
-    "grams": 203,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Mutton (goat), raw",
-      "grams": 110
+      "grams": 81.3
      },
      {
       "ingredient": "Onion",
-      "grams": 40
+      "grams": 29.6
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 22.2
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 12
+      "grams": 8.9
      },
      {
       "ingredient": "Ginger",
-      "grams": 3
+      "grams": 2.2
      },
      {
       "ingredient": "Garlic",
-      "grams": 3
+      "grams": 2.2
      },
      {
       "ingredient": "Curry powder",
-      "grams": 3
+      "grams": 2.2
      },
      {
       "ingredient": "Salt",
-      "grams": 2
+      "grams": 1.5
      }
     ],
-    "kcal": 264,
-    "protein": 24,
-    "carbs": 8.1,
-    "fat": 15.1,
-    "fibreG": 2.8,
-    "ironMg": 3.94,
-    "calciumMg": 49,
-    "vitcMg": 8.2,
-    "b12Ug": 1.24,
-    "sodiumMg": 871
+    "kcal": 195,
+    "protein": 17.8,
+    "carbs": 6,
+    "fat": 11.2,
+    "fibreG": 2,
+    "ironMg": 2.91,
+    "calciumMg": 36,
+    "vitcMg": 6,
+    "b12Ug": 0.92,
+    "sodiumMg": 644
    },
    {
     "food": "Rice, cooked",
@@ -10830,20 +10554,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 75
-     },
-     {
-      "ingredient": "Water",
-      "grams": 150
+      "grams": 225
      }
     ],
-    "kcal": 274,
-    "protein": 5.4,
-    "carbs": 60,
+    "kcal": 293,
+    "protein": 5.7,
+    "carbs": 64.2,
     "fat": 0.5,
     "fibreG": 1,
-    "ironMg": 3.24,
-    "calciumMg": 21,
+    "ironMg": 3.47,
+    "calciumMg": 23,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 4
@@ -10865,10 +10585,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 553,
-  "protein": 30.1,
-  "carbs": 71.7,
-  "fat": 15.7,
+  "kcal": 503,
+  "protein": 24.2,
+  "carbs": 73.8,
+  "fat": 11.8,
   "costInr": null,
   "reviewed": false
  },
@@ -10897,20 +10617,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 75
-     },
-     {
-      "ingredient": "Water",
-      "grams": 150
+      "grams": 225
      }
     ],
-    "kcal": 274,
-    "protein": 5.4,
-    "carbs": 60,
+    "kcal": 293,
+    "protein": 5.7,
+    "carbs": 64.2,
     "fat": 0.5,
     "fibreG": 1,
-    "ironMg": 3.24,
-    "calciumMg": 21,
+    "ironMg": 3.47,
+    "calciumMg": 23,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 4
@@ -10923,55 +10639,51 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 25
+      "grams": 54.8
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 8.8
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 32.9
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
+      "grams": 43.8
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 4.4
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Red chilli powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 81.5
+      "grams": 2.2
      }
     ],
-    "kcal": 139,
-    "protein": 6.1,
-    "carbs": 19.4,
-    "fat": 4.7,
-    "fibreG": 4.6,
-    "ironMg": 2.07,
-    "calciumMg": 48,
-    "vitcMg": 4.9,
+    "kcal": 176,
+    "protein": 7.7,
+    "carbs": 24.5,
+    "fat": 5.9,
+    "fibreG": 5.8,
+    "ironMg": 2.63,
+    "calciumMg": 61,
+    "vitcMg": 6.2,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 501
    },
    {
     "food": "Aloo gobi",
@@ -11040,10 +10752,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 633,
-  "protein": 19.3,
-  "carbs": 100.7,
-  "fat": 17.6,
+  "kcal": 689,
+  "protein": 21.2,
+  "carbs": 110,
+  "fat": 18.8,
   "costInr": null,
   "reviewed": false
  },
@@ -11102,95 +10814,91 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rajma, kidney beans raw",
-      "grams": 30
+      "grams": 45.9
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 38.3
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 45.9
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 6
+      "grams": 9.2
      },
      {
       "ingredient": "Ginger",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 52
+      "grams": 1.5
      }
     ],
-    "kcal": 179,
-    "protein": 8.1,
-    "carbs": 23.6,
-    "fat": 6.6,
-    "fibreG": 9.4,
-    "ironMg": 3.03,
-    "calciumMg": 66,
-    "vitcMg": 8.1,
+    "kcal": 188,
+    "protein": 8.5,
+    "carbs": 24.8,
+    "fat": 7,
+    "fibreG": 9.9,
+    "ironMg": 3.18,
+    "calciumMg": 70,
+    "vitcMg": 8.4,
     "b12Ug": 0,
-    "sodiumMg": 399
+    "sodiumMg": 419
    },
    {
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    }
   ],
-  "kcal": 600,
-  "protein": 22.5,
-  "carbs": 87.7,
-  "fat": 20.9,
+  "kcal": 625,
+  "protein": 23.8,
+  "carbs": 90.3,
+  "fat": 22.1,
   "costInr": null,
   "reviewed": false
  },
@@ -11218,20 +10926,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 75
-     },
-     {
-      "ingredient": "Water",
-      "grams": 150
+      "grams": 225
      }
     ],
-    "kcal": 274,
-    "protein": 5.4,
-    "carbs": 60,
+    "kcal": 293,
+    "protein": 5.7,
+    "carbs": 64.2,
     "fat": 0.5,
     "fibreG": 1,
-    "ironMg": 3.24,
-    "calciumMg": 21,
+    "ironMg": 3.47,
+    "calciumMg": 23,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 4
@@ -11302,47 +11006,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Cabbage poriyal",
     "unit": "katori",
     "qty": 1,
-    "grams": 116,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Cabbage",
-      "grams": 100
+      "grams": 129.3
      },
      {
       "ingredient": "Coconut, fresh",
-      "grams": 8
+      "grams": 10.3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4
+      "grams": 5.2
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 0.7
      },
      {
       "ingredient": "Green chilli",
-      "grams": 2
+      "grams": 2.6
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 0.5
+      "grams": 0.7
      }
     ],
-    "kcal": 92,
-    "protein": 1.7,
-    "carbs": 7.3,
-    "fat": 7,
-    "fibreG": 3.3,
-    "ironMg": 0.74,
-    "calciumMg": 43,
-    "vitcMg": 41.7,
+    "kcal": 119,
+    "protein": 2.2,
+    "carbs": 9.5,
+    "fat": 9,
+    "fibreG": 4.3,
+    "ironMg": 0.96,
+    "calciumMg": 56,
+    "vitcMg": 54,
     "b12Ug": 0,
-    "sodiumMg": 407
+    "sodiumMg": 526
    },
    {
     "food": "Curd, plain",
@@ -11383,10 +11087,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 209
    }
   ],
-  "kcal": 646,
-  "protein": 21.4,
-  "carbs": 104.1,
-  "fat": 16.9,
+  "kcal": 692,
+  "protein": 22.2,
+  "carbs": 110.5,
+  "fat": 18.9,
   "costInr": null,
   "reviewed": false
  },
@@ -11414,20 +11118,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 75
-     },
-     {
-      "ingredient": "Water",
-      "grams": 150
+      "grams": 225
      }
     ],
-    "kcal": 274,
-    "protein": 5.4,
-    "carbs": 60,
+    "kcal": 293,
+    "protein": 5.7,
+    "carbs": 64.2,
     "fat": 0.5,
     "fibreG": 1,
-    "ironMg": 3.24,
-    "calciumMg": 21,
+    "ironMg": 3.47,
+    "calciumMg": 23,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 4
@@ -11436,107 +11136,107 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Chicken curry",
     "unit": "katori",
     "qty": 1,
-    "grams": 233,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Chicken thigh with skin, raw",
-      "grams": 120
+      "grams": 77.3
      },
      {
       "ingredient": "Onion",
-      "grams": 40
+      "grams": 25.8
      },
      {
       "ingredient": "Tomato",
-      "grams": 40
+      "grams": 25.8
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 10
+      "grams": 6.4
      },
      {
       "ingredient": "Curd, plain",
-      "grams": 10
+      "grams": 6.4
      },
      {
       "ingredient": "Ginger",
-      "grams": 3
+      "grams": 1.9
      },
      {
       "ingredient": "Garlic",
-      "grams": 3
+      "grams": 1.9
      },
      {
       "ingredient": "Curry powder",
-      "grams": 3
+      "grams": 1.9
      },
      {
       "ingredient": "Red chilli powder",
-      "grams": 2
+      "grams": 1.3
      },
      {
       "ingredient": "Salt",
-      "grams": 2
+      "grams": 1.3
      }
     ],
-    "kcal": 406,
-    "protein": 21.9,
-    "carbs": 10.4,
-    "fat": 31.2,
-    "fibreG": 3.4,
-    "ironMg": 1.82,
-    "calciumMg": 59,
-    "vitcMg": 11.1,
-    "b12Ug": 0.79,
-    "sodiumMg": 884
+    "kcal": 261,
+    "protein": 14.1,
+    "carbs": 6.7,
+    "fat": 20.1,
+    "fibreG": 2.2,
+    "ironMg": 1.17,
+    "calciumMg": 38,
+    "vitcMg": 7.2,
+    "b12Ug": 0.51,
+    "sodiumMg": 570
    },
    {
     "food": "Beans poriyal",
     "unit": "katori",
     "qty": 1,
-    "grams": 114,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Green beans",
-      "grams": 100
+      "grams": 131.6
      },
      {
       "ingredient": "Coconut, fresh",
-      "grams": 8
+      "grams": 10.5
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4
+      "grams": 5.3
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 0.7
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 0.5
+      "grams": 0.7
      }
     ],
-    "kcal": 97,
-    "protein": 2.2,
-    "carbs": 8.3,
-    "fat": 7.1,
-    "fibreG": 3.5,
-    "ironMg": 1.28,
-    "calciumMg": 40,
-    "vitcMg": 12.5,
+    "kcal": 128,
+    "protein": 2.9,
+    "carbs": 11,
+    "fat": 9.3,
+    "fibreG": 4.6,
+    "ironMg": 1.68,
+    "calciumMg": 52,
+    "vitcMg": 16.4,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 522
    }
   ],
-  "kcal": 777,
-  "protein": 29.5,
-  "carbs": 78.7,
-  "fat": 38.8,
+  "kcal": 682,
+  "protein": 22.7,
+  "carbs": 81.9,
+  "fat": 29.9,
   "costInr": null,
   "reviewed": false
  },
@@ -11565,20 +11265,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 75
-     },
-     {
-      "ingredient": "Water",
-      "grams": 150
+      "grams": 225
      }
     ],
-    "kcal": 274,
-    "protein": 5.4,
-    "carbs": 60,
+    "kcal": 293,
+    "protein": 5.7,
+    "carbs": 64.2,
     "fat": 0.5,
     "fibreG": 1,
-    "ironMg": 3.24,
-    "calciumMg": 21,
+    "ironMg": 3.47,
+    "calciumMg": 23,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 4
@@ -11587,99 +11283,99 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Fish curry",
     "unit": "katori",
     "qty": 1,
-    "grams": 200,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Fish, carp (rohu), raw",
-      "grams": 110
+      "grams": 82.5
      },
      {
       "ingredient": "Onion",
-      "grams": 30
+      "grams": 22.5
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 22.5
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 8
-     },
-     {
-      "ingredient": "Tamarind",
       "grams": 6
      },
      {
+      "ingredient": "Tamarind",
+      "grams": 4.5
+     },
+     {
       "ingredient": "Red chilli powder",
-      "grams": 2
+      "grams": 1.5
      },
      {
       "ingredient": "Salt",
-      "grams": 2
+      "grams": 1.5
      },
      {
       "ingredient": "Water",
-      "grams": 12
+      "grams": 9
      }
     ],
-    "kcal": 249,
-    "protein": 20.6,
-    "carbs": 8.9,
-    "fat": 14.6,
-    "fibreG": 1.7,
-    "ironMg": 1.84,
-    "calciumMg": 63,
-    "vitcMg": 9.8,
-    "b12Ug": 1.68,
-    "sodiumMg": 834
+    "kcal": 186,
+    "protein": 15.5,
+    "carbs": 6.6,
+    "fat": 11,
+    "fibreG": 1.3,
+    "ironMg": 1.38,
+    "calciumMg": 47,
+    "vitcMg": 7.4,
+    "b12Ug": 1.26,
+    "sodiumMg": 626
    },
    {
     "food": "Palak, spinach sabzi",
     "unit": "katori",
     "qty": 1,
-    "grams": 120,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Spinach",
-      "grams": 100
+      "grams": 125
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 5
+      "grams": 6.3
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 2.5
      },
      {
       "ingredient": "Onion",
-      "grams": 10
+      "grams": 12.5
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 2
+      "grams": 2.5
      }
     ],
-    "kcal": 74,
-    "protein": 3.1,
-    "carbs": 5.2,
-    "fat": 5.4,
-    "fibreG": 2.4,
-    "ironMg": 2.77,
-    "calciumMg": 105,
-    "vitcMg": 29.5,
+    "kcal": 93,
+    "protein": 3.9,
+    "carbs": 6.5,
+    "fat": 6.8,
+    "fibreG": 3,
+    "ironMg": 3.47,
+    "calciumMg": 131,
+    "vitcMg": 36.8,
     "b12Ug": 0,
-    "sodiumMg": 467
+    "sodiumMg": 584
    }
   ],
-  "kcal": 597,
-  "protein": 29.1,
-  "carbs": 74.1,
-  "fat": 20.5,
+  "kcal": 572,
+  "protein": 25.1,
+  "carbs": 77.3,
+  "fat": 18.3,
   "costInr": null,
   "reviewed": false
  },
@@ -11708,103 +11404,99 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 75
+      "grams": 96
      },
      {
       "ingredient": "Chicken breast, raw",
-      "grams": 70
+      "grams": 89.5
      },
      {
       "ingredient": "Egg, whole",
-      "grams": 25
+      "grams": 32
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 8
+      "grams": 10.2
      },
      {
       "ingredient": "Onion",
-      "grams": 20
+      "grams": 25.6
      },
      {
       "ingredient": "Carrot",
-      "grams": 15
+      "grams": 19.2
      },
      {
       "ingredient": "Green beans",
-      "grams": 15
+      "grams": 19.2
      },
      {
       "ingredient": "Soy sauce",
-      "grams": 5
+      "grams": 6.4
      },
      {
       "ingredient": "Black pepper",
-      "grams": 0.5
+      "grams": 0.6
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 65.5
+      "grams": 1.3
      }
     ],
-    "kcal": 487,
-    "protein": 25.4,
-    "carbs": 65.1,
-    "fat": 12.8,
-    "fibreG": 2.3,
-    "ironMg": 4.29,
-    "calciumMg": 58,
-    "vitcMg": 4.2,
-    "b12Ug": 0.36,
-    "sodiumMg": 650
+    "kcal": 450,
+    "protein": 23.5,
+    "carbs": 60.2,
+    "fat": 11.9,
+    "fibreG": 2.1,
+    "ironMg": 3.96,
+    "calciumMg": 53,
+    "vitcMg": 3.9,
+    "b12Ug": 0.33,
+    "sodiumMg": 599
    },
    {
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    }
   ],
-  "kcal": 553,
-  "protein": 29.1,
-  "carbs": 70.9,
-  "fat": 16.1,
+  "kcal": 532,
+  "protein": 28.1,
+  "carbs": 67.4,
+  "fat": 16,
   "costInr": null,
   "reviewed": false
  },
@@ -11988,51 +11680,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Chana, chickpeas raw",
-      "grams": 35
+      "grams": 51
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 36.4
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 43.7
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 6
+      "grams": 8.7
      },
      {
       "ingredient": "Ginger",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 47
+      "grams": 1.4
      }
     ],
-    "kcal": 212,
-    "protein": 8.2,
-    "carbs": 27.7,
-    "fat": 8.5,
-    "fibreG": 6.2,
-    "ironMg": 2.07,
-    "calciumMg": 43,
-    "vitcMg": 8.1,
+    "kcal": 204,
+    "protein": 7.9,
+    "carbs": 26.7,
+    "fat": 8.2,
+    "fibreG": 6,
+    "ironMg": 2,
+    "calciumMg": 42,
+    "vitcMg": 7.8,
     "b12Ug": 0,
-    "sodiumMg": 400
+    "sodiumMg": 384
    },
    {
     "food": "Rice, cooked",
@@ -12042,20 +11730,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
@@ -12064,45 +11748,45 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    }
   ],
-  "kcal": 461,
-  "protein": 15.5,
-  "carbs": 73.5,
-  "fat": 12.1,
+  "kcal": 482,
+  "protein": 16.3,
+  "carbs": 76.7,
+  "fat": 12.7,
   "costInr": null,
   "reviewed": false
  },
@@ -12130,51 +11814,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Urad dal, raw",
-      "grams": 25
+      "grams": 41.4
      },
      {
       "ingredient": "Rajma, kidney beans raw",
-      "grams": 5
+      "grams": 8.3
      },
      {
       "ingredient": "Butter",
-      "grams": 8
+      "grams": 13.3
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 24.9
      },
      {
       "ingredient": "Tomato",
-      "grams": 25
+      "grams": 41.4
      },
      {
       "ingredient": "Milk, whole",
-      "grams": 10
+      "grams": 16.6
      },
      {
       "ingredient": "Curry powder",
-      "grams": 1.5
+      "grams": 2.5
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 59.5
+      "grams": 1.7
      }
     ],
-    "kcal": 181,
-    "protein": 8.5,
-    "carbs": 21.4,
-    "fat": 7.5,
-    "fibreG": 7.2,
-    "ironMg": 2.7,
-    "calciumMg": 69,
+    "kcal": 183,
+    "protein": 8.6,
+    "carbs": 21.7,
+    "fat": 7.7,
+    "fibreG": 7.3,
+    "ironMg": 2.73,
+    "calciumMg": 70,
     "vitcMg": 4.8,
     "b12Ug": 0.06,
-    "sodiumMg": 457
+    "sodiumMg": 461
    },
    {
     "food": "Roti",
@@ -12223,10 +11903,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 433,
-  "protein": 16.3,
-  "carbs": 63.9,
-  "fat": 15,
+  "kcal": 435,
+  "protein": 16.4,
+  "carbs": 64.2,
+  "fat": 15.2,
   "costInr": null,
   "reviewed": false
  },
@@ -12250,107 +11930,107 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Vegetable biryani",
     "unit": "plate",
     "qty": 1,
-    "grams": 330,
+    "grams": 300,
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 90
-     },
-     {
-      "ingredient": "Oil, sunflower",
-      "grams": 12
-     },
-     {
-      "ingredient": "Ghee",
-      "grams": 4
+      "grams": 90.3
      },
      {
       "ingredient": "Onion",
-      "grams": 40
-     },
-     {
-      "ingredient": "Carrot",
-      "grams": 25
-     },
-     {
-      "ingredient": "Green peas, raw",
-      "grams": 25
-     },
-     {
-      "ingredient": "Green beans",
-      "grams": 25
+      "grams": 45.2
      },
      {
       "ingredient": "Curd, plain",
-      "grams": 25
+      "grams": 25.8
+     },
+     {
+      "ingredient": "Oil, sunflower",
+      "grams": 10.3
+     },
+     {
+      "ingredient": "Ghee",
+      "grams": 5.2
+     },
+     {
+      "ingredient": "Tomato",
+      "grams": 19.4
      },
      {
       "ingredient": "Curry powder",
-      "grams": 3
+      "grams": 3.9
      },
      {
       "ingredient": "Salt",
-      "grams": 3
+      "grams": 3.2
      },
      {
-      "ingredient": "Water",
-      "grams": 78
+      "ingredient": "Carrot",
+      "grams": 32.3
+     },
+     {
+      "ingredient": "Green peas, raw",
+      "grams": 32.3
+     },
+     {
+      "ingredient": "Green beans",
+      "grams": 32.3
      }
     ],
-    "kcal": 549,
-    "protein": 10.2,
-    "carbs": 86.3,
-    "fat": 18.1,
-    "fibreG": 6.2,
-    "ironMg": 5.25,
-    "calciumMg": 105,
-    "vitcMg": 17.6,
-    "b12Ug": 0.1,
-    "sodiumMg": 1202
+    "kcal": 367,
+    "protein": 7.3,
+    "carbs": 58.7,
+    "fat": 11.6,
+    "fibreG": 5.1,
+    "ironMg": 3.69,
+    "calciumMg": 78,
+    "vitcMg": 16.1,
+    "b12Ug": 0.06,
+    "sodiumMg": 841
    },
    {
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    }
   ],
-  "kcal": 615,
-  "protein": 13.9,
-  "carbs": 92.1,
-  "fat": 21.4,
+  "kcal": 449,
+  "protein": 11.9,
+  "carbs": 65.9,
+  "fat": 15.7,
   "costInr": null,
   "reviewed": false
  },
@@ -12410,97 +12090,93 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 25
+      "grams": 54.8
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 8.8
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 32.9
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
+      "grams": 43.8
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 4.4
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Red chilli powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 81.5
+      "grams": 2.2
      }
     ],
-    "kcal": 139,
-    "protein": 6.1,
-    "carbs": 19.4,
-    "fat": 4.7,
-    "fibreG": 4.6,
-    "ironMg": 2.07,
-    "calciumMg": 48,
-    "vitcMg": 4.9,
+    "kcal": 176,
+    "protein": 7.7,
+    "carbs": 24.5,
+    "fat": 5.9,
+    "fibreG": 5.8,
+    "ironMg": 2.63,
+    "calciumMg": 61,
+    "vitcMg": 6.2,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 501
    },
    {
     "food": "Palak, spinach sabzi",
     "unit": "katori",
     "qty": 1,
-    "grams": 120,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Spinach",
-      "grams": 100
+      "grams": 125
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 5
+      "grams": 6.3
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 2.5
      },
      {
       "ingredient": "Onion",
-      "grams": 10
+      "grams": 12.5
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 2
+      "grams": 2.5
      }
     ],
-    "kcal": 74,
-    "protein": 3.1,
-    "carbs": 5.2,
-    "fat": 5.4,
-    "fibreG": 2.4,
-    "ironMg": 2.77,
-    "calciumMg": 105,
-    "vitcMg": 29.5,
+    "kcal": 93,
+    "protein": 3.9,
+    "carbs": 6.5,
+    "fat": 6.8,
+    "fibreG": 3,
+    "ironMg": 3.47,
+    "calciumMg": 131,
+    "vitcMg": 36.8,
     "b12Ug": 0,
-    "sodiumMg": 467
+    "sodiumMg": 584
    },
    {
     "food": "Curd, plain",
@@ -12519,10 +12195,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 535,
-  "protein": 21.8,
-  "carbs": 82.1,
-  "fat": 17.4,
+  "kcal": 591,
+  "protein": 24.2,
+  "carbs": 88.5,
+  "fat": 20,
   "costInr": null,
   "reviewed": false
  },
@@ -12622,49 +12298,49 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Aloo sabzi",
     "unit": "katori",
     "qty": 1,
-    "grams": 120,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Potato",
-      "grams": 100
+      "grams": 125
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 7
+      "grams": 8.8
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 0.6
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 0.6
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 11
+      "grams": 13.8
      }
     ],
-    "kcal": 142,
-    "protein": 2.2,
-    "carbs": 18,
-    "fat": 7.2,
-    "fibreG": 2.3,
-    "ironMg": 1.43,
-    "calciumMg": 18,
-    "vitcMg": 19.7,
+    "kcal": 178,
+    "protein": 2.7,
+    "carbs": 22.6,
+    "fat": 9,
+    "fibreG": 2.8,
+    "ironMg": 1.79,
+    "calciumMg": 22,
+    "vitcMg": 24.7,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 493
    }
   ],
-  "kcal": 530,
-  "protein": 14.9,
-  "carbs": 79.2,
-  "fat": 17.1,
+  "kcal": 566,
+  "protein": 15.4,
+  "carbs": 83.8,
+  "fat": 18.9,
   "costInr": null,
   "reviewed": false
  },
@@ -12697,20 +12373,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
@@ -12723,89 +12395,85 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rajma, kidney beans raw",
-      "grams": 30
+      "grams": 45.9
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 38.3
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 45.9
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 6
+      "grams": 9.2
      },
      {
       "ingredient": "Ginger",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 52
+      "grams": 1.5
      }
     ],
-    "kcal": 179,
-    "protein": 8.1,
-    "carbs": 23.6,
-    "fat": 6.6,
-    "fibreG": 9.4,
-    "ironMg": 3.03,
-    "calciumMg": 66,
-    "vitcMg": 8.1,
+    "kcal": 188,
+    "protein": 8.5,
+    "carbs": 24.8,
+    "fat": 7,
+    "fibreG": 9.9,
+    "ironMg": 3.18,
+    "calciumMg": 70,
+    "vitcMg": 8.4,
     "b12Ug": 0,
-    "sodiumMg": 399
+    "sodiumMg": 419
    },
    {
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    },
    {
     "food": "Cucumber",
@@ -12824,10 +12492,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 443,
-  "protein": 16.1,
-  "carbs": 73,
-  "fat": 10.3,
+  "kcal": 481,
+  "protein": 17.6,
+  "carbs": 78.4,
+  "fat": 11.6,
   "costInr": null,
   "reviewed": false
  },
@@ -12858,20 +12526,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
@@ -12884,89 +12548,85 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rajma, kidney beans raw",
-      "grams": 30
+      "grams": 45.9
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 38.3
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 45.9
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 6
+      "grams": 9.2
      },
      {
       "ingredient": "Ginger",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 52
+      "grams": 1.5
      }
     ],
-    "kcal": 179,
-    "protein": 8.1,
-    "carbs": 23.6,
-    "fat": 6.6,
-    "fibreG": 9.4,
-    "ironMg": 3.03,
-    "calciumMg": 66,
-    "vitcMg": 8.1,
+    "kcal": 188,
+    "protein": 8.5,
+    "carbs": 24.8,
+    "fat": 7,
+    "fibreG": 9.9,
+    "ironMg": 3.18,
+    "calciumMg": 70,
+    "vitcMg": 8.4,
     "b12Ug": 0,
-    "sodiumMg": 399
+    "sodiumMg": 419
    },
    {
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    },
    {
     "food": "Cucumber",
@@ -12985,10 +12645,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 443,
-  "protein": 16.1,
-  "carbs": 73,
-  "fat": 10.3,
+  "kcal": 481,
+  "protein": 17.6,
+  "carbs": 78.4,
+  "fat": 11.6,
   "costInr": null,
   "reviewed": false
  },
@@ -13017,20 +12677,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
@@ -13043,89 +12699,85 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rajma, kidney beans raw",
-      "grams": 30
+      "grams": 45.9
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 38.3
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 45.9
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 6
+      "grams": 9.2
      },
      {
       "ingredient": "Ginger",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 52
+      "grams": 1.5
      }
     ],
-    "kcal": 179,
-    "protein": 8.1,
-    "carbs": 23.6,
-    "fat": 6.6,
-    "fibreG": 9.4,
-    "ironMg": 3.03,
-    "calciumMg": 66,
-    "vitcMg": 8.1,
+    "kcal": 188,
+    "protein": 8.5,
+    "carbs": 24.8,
+    "fat": 7,
+    "fibreG": 9.9,
+    "ironMg": 3.18,
+    "calciumMg": 70,
+    "vitcMg": 8.4,
     "b12Ug": 0,
-    "sodiumMg": 399
+    "sodiumMg": 419
    },
    {
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    },
    {
     "food": "Cucumber",
@@ -13144,10 +12796,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 443,
-  "protein": 16.1,
-  "carbs": 73,
-  "fat": 10.3,
+  "kcal": 481,
+  "protein": 17.6,
+  "carbs": 78.4,
+  "fat": 11.6,
   "costInr": null,
   "reviewed": false
  },
@@ -13210,95 +12862,91 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Chana, chickpeas raw",
-      "grams": 35
+      "grams": 51
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 36.4
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 43.7
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 6
+      "grams": 8.7
      },
      {
       "ingredient": "Ginger",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 47
+      "grams": 1.4
      }
     ],
-    "kcal": 212,
-    "protein": 8.2,
-    "carbs": 27.7,
-    "fat": 8.5,
-    "fibreG": 6.2,
-    "ironMg": 2.07,
-    "calciumMg": 43,
-    "vitcMg": 8.1,
+    "kcal": 204,
+    "protein": 7.9,
+    "carbs": 26.7,
+    "fat": 8.2,
+    "fibreG": 6,
+    "ironMg": 2,
+    "calciumMg": 42,
+    "vitcMg": 7.8,
     "b12Ug": 0,
-    "sodiumMg": 400
+    "sodiumMg": 384
    },
    {
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    }
   ],
-  "kcal": 515,
-  "protein": 19,
-  "carbs": 72.4,
-  "fat": 19.2,
+  "kcal": 523,
+  "protein": 19.6,
+  "carbs": 72.8,
+  "fat": 19.7,
   "costInr": null,
   "reviewed": false
  },
@@ -13359,95 +13007,91 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Chana, chickpeas raw",
-      "grams": 35
+      "grams": 51
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 36.4
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 43.7
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 6
+      "grams": 8.7
      },
      {
       "ingredient": "Ginger",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 47
+      "grams": 1.4
      }
     ],
-    "kcal": 212,
-    "protein": 8.2,
-    "carbs": 27.7,
-    "fat": 8.5,
-    "fibreG": 6.2,
-    "ironMg": 2.07,
-    "calciumMg": 43,
-    "vitcMg": 8.1,
+    "kcal": 204,
+    "protein": 7.9,
+    "carbs": 26.7,
+    "fat": 8.2,
+    "fibreG": 6,
+    "ironMg": 2,
+    "calciumMg": 42,
+    "vitcMg": 7.8,
     "b12Ug": 0,
-    "sodiumMg": 400
+    "sodiumMg": 384
    },
    {
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    }
   ],
-  "kcal": 515,
-  "protein": 19,
-  "carbs": 72.4,
-  "fat": 19.2,
+  "kcal": 523,
+  "protein": 19.6,
+  "carbs": 72.8,
+  "fat": 19.7,
   "costInr": null,
   "reviewed": false
  },
@@ -13506,95 +13150,91 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Chana, chickpeas raw",
-      "grams": 35
+      "grams": 51
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 36.4
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 43.7
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 6
+      "grams": 8.7
      },
      {
       "ingredient": "Ginger",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 47
+      "grams": 1.4
      }
     ],
-    "kcal": 212,
-    "protein": 8.2,
-    "carbs": 27.7,
-    "fat": 8.5,
-    "fibreG": 6.2,
-    "ironMg": 2.07,
-    "calciumMg": 43,
-    "vitcMg": 8.1,
+    "kcal": 204,
+    "protein": 7.9,
+    "carbs": 26.7,
+    "fat": 8.2,
+    "fibreG": 6,
+    "ironMg": 2,
+    "calciumMg": 42,
+    "vitcMg": 7.8,
     "b12Ug": 0,
-    "sodiumMg": 400
+    "sodiumMg": 384
    },
    {
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    }
   ],
-  "kcal": 515,
-  "protein": 19,
-  "carbs": 72.4,
-  "fat": 19.2,
+  "kcal": 523,
+  "protein": 19.6,
+  "carbs": 72.8,
+  "fat": 19.7,
   "costInr": null,
   "reviewed": false
  },
@@ -13627,20 +13267,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
@@ -13695,47 +13331,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Cabbage poriyal",
     "unit": "katori",
     "qty": 1,
-    "grams": 116,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Cabbage",
-      "grams": 100
+      "grams": 129.3
      },
      {
       "ingredient": "Coconut, fresh",
-      "grams": 8
+      "grams": 10.3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4
+      "grams": 5.2
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 0.7
      },
      {
       "ingredient": "Green chilli",
-      "grams": 2
+      "grams": 2.6
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 0.5
+      "grams": 0.7
      }
     ],
-    "kcal": 92,
-    "protein": 1.7,
-    "carbs": 7.3,
-    "fat": 7,
-    "fibreG": 3.3,
-    "ironMg": 0.74,
-    "calciumMg": 43,
-    "vitcMg": 41.7,
+    "kcal": 119,
+    "protein": 2.2,
+    "carbs": 9.5,
+    "fat": 9,
+    "fibreG": 4.3,
+    "ironMg": 0.96,
+    "calciumMg": 56,
+    "vitcMg": 54,
     "b12Ug": 0,
-    "sodiumMg": 407
+    "sodiumMg": 526
    },
    {
     "food": "Curd, plain",
@@ -13754,10 +13390,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 529,
-  "protein": 18.2,
-  "carbs": 76,
-  "fat": 17.9,
+  "kcal": 569,
+  "protein": 18.9,
+  "carbs": 81,
+  "fat": 20,
   "costInr": null,
   "reviewed": false
  },
@@ -13788,20 +13424,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
@@ -13856,47 +13488,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Cabbage poriyal",
     "unit": "katori",
     "qty": 1,
-    "grams": 116,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Cabbage",
-      "grams": 100
+      "grams": 129.3
      },
      {
       "ingredient": "Coconut, fresh",
-      "grams": 8
+      "grams": 10.3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4
+      "grams": 5.2
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 0.7
      },
      {
       "ingredient": "Green chilli",
-      "grams": 2
+      "grams": 2.6
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 0.5
+      "grams": 0.7
      }
     ],
-    "kcal": 92,
-    "protein": 1.7,
-    "carbs": 7.3,
-    "fat": 7,
-    "fibreG": 3.3,
-    "ironMg": 0.74,
-    "calciumMg": 43,
-    "vitcMg": 41.7,
+    "kcal": 119,
+    "protein": 2.2,
+    "carbs": 9.5,
+    "fat": 9,
+    "fibreG": 4.3,
+    "ironMg": 0.96,
+    "calciumMg": 56,
+    "vitcMg": 54,
     "b12Ug": 0,
-    "sodiumMg": 407
+    "sodiumMg": 526
    },
    {
     "food": "Curd, plain",
@@ -13915,10 +13547,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 529,
-  "protein": 18.2,
-  "carbs": 76,
-  "fat": 17.9,
+  "kcal": 569,
+  "protein": 18.9,
+  "carbs": 81,
+  "fat": 20,
   "costInr": null,
   "reviewed": false
  },
@@ -13947,15 +13579,15 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Fish tikka",
     "unit": "plate",
     "qty": 1,
-    "grams": 179,
+    "grams": 180,
     "breakdown": [
      {
       "ingredient": "Fish, tilapia, raw",
-      "grams": 140
+      "grams": 140.6
      },
      {
       "ingredient": "Curd, plain",
-      "grams": 20
+      "grams": 20.1
      },
      {
       "ingredient": "Oil, sunflower",
@@ -13982,16 +13614,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
       "grams": 5
      }
     ],
-    "kcal": 205,
-    "protein": 29.3,
+    "kcal": 206,
+    "protein": 29.4,
     "carbs": 3.9,
-    "fat": 8.4,
+    "fat": 8.5,
     "fibreG": 0.7,
-    "ironMg": 1.02,
+    "ironMg": 1.03,
     "calciumMg": 48,
-    "vitcMg": 4.6,
-    "b12Ug": 2.29,
-    "sodiumMg": 549
+    "vitcMg": 4.7,
+    "b12Ug": 2.3,
+    "sodiumMg": 553
    },
    {
     "food": "Roti",
@@ -14056,10 +13688,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 549,
-  "protein": 42.3,
+  "kcal": 550,
+  "protein": 42.4,
   "carbs": 53.4,
-  "fat": 20.8,
+  "fat": 20.9,
   "costInr": null,
   "reviewed": false
  },
@@ -14084,15 +13716,15 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Fish tikka",
     "unit": "plate",
     "qty": 1,
-    "grams": 179,
+    "grams": 180,
     "breakdown": [
      {
       "ingredient": "Fish, tilapia, raw",
-      "grams": 140
+      "grams": 140.6
      },
      {
       "ingredient": "Curd, plain",
-      "grams": 20
+      "grams": 20.1
      },
      {
       "ingredient": "Oil, sunflower",
@@ -14119,16 +13751,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
       "grams": 5
      }
     ],
-    "kcal": 205,
-    "protein": 29.3,
+    "kcal": 206,
+    "protein": 29.4,
     "carbs": 3.9,
-    "fat": 8.4,
+    "fat": 8.5,
     "fibreG": 0.7,
-    "ironMg": 1.02,
+    "ironMg": 1.03,
     "calciumMg": 48,
-    "vitcMg": 4.6,
-    "b12Ug": 2.29,
-    "sodiumMg": 549
+    "vitcMg": 4.7,
+    "b12Ug": 2.3,
+    "sodiumMg": 553
    },
    {
     "food": "Roti",
@@ -14193,10 +13825,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 549,
-  "protein": 42.3,
+  "kcal": 550,
+  "protein": 42.4,
   "carbs": 53.4,
-  "fat": 20.8,
+  "fat": 20.9,
   "costInr": null,
   "reviewed": false
  },
@@ -14286,43 +13918,43 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Beans poriyal",
     "unit": "katori",
     "qty": 1,
-    "grams": 114,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Green beans",
-      "grams": 100
+      "grams": 131.6
      },
      {
       "ingredient": "Coconut, fresh",
-      "grams": 8
+      "grams": 10.5
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4
+      "grams": 5.3
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 0.7
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 0.5
+      "grams": 0.7
      }
     ],
-    "kcal": 97,
-    "protein": 2.2,
-    "carbs": 8.3,
-    "fat": 7.1,
-    "fibreG": 3.5,
-    "ironMg": 1.28,
-    "calciumMg": 40,
-    "vitcMg": 12.5,
+    "kcal": 128,
+    "protein": 2.9,
+    "carbs": 11,
+    "fat": 9.3,
+    "fibreG": 4.6,
+    "ironMg": 1.68,
+    "calciumMg": 52,
+    "vitcMg": 16.4,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 522
    },
    {
     "food": "Curd, plain",
@@ -14341,10 +13973,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 525,
-  "protein": 16.5,
-  "carbs": 76.6,
-  "fat": 18.4,
+  "kcal": 556,
+  "protein": 17.2,
+  "carbs": 79.3,
+  "fat": 20.6,
   "costInr": null,
   "reviewed": false
  },
@@ -14432,43 +14064,43 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Beans poriyal",
     "unit": "katori",
     "qty": 1,
-    "grams": 114,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Green beans",
-      "grams": 100
+      "grams": 131.6
      },
      {
       "ingredient": "Coconut, fresh",
-      "grams": 8
+      "grams": 10.5
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4
+      "grams": 5.3
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 0.7
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 0.5
+      "grams": 0.7
      }
     ],
-    "kcal": 97,
-    "protein": 2.2,
-    "carbs": 8.3,
-    "fat": 7.1,
-    "fibreG": 3.5,
-    "ironMg": 1.28,
-    "calciumMg": 40,
-    "vitcMg": 12.5,
+    "kcal": 128,
+    "protein": 2.9,
+    "carbs": 11,
+    "fat": 9.3,
+    "fibreG": 4.6,
+    "ironMg": 1.68,
+    "calciumMg": 52,
+    "vitcMg": 16.4,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 522
    },
    {
     "food": "Curd, plain",
@@ -14487,10 +14119,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 525,
-  "protein": 16.5,
-  "carbs": 76.6,
-  "fat": 18.4,
+  "kcal": 556,
+  "protein": 17.2,
+  "carbs": 79.3,
+  "fat": 20.6,
   "costInr": null,
   "reviewed": false
  },
@@ -14576,43 +14208,43 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Beans poriyal",
     "unit": "katori",
     "qty": 1,
-    "grams": 114,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Green beans",
-      "grams": 100
+      "grams": 131.6
      },
      {
       "ingredient": "Coconut, fresh",
-      "grams": 8
+      "grams": 10.5
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4
+      "grams": 5.3
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 0.7
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 0.5
+      "grams": 0.7
      }
     ],
-    "kcal": 97,
-    "protein": 2.2,
-    "carbs": 8.3,
-    "fat": 7.1,
-    "fibreG": 3.5,
-    "ironMg": 1.28,
-    "calciumMg": 40,
-    "vitcMg": 12.5,
+    "kcal": 128,
+    "protein": 2.9,
+    "carbs": 11,
+    "fat": 9.3,
+    "fibreG": 4.6,
+    "ironMg": 1.68,
+    "calciumMg": 52,
+    "vitcMg": 16.4,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 522
    },
    {
     "food": "Curd, plain",
@@ -14631,10 +14263,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 525,
-  "protein": 16.5,
-  "carbs": 76.6,
-  "fat": 18.4,
+  "kcal": 556,
+  "protein": 17.2,
+  "carbs": 79.3,
+  "fat": 20.6,
   "costInr": null,
   "reviewed": false
  },
@@ -14667,20 +14299,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
@@ -14693,43 +14321,39 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Moong dal, raw",
-      "grams": 25
+      "grams": 81.5
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 13
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Tomato",
-      "grams": 15
+      "grams": 48.9
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 104
+      "grams": 3.3
      }
     ],
-    "kcal": 128,
-    "protein": 6.2,
-    "carbs": 16.8,
-    "fat": 4.4,
-    "fibreG": 4.4,
-    "ironMg": 2.34,
-    "calciumMg": 40,
-    "vitcMg": 3.3,
+    "kcal": 200,
+    "protein": 9.7,
+    "carbs": 26.2,
+    "fat": 6.9,
+    "fibreG": 6.9,
+    "ironMg": 3.65,
+    "calciumMg": 63,
+    "vitcMg": 5.1,
     "b12Ug": 0,
-    "sodiumMg": 393
+    "sodiumMg": 613
    },
    {
     "food": "Tofu, firm",
@@ -14806,10 +14430,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 412
    }
   ],
-  "kcal": 609,
-  "protein": 30.2,
-  "carbs": 75,
-  "fat": 23.3,
+  "kcal": 694,
+  "protein": 33.9,
+  "carbs": 87.2,
+  "fat": 25.9,
   "costInr": null,
   "reviewed": false
  },
@@ -14867,101 +14491,101 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
    },
    {
     "food": "Palak paneer",
-    "unit": "plate",
+    "unit": "katori",
     "qty": 1,
-    "grams": 277,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Spinach",
-      "grams": 150
+      "grams": 81.4
      },
      {
       "ingredient": "Paneer",
-      "grams": 70
+      "grams": 38
      },
      {
       "ingredient": "Onion",
-      "grams": 30
+      "grams": 16.3
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 8
+      "grams": 4.3
      },
      {
       "ingredient": "Cream, heavy",
-      "grams": 10
+      "grams": 5.4
      },
      {
       "ingredient": "Garlic",
-      "grams": 3
+      "grams": 1.6
      },
      {
       "ingredient": "Ginger",
-      "grams": 2
+      "grams": 1.1
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2
+      "grams": 1.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1.5
+      "grams": 0.8
      }
     ],
-    "kcal": 371,
-    "protein": 18.2,
-    "carbs": 11.8,
-    "fat": 28.5,
-    "fibreG": 5,
-    "ironMg": 4.73,
-    "calciumMg": 324,
-    "vitcMg": 45.5,
-    "b12Ug": 0.58,
-    "sodiumMg": 722
+    "kcal": 201,
+    "protein": 9.9,
+    "carbs": 6.4,
+    "fat": 15.5,
+    "fibreG": 2.7,
+    "ironMg": 2.57,
+    "calciumMg": 176,
+    "vitcMg": 24.7,
+    "b12Ug": 0.32,
+    "sodiumMg": 390
    },
    {
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    }
   ],
-  "kcal": 674,
-  "protein": 29,
-  "carbs": 56.5,
-  "fat": 39.2,
+  "kcal": 520,
+  "protein": 21.6,
+  "carbs": 52.5,
+  "fat": 27,
   "costInr": null,
   "reviewed": false
  },
@@ -15015,101 +14639,101 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
    },
    {
     "food": "Palak paneer",
-    "unit": "plate",
+    "unit": "katori",
     "qty": 1,
-    "grams": 277,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Spinach",
-      "grams": 150
+      "grams": 81.4
      },
      {
       "ingredient": "Paneer",
-      "grams": 70
+      "grams": 38
      },
      {
       "ingredient": "Onion",
-      "grams": 30
+      "grams": 16.3
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 8
+      "grams": 4.3
      },
      {
       "ingredient": "Cream, heavy",
-      "grams": 10
+      "grams": 5.4
      },
      {
       "ingredient": "Garlic",
-      "grams": 3
+      "grams": 1.6
      },
      {
       "ingredient": "Ginger",
-      "grams": 2
+      "grams": 1.1
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2
+      "grams": 1.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1.5
+      "grams": 0.8
      }
     ],
-    "kcal": 371,
-    "protein": 18.2,
-    "carbs": 11.8,
-    "fat": 28.5,
-    "fibreG": 5,
-    "ironMg": 4.73,
-    "calciumMg": 324,
-    "vitcMg": 45.5,
-    "b12Ug": 0.58,
-    "sodiumMg": 722
+    "kcal": 201,
+    "protein": 9.9,
+    "carbs": 6.4,
+    "fat": 15.5,
+    "fibreG": 2.7,
+    "ironMg": 2.57,
+    "calciumMg": 176,
+    "vitcMg": 24.7,
+    "b12Ug": 0.32,
+    "sodiumMg": 390
    },
    {
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    }
   ],
-  "kcal": 674,
-  "protein": 29,
-  "carbs": 56.5,
-  "fat": 39.2,
+  "kcal": 520,
+  "protein": 21.6,
+  "carbs": 52.5,
+  "fat": 27,
   "costInr": null,
   "reviewed": false
  },
@@ -15138,19 +14762,19 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Egg bhurji",
     "unit": "serving",
     "qty": 1,
-    "grams": 154,
+    "grams": 155,
     "breakdown": [
      {
       "ingredient": "Egg, whole",
-      "grams": 100
+      "grams": 100.7
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 25.2
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
+      "grams": 20.1
      },
      {
       "ingredient": "Oil, sunflower",
@@ -15173,16 +14797,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
       "grams": 0.5
      }
     ],
-    "kcal": 203,
-    "protein": 13.1,
+    "kcal": 204,
+    "protein": 13.2,
     "carbs": 4.4,
-    "fat": 14.6,
+    "fat": 14.7,
     "fibreG": 0.8,
-    "ironMg": 2.16,
-    "calciumMg": 65,
-    "vitcMg": 9.4,
-    "b12Ug": 0.89,
-    "sodiumMg": 532
+    "ironMg": 2.17,
+    "calciumMg": 66,
+    "vitcMg": 9.5,
+    "b12Ug": 0.9,
+    "sodiumMg": 537
    },
    {
     "food": "Roti",
@@ -15222,49 +14846,45 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Moong dal, raw",
-      "grams": 25
+      "grams": 81.5
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 13
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Tomato",
-      "grams": 15
+      "grams": 48.9
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 104
+      "grams": 3.3
      }
     ],
-    "kcal": 128,
-    "protein": 6.2,
-    "carbs": 16.8,
-    "fat": 4.4,
-    "fibreG": 4.4,
-    "ironMg": 2.34,
-    "calciumMg": 40,
-    "vitcMg": 3.3,
+    "kcal": 200,
+    "protein": 9.7,
+    "carbs": 26.2,
+    "fat": 6.9,
+    "fibreG": 6.9,
+    "ironMg": 3.65,
+    "calciumMg": 63,
+    "vitcMg": 5.1,
     "b12Ug": 0,
-    "sodiumMg": 393
+    "sodiumMg": 613
    }
   ],
-  "kcal": 568,
-  "protein": 26.4,
-  "carbs": 60.1,
-  "fat": 26.4,
+  "kcal": 641,
+  "protein": 30,
+  "carbs": 69.5,
+  "fat": 29,
   "costInr": null,
   "reviewed": false
  },
@@ -15327,87 +14947,83 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 22
+      "grams": 55.5
      },
      {
       "ingredient": "Spinach",
-      "grams": 30
+      "grams": 75.6
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 10.1
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 5
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.3
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 90.5
+      "grams": 2.5
      }
     ],
-    "kcal": 122,
-    "protein": 5.8,
-    "carbs": 15.9,
-    "fat": 4.5,
-    "fibreG": 4.1,
-    "ironMg": 2.28,
-    "calciumMg": 63,
-    "vitcMg": 9.1,
+    "kcal": 177,
+    "protein": 8.4,
+    "carbs": 23,
+    "fat": 6.5,
+    "fibreG": 6,
+    "ironMg": 3.3,
+    "calciumMg": 91,
+    "vitcMg": 13.1,
     "b12Ug": 0,
-    "sodiumMg": 416
+    "sodiumMg": 602
    },
    {
     "food": "Bhindi fry",
     "unit": "katori",
     "qty": 1,
-    "grams": 124,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Okra, bhindi",
-      "grams": 100
+      "grams": 121
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 7
+      "grams": 8.5
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 18.1
      },
      {
       "ingredient": "Curry powder",
-      "grams": 1
+      "grams": 1.2
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.2
      }
     ],
-    "kcal": 104,
-    "protein": 2.2,
-    "carbs": 9.4,
-    "fat": 7.3,
-    "fibreG": 4,
-    "ironMg": 0.84,
-    "calciumMg": 91,
-    "vitcMg": 24.1,
+    "kcal": 126,
+    "protein": 2.7,
+    "carbs": 11.4,
+    "fat": 8.9,
+    "fibreG": 4.8,
+    "ironMg": 1.02,
+    "calciumMg": 110,
+    "vitcMg": 29.2,
     "b12Ug": 0,
-    "sodiumMg": 396
+    "sodiumMg": 479
    }
   ],
-  "kcal": 581,
-  "protein": 18.7,
-  "carbs": 83.6,
-  "fat": 22.8,
+  "kcal": 658,
+  "protein": 21.8,
+  "carbs": 92.7,
+  "fat": 26.4,
   "costInr": null,
   "reviewed": false
  },
@@ -15435,15 +15051,15 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Grilled chicken breast",
     "unit": "serving",
     "qty": 1,
-    "grams": 172,
+    "grams": 170,
     "breakdown": [
      {
       "ingredient": "Chicken breast, raw",
-      "grams": 150
+      "grams": 148.3
      },
      {
       "ingredient": "Curd, plain",
-      "grams": 15
+      "grams": 14.8
      },
      {
       "ingredient": "Oil, sunflower",
@@ -15462,16 +15078,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
       "grams": 0.5
      }
     ],
-    "kcal": 228,
-    "protein": 34.4,
+    "kcal": 225,
+    "protein": 34,
     "carbs": 1.3,
-    "fat": 8.6,
+    "fat": 8.5,
     "fibreG": 0.3,
     "ironMg": 0.65,
     "calciumMg": 27,
     "vitcMg": 0.8,
-    "b12Ug": 0.38,
-    "sodiumMg": 656
+    "b12Ug": 0.37,
+    "sodiumMg": 647
    },
    {
     "food": "Roti",
@@ -15562,10 +15178,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 412
    }
   ],
-  "kcal": 619,
-  "protein": 44.6,
+  "kcal": 616,
+  "protein": 44.2,
   "carbs": 55.6,
-  "fat": 25.9,
+  "fat": 25.8,
   "costInr": null,
   "reviewed": false
  },
@@ -15593,59 +15209,59 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Chicken curry",
     "unit": "katori",
     "qty": 1,
-    "grams": 233,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Chicken thigh with skin, raw",
-      "grams": 120
+      "grams": 77.3
      },
      {
       "ingredient": "Onion",
-      "grams": 40
+      "grams": 25.8
      },
      {
       "ingredient": "Tomato",
-      "grams": 40
+      "grams": 25.8
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 10
+      "grams": 6.4
      },
      {
       "ingredient": "Curd, plain",
-      "grams": 10
+      "grams": 6.4
      },
      {
       "ingredient": "Ginger",
-      "grams": 3
+      "grams": 1.9
      },
      {
       "ingredient": "Garlic",
-      "grams": 3
+      "grams": 1.9
      },
      {
       "ingredient": "Curry powder",
-      "grams": 3
+      "grams": 1.9
      },
      {
       "ingredient": "Red chilli powder",
-      "grams": 2
+      "grams": 1.3
      },
      {
       "ingredient": "Salt",
-      "grams": 2
+      "grams": 1.3
      }
     ],
-    "kcal": 406,
-    "protein": 21.9,
-    "carbs": 10.4,
-    "fat": 31.2,
-    "fibreG": 3.4,
-    "ironMg": 1.82,
-    "calciumMg": 59,
-    "vitcMg": 11.1,
-    "b12Ug": 0.79,
-    "sodiumMg": 884
+    "kcal": 261,
+    "protein": 14.1,
+    "carbs": 6.7,
+    "fat": 20.1,
+    "fibreG": 2.2,
+    "ironMg": 1.17,
+    "calciumMg": 38,
+    "vitcMg": 7.2,
+    "b12Ug": 0.51,
+    "sodiumMg": 570
    },
    {
     "food": "Roti",
@@ -15694,10 +15310,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 658,
-  "protein": 29.7,
-  "carbs": 52.9,
-  "fat": 38.7,
+  "kcal": 513,
+  "protein": 21.9,
+  "carbs": 49.2,
+  "fat": 27.6,
   "costInr": null,
   "reviewed": false
  },
@@ -15726,15 +15342,15 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Fish fry",
     "unit": "serving",
     "qty": 1,
-    "grams": 134,
+    "grams": 135,
     "breakdown": [
      {
       "ingredient": "Fish, tilapia, raw",
-      "grams": 120
+      "grams": 120.9
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 10
+      "grams": 10.1
      },
      {
       "ingredient": "Red chilli powder",
@@ -15753,16 +15369,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
       "grams": 0.5
      }
     ],
-    "kcal": 210,
-    "protein": 24.3,
+    "kcal": 211,
+    "protein": 24.5,
     "carbs": 1.2,
-    "fat": 12.3,
+    "fat": 12.4,
     "fibreG": 0.5,
-    "ironMg": 1.07,
-    "calciumMg": 15,
+    "ironMg": 1.08,
+    "calciumMg": 16,
     "vitcMg": 1.2,
-    "b12Ug": 1.89,
-    "sodiumMg": 644
+    "b12Ug": 1.92,
+    "sodiumMg": 649
    },
    {
     "food": "Rice, cooked",
@@ -15772,20 +15388,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
@@ -15798,49 +15410,45 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Moong dal, raw",
-      "grams": 25
+      "grams": 81.5
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 13
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Tomato",
-      "grams": 15
+      "grams": 48.9
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 104
+      "grams": 3.3
      }
     ],
-    "kcal": 128,
-    "protein": 6.2,
-    "carbs": 16.8,
-    "fat": 4.4,
-    "fibreG": 4.4,
-    "ironMg": 2.34,
-    "calciumMg": 40,
-    "vitcMg": 3.3,
+    "kcal": 200,
+    "protein": 9.7,
+    "carbs": 26.2,
+    "fat": 6.9,
+    "fibreG": 6.9,
+    "ironMg": 3.65,
+    "calciumMg": 63,
+    "vitcMg": 5.1,
     "b12Ug": 0,
-    "sodiumMg": 393
+    "sodiumMg": 613
    }
   ],
-  "kcal": 521,
-  "protein": 34.1,
-  "carbs": 58,
-  "fat": 17,
+  "kcal": 607,
+  "protein": 38,
+  "carbs": 70.2,
+  "fat": 19.7,
   "costInr": null,
   "reviewed": false
  },
@@ -15871,47 +15479,43 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Khichdi",
     "unit": "katori",
     "qty": 1,
-    "grams": 200,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 35
+      "grams": 83.4
      },
      {
       "ingredient": "Moong dal, raw",
-      "grams": 20
+      "grams": 47.6
      },
      {
       "ingredient": "Ghee",
-      "grams": 5
+      "grams": 11.9
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 1
+      "grams": 2.4
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.2
      },
      {
       "ingredient": "Salt",
-      "grams": 1.5
-     },
-     {
-      "ingredient": "Water",
-      "grams": 137
+      "grams": 3.6
      }
     ],
-    "kcal": 246,
-    "protein": 7.5,
-    "carbs": 41.3,
-    "fat": 5.7,
-    "fibreG": 3.9,
-    "ironMg": 3.8,
-    "calciumMg": 47,
-    "vitcMg": 1,
+    "kcal": 222,
+    "protein": 6.8,
+    "carbs": 37.3,
+    "fat": 5.1,
+    "fibreG": 3.6,
+    "ironMg": 3.44,
+    "calciumMg": 42,
+    "vitcMg": 0.9,
     "b12Ug": 0,
-    "sodiumMg": 588
+    "sodiumMg": 533
    },
    {
     "food": "Kadhi",
@@ -15982,10 +15586,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 209
    }
   ],
-  "kcal": 414,
-  "protein": 15.6,
-  "carbs": 58.7,
-  "fat": 13,
+  "kcal": 390,
+  "protein": 14.9,
+  "carbs": 54.7,
+  "fat": 12.4,
   "costInr": null,
   "reviewed": false
  },
@@ -16014,47 +15618,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Soya chunks fry",
     "unit": "katori",
     "qty": 1,
-    "grams": 100,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Soya chunks, dry",
-      "grams": 30
+      "grams": 45
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 6
+      "grams": 9
      },
      {
       "ingredient": "Onion",
-      "grams": 20
+      "grams": 30
      },
      {
       "ingredient": "Green chilli",
-      "grams": 3
+      "grams": 4.5
      },
      {
       "ingredient": "Curry powder",
-      "grams": 1.5
+      "grams": 2.3
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.5
      },
      {
       "ingredient": "Water",
-      "grams": 38.5
+      "grams": 57.8
      }
     ],
-    "kcal": 166,
-    "protein": 19.6,
-    "carbs": 10.6,
-    "fat": 6.4,
-    "fibreG": 2.8,
-    "ironMg": 3.6,
-    "calciumMg": 122,
-    "vitcMg": 8.8,
+    "kcal": 248,
+    "protein": 29.4,
+    "carbs": 15.9,
+    "fat": 9.6,
+    "fibreG": 4.2,
+    "ironMg": 5.4,
+    "calciumMg": 183,
+    "vitcMg": 13.2,
     "b12Ug": 0,
-    "sodiumMg": 390
+    "sodiumMg": 585
    },
    {
     "food": "Roti",
@@ -16094,61 +15698,57 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 25
+      "grams": 54.8
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 8.8
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 32.9
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
+      "grams": 43.8
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 4.4
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Red chilli powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 81.5
+      "grams": 2.2
      }
     ],
-    "kcal": 139,
-    "protein": 6.1,
-    "carbs": 19.4,
-    "fat": 4.7,
-    "fibreG": 4.6,
-    "ironMg": 2.07,
-    "calciumMg": 48,
-    "vitcMg": 4.9,
+    "kcal": 176,
+    "protein": 7.7,
+    "carbs": 24.5,
+    "fat": 5.9,
+    "fibreG": 5.8,
+    "ironMg": 2.63,
+    "calciumMg": 61,
+    "vitcMg": 6.2,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 501
    }
   ],
-  "kcal": 542,
-  "protein": 32.8,
-  "carbs": 68.9,
-  "fat": 18.5,
+  "kcal": 661,
+  "protein": 44.2,
+  "carbs": 79.3,
+  "fat": 22.9,
   "costInr": null,
   "reviewed": false
  },
@@ -16179,27 +15779,23 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 48
+      "grams": 120
      },
      {
       "ingredient": "Urad dal, raw",
-      "grams": 16
-     },
-     {
-      "ingredient": "Water",
-      "grams": 96
+      "grams": 40
      }
     ],
-    "kcal": 230,
-    "protein": 7.5,
-    "carbs": 47.8,
-    "fat": 0.6,
-    "fibreG": 3.6,
-    "ironMg": 3.28,
-    "calciumMg": 36,
+    "kcal": 261,
+    "protein": 8.5,
+    "carbs": 54.3,
+    "fat": 0.7,
+    "fibreG": 4,
+    "ironMg": 3.73,
+    "calciumMg": 40,
     "vitcMg": 0,
     "b12Ug": 0,
-    "sodiumMg": 8
+    "sodiumMg": 10
    },
    {
     "food": "Sambar",
@@ -16264,10 +15860,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 591
    }
   ],
-  "kcal": 373,
-  "protein": 13.5,
-  "carbs": 70.4,
-  "fat": 4.7,
+  "kcal": 404,
+  "protein": 14.5,
+  "carbs": 76.9,
+  "fat": 4.8,
   "costInr": null,
   "reviewed": false
  },
@@ -16298,28 +15894,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
+      "grams": 108.1
      },
      {
       "ingredient": "Urad dal, raw",
-      "grams": 16
+      "grams": 34.6
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 8
-     },
-     {
-      "ingredient": "Water",
-      "grams": 86
+      "grams": 17.3
      }
     ],
-    "kcal": 308,
-    "protein": 7.6,
-    "carbs": 49.4,
-    "fat": 8.6,
-    "fibreG": 3.6,
-    "ironMg": 3.38,
-    "calciumMg": 36,
+    "kcal": 321,
+    "protein": 7.9,
+    "carbs": 51.6,
+    "fat": 9,
+    "fibreG": 3.7,
+    "ironMg": 3.52,
+    "calciumMg": 38,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 9
@@ -16388,7 +15980,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
    },
    {
     "food": "Coconut chutney",
-    "unit": "tbsp",
+    "unit": "2 tbsp",
     "qty": 2,
     "grams": 60,
     "breakdown": [
@@ -16429,10 +16021,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 394
    }
   ],
-  "kcal": 532,
-  "protein": 12.8,
-  "carbs": 69.5,
-  "fat": 23.6,
+  "kcal": 545,
+  "protein": 13.1,
+  "carbs": 71.7,
+  "fat": 24,
   "costInr": null,
   "reviewed": false
  },
@@ -16465,43 +16057,39 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Moong dal, raw",
-      "grams": 25
+      "grams": 81.5
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 13
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Tomato",
-      "grams": 15
+      "grams": 48.9
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 104
+      "grams": 3.3
      }
     ],
-    "kcal": 128,
-    "protein": 6.2,
-    "carbs": 16.8,
-    "fat": 4.4,
-    "fibreG": 4.4,
-    "ironMg": 2.34,
-    "calciumMg": 40,
-    "vitcMg": 3.3,
+    "kcal": 200,
+    "protein": 9.7,
+    "carbs": 26.2,
+    "fat": 6.9,
+    "fibreG": 6.9,
+    "ironMg": 3.65,
+    "calciumMg": 63,
+    "vitcMg": 5.1,
     "b12Ug": 0,
-    "sodiumMg": 393
+    "sodiumMg": 613
    },
    {
     "food": "Rice, cooked",
@@ -16511,20 +16099,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
@@ -16533,43 +16117,43 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Beans poriyal",
     "unit": "katori",
     "qty": 1,
-    "grams": 114,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Green beans",
-      "grams": 100
+      "grams": 131.6
      },
      {
       "ingredient": "Coconut, fresh",
-      "grams": 8
+      "grams": 10.5
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4
+      "grams": 5.3
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 0.7
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 0.5
+      "grams": 0.7
      }
     ],
-    "kcal": 97,
-    "protein": 2.2,
-    "carbs": 8.3,
-    "fat": 7.1,
-    "fibreG": 3.5,
-    "ironMg": 1.28,
-    "calciumMg": 40,
-    "vitcMg": 12.5,
+    "kcal": 128,
+    "protein": 2.9,
+    "carbs": 11,
+    "fat": 9.3,
+    "fibreG": 4.6,
+    "ironMg": 1.68,
+    "calciumMg": 52,
+    "vitcMg": 16.4,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 522
    },
    {
     "food": "Curd, plain",
@@ -16588,10 +16172,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 500,
-  "protein": 17.2,
-  "carbs": 72.1,
-  "fat": 16.7,
+  "kcal": 616,
+  "protein": 21.6,
+  "carbs": 87,
+  "fat": 21.5,
   "costInr": null,
   "reviewed": false
  },
@@ -16677,20 +16261,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
@@ -16699,53 +16279,53 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Cabbage poriyal",
     "unit": "katori",
     "qty": 1,
-    "grams": 116,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Cabbage",
-      "grams": 100
+      "grams": 129.3
      },
      {
       "ingredient": "Coconut, fresh",
-      "grams": 8
+      "grams": 10.3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4
+      "grams": 5.2
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 0.7
      },
      {
       "ingredient": "Green chilli",
-      "grams": 2
+      "grams": 2.6
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 0.5
+      "grams": 0.7
      }
     ],
-    "kcal": 92,
-    "protein": 1.7,
-    "carbs": 7.3,
-    "fat": 7,
-    "fibreG": 3.3,
-    "ironMg": 0.74,
-    "calciumMg": 43,
-    "vitcMg": 41.7,
+    "kcal": 119,
+    "protein": 2.2,
+    "carbs": 9.5,
+    "fat": 9,
+    "fibreG": 4.3,
+    "ironMg": 0.96,
+    "calciumMg": 56,
+    "vitcMg": 54,
     "b12Ug": 0,
-    "sodiumMg": 407
+    "sodiumMg": 526
    }
   ],
-  "kcal": 523,
-  "protein": 19.1,
-  "carbs": 55.4,
-  "fat": 25.2,
+  "kcal": 563,
+  "protein": 19.8,
+  "carbs": 60.4,
+  "fat": 27.3,
   "costInr": null,
   "reviewed": false
  },
@@ -16778,51 +16358,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rajma, kidney beans raw",
-      "grams": 30
+      "grams": 45.9
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 38.3
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 45.9
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 6
+      "grams": 9.2
      },
      {
       "ingredient": "Ginger",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 52
+      "grams": 1.5
      }
     ],
-    "kcal": 179,
-    "protein": 8.1,
-    "carbs": 23.6,
-    "fat": 6.6,
-    "fibreG": 9.4,
-    "ironMg": 3.03,
-    "calciumMg": 66,
-    "vitcMg": 8.1,
+    "kcal": 188,
+    "protein": 8.5,
+    "carbs": 24.8,
+    "fat": 7,
+    "fibreG": 9.9,
+    "ironMg": 3.18,
+    "calciumMg": 70,
+    "vitcMg": 8.4,
     "b12Ug": 0,
-    "sodiumMg": 399
+    "sodiumMg": 419
    },
    {
     "food": "Rice, cooked",
@@ -16832,20 +16408,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
@@ -16854,45 +16426,45 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    }
   ],
-  "kcal": 428,
-  "protein": 15.4,
-  "carbs": 69.4,
-  "fat": 10.2,
+  "kcal": 466,
+  "protein": 16.9,
+  "carbs": 74.8,
+  "fat": 11.5,
   "costInr": null,
   "reviewed": false
  },
@@ -16924,51 +16496,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Chana, chickpeas raw",
-      "grams": 35
+      "grams": 51
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 36.4
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 43.7
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 6
+      "grams": 8.7
      },
      {
       "ingredient": "Ginger",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 47
+      "grams": 1.4
      }
     ],
-    "kcal": 212,
-    "protein": 8.2,
-    "carbs": 27.7,
-    "fat": 8.5,
-    "fibreG": 6.2,
-    "ironMg": 2.07,
-    "calciumMg": 43,
-    "vitcMg": 8.1,
+    "kcal": 204,
+    "protein": 7.9,
+    "carbs": 26.7,
+    "fat": 8.2,
+    "fibreG": 6,
+    "ironMg": 2,
+    "calciumMg": 42,
+    "vitcMg": 7.8,
     "b12Ug": 0,
-    "sodiumMg": 400
+    "sodiumMg": 384
    },
    {
     "food": "Roti",
@@ -17017,10 +16585,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 464,
-  "protein": 16,
-  "carbs": 70.2,
-  "fat": 16,
+  "kcal": 456,
+  "protein": 15.7,
+  "carbs": 69.2,
+  "fat": 15.7,
   "costInr": null,
   "reviewed": false
  },
@@ -17052,43 +16620,39 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Masoor dal, raw",
-      "grams": 25
+      "grams": 67.6
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 10.8
      },
      {
       "ingredient": "Onion",
-      "grams": 10
+      "grams": 27
      },
      {
       "ingredient": "Tomato",
-      "grams": 15
+      "grams": 40.5
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.3
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 94.5
+      "grams": 2.7
      }
     ],
-    "kcal": 133,
-    "protein": 6.3,
-    "carbs": 17.6,
-    "fat": 4.6,
-    "fibreG": 3.2,
-    "ironMg": 2.19,
-    "calciumMg": 17,
-    "vitcMg": 3.2,
+    "kcal": 189,
+    "protein": 8.9,
+    "carbs": 25.1,
+    "fat": 6.5,
+    "fibreG": 4.5,
+    "ironMg": 3.11,
+    "calciumMg": 24,
+    "vitcMg": 4.6,
     "b12Ug": 0,
-    "sodiumMg": 391
+    "sodiumMg": 555
    },
    {
     "food": "Roti",
@@ -17167,10 +16731,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 395
    }
   ],
-  "kcal": 565,
-  "protein": 18.4,
-  "carbs": 82.9,
-  "fat": 21,
+  "kcal": 621,
+  "protein": 21,
+  "carbs": 90.4,
+  "fat": 22.9,
   "costInr": null,
   "reviewed": false
  },
@@ -17316,51 +16880,51 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Mutton curry",
     "unit": "katori",
     "qty": 1,
-    "grams": 203,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Mutton (goat), raw",
-      "grams": 110
+      "grams": 81.3
      },
      {
       "ingredient": "Onion",
-      "grams": 40
+      "grams": 29.6
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 22.2
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 12
+      "grams": 8.9
      },
      {
       "ingredient": "Ginger",
-      "grams": 3
+      "grams": 2.2
      },
      {
       "ingredient": "Garlic",
-      "grams": 3
+      "grams": 2.2
      },
      {
       "ingredient": "Curry powder",
-      "grams": 3
+      "grams": 2.2
      },
      {
       "ingredient": "Salt",
-      "grams": 2
+      "grams": 1.5
      }
     ],
-    "kcal": 264,
-    "protein": 24,
-    "carbs": 8.1,
-    "fat": 15.1,
-    "fibreG": 2.8,
-    "ironMg": 3.94,
-    "calciumMg": 49,
-    "vitcMg": 8.2,
-    "b12Ug": 1.24,
-    "sodiumMg": 871
+    "kcal": 195,
+    "protein": 17.8,
+    "carbs": 6,
+    "fat": 11.2,
+    "fibreG": 2,
+    "ironMg": 2.91,
+    "calciumMg": 36,
+    "vitcMg": 6,
+    "b12Ug": 0.92,
+    "sodiumMg": 644
    },
    {
     "food": "Roti",
@@ -17409,10 +16973,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 516,
-  "protein": 31.8,
-  "carbs": 50.6,
-  "fat": 22.6,
+  "kcal": 447,
+  "protein": 25.6,
+  "carbs": 48.5,
+  "fat": 18.7,
   "costInr": null,
   "reviewed": false
  },
@@ -17439,19 +17003,19 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Egg bhurji",
     "unit": "serving",
     "qty": 1,
-    "grams": 154,
+    "grams": 155,
     "breakdown": [
      {
       "ingredient": "Egg, whole",
-      "grams": 100
+      "grams": 100.7
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 25.2
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
+      "grams": 20.1
      },
      {
       "ingredient": "Oil, sunflower",
@@ -17474,16 +17038,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
       "grams": 0.5
      }
     ],
-    "kcal": 203,
-    "protein": 13.1,
+    "kcal": 204,
+    "protein": 13.2,
     "carbs": 4.4,
-    "fat": 14.6,
+    "fat": 14.7,
     "fibreG": 0.8,
-    "ironMg": 2.16,
-    "calciumMg": 65,
-    "vitcMg": 9.4,
-    "b12Ug": 0.89,
-    "sodiumMg": 532
+    "ironMg": 2.17,
+    "calciumMg": 66,
+    "vitcMg": 9.5,
+    "b12Ug": 0.9,
+    "sodiumMg": 537
    },
    {
     "food": "Roti",
@@ -17523,49 +17087,45 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Moong dal, raw",
-      "grams": 25
+      "grams": 81.5
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 13
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Tomato",
-      "grams": 15
+      "grams": 48.9
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 104
+      "grams": 3.3
      }
     ],
-    "kcal": 128,
-    "protein": 6.2,
-    "carbs": 16.8,
-    "fat": 4.4,
-    "fibreG": 4.4,
-    "ironMg": 2.34,
-    "calciumMg": 40,
-    "vitcMg": 3.3,
+    "kcal": 200,
+    "protein": 9.7,
+    "carbs": 26.2,
+    "fat": 6.9,
+    "fibreG": 6.9,
+    "ironMg": 3.65,
+    "calciumMg": 63,
+    "vitcMg": 5.1,
     "b12Ug": 0,
-    "sodiumMg": 393
+    "sodiumMg": 613
    }
   ],
-  "kcal": 568,
-  "protein": 26.4,
-  "carbs": 60.1,
-  "fat": 26.4,
+  "kcal": 641,
+  "protein": 30,
+  "carbs": 69.5,
+  "fat": 29,
   "costInr": null,
   "reviewed": false
  },
@@ -17626,87 +17186,83 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 22
+      "grams": 55.5
      },
      {
       "ingredient": "Spinach",
-      "grams": 30
+      "grams": 75.6
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 10.1
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 5
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.3
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 90.5
+      "grams": 2.5
      }
     ],
-    "kcal": 122,
-    "protein": 5.8,
-    "carbs": 15.9,
-    "fat": 4.5,
-    "fibreG": 4.1,
-    "ironMg": 2.28,
-    "calciumMg": 63,
-    "vitcMg": 9.1,
+    "kcal": 177,
+    "protein": 8.4,
+    "carbs": 23,
+    "fat": 6.5,
+    "fibreG": 6,
+    "ironMg": 3.3,
+    "calciumMg": 91,
+    "vitcMg": 13.1,
     "b12Ug": 0,
-    "sodiumMg": 416
+    "sodiumMg": 602
    },
    {
     "food": "Bhindi fry",
     "unit": "katori",
     "qty": 1,
-    "grams": 124,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Okra, bhindi",
-      "grams": 100
+      "grams": 121
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 7
+      "grams": 8.5
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 18.1
      },
      {
       "ingredient": "Curry powder",
-      "grams": 1
+      "grams": 1.2
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.2
      }
     ],
-    "kcal": 104,
-    "protein": 2.2,
-    "carbs": 9.4,
-    "fat": 7.3,
-    "fibreG": 4,
-    "ironMg": 0.84,
-    "calciumMg": 91,
-    "vitcMg": 24.1,
+    "kcal": 126,
+    "protein": 2.7,
+    "carbs": 11.4,
+    "fat": 8.9,
+    "fibreG": 4.8,
+    "ironMg": 1.02,
+    "calciumMg": 110,
+    "vitcMg": 29.2,
     "b12Ug": 0,
-    "sodiumMg": 396
+    "sodiumMg": 479
    }
   ],
-  "kcal": 581,
-  "protein": 18.7,
-  "carbs": 83.6,
-  "fat": 22.8,
+  "kcal": 658,
+  "protein": 21.8,
+  "carbs": 92.7,
+  "fat": 26.4,
   "costInr": null,
   "reviewed": false
  },
@@ -17732,15 +17288,15 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Grilled chicken breast",
     "unit": "serving",
     "qty": 1,
-    "grams": 172,
+    "grams": 170,
     "breakdown": [
      {
       "ingredient": "Chicken breast, raw",
-      "grams": 150
+      "grams": 148.3
      },
      {
       "ingredient": "Curd, plain",
-      "grams": 15
+      "grams": 14.8
      },
      {
       "ingredient": "Oil, sunflower",
@@ -17759,16 +17315,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
       "grams": 0.5
      }
     ],
-    "kcal": 228,
-    "protein": 34.4,
+    "kcal": 225,
+    "protein": 34,
     "carbs": 1.3,
-    "fat": 8.6,
+    "fat": 8.5,
     "fibreG": 0.3,
     "ironMg": 0.65,
     "calciumMg": 27,
     "vitcMg": 0.8,
-    "b12Ug": 0.38,
-    "sodiumMg": 656
+    "b12Ug": 0.37,
+    "sodiumMg": 647
    },
    {
     "food": "Roti",
@@ -17859,10 +17415,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 412
    }
   ],
-  "kcal": 619,
-  "protein": 44.6,
+  "kcal": 616,
+  "protein": 44.2,
   "carbs": 55.6,
-  "fat": 25.9,
+  "fat": 25.8,
   "costInr": null,
   "reviewed": false
  },
@@ -17888,59 +17444,59 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Chicken curry",
     "unit": "katori",
     "qty": 1,
-    "grams": 233,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Chicken thigh with skin, raw",
-      "grams": 120
+      "grams": 77.3
      },
      {
       "ingredient": "Onion",
-      "grams": 40
+      "grams": 25.8
      },
      {
       "ingredient": "Tomato",
-      "grams": 40
+      "grams": 25.8
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 10
+      "grams": 6.4
      },
      {
       "ingredient": "Curd, plain",
-      "grams": 10
+      "grams": 6.4
      },
      {
       "ingredient": "Ginger",
-      "grams": 3
+      "grams": 1.9
      },
      {
       "ingredient": "Garlic",
-      "grams": 3
+      "grams": 1.9
      },
      {
       "ingredient": "Curry powder",
-      "grams": 3
+      "grams": 1.9
      },
      {
       "ingredient": "Red chilli powder",
-      "grams": 2
+      "grams": 1.3
      },
      {
       "ingredient": "Salt",
-      "grams": 2
+      "grams": 1.3
      }
     ],
-    "kcal": 406,
-    "protein": 21.9,
-    "carbs": 10.4,
-    "fat": 31.2,
-    "fibreG": 3.4,
-    "ironMg": 1.82,
-    "calciumMg": 59,
-    "vitcMg": 11.1,
-    "b12Ug": 0.79,
-    "sodiumMg": 884
+    "kcal": 261,
+    "protein": 14.1,
+    "carbs": 6.7,
+    "fat": 20.1,
+    "fibreG": 2.2,
+    "ironMg": 1.17,
+    "calciumMg": 38,
+    "vitcMg": 7.2,
+    "b12Ug": 0.51,
+    "sodiumMg": 570
    },
    {
     "food": "Roti",
@@ -17989,10 +17545,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 658,
-  "protein": 29.7,
-  "carbs": 52.9,
-  "fat": 38.7,
+  "kcal": 513,
+  "protein": 21.9,
+  "carbs": 49.2,
+  "fat": 27.6,
   "costInr": null,
   "reviewed": false
  },
@@ -18019,15 +17575,15 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Fish fry",
     "unit": "serving",
     "qty": 1,
-    "grams": 134,
+    "grams": 135,
     "breakdown": [
      {
       "ingredient": "Fish, tilapia, raw",
-      "grams": 120
+      "grams": 120.9
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 10
+      "grams": 10.1
      },
      {
       "ingredient": "Red chilli powder",
@@ -18046,16 +17602,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
       "grams": 0.5
      }
     ],
-    "kcal": 210,
-    "protein": 24.3,
+    "kcal": 211,
+    "protein": 24.5,
     "carbs": 1.2,
-    "fat": 12.3,
+    "fat": 12.4,
     "fibreG": 0.5,
-    "ironMg": 1.07,
-    "calciumMg": 15,
+    "ironMg": 1.08,
+    "calciumMg": 16,
     "vitcMg": 1.2,
-    "b12Ug": 1.89,
-    "sodiumMg": 644
+    "b12Ug": 1.92,
+    "sodiumMg": 649
    },
    {
     "food": "Rice, cooked",
@@ -18065,20 +17621,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
@@ -18091,49 +17643,45 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Moong dal, raw",
-      "grams": 25
+      "grams": 81.5
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 13
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Tomato",
-      "grams": 15
+      "grams": 48.9
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 104
+      "grams": 3.3
      }
     ],
-    "kcal": 128,
-    "protein": 6.2,
-    "carbs": 16.8,
-    "fat": 4.4,
-    "fibreG": 4.4,
-    "ironMg": 2.34,
-    "calciumMg": 40,
-    "vitcMg": 3.3,
+    "kcal": 200,
+    "protein": 9.7,
+    "carbs": 26.2,
+    "fat": 6.9,
+    "fibreG": 6.9,
+    "ironMg": 3.65,
+    "calciumMg": 63,
+    "vitcMg": 5.1,
     "b12Ug": 0,
-    "sodiumMg": 393
+    "sodiumMg": 613
    }
   ],
-  "kcal": 521,
-  "protein": 34.1,
-  "carbs": 58,
-  "fat": 17,
+  "kcal": 607,
+  "protein": 38,
+  "carbs": 70.2,
+  "fat": 19.7,
   "costInr": null,
   "reviewed": false
  },
@@ -18159,47 +17707,43 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Khichdi",
     "unit": "katori",
     "qty": 1,
-    "grams": 200,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 35
+      "grams": 83.4
      },
      {
       "ingredient": "Moong dal, raw",
-      "grams": 20
+      "grams": 47.6
      },
      {
       "ingredient": "Ghee",
-      "grams": 5
+      "grams": 11.9
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 1
+      "grams": 2.4
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.2
      },
      {
       "ingredient": "Salt",
-      "grams": 1.5
-     },
-     {
-      "ingredient": "Water",
-      "grams": 137
+      "grams": 3.6
      }
     ],
-    "kcal": 246,
-    "protein": 7.5,
-    "carbs": 41.3,
-    "fat": 5.7,
-    "fibreG": 3.9,
-    "ironMg": 3.8,
-    "calciumMg": 47,
-    "vitcMg": 1,
+    "kcal": 222,
+    "protein": 6.8,
+    "carbs": 37.3,
+    "fat": 5.1,
+    "fibreG": 3.6,
+    "ironMg": 3.44,
+    "calciumMg": 42,
+    "vitcMg": 0.9,
     "b12Ug": 0,
-    "sodiumMg": 588
+    "sodiumMg": 533
    },
    {
     "food": "Kadhi",
@@ -18270,10 +17814,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 209
    }
   ],
-  "kcal": 414,
-  "protein": 15.6,
-  "carbs": 58.7,
-  "fat": 13,
+  "kcal": 390,
+  "protein": 14.9,
+  "carbs": 54.7,
+  "fat": 12.4,
   "costInr": null,
   "reviewed": false
  },
@@ -18300,47 +17844,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Soya chunks fry",
     "unit": "katori",
     "qty": 1,
-    "grams": 100,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Soya chunks, dry",
-      "grams": 30
+      "grams": 45
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 6
+      "grams": 9
      },
      {
       "ingredient": "Onion",
-      "grams": 20
+      "grams": 30
      },
      {
       "ingredient": "Green chilli",
-      "grams": 3
+      "grams": 4.5
      },
      {
       "ingredient": "Curry powder",
-      "grams": 1.5
+      "grams": 2.3
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.5
      },
      {
       "ingredient": "Water",
-      "grams": 38.5
+      "grams": 57.8
      }
     ],
-    "kcal": 166,
-    "protein": 19.6,
-    "carbs": 10.6,
-    "fat": 6.4,
-    "fibreG": 2.8,
-    "ironMg": 3.6,
-    "calciumMg": 122,
-    "vitcMg": 8.8,
+    "kcal": 248,
+    "protein": 29.4,
+    "carbs": 15.9,
+    "fat": 9.6,
+    "fibreG": 4.2,
+    "ironMg": 5.4,
+    "calciumMg": 183,
+    "vitcMg": 13.2,
     "b12Ug": 0,
-    "sodiumMg": 390
+    "sodiumMg": 585
    },
    {
     "food": "Roti",
@@ -18380,61 +17924,57 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 25
+      "grams": 54.8
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 8.8
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 32.9
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
+      "grams": 43.8
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 4.4
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Red chilli powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 81.5
+      "grams": 2.2
      }
     ],
-    "kcal": 139,
-    "protein": 6.1,
-    "carbs": 19.4,
-    "fat": 4.7,
-    "fibreG": 4.6,
-    "ironMg": 2.07,
-    "calciumMg": 48,
-    "vitcMg": 4.9,
+    "kcal": 176,
+    "protein": 7.7,
+    "carbs": 24.5,
+    "fat": 5.9,
+    "fibreG": 5.8,
+    "ironMg": 2.63,
+    "calciumMg": 61,
+    "vitcMg": 6.2,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 501
    }
   ],
-  "kcal": 542,
-  "protein": 32.8,
-  "carbs": 68.9,
-  "fat": 18.5,
+  "kcal": 661,
+  "protein": 44.2,
+  "carbs": 79.3,
+  "fat": 22.9,
   "costInr": null,
   "reviewed": false
  },
@@ -18463,27 +18003,23 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 48
+      "grams": 120
      },
      {
       "ingredient": "Urad dal, raw",
-      "grams": 16
-     },
-     {
-      "ingredient": "Water",
-      "grams": 96
+      "grams": 40
      }
     ],
-    "kcal": 230,
-    "protein": 7.5,
-    "carbs": 47.8,
-    "fat": 0.6,
-    "fibreG": 3.6,
-    "ironMg": 3.28,
-    "calciumMg": 36,
+    "kcal": 261,
+    "protein": 8.5,
+    "carbs": 54.3,
+    "fat": 0.7,
+    "fibreG": 4,
+    "ironMg": 3.73,
+    "calciumMg": 40,
     "vitcMg": 0,
     "b12Ug": 0,
-    "sodiumMg": 8
+    "sodiumMg": 10
    },
    {
     "food": "Sambar",
@@ -18548,10 +18084,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 591
    }
   ],
-  "kcal": 373,
-  "protein": 13.5,
-  "carbs": 70.4,
-  "fat": 4.7,
+  "kcal": 404,
+  "protein": 14.5,
+  "carbs": 76.9,
+  "fat": 4.8,
   "costInr": null,
   "reviewed": false
  },
@@ -18580,28 +18116,24 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
+      "grams": 108.1
      },
      {
       "ingredient": "Urad dal, raw",
-      "grams": 16
+      "grams": 34.6
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 8
-     },
-     {
-      "ingredient": "Water",
-      "grams": 86
+      "grams": 17.3
      }
     ],
-    "kcal": 308,
-    "protein": 7.6,
-    "carbs": 49.4,
-    "fat": 8.6,
-    "fibreG": 3.6,
-    "ironMg": 3.38,
-    "calciumMg": 36,
+    "kcal": 321,
+    "protein": 7.9,
+    "carbs": 51.6,
+    "fat": 9,
+    "fibreG": 3.7,
+    "ironMg": 3.52,
+    "calciumMg": 38,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 9
@@ -18670,7 +18202,7 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
    },
    {
     "food": "Coconut chutney",
-    "unit": "tbsp",
+    "unit": "2 tbsp",
     "qty": 2,
     "grams": 60,
     "breakdown": [
@@ -18711,10 +18243,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 394
    }
   ],
-  "kcal": 532,
-  "protein": 12.8,
-  "carbs": 69.5,
-  "fat": 23.6,
+  "kcal": 545,
+  "protein": 13.1,
+  "carbs": 71.7,
+  "fat": 24,
   "costInr": null,
   "reviewed": false
  },
@@ -18745,43 +18277,39 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Moong dal, raw",
-      "grams": 25
+      "grams": 81.5
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 13
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Tomato",
-      "grams": 15
+      "grams": 48.9
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 104
+      "grams": 3.3
      }
     ],
-    "kcal": 128,
-    "protein": 6.2,
-    "carbs": 16.8,
-    "fat": 4.4,
-    "fibreG": 4.4,
-    "ironMg": 2.34,
-    "calciumMg": 40,
-    "vitcMg": 3.3,
+    "kcal": 200,
+    "protein": 9.7,
+    "carbs": 26.2,
+    "fat": 6.9,
+    "fibreG": 6.9,
+    "ironMg": 3.65,
+    "calciumMg": 63,
+    "vitcMg": 5.1,
     "b12Ug": 0,
-    "sodiumMg": 393
+    "sodiumMg": 613
    },
    {
     "food": "Rice, cooked",
@@ -18791,20 +18319,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
@@ -18813,43 +18337,43 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Beans poriyal",
     "unit": "katori",
     "qty": 1,
-    "grams": 114,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Green beans",
-      "grams": 100
+      "grams": 131.6
      },
      {
       "ingredient": "Coconut, fresh",
-      "grams": 8
+      "grams": 10.5
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4
+      "grams": 5.3
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 0.7
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 0.5
+      "grams": 0.7
      }
     ],
-    "kcal": 97,
-    "protein": 2.2,
-    "carbs": 8.3,
-    "fat": 7.1,
-    "fibreG": 3.5,
-    "ironMg": 1.28,
-    "calciumMg": 40,
-    "vitcMg": 12.5,
+    "kcal": 128,
+    "protein": 2.9,
+    "carbs": 11,
+    "fat": 9.3,
+    "fibreG": 4.6,
+    "ironMg": 1.68,
+    "calciumMg": 52,
+    "vitcMg": 16.4,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 522
    },
    {
     "food": "Curd, plain",
@@ -18868,10 +18392,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 500,
-  "protein": 17.2,
-  "carbs": 72.1,
-  "fat": 16.7,
+  "kcal": 616,
+  "protein": 21.6,
+  "carbs": 87,
+  "fat": 21.5,
   "costInr": null,
   "reviewed": false
  },
@@ -18955,20 +18479,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
@@ -18977,53 +18497,53 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Cabbage poriyal",
     "unit": "katori",
     "qty": 1,
-    "grams": 116,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Cabbage",
-      "grams": 100
+      "grams": 129.3
      },
      {
       "ingredient": "Coconut, fresh",
-      "grams": 8
+      "grams": 10.3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 4
+      "grams": 5.2
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 0.7
      },
      {
       "ingredient": "Green chilli",
-      "grams": 2
+      "grams": 2.6
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 0.5
+      "grams": 0.7
      }
     ],
-    "kcal": 92,
-    "protein": 1.7,
-    "carbs": 7.3,
-    "fat": 7,
-    "fibreG": 3.3,
-    "ironMg": 0.74,
-    "calciumMg": 43,
-    "vitcMg": 41.7,
+    "kcal": 119,
+    "protein": 2.2,
+    "carbs": 9.5,
+    "fat": 9,
+    "fibreG": 4.3,
+    "ironMg": 0.96,
+    "calciumMg": 56,
+    "vitcMg": 54,
     "b12Ug": 0,
-    "sodiumMg": 407
+    "sodiumMg": 526
    }
   ],
-  "kcal": 523,
-  "protein": 19.1,
-  "carbs": 55.4,
-  "fat": 25.2,
+  "kcal": 563,
+  "protein": 19.8,
+  "carbs": 60.4,
+  "fat": 27.3,
   "costInr": null,
   "reviewed": false
  },
@@ -19054,51 +18574,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rajma, kidney beans raw",
-      "grams": 30
+      "grams": 45.9
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 38.3
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 45.9
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 6
+      "grams": 9.2
      },
      {
       "ingredient": "Ginger",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2
+      "grams": 3.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 52
+      "grams": 1.5
      }
     ],
-    "kcal": 179,
-    "protein": 8.1,
-    "carbs": 23.6,
-    "fat": 6.6,
-    "fibreG": 9.4,
-    "ironMg": 3.03,
-    "calciumMg": 66,
-    "vitcMg": 8.1,
+    "kcal": 188,
+    "protein": 8.5,
+    "carbs": 24.8,
+    "fat": 7,
+    "fibreG": 9.9,
+    "ironMg": 3.18,
+    "calciumMg": 70,
+    "vitcMg": 8.4,
     "b12Ug": 0,
-    "sodiumMg": 399
+    "sodiumMg": 419
    },
    {
     "food": "Rice, cooked",
@@ -19108,20 +18624,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
@@ -19130,45 +18642,45 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    }
   ],
-  "kcal": 428,
-  "protein": 15.4,
-  "carbs": 69.4,
-  "fat": 10.2,
+  "kcal": 466,
+  "protein": 16.9,
+  "carbs": 74.8,
+  "fat": 11.5,
   "costInr": null,
   "reviewed": false
  },
@@ -19198,51 +18710,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Chana, chickpeas raw",
-      "grams": 35
+      "grams": 51
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 36.4
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 43.7
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 6
+      "grams": 8.7
      },
      {
       "ingredient": "Ginger",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2
+      "grams": 2.9
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 47
+      "grams": 1.4
      }
     ],
-    "kcal": 212,
-    "protein": 8.2,
-    "carbs": 27.7,
-    "fat": 8.5,
-    "fibreG": 6.2,
-    "ironMg": 2.07,
-    "calciumMg": 43,
-    "vitcMg": 8.1,
+    "kcal": 204,
+    "protein": 7.9,
+    "carbs": 26.7,
+    "fat": 8.2,
+    "fibreG": 6,
+    "ironMg": 2,
+    "calciumMg": 42,
+    "vitcMg": 7.8,
     "b12Ug": 0,
-    "sodiumMg": 400
+    "sodiumMg": 384
    },
    {
     "food": "Roti",
@@ -19291,10 +18799,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 464,
-  "protein": 16,
-  "carbs": 70.2,
-  "fat": 16,
+  "kcal": 456,
+  "protein": 15.7,
+  "carbs": 69.2,
+  "fat": 15.7,
   "costInr": null,
   "reviewed": false
  },
@@ -19324,43 +18832,39 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Masoor dal, raw",
-      "grams": 25
+      "grams": 67.6
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 10.8
      },
      {
       "ingredient": "Onion",
-      "grams": 10
+      "grams": 27
      },
      {
       "ingredient": "Tomato",
-      "grams": 15
+      "grams": 40.5
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.3
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 94.5
+      "grams": 2.7
      }
     ],
-    "kcal": 133,
-    "protein": 6.3,
-    "carbs": 17.6,
-    "fat": 4.6,
-    "fibreG": 3.2,
-    "ironMg": 2.19,
-    "calciumMg": 17,
-    "vitcMg": 3.2,
+    "kcal": 189,
+    "protein": 8.9,
+    "carbs": 25.1,
+    "fat": 6.5,
+    "fibreG": 4.5,
+    "ironMg": 3.11,
+    "calciumMg": 24,
+    "vitcMg": 4.6,
     "b12Ug": 0,
-    "sodiumMg": 391
+    "sodiumMg": 555
    },
    {
     "food": "Roti",
@@ -19439,10 +18943,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 395
    }
   ],
-  "kcal": 565,
-  "protein": 18.4,
-  "carbs": 82.9,
-  "fat": 21,
+  "kcal": 621,
+  "protein": 21,
+  "carbs": 90.4,
+  "fat": 22.9,
   "costInr": null,
   "reviewed": false
  },
@@ -19623,97 +19127,93 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 25
+      "grams": 54.8
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 8.8
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 32.9
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
+      "grams": 43.8
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 4.4
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Red chilli powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 81.5
+      "grams": 2.2
      }
     ],
-    "kcal": 139,
-    "protein": 6.1,
-    "carbs": 19.4,
-    "fat": 4.7,
-    "fibreG": 4.6,
-    "ironMg": 2.07,
-    "calciumMg": 48,
-    "vitcMg": 4.9,
+    "kcal": 176,
+    "protein": 7.7,
+    "carbs": 24.5,
+    "fat": 5.9,
+    "fibreG": 5.8,
+    "ironMg": 2.63,
+    "calciumMg": 61,
+    "vitcMg": 6.2,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 501
    },
    {
     "food": "Aloo sabzi",
     "unit": "katori",
     "qty": 1,
-    "grams": 120,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Potato",
-      "grams": 100
+      "grams": 125
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 7
+      "grams": 8.8
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 0.6
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 0.6
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 11
+      "grams": 13.8
      }
     ],
-    "kcal": 142,
-    "protein": 2.2,
-    "carbs": 18,
-    "fat": 7.2,
-    "fibreG": 2.3,
-    "ironMg": 1.43,
-    "calciumMg": 18,
-    "vitcMg": 19.7,
+    "kcal": 178,
+    "protein": 2.7,
+    "carbs": 22.6,
+    "fat": 9,
+    "fibreG": 2.8,
+    "ironMg": 1.79,
+    "calciumMg": 22,
+    "vitcMg": 24.7,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 493
    },
    {
     "food": "Rice, cooked",
@@ -19723,20 +19223,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
@@ -19764,10 +19260,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 142
    }
   ],
-  "kcal": 962,
-  "protein": 35.2,
-  "carbs": 136.4,
-  "fat": 32.7,
+  "kcal": 1048,
+  "protein": 37.5,
+  "carbs": 148.9,
+  "fat": 35.8,
   "costInr": null,
   "reviewed": false
  },
@@ -19830,97 +19326,93 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 25
+      "grams": 54.8
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 8.8
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 32.9
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
+      "grams": 43.8
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 4.4
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Red chilli powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 81.5
+      "grams": 2.2
      }
     ],
-    "kcal": 139,
-    "protein": 6.1,
-    "carbs": 19.4,
-    "fat": 4.7,
-    "fibreG": 4.6,
-    "ironMg": 2.07,
-    "calciumMg": 48,
-    "vitcMg": 4.9,
+    "kcal": 176,
+    "protein": 7.7,
+    "carbs": 24.5,
+    "fat": 5.9,
+    "fibreG": 5.8,
+    "ironMg": 2.63,
+    "calciumMg": 61,
+    "vitcMg": 6.2,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 501
    },
    {
     "food": "Aloo sabzi",
     "unit": "katori",
     "qty": 1,
-    "grams": 120,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Potato",
-      "grams": 100
+      "grams": 125
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 7
+      "grams": 8.8
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 0.6
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 0.6
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.3
      },
      {
       "ingredient": "Water",
-      "grams": 11
+      "grams": 13.8
      }
     ],
-    "kcal": 142,
-    "protein": 2.2,
-    "carbs": 18,
-    "fat": 7.2,
-    "fibreG": 2.3,
-    "ironMg": 1.43,
-    "calciumMg": 18,
-    "vitcMg": 19.7,
+    "kcal": 178,
+    "protein": 2.7,
+    "carbs": 22.6,
+    "fat": 9,
+    "fibreG": 2.8,
+    "ironMg": 1.79,
+    "calciumMg": 22,
+    "vitcMg": 24.7,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 493
    },
    {
     "food": "Rice, cooked",
@@ -19930,20 +19422,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
@@ -19952,47 +19440,47 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Soya chunks fry",
     "unit": "katori",
     "qty": 1,
-    "grams": 100,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Soya chunks, dry",
-      "grams": 30
+      "grams": 45
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 6
+      "grams": 9
      },
      {
       "ingredient": "Onion",
-      "grams": 20
+      "grams": 30
      },
      {
       "ingredient": "Green chilli",
-      "grams": 3
+      "grams": 4.5
      },
      {
       "ingredient": "Curry powder",
-      "grams": 1.5
+      "grams": 2.3
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.5
      },
      {
       "ingredient": "Water",
-      "grams": 38.5
+      "grams": 57.8
      }
     ],
-    "kcal": 166,
-    "protein": 19.6,
-    "carbs": 10.6,
-    "fat": 6.4,
-    "fibreG": 2.8,
-    "ironMg": 3.6,
-    "calciumMg": 122,
-    "vitcMg": 8.8,
+    "kcal": 248,
+    "protein": 29.4,
+    "carbs": 15.9,
+    "fat": 9.6,
+    "fibreG": 4.2,
+    "ironMg": 5.4,
+    "calciumMg": 183,
+    "vitcMg": 13.2,
     "b12Ug": 0,
-    "sodiumMg": 390
+    "sodiumMg": 585
    },
    {
     "food": "Curd, plain",
@@ -20011,10 +19499,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 69
    }
   ],
-  "kcal": 1077,
-  "protein": 47.4,
-  "carbs": 153.3,
-  "fat": 34.5,
+  "kcal": 1245,
+  "protein": 59.5,
+  "carbs": 171.1,
+  "fat": 40.8,
   "costInr": null,
   "reviewed": false
  },
@@ -20040,51 +19528,51 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Mutton curry",
     "unit": "katori",
     "qty": 1,
-    "grams": 203,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Mutton (goat), raw",
-      "grams": 110
+      "grams": 81.3
      },
      {
       "ingredient": "Onion",
-      "grams": 40
+      "grams": 29.6
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 22.2
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 12
+      "grams": 8.9
      },
      {
       "ingredient": "Ginger",
-      "grams": 3
+      "grams": 2.2
      },
      {
       "ingredient": "Garlic",
-      "grams": 3
+      "grams": 2.2
      },
      {
       "ingredient": "Curry powder",
-      "grams": 3
+      "grams": 2.2
      },
      {
       "ingredient": "Salt",
-      "grams": 2
+      "grams": 1.5
      }
     ],
-    "kcal": 264,
-    "protein": 24,
-    "carbs": 8.1,
-    "fat": 15.1,
-    "fibreG": 2.8,
-    "ironMg": 3.94,
-    "calciumMg": 49,
-    "vitcMg": 8.2,
-    "b12Ug": 1.24,
-    "sodiumMg": 871
+    "kcal": 195,
+    "protein": 17.8,
+    "carbs": 6,
+    "fat": 11.2,
+    "fibreG": 2,
+    "ironMg": 2.91,
+    "calciumMg": 36,
+    "vitcMg": 6,
+    "b12Ug": 0.92,
+    "sodiumMg": 644
    },
    {
     "food": "Roti",
@@ -20133,10 +19621,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 516,
-  "protein": 31.8,
-  "carbs": 50.6,
-  "fat": 22.6,
+  "kcal": 447,
+  "protein": 25.6,
+  "carbs": 48.5,
+  "fat": 18.7,
   "costInr": null,
   "reviewed": false
  },
@@ -20161,19 +19649,19 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Egg bhurji",
     "unit": "serving",
     "qty": 1,
-    "grams": 154,
+    "grams": 155,
     "breakdown": [
      {
       "ingredient": "Egg, whole",
-      "grams": 100
+      "grams": 100.7
      },
      {
       "ingredient": "Onion",
-      "grams": 25
+      "grams": 25.2
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
+      "grams": 20.1
      },
      {
       "ingredient": "Oil, sunflower",
@@ -20196,16 +19684,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
       "grams": 0.5
      }
     ],
-    "kcal": 203,
-    "protein": 13.1,
+    "kcal": 204,
+    "protein": 13.2,
     "carbs": 4.4,
-    "fat": 14.6,
+    "fat": 14.7,
     "fibreG": 0.8,
-    "ironMg": 2.16,
-    "calciumMg": 65,
-    "vitcMg": 9.4,
-    "b12Ug": 0.89,
-    "sodiumMg": 532
+    "ironMg": 2.17,
+    "calciumMg": 66,
+    "vitcMg": 9.5,
+    "b12Ug": 0.9,
+    "sodiumMg": 537
    },
    {
     "food": "Roti",
@@ -20245,49 +19733,45 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Moong dal, raw",
-      "grams": 25
+      "grams": 81.5
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 13
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Tomato",
-      "grams": 15
+      "grams": 48.9
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 104
+      "grams": 3.3
      }
     ],
-    "kcal": 128,
-    "protein": 6.2,
-    "carbs": 16.8,
-    "fat": 4.4,
-    "fibreG": 4.4,
-    "ironMg": 2.34,
-    "calciumMg": 40,
-    "vitcMg": 3.3,
+    "kcal": 200,
+    "protein": 9.7,
+    "carbs": 26.2,
+    "fat": 6.9,
+    "fibreG": 6.9,
+    "ironMg": 3.65,
+    "calciumMg": 63,
+    "vitcMg": 5.1,
     "b12Ug": 0,
-    "sodiumMg": 393
+    "sodiumMg": 613
    }
   ],
-  "kcal": 568,
-  "protein": 26.4,
-  "carbs": 60.1,
-  "fat": 26.4,
+  "kcal": 641,
+  "protein": 30,
+  "carbs": 69.5,
+  "fat": 29,
   "costInr": null,
   "reviewed": false
  },
@@ -20346,87 +19830,83 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 22
+      "grams": 55.5
      },
      {
       "ingredient": "Spinach",
-      "grams": 30
+      "grams": 75.6
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 10.1
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 5
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.3
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 90.5
+      "grams": 2.5
      }
     ],
-    "kcal": 122,
-    "protein": 5.8,
-    "carbs": 15.9,
-    "fat": 4.5,
-    "fibreG": 4.1,
-    "ironMg": 2.28,
-    "calciumMg": 63,
-    "vitcMg": 9.1,
+    "kcal": 177,
+    "protein": 8.4,
+    "carbs": 23,
+    "fat": 6.5,
+    "fibreG": 6,
+    "ironMg": 3.3,
+    "calciumMg": 91,
+    "vitcMg": 13.1,
     "b12Ug": 0,
-    "sodiumMg": 416
+    "sodiumMg": 602
    },
    {
     "food": "Bhindi fry",
     "unit": "katori",
     "qty": 1,
-    "grams": 124,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Okra, bhindi",
-      "grams": 100
+      "grams": 121
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 7
+      "grams": 8.5
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 18.1
      },
      {
       "ingredient": "Curry powder",
-      "grams": 1
+      "grams": 1.2
      },
      {
       "ingredient": "Salt",
-      "grams": 1
+      "grams": 1.2
      }
     ],
-    "kcal": 104,
-    "protein": 2.2,
-    "carbs": 9.4,
-    "fat": 7.3,
-    "fibreG": 4,
-    "ironMg": 0.84,
-    "calciumMg": 91,
-    "vitcMg": 24.1,
+    "kcal": 126,
+    "protein": 2.7,
+    "carbs": 11.4,
+    "fat": 8.9,
+    "fibreG": 4.8,
+    "ironMg": 1.02,
+    "calciumMg": 110,
+    "vitcMg": 29.2,
     "b12Ug": 0,
-    "sodiumMg": 396
+    "sodiumMg": 479
    }
   ],
-  "kcal": 581,
-  "protein": 18.7,
-  "carbs": 83.6,
-  "fat": 22.8,
+  "kcal": 658,
+  "protein": 21.8,
+  "carbs": 92.7,
+  "fat": 26.4,
   "costInr": null,
   "reviewed": false
  },
@@ -20450,15 +19930,15 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Grilled chicken breast",
     "unit": "serving",
     "qty": 1,
-    "grams": 172,
+    "grams": 170,
     "breakdown": [
      {
       "ingredient": "Chicken breast, raw",
-      "grams": 150
+      "grams": 148.3
      },
      {
       "ingredient": "Curd, plain",
-      "grams": 15
+      "grams": 14.8
      },
      {
       "ingredient": "Oil, sunflower",
@@ -20477,16 +19957,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
       "grams": 0.5
      }
     ],
-    "kcal": 228,
-    "protein": 34.4,
+    "kcal": 225,
+    "protein": 34,
     "carbs": 1.3,
-    "fat": 8.6,
+    "fat": 8.5,
     "fibreG": 0.3,
     "ironMg": 0.65,
     "calciumMg": 27,
     "vitcMg": 0.8,
-    "b12Ug": 0.38,
-    "sodiumMg": 656
+    "b12Ug": 0.37,
+    "sodiumMg": 647
    },
    {
     "food": "Roti",
@@ -20577,10 +20057,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 412
    }
   ],
-  "kcal": 619,
-  "protein": 44.6,
+  "kcal": 616,
+  "protein": 44.2,
   "carbs": 55.6,
-  "fat": 25.9,
+  "fat": 25.8,
   "costInr": null,
   "reviewed": false
  },
@@ -20604,59 +20084,59 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Chicken curry",
     "unit": "katori",
     "qty": 1,
-    "grams": 233,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Chicken thigh with skin, raw",
-      "grams": 120
+      "grams": 77.3
      },
      {
       "ingredient": "Onion",
-      "grams": 40
+      "grams": 25.8
      },
      {
       "ingredient": "Tomato",
-      "grams": 40
+      "grams": 25.8
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 10
+      "grams": 6.4
      },
      {
       "ingredient": "Curd, plain",
-      "grams": 10
+      "grams": 6.4
      },
      {
       "ingredient": "Ginger",
-      "grams": 3
+      "grams": 1.9
      },
      {
       "ingredient": "Garlic",
-      "grams": 3
+      "grams": 1.9
      },
      {
       "ingredient": "Curry powder",
-      "grams": 3
+      "grams": 1.9
      },
      {
       "ingredient": "Red chilli powder",
-      "grams": 2
+      "grams": 1.3
      },
      {
       "ingredient": "Salt",
-      "grams": 2
+      "grams": 1.3
      }
     ],
-    "kcal": 406,
-    "protein": 21.9,
-    "carbs": 10.4,
-    "fat": 31.2,
-    "fibreG": 3.4,
-    "ironMg": 1.82,
-    "calciumMg": 59,
-    "vitcMg": 11.1,
-    "b12Ug": 0.79,
-    "sodiumMg": 884
+    "kcal": 261,
+    "protein": 14.1,
+    "carbs": 6.7,
+    "fat": 20.1,
+    "fibreG": 2.2,
+    "ironMg": 1.17,
+    "calciumMg": 38,
+    "vitcMg": 7.2,
+    "b12Ug": 0.51,
+    "sodiumMg": 570
    },
    {
     "food": "Roti",
@@ -20705,10 +20185,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 2
    }
   ],
-  "kcal": 658,
-  "protein": 29.7,
-  "carbs": 52.9,
-  "fat": 38.7,
+  "kcal": 513,
+  "protein": 21.9,
+  "carbs": 49.2,
+  "fat": 27.6,
   "costInr": null,
   "reviewed": false
  },
@@ -20733,15 +20213,15 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Fish fry",
     "unit": "serving",
     "qty": 1,
-    "grams": 134,
+    "grams": 135,
     "breakdown": [
      {
       "ingredient": "Fish, tilapia, raw",
-      "grams": 120
+      "grams": 120.9
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 10
+      "grams": 10.1
      },
      {
       "ingredient": "Red chilli powder",
@@ -20760,16 +20240,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
       "grams": 0.5
      }
     ],
-    "kcal": 210,
-    "protein": 24.3,
+    "kcal": 211,
+    "protein": 24.5,
     "carbs": 1.2,
-    "fat": 12.3,
+    "fat": 12.4,
     "fibreG": 0.5,
-    "ironMg": 1.07,
-    "calciumMg": 15,
+    "ironMg": 1.08,
+    "calciumMg": 16,
     "vitcMg": 1.2,
-    "b12Ug": 1.89,
-    "sodiumMg": 644
+    "b12Ug": 1.92,
+    "sodiumMg": 649
    },
    {
     "food": "Rice, cooked",
@@ -20779,20 +20259,16 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 50
-     },
-     {
-      "ingredient": "Water",
-      "grams": 100
+      "grams": 150
      }
     ],
-    "kcal": 183,
-    "protein": 3.6,
-    "carbs": 40,
-    "fat": 0.3,
-    "fibreG": 0.6,
-    "ironMg": 2.16,
-    "calciumMg": 14,
+    "kcal": 196,
+    "protein": 3.8,
+    "carbs": 42.8,
+    "fat": 0.4,
+    "fibreG": 0.7,
+    "ironMg": 2.31,
+    "calciumMg": 15,
     "vitcMg": 0,
     "b12Ug": 0,
     "sodiumMg": 3
@@ -20805,49 +20281,45 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Moong dal, raw",
-      "grams": 25
+      "grams": 81.5
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 13
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Tomato",
-      "grams": 15
+      "grams": 48.9
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 104
+      "grams": 3.3
      }
     ],
-    "kcal": 128,
-    "protein": 6.2,
-    "carbs": 16.8,
-    "fat": 4.4,
-    "fibreG": 4.4,
-    "ironMg": 2.34,
-    "calciumMg": 40,
-    "vitcMg": 3.3,
+    "kcal": 200,
+    "protein": 9.7,
+    "carbs": 26.2,
+    "fat": 6.9,
+    "fibreG": 6.9,
+    "ironMg": 3.65,
+    "calciumMg": 63,
+    "vitcMg": 5.1,
     "b12Ug": 0,
-    "sodiumMg": 393
+    "sodiumMg": 613
    }
   ],
-  "kcal": 521,
-  "protein": 34.1,
-  "carbs": 58,
-  "fat": 17,
+  "kcal": 607,
+  "protein": 38,
+  "carbs": 70.2,
+  "fat": 19.7,
   "costInr": null,
   "reviewed": false
  },
@@ -20871,47 +20343,43 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Khichdi",
     "unit": "katori",
     "qty": 1,
-    "grams": 200,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 35
+      "grams": 83.4
      },
      {
       "ingredient": "Moong dal, raw",
-      "grams": 20
+      "grams": 47.6
      },
      {
       "ingredient": "Ghee",
-      "grams": 5
+      "grams": 11.9
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 1
+      "grams": 2.4
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.2
      },
      {
       "ingredient": "Salt",
-      "grams": 1.5
-     },
-     {
-      "ingredient": "Water",
-      "grams": 137
+      "grams": 3.6
      }
     ],
-    "kcal": 246,
-    "protein": 7.5,
-    "carbs": 41.3,
-    "fat": 5.7,
-    "fibreG": 3.9,
-    "ironMg": 3.8,
-    "calciumMg": 47,
-    "vitcMg": 1,
+    "kcal": 222,
+    "protein": 6.8,
+    "carbs": 37.3,
+    "fat": 5.1,
+    "fibreG": 3.6,
+    "ironMg": 3.44,
+    "calciumMg": 42,
+    "vitcMg": 0.9,
     "b12Ug": 0,
-    "sodiumMg": 588
+    "sodiumMg": 533
    },
    {
     "food": "Kadhi",
@@ -20982,10 +20450,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 209
    }
   ],
-  "kcal": 414,
-  "protein": 15.6,
-  "carbs": 58.7,
-  "fat": 13,
+  "kcal": 390,
+  "protein": 14.9,
+  "carbs": 54.7,
+  "fat": 12.4,
   "costInr": null,
   "reviewed": false
  },
@@ -21105,49 +20573,45 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Sundal, chana",
     "unit": "katori",
     "qty": 1,
-    "grams": 120,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Chana, chickpeas raw",
-      "grams": 35
+      "grams": 110.5
      },
      {
       "ingredient": "Coconut, fresh",
-      "grams": 8
+      "grams": 25.3
      },
      {
       "ingredient": "Oil, groundnut",
-      "grams": 3
+      "grams": 9.5
      },
      {
       "ingredient": "Mustard seeds",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 72.5
+      "grams": 3.2
      }
     ],
-    "kcal": 190,
-    "protein": 7.6,
-    "carbs": 23.4,
-    "fat": 8,
-    "fibreG": 5.1,
-    "ironMg": 1.75,
-    "calciumMg": 23,
-    "vitcMg": 1.7,
+    "kcal": 285,
+    "protein": 11.3,
+    "carbs": 35.1,
+    "fat": 12,
+    "fibreG": 7.6,
+    "ironMg": 2.63,
+    "calciumMg": 34,
+    "vitcMg": 2.6,
     "b12Ug": 0,
-    "sodiumMg": 398
+    "sodiumMg": 596
    }
   ],
-  "kcal": 449,
-  "protein": 15.2,
-  "carbs": 74.4,
-  "fat": 11.4,
+  "kcal": 544,
+  "protein": 18.9,
+  "carbs": 86.1,
+  "fat": 15.4,
   "costInr": null,
   "reviewed": false
  },
@@ -21205,43 +20669,39 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Moong dal, raw",
-      "grams": 25
+      "grams": 81.5
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 13
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.6
      },
      {
       "ingredient": "Tomato",
-      "grams": 15
+      "grams": 48.9
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 104
+      "grams": 3.3
      }
     ],
-    "kcal": 128,
-    "protein": 6.2,
-    "carbs": 16.8,
-    "fat": 4.4,
-    "fibreG": 4.4,
-    "ironMg": 2.34,
-    "calciumMg": 40,
-    "vitcMg": 3.3,
+    "kcal": 200,
+    "protein": 9.7,
+    "carbs": 26.2,
+    "fat": 6.9,
+    "fibreG": 6.9,
+    "ironMg": 3.65,
+    "calciumMg": 63,
+    "vitcMg": 5.1,
     "b12Ug": 0,
-    "sodiumMg": 393
+    "sodiumMg": 613
    },
    {
     "food": "Mixed vegetable curry",
@@ -21302,10 +20762,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 412
    }
   ],
-  "kcal": 512,
-  "protein": 16.7,
-  "carbs": 82.7,
-  "fat": 16.7,
+  "kcal": 584,
+  "protein": 20.2,
+  "carbs": 92.1,
+  "fat": 19.2,
   "costInr": null,
   "reviewed": false
  },
@@ -21363,57 +20823,57 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
    },
    {
     "food": "Palak paneer",
-    "unit": "plate",
+    "unit": "katori",
     "qty": 1,
-    "grams": 277,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Spinach",
-      "grams": 150
+      "grams": 81.4
      },
      {
       "ingredient": "Paneer",
-      "grams": 70
+      "grams": 38
      },
      {
       "ingredient": "Onion",
-      "grams": 30
+      "grams": 16.3
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 8
+      "grams": 4.3
      },
      {
       "ingredient": "Cream, heavy",
-      "grams": 10
+      "grams": 5.4
      },
      {
       "ingredient": "Garlic",
-      "grams": 3
+      "grams": 1.6
      },
      {
       "ingredient": "Ginger",
-      "grams": 2
+      "grams": 1.1
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2
+      "grams": 1.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1.5
+      "grams": 0.8
      }
     ],
-    "kcal": 371,
-    "protein": 18.2,
-    "carbs": 11.8,
-    "fat": 28.5,
-    "fibreG": 5,
-    "ironMg": 4.73,
-    "calciumMg": 324,
-    "vitcMg": 45.5,
-    "b12Ug": 0.58,
-    "sodiumMg": 722
+    "kcal": 201,
+    "protein": 9.9,
+    "carbs": 6.4,
+    "fat": 15.5,
+    "fibreG": 2.7,
+    "ironMg": 2.57,
+    "calciumMg": 176,
+    "vitcMg": 24.7,
+    "b12Ug": 0.32,
+    "sodiumMg": 390
    },
    {
     "food": "Dal tadka",
@@ -21423,61 +20883,57 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 25
+      "grams": 54.8
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 8.8
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 32.9
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
+      "grams": 43.8
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 4.4
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Red chilli powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 81.5
+      "grams": 2.2
      }
     ],
-    "kcal": 139,
-    "protein": 6.1,
-    "carbs": 19.4,
-    "fat": 4.7,
-    "fibreG": 4.6,
-    "ironMg": 2.07,
-    "calciumMg": 48,
-    "vitcMg": 4.9,
+    "kcal": 176,
+    "protein": 7.7,
+    "carbs": 24.5,
+    "fat": 5.9,
+    "fibreG": 5.8,
+    "ironMg": 2.63,
+    "calciumMg": 61,
+    "vitcMg": 6.2,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 501
    }
   ],
-  "kcal": 747,
-  "protein": 31.4,
-  "carbs": 70.1,
-  "fat": 40.6,
+  "kcal": 614,
+  "protein": 24.7,
+  "carbs": 69.8,
+  "fat": 28.8,
   "costInr": null,
   "reviewed": false
  },
@@ -21531,57 +20987,57 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
    },
    {
     "food": "Palak paneer",
-    "unit": "plate",
+    "unit": "katori",
     "qty": 1,
-    "grams": 277,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Spinach",
-      "grams": 150
+      "grams": 81.4
      },
      {
       "ingredient": "Paneer",
-      "grams": 70
+      "grams": 38
      },
      {
       "ingredient": "Onion",
-      "grams": 30
+      "grams": 16.3
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 8
+      "grams": 4.3
      },
      {
       "ingredient": "Cream, heavy",
-      "grams": 10
+      "grams": 5.4
      },
      {
       "ingredient": "Garlic",
-      "grams": 3
+      "grams": 1.6
      },
      {
       "ingredient": "Ginger",
-      "grams": 2
+      "grams": 1.1
      },
      {
       "ingredient": "Curry powder",
-      "grams": 2
+      "grams": 1.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1.5
+      "grams": 0.8
      }
     ],
-    "kcal": 371,
-    "protein": 18.2,
-    "carbs": 11.8,
-    "fat": 28.5,
-    "fibreG": 5,
-    "ironMg": 4.73,
-    "calciumMg": 324,
-    "vitcMg": 45.5,
-    "b12Ug": 0.58,
-    "sodiumMg": 722
+    "kcal": 201,
+    "protein": 9.9,
+    "carbs": 6.4,
+    "fat": 15.5,
+    "fibreG": 2.7,
+    "ironMg": 2.57,
+    "calciumMg": 176,
+    "vitcMg": 24.7,
+    "b12Ug": 0.32,
+    "sodiumMg": 390
    },
    {
     "food": "Dal tadka",
@@ -21591,61 +21047,57 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 25
+      "grams": 54.8
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 4
+      "grams": 8.8
      },
      {
       "ingredient": "Onion",
-      "grams": 15
+      "grams": 32.9
      },
      {
       "ingredient": "Tomato",
-      "grams": 20
+      "grams": 43.8
      },
      {
       "ingredient": "Garlic",
-      "grams": 2
+      "grams": 4.4
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Red chilli powder",
-      "grams": 0.5
+      "grams": 1.1
      },
      {
       "ingredient": "Salt",
-      "grams": 1
-     },
-     {
-      "ingredient": "Water",
-      "grams": 81.5
+      "grams": 2.2
      }
     ],
-    "kcal": 139,
-    "protein": 6.1,
-    "carbs": 19.4,
-    "fat": 4.7,
-    "fibreG": 4.6,
-    "ironMg": 2.07,
-    "calciumMg": 48,
-    "vitcMg": 4.9,
+    "kcal": 176,
+    "protein": 7.7,
+    "carbs": 24.5,
+    "fat": 5.9,
+    "fibreG": 5.8,
+    "ironMg": 2.63,
+    "calciumMg": 61,
+    "vitcMg": 6.2,
     "b12Ug": 0,
-    "sodiumMg": 395
+    "sodiumMg": 501
    }
   ],
-  "kcal": 747,
-  "protein": 31.4,
-  "carbs": 70.1,
-  "fat": 40.6,
+  "kcal": 614,
+  "protein": 24.7,
+  "carbs": 69.8,
+  "fat": 28.8,
   "costInr": null,
   "reviewed": false
  },
@@ -21712,39 +21164,39 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Raita",
     "unit": "katori",
     "qty": 1,
-    "grams": 121,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Curd, plain",
-      "grams": 100
+      "grams": 124
      },
      {
       "ingredient": "Cucumber",
-      "grams": 15
+      "grams": 18.6
      },
      {
       "ingredient": "Onion",
-      "grams": 5
+      "grams": 6.2
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.3
+      "grams": 0.4
      },
      {
       "ingredient": "Salt",
-      "grams": 0.7
+      "grams": 0.9
      }
     ],
-    "kcal": 66,
-    "protein": 3.7,
-    "carbs": 5.8,
-    "fat": 3.3,
+    "kcal": 82,
+    "protein": 4.6,
+    "carbs": 7.2,
+    "fat": 4.1,
     "fibreG": 0.2,
-    "ironMg": 0.3,
-    "calciumMg": 128,
-    "vitcMg": 1.3,
-    "b12Ug": 0.38,
-    "sodiumMg": 318
+    "ironMg": 0.38,
+    "calciumMg": 158,
+    "vitcMg": 1.6,
+    "b12Ug": 0.47,
+    "sodiumMg": 395
    },
    {
     "food": "Papaya",
@@ -21763,10 +21215,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 12
    }
   ],
-  "kcal": 450,
-  "protein": 18.3,
-  "carbs": 60.3,
-  "fat": 15.8,
+  "kcal": 466,
+  "protein": 19.2,
+  "carbs": 61.7,
+  "fat": 16.6,
   "costInr": null,
   "reviewed": false
  },
@@ -22469,65 +21921,61 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "food": "Dal fry",
     "unit": "katori",
     "qty": 1,
-    "grams": 170,
+    "grams": 150,
     "breakdown": [
      {
       "ingredient": "Toor dal, raw",
-      "grams": 30
+      "grams": 48.1
      },
      {
       "ingredient": "Onion",
-      "grams": 20
+      "grams": 32.1
      },
      {
       "ingredient": "Tomato",
-      "grams": 30
+      "grams": 48.1
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 5
+      "grams": 8
      },
      {
       "ingredient": "Ghee",
-      "grams": 3
+      "grams": 4.8
      },
      {
       "ingredient": "Cumin seeds",
-      "grams": 0.5
+      "grams": 0.8
      },
      {
       "ingredient": "Garlic",
-      "grams": 3
+      "grams": 4.8
      },
      {
       "ingredient": "Turmeric powder",
-      "grams": 0.5
+      "grams": 0.8
      },
      {
       "ingredient": "Salt",
-      "grams": 1.5
-     },
-     {
-      "ingredient": "Water",
-      "grams": 76.5
+      "grams": 2.4
      }
     ],
-    "kcal": 195,
-    "protein": 7.3,
-    "carbs": 23.4,
-    "fat": 8.7,
-    "fibreG": 5.4,
-    "ironMg": 2.36,
-    "calciumMg": 58,
-    "vitcMg": 6.6,
+    "kcal": 190,
+    "protein": 7.2,
+    "carbs": 22.9,
+    "fat": 8.5,
+    "fibreG": 5.3,
+    "ironMg": 2.31,
+    "calciumMg": 57,
+    "vitcMg": 6.4,
     "b12Ug": 0,
-    "sodiumMg": 590
+    "sodiumMg": 575
    }
   ],
-  "kcal": 576,
-  "protein": 31.7,
-  "carbs": 65.1,
-  "fat": 24.8,
+  "kcal": 571,
+  "protein": 31.6,
+  "carbs": 64.6,
+  "fat": 24.6,
   "costInr": null,
   "reviewed": false
  },
@@ -22841,10 +22289,10 @@ export const ADD_ONS: AddOn[] = [
   "unit": "katori",
   "qty": 1,
   "grams": 150,
-  "kcal": 128,
-  "protein": 6.2,
-  "carbs": 16.8,
-  "fat": 4.4
+  "kcal": 200,
+  "protein": 9.7,
+  "carbs": 26.2,
+  "fat": 6.9
  },
  {
   "key": "milk",
@@ -22889,10 +22337,10 @@ export const ADD_ONS: AddOn[] = [
   "unit": "katori",
   "qty": 1,
   "grams": 150,
-  "kcal": 179,
-  "protein": 8.1,
-  "carbs": 23.6,
-  "fat": 6.6
+  "kcal": 188,
+  "protein": 8.5,
+  "carbs": 24.8,
+  "fat": 7
  },
  {
   "key": "chana",
@@ -22900,11 +22348,11 @@ export const ADD_ONS: AddOn[] = [
   "food": "Sundal, chana",
   "unit": "katori",
   "qty": 1,
-  "grams": 120,
-  "kcal": 190,
-  "protein": 7.6,
-  "carbs": 23.4,
-  "fat": 8
+  "grams": 150,
+  "kcal": 285,
+  "protein": 11.3,
+  "carbs": 35.1,
+  "fat": 12
  },
  {
   "key": "sprouts",
@@ -22924,11 +22372,11 @@ export const ADD_ONS: AddOn[] = [
   "food": "Fish curry",
   "unit": "katori",
   "qty": 1,
-  "grams": 200,
-  "kcal": 249,
-  "protein": 20.6,
-  "carbs": 8.9,
-  "fat": 14.6
+  "grams": 150,
+  "kcal": 186,
+  "protein": 15.5,
+  "carbs": 6.6,
+  "fat": 11
  },
  {
   "key": "buttermilk",
@@ -22937,9 +22385,9 @@ export const ADD_ONS: AddOn[] = [
   "unit": "glass",
   "qty": 1,
   "grams": 250,
-  "kcal": 98,
-  "protein": 8,
-  "carbs": 11.7,
+  "kcal": 51,
+  "protein": 2.9,
+  "carbs": 4,
   "fat": 2.7
  }
 ];
