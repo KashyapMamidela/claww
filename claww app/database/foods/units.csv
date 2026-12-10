@@ -188,7 +188,8 @@ Lemon rice,plate,300,false
 Tamarind rice,katori,150,true
 Tamarind rice,plate,300,false
 Vegetable pulao,plate,300,true
-Chicken biryani,plate,350,true
+Chicken biryani (home),plate,300,true
+Chicken biryani (restaurant),plate,300,true
 Vegetable biryani,plate,330,true
 Egg biryani,plate,330,true
 Chicken fried rice,plate,300,true
@@ -238,7 +239,7 @@ Mutton curry,katori,203,true
 Prawn fry,serving,128,true
 Idli,idli,40,true
 Plain dosa,dosa,80,true
-Masala dosa,dosa,200,true
+Masala dosa,dosa,264,true
 Uttapam,uttapam,120,true
 Upma,katori,150,true
 Poha,katori,150,true

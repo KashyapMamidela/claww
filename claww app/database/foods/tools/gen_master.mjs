@@ -11,6 +11,19 @@ import './master/more.mjs';
 import './master/words.mjs';
 
 const NL = String.fromCharCode(10);
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+/** [unit, grams] of the default portion: by dish name first, then by category. */
+function portionFor(d, whole) {
+  const n = d.name.toLowerCase();
+  if (d.c === 'rice_dish') return ['plate', /biryani|pulao|pulav/.test(n) ? 300 : 250];
+  if (['curry', 'dal', 'dry_veg', 'dry_nonveg'].includes(d.c)) return ['katori', 150];
+  if (d.c === 'plate') return ['plate', /roti|chapati|paratha|naan/.test(n) ? 280 : 350];
+  if (d.c === 'drink') return d.u[0] === 'peg' ? ['peg', 30] : d.u[0] === 'cup' ? ['cup', clamp(whole, 150, 180)] : ['glass', 250];
+  if (d.c === 'bread') return [d.u[0], clamp(whole, 40, 140)];
+  if (d.c === 'tiffin') return [d.u[0], clamp(whole, 40, 200)];
+  const R = { fruit: [60, 250], fruit_dish: [100, 250], sweet: [15, 150], snack: [15, 200], soup: [180, 250], salad: [100, 200], global_food: [100, 300], side: [20, 150] }[d.c];
+  return [d.u[0] === 'katori' ? 'serving' : d.u[0], R ? Math.round(clamp(whole, R[0], R[1])) : Math.round(whole)];
+}
 const mHead = 'name,aliases,name_hi,name_te,category,region,diet,typical_unit,typical_grams,extra_units';
 const bHead = 'dish,ingredient,household_qty,household_unit,grams';
 const ml = [mHead];
@@ -27,10 +40,15 @@ for (const d of dishes) {
     else byIng.set(ing, [ing, prev[2] === unit ? prev[1] + qty : prev[3] + gr, prev[2] === unit ? unit : 'g', prev[3] + gr]);
   }
   const rows = [...byIng.values()].map(([ing, qty, unit, gr]) => [ing, qty, unit, Math.round(gr * 10) / 10]);
-  const total = Math.round(rows.reduce((a, r) => a + r[3], 0));
+  const whole = rows.reduce((a, r) => a + r[3], 0);
+  // The breakdown is written for a pot; a logged serving is one household portion, so scale every row down to it.
+  const [pUnit, pGrams] = portionFor(d, whole);
+  const k = pGrams / whole;
+  for (const r of rows) { r[1] = Math.round(r[1] * k * 100) / 100; r[3] = Math.round(r[3] * k * 10) / 10; }
+  const total = pGrams;
   const diet = ORDER[Math.max(...rows.map((r) => ORDER.indexOf(info.get(r[0])?.diet ?? 'nonveg')))];
-  const unit = d.u[0] === 'katori' ? 'serving' : d.u[0];
-  const extra = d.u[0] === 'katori' ? 'katori=' + d.u[1] : '';
+  const unit = pUnit;
+  const extra = '';
   ml.push(csvRow([d.name, aliases.join('|'), draftName(d.name, 'hi'), draftName(d.name, 'te'), d.c, d.r, diet, unit, total, extra]));
   for (const r of rows) bl.push(csvRow([d.name, ...r]));
 }

@@ -7937,50 +7937,46 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
   ],
   "items": [
    {
-    "food": "Chicken biryani",
+    "food": "Chicken biryani (home)",
     "unit": "plate",
     "qty": 1,
-    "grams": 350,
+    "grams": 300,
     "breakdown": [
      {
       "ingredient": "Rice, white, raw",
-      "grams": 90
+      "grams": 68
      },
      {
       "ingredient": "Chicken thigh with skin, raw",
-      "grams": 110
+      "grams": 78
      },
      {
       "ingredient": "Oil, sunflower",
-      "grams": 12
-     },
-     {
-      "ingredient": "Ghee",
-      "grams": 5
+      "grams": 3
      },
      {
       "ingredient": "Onion",
-      "grams": 40
+      "grams": 35
      },
      {
       "ingredient": "Curd, plain",
-      "grams": 25
+      "grams": 20
      },
      {
       "ingredient": "Tomato",
-      "grams": 25
+      "grams": 20
      },
      {
       "ingredient": "Ginger",
-      "grams": 4
+      "grams": 3
      },
      {
       "ingredient": "Garlic",
-      "grams": 4
+      "grams": 3
      },
      {
       "ingredient": "Curry powder",
-      "grams": 3
+      "grams": 2.5
      },
      {
       "ingredient": "Red chilli powder",
@@ -7988,23 +7984,23 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
      },
      {
       "ingredient": "Salt",
-      "grams": 3
+      "grams": 2.5
      },
      {
       "ingredient": "Water",
-      "grams": 27
+      "grams": 63
      }
     ],
-    "kcal": 782,
-    "protein": 27.1,
-    "carbs": 83,
-    "fat": 37.6,
-    "fibreG": 4.4,
-    "ironMg": 5.64,
-    "calciumMg": 102,
-    "vitcMg": 9.5,
-    "b12Ug": 0.77,
-    "sodiumMg": 1274
+    "kcal": 498,
+    "protein": 19.8,
+    "carbs": 63.6,
+    "fat": 17.9,
+    "fibreG": 3.7,
+    "ironMg": 4.32,
+    "calciumMg": 81,
+    "vitcMg": 8.1,
+    "b12Ug": 0.57,
+    "sodiumMg": 1050
    },
    {
     "food": "Raita",
@@ -8045,10 +8041,10 @@ export const MEAL_TEMPLATES: MealTemplate[] = [
     "sodiumMg": 318
    }
   ],
-  "kcal": 848,
-  "protein": 30.8,
-  "carbs": 88.8,
-  "fat": 40.9,
+  "kcal": 564,
+  "protein": 23.5,
+  "carbs": 69.4,
+  "fat": 21.2,
   "costInr": null,
   "reviewed": false
  },

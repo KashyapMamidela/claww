@@ -219,3 +219,41 @@ describe('packaged and base foods (Plan 5, task 5)', () => {
     expect(s).toMatch(/ODbL/);
   });
 });
+
+describe('serving sizes and fixes (Opus spot-check, 2026-12-10)', () => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const data: any = loadFoods();
+  const by = new Map(data.ingredients.map((r: { name: string }) => [r.name, r]));
+  const defaultG = (n: string) => Number(data.units.find((u: { food: string; is_default: string }) => u.food === n && u.is_default === 'true').grams);
+  const kcalServing = (n: string) => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const r: any = dishPer100g(data.items.filter((i: { dish: string }) => i.dish === n), by as never);
+    return { per100: r.per100g.kcal_100g as number, serving: (r.per100g.kcal_100g * defaultG(n)) / 100 };
+  };
+  it('keeps every default portion inside its category range, and rejects a pot-sized curry', () => {
+    expect(validate(data).filter((e: string) => /portion/.test(e))).toEqual([]);
+    const row = data.dishes.find((d: { category: string }) => d.category === 'curry');
+    const units = data.units.map((u: { food: string }) => (u.food === row.name ? { ...u, grams: '400' } : u));
+    expect(validate({ ...data, units }).some((e: string) => /default portion 400 g is outside 100-200 g for curry/.test(e))).toBe(true);
+  });
+  it('gives a curry one katori of 150 g, not the whole pot', () => {
+    expect(defaultG('Aloo Masala')).toBe(150);
+    expect(kcalServing('Aloo Masala').serving).toBeLessThan(200);
+  });
+  it('splits chicken biryani into home (~170) and restaurant (~220) kcal per 100 g, home first', () => {
+    expect(kcalServing('Chicken biryani (home)').per100).toBeGreaterThan(155);
+    expect(kcalServing('Chicken biryani (home)').per100).toBeLessThan(185);
+    expect(kcalServing('Chicken biryani (restaurant)').per100).toBeGreaterThan(205);
+    expect(kcalServing('Chicken biryani (restaurant)').per100).toBeLessThan(235);
+    expect(resolveFood(foodsForLookup(data), 'chicken biryani')!.food.name).toBe('Chicken biryani (home)');
+  });
+  it('makes one masala dosa with potato filling 350 to 400 kcal', () => {
+    const k = kcalServing('Masala dosa').serving;
+    expect(k).toBeGreaterThanOrEqual(350);
+    expect(k).toBeLessThanOrEqual(400);
+  });
+  it('gives no Telugu or Tamil local name to a North Indian dish', () => {
+    const row = data.dishes.find((d: { name: string }) => d.name === 'Aloo Masala');
+    expect(row.aliases).not.toMatch(/urulai|bangaladumpa/);
+  });
+});

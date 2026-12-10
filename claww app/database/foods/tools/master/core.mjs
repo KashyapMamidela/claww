@@ -98,7 +98,8 @@ export function loadIngredients() {
   }
   for (const f of ['units.csv', 'units_usda.csv']) for (const r of rd(f)) grams.set(`${r.food}|${r.unit}`, Number(r.grams));
   // names already taken (ingredients and the hand-made dishes): the master list must not duplicate them
-  const taken = new Set([...names, ...rd('dishes.csv').map((r) => r.name)].map((n) => n.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()));
+  // 'Chicken biryani' is split into (home) and (restaurant) in dishes.csv; the bare name stays free for the alias
+  const taken = new Set([...names, 'Chicken biryani', ...rd('dishes.csv').map((r) => r.name)].map((n) => n.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()));
   return { names, grams, info, taken };
 }
 

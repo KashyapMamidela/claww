@@ -81,6 +81,12 @@ export const CATEGORY_KCAL = {
   rice_dish: [60, 260], tiffin: [60, 520], snack: [15, 700], plate: [50, 350], side: [20, 320], soup: [5, 110], salad: [15, 200], global_food: [80, 400],
 };
 
+/** Grams of one default portion by category: a logged serving must be a believable amount, not the whole pot. */
+export const CATEGORY_PORTION_G = {
+  curry: [100, 200], dal: [100, 200], dry_veg: [80, 200], dry_nonveg: [80, 200], side: [20, 200], rice_dish: [200, 350], bread: [30, 150], tiffin: [30, 250],
+  drink: [30, 300], fruit: [60, 250], fruit_dish: [100, 300], sweet: [15, 200], snack: [15, 250], plate: [200, 450], soup: [150, 300], salad: [100, 250], global_food: [80, 350],
+};
+
 /** The master list and its breakdowns become ordinary dishes and dish items (Task 5a). */
 export function masterToRows(masterRows, breakdownRows, ingredientByName) {
   const itemsByDish = new Map();
@@ -141,6 +147,7 @@ export function dishPer100g(itemRows, ingredientByName) {
 
 /** Returns a list of human-readable problems; empty means the data is valid. */
 export function validate({ ingredients, dishes, items, units }) {
+  const defaultG = new Map(units.filter((u) => String(u.is_default) === 'true').map((u) => [u.food, Number(u.grams)]));
   const errors = [];
   const names = new Map(); // name -> kind
   const ingredientByName = new Map();
@@ -210,6 +217,9 @@ export function validate({ ingredients, dishes, items, units }) {
     if (bounds && per100g.kcal_100g !== null && (per100g.kcal_100g < bounds[0] || per100g.kcal_100g > bounds[1])) {
       errors.push(`${where}: ${per100g.kcal_100g.toFixed(0)} kcal/100 g is outside ${bounds[0]}-${bounds[1]} for ${d.category}`);
     }
+    const pr = CATEGORY_PORTION_G[d.category];
+    const pg = defaultG.get(d.name);
+    if (pr && pg !== undefined && (pg < pr[0] || pg > pr[1])) errors.push(`${where}: default portion ${pg} g is outside ${pr[0]}-${pr[1]} g for ${d.category}`);
     const stated = num(d.kcal_100g);
     if (stated !== null && per100g.kcal_100g !== null) {
       const diff = Math.abs(per100g.kcal_100g - stated) / Math.max(stated, 1);

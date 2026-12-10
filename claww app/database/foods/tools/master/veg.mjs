@@ -21,6 +21,21 @@ const VEG = [
   ['Drumstick Leaves', 'Drumstick leaves', 100, 'leaf', ['moringa', 'munagaku', 'murungai keerai', 'sahjan']], ['Radish', 'Radish', 120, 'root', ['mooli', 'mullangi', 'mullangi']],
   ['Sweet Potato', 'Sweet potato', 150, 'root', ['shakarkandi', 'chilagada dumpa', 'genasu']], ['Mixed Veg', 'Mixed vegetables, frozen cooked', 160, 'mixed', ['mix veg', 'mixed vegetables', 'vegetable curry']],
 ];
+
+const LANG = {
+  te: 'bangaladumpa kosu palakura menthi kura bendakaya vankaya gummadikaya aratikaya dosakaya beerakaya kakarakaya dondakaya boodida gummadikaya chamadumpa munagaku chilagada dumpa panasa kanda gadda mullangi',
+  ta: 'urulai urulaikizhangu avarakkai pattani keerai venthaya vendakkai kathirikai poosanikai vazhakkai sorakkai peerkangai pavakkai kovakkai poosani murungai senai seppankizhangu maravalli donmilagai mullangi',
+  kn: 'muttakose soppu bende badane sorekayi heerekayi hagalakayi halasu genasu mogu',
+  ml: 'chakka chena chembu kappa kumbalanga',
+  mr: 'batata',
+};
+const REGION_LANGS = { andhra: ['te'], telangana: ['te'], tamil: ['ta'], karnataka: ['kn'], kerala: ['ml', 'ta'], south: ['te', 'ta', 'kn', 'ml'], maharashtra: ['mr'], gujarat: ['mr'], goa: ['mr'] };
+/** Words of a regional language are aliases only for styles of that region; unlisted words (Hindi, English) are universal. */
+function localOk(word, region) {
+  const langs = Object.entries(LANG).filter(([, ws]) => ws.split(' ').some((w) => word.toLowerCase().split(' ').includes(w))).map(([l]) => l);
+  if (langs.length === 0) return true;
+  return langs.some((l) => (REGION_LANGS[region] ?? []).includes(l));
+}
 const isLeaf = (k) => k === 'leaf';
 const isGourd = (k) => k === 'gourd';
 const wet = (k) => (k === 'leaf' ? 10 : 0);
@@ -59,7 +74,8 @@ for (const [title, ing, qty, kind, loc] of VEG) {
     if ((KIND_SKIP[kind] ?? []).some((s) => pattern.includes(s))) continue;
     const word = words[0];
     const al = [];
-    for (const l of loc) for (const w of words.slice(0, 2)) al.push(`${l} ${w}`);
+    // a local name is only an alias for a style of its own region (no Telugu word on a North Indian dish)
+    for (const l of loc) if (localOk(l, region)) for (const w of words.slice(0, 2)) al.push(`${l} ${w}`);
     const grams = 0;
     add(name, { c: isGourd(kind) || kind === 'leaf' || ['Sabzi', 'Masala', 'Kura', 'Pulusu', 'Kuzhambu', 'Theeyal', 'Torkari', 'Gojju', 'Kadhi Style', 'Pappu', 'Kootu'].some((s) => pattern.includes(s)) ? 'curry' : 'dry_veg', r: region, cuisine, u: ['katori', 150], items: build(ing, qty, kind), al, grams });
   }
