@@ -164,8 +164,15 @@ export function preloadFoods(): Promise<void> {
   return started;
 }
 
+let firstSearchLogged = false;
 export async function searchFoodDb(query: string, limit = 8): Promise<Food[]> {
-  return searchFoods(await loadFoods(), query, limit, await readUses());
+  const t0 = Date.now();
+  const r = searchFoods(await loadFoods(), query, limit, await readUses());
+  if (__DEV__ && !firstSearchLogged) {
+    firstSearchLogged = true;
+    console.log(`[perf] first food search ${Date.now() - t0} ms (${foodsStatus()})`);
+  }
+  return r;
 }
 
 export async function resolveFoodDb(input: string): Promise<Resolved | null> {

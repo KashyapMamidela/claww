@@ -33,7 +33,7 @@ export default function OnboardingTrain() {
       <OnboardingTopBar step={5} totalSteps={7} accent={AREA_COLORS.workouts} showBack />
       <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 24, paddingBottom: 24, gap: 14 }}>
         <View style={{ gap: 6 }}>
-          <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>Set up your plan · step 3 of 5 · about a minute</Text>
+          <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>Set up your plan · step 6 of 7 · about a minute</Text>
           <Text style={{ color: COLORS.fg, fontSize: 34, fontVariant: ['tabular-nums'], letterSpacing: -0.8, lineHeight: 38, fontFamily: BG[800] }}>How do you like to train?</Text>
           <Text style={{ color: COLORS.textMuted, fontSize: 15, lineHeight: 22, fontFamily: BG[400] }}>Pick any. We mix them into one week.</Text>
         </View>
