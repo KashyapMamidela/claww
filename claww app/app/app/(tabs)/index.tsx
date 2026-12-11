@@ -63,6 +63,9 @@ import { slotViews, type MealSlot } from '../../lib/mealPlanView';
 import { ensureMealPlans, replanToday, type StoredPlan } from '../../lib/mealPlanData';
 import { plannedToMeal } from '../../lib/mealPlanMeal';
 import { SKIPPED } from '../../lib/catchUp';
+import { plannedPortionsOk, openPlannedInEditor } from '../../lib/plannedGate';
+import { plannedTime } from '../../lib/plannedPortion';
+
 import type { MealType } from '../../lib/data';
 import { useBurnedToday } from '../../lib/useBurnedToday';
 import { BURN_GOAL_FLOOR, BURN_GOAL_MAX, burnedPct, stepBurnedGoal } from '../../lib/burnGoal';
@@ -632,6 +635,8 @@ function HomePopulated() {
   const ateAsPlanned = async (slot: MealSlot) => {
     const planned = plan?.meals.find((m) => m.meal === slot);
     if (!planned || logging) return;
+    // R58: a portion the person has not seen is never logged in one tap.
+    if (!(await plannedPortionsOk(planned))) return openPlannedInEditor(planned, router.push);
     setLogging(true);
     const row = await saveMeal(typeOf(slot), plannedToMeal(planned));
     setLogging(false);
@@ -641,7 +646,7 @@ function HomePopulated() {
   const skipMeal = async (slot: MealSlot) => {
     if (logging) return;
     setLogging(true);
-    const row = await saveMeal(typeOf(slot), SKIPPED);
+    const row = await saveMeal(typeOf(slot), { ...SKIPPED, loggedAt: plannedTime(slot).toISOString() });
     setLogging(false);
     await replanAfter(row);
   };

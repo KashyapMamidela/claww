@@ -124,3 +124,22 @@ describe('leftTodayLine (v2 plan 2 review I3)', () => {
     expect(leftTodayLine(dailyTargets({ calories: 2000, protein_g: 120, carbs_g: 0, fats_g: 0 }), 500, 20)).toBe('1,500 kcal and 100 g protein left today');
   });
 });
+
+import { loggedJustNow } from './nutritionLogic';
+describe('usuals keep their items (D5) and double logs ask (D7)', () => {
+  const NOW2 = new Date('2026-12-11T12:00:00Z');
+  it('a usual carries the latest meal items and nutrients', () => {
+    const items = [{ food: 'Roti', unit: 'piece', qty: 2, grams: 80 }];
+    const rows = [0, 1].map((d) => ({ description: 'Roti sabzi', calories: 300, protein_g: 9, carbs_g: 40, fats_g: 8, meal_type: 'Lunch', logged_at: new Date(NOW2.getTime() - (d + 1) * 86_400_000).toISOString(), items, nutrients: { fibreG: 4 } }));
+    const u = usualsFrom(rows, NOW2)[0];
+    expect(u.items).toEqual(items);
+    expect(u.nutrients).toEqual({ fibreG: 4 });
+  });
+  it('the same meal type within 5 minutes is found, a skipped one or an older one is not', () => {
+    const mk = (min: number, type = 'Lunch', plan_status: string | null = null) => ({ meal_type: type, logged_at: new Date(NOW2.getTime() - min * 60_000).toISOString(), plan_status });
+    expect(loggedJustNow([mk(3)], 'Lunch', NOW2)).not.toBeNull();
+    expect(loggedJustNow([mk(6)], 'Lunch', NOW2)).toBeNull();
+    expect(loggedJustNow([mk(2, 'Dinner')], 'Lunch', NOW2)).toBeNull();
+    expect(loggedJustNow([mk(2, 'Lunch', 'skipped')], 'Lunch', NOW2)).toBeNull();
+  });
+});

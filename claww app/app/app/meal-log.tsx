@@ -274,7 +274,7 @@ export default function MealLogScreen() {
       const dish = text.trim().replace(/\s+/g, ' ');
       const name = dish.charAt(0).toUpperCase() + dish.slice(1);
       startCheck({ source: 'text', mealType: (mealType as string) || mealForClock(new Date().getHours()), dish: name, items: [estimateItem(name, result.meal)] });
-      router.push('/scan-check');
+      router.push('/meal-editor');
       return;
     }
     setReviewing(result.meal);

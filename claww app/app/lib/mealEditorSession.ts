@@ -12,6 +12,8 @@ export interface EditorSession {
   photo?: { base64: string; mimeType: string };
   /** Scan answers kept with the meal. */
   context?: { place: string; oil: string; portion: string };
+  /** Runs once the meal is saved (the scanner's opt-in correction record). */
+  afterSave?: (info: { photoPath: string | null; draft: MealDraft }) => void;
 }
 
 let session: EditorSession | null = null;

@@ -645,6 +645,8 @@ export interface EstimatedMeal {
   fats_g: number;
   /** Set when a photo was captured/reused for this meal — a Storage path (see uploadMealPhoto), not a URL. */
   photoPath?: string | null;
+  /** When it was eaten (ISO), if not now: a skipped meal is stamped with the meal's planned time. */
+  loggedAt?: string;
   /** NG PHASE 8: how it was logged, what it was made of and its micronutrients (from the food database). */
   planStatus?: 'as_planned' | 'swapped' | 'extra' | 'skipped';
   items?: { food: string; unit: string; qty: number; grams: number }[];
@@ -840,7 +842,7 @@ export async function saveMeal(userId: string, mealType: MealType, meal: Estimat
   // NG PHASE 14: the meal is stored on the phone first with its own id and sent from there, so a bad signal or airplane
   // mode loses nothing; the columns an older database lacks are dropped on the way. XP is awarded when it is really saved.
   const id = newClientId();
-  const loggedAt = new Date().toISOString();
+  const loggedAt = meal.loggedAt ?? new Date().toISOString();
   const outcome = await writeOrQueue(id, {
     op: 'insert',
     table: 'meal_logs',

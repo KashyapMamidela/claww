@@ -9,7 +9,7 @@ import { useAppState, type MealLogRow } from '../lib/appState';
 import { getMealLogsBetween, getProfile, type NutritionDefaults } from '../lib/data';
 import { MICRO_LABELS, microTargets, nextMealFor, normaliseSex, rateMeal, sodiumOver, sumMicros, type MicroKey } from '../lib/diaryLogic';
 import { MealCard } from '../components/nutrition/MealCard';
-import { MealDetailModal } from '../components/MealDetailModal';
+import { openLoggedMeal } from '../lib/openEditor';
 import { Display } from '../components/ui/Typography';
 import { BackTile } from '../components/ui/BackTile';
 import { Icon } from '../components/ui/Icon';
@@ -46,7 +46,6 @@ export default function DiaryScreen() {
   const [age, setAge] = useState<number | null>(null);
   const [sex, setSex] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
-  const [editing, setEditing] = useState<MealLogRow | null>(null);
 
   useFocusEffect(
     useCallback(() => {
@@ -216,7 +215,7 @@ export default function DiaryScreen() {
                     </View>
                   ))}
                   {chips.every(([, v]) => typeof v !== 'number') ? <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[400] }}>No micronutrient data for this entry.</Text> : null}
-                  <Pressable onPress={() => setEditing(m)} accessibilityRole="button" accessibilityLabel="Edit this entry" style={{ minHeight: 44, borderRadius: 12, borderWidth: 1, borderColor: COLORS.greenBorderMd, backgroundColor: 'rgba(34,197,94,0.1)', paddingHorizontal: 16, justifyContent: 'center' }}>
+                  <Pressable onPress={() => openLoggedMeal(m, router.push)} accessibilityRole="button" accessibilityLabel="Edit this entry" style={{ minHeight: 44, borderRadius: 12, borderWidth: 1, borderColor: COLORS.greenBorderMd, backgroundColor: 'rgba(34,197,94,0.1)', paddingHorizontal: 16, justifyContent: 'center' }}>
                     <Text style={{ color: G, fontSize: 15, fontFamily: BG[800] }}>Edit</Text>
                   </Pressable>
                 </View>
@@ -227,7 +226,6 @@ export default function DiaryScreen() {
       </ScrollView>
       {/* Content scrolls under the status bar, so the bar gets its own backing. */}
       <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, height: insets.top, backgroundColor: 'rgba(5,5,5,0.92)' }} />
-      <MealDetailModal meal={editing} onClose={() => setEditing(null)} />
     </View>
   );
 }

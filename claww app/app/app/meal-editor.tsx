@@ -3,6 +3,9 @@ import { Image, Pressable, ScrollView, Text, TextInput, View } from 'react-nativ
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS, BG } from '../lib/theme';
+import { useSignedMealPhoto } from '../components/MealPhoto';
+import { deletePlate, saveMealAsPlate, usePlates } from '../lib/platesData';
+import { hasPlate } from '../lib/plates';
 import { useAppState, type MealType } from '../lib/appState';
 import { uploadMealPhoto } from '../lib/data';
 import { getEditorSession, setEditorSession } from '../lib/mealEditorSession';
@@ -10,6 +13,8 @@ import { addItem, applyStyle, draftTotals, nudgeGrams, removeItem, setItemQuanti
 import { foodToDraftItem, searchWordFor } from '../lib/draftBuild';
 import { loadFoods, recordFoodUse, searchFoodDb } from '../lib/foodDb';
 import type { Food } from '../lib/foodLookup';
+import { confirmLogAgain } from '../lib/confirmAgain';
+import { requestFood } from '../lib/foodRequests';
 import { ensureMealPlans, replanToday } from '../lib/mealPlanData';
 import { BackTile } from '../components/ui/BackTile';
 import { Button } from '../components/ui/Button';
@@ -39,7 +44,7 @@ export default function MealEditorScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const toast = useToast();
-  const { userId, meals, saveMeal, editMeal } = useAppState();
+  const { userId, meals, saveMeal, editMeal, removeMeal } = useAppState();
   const session = getEditorSession();
   const [draft, setDraft] = useState<MealDraft | null>(session?.draft ?? null);
   const [foodsById, setFoodsById] = useState<Map<number, Food>>(new Map());
@@ -47,6 +52,9 @@ export default function MealEditorScreen() {
   const [pickFor, setPickFor] = useState<string | 'add' | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const signedPhoto = useSignedMealPhoto(session?.editing?.photo_url);
+  const { plates } = usePlates(userId);
 
   useEffect(() => {
     loadFoods().then((all) => setFoodsById(new Map(all.map((f) => [f.id, f])))).catch(() => {});
@@ -78,6 +86,13 @@ export default function MealEditorScreen() {
   const hasSaucy = draft.items.some((i) => i.per100 && SAUCY.test(i.name) && i.key !== 'oil');
   const firstFood = draft.items.find((i) => i.foodId !== null)?.foodId ?? null;
   const set = (d: MealDraft) => setDraft(d);
+
+  // Removing something the database did not know tells us it is missing, so it can be checked and added.
+  const remove = (key: string) => {
+    const gone = draft.items.find((i) => i.key === key);
+    if (gone && !gone.per100 && userId) requestFood(userId, gone.name, draft.source === 'scan' ? 'scan' : 'describe');
+    set(removeItem(draft, key));
+  };
 
   const replaceItem = (key: string, food: Food) => set({ ...draft, items: draft.items.map((i) => (i.key === key ? foodToDraftItem(food, 1, undefined, key) : i)) });
 
@@ -120,6 +135,10 @@ export default function MealEditorScreen() {
       router.back();
       return;
     }
+    if (!(await confirmLogAgain(meals, type))) {
+      setSaving(false);
+      return;
+    }
     const photoPath = session.photo ? await uploadMealPhoto(userId, session.photo.base64, session.photo.mimeType) : null;
     const plan = await ensureMealPlans(userId).catch(() => null);
     const planned = !!plan?.meals.some((m) => m.meal === type.toLowerCase());
@@ -130,9 +149,35 @@ export default function MealEditorScreen() {
       return;
     }
     draft.items.forEach((i) => i.foodId !== null && recordFoodUse(i.foodId).catch(() => {}));
+    session.afterSave?.({ photoPath, draft });
     replanToday(userId, [...meals, row]).catch(() => {});
     setEditorSession(null);
     router.dismissTo('/(tabs)/nutrition');
+  };
+
+  const skipped = editing?.plan_status === 'skipped';
+  const isPlate = !!editing && hasPlate(plates, editing.description);
+  const togglePlate = async () => {
+    if (!userId || !editing) return;
+    if (isPlate) {
+      const p = plates.find((x) => x.name.trim().toLowerCase() === editing.description.trim().toLowerCase());
+      if (p) await deletePlate(userId, p.id);
+    } else await saveMealAsPlate(userId, editing);
+  };
+  const deleteMeal = async () => {
+    if (!editing || saving) return;
+    if (!confirmDelete) return setConfirmDelete(true);
+    setSaving(true);
+    const ok = await removeMeal(editing.id);
+    if (!ok) {
+      setSaving(false);
+      setError('Could not delete it. Check your connection and try again.');
+      return;
+    }
+    if (userId) replanToday(userId, meals.filter((m) => m.id !== editing.id)).catch(() => {});
+    setEditorSession(null);
+    toast.show({ message: skipped ? 'Skip undone' : 'Meal deleted' });
+    router.back();
   };
 
   const when = new Date(draft.at.length > 10 ? draft.at : Date.now());
@@ -149,7 +194,7 @@ export default function MealEditorScreen() {
       </View>
 
       <ScrollView contentContainerStyle={{ paddingBottom: BUTTON_H + insets.bottom + 40, gap: 14 }} keyboardShouldPersistTaps="handled">
-        {draft.photoUri ? <Image source={{ uri: draft.photoUri }} style={{ marginHorizontal: 16, height: 170, borderRadius: 20 }} resizeMode="cover" accessibilityLabel="Your photo" /> : null}
+        {draft.photoUri || signedPhoto ? <Image source={{ uri: (draft.photoUri || signedPhoto) as string }} style={{ marginHorizontal: 16, height: 170, borderRadius: 20 }} resizeMode="cover" accessibilityLabel="Your photo" /> : null}
 
         <View style={{ paddingHorizontal: 16, gap: 12 }}>
           <TextInput
@@ -201,7 +246,7 @@ export default function MealEditorScreen() {
               suggestions={suggest[i.key] ?? []}
               onNudge={(d) => set(nudgeGrams(draft, i.key, d))}
               onQuantity={(q, u, g) => set(setItemQuantity(draft, i.key, q, u, g))}
-              onRemove={() => set(removeItem(draft, i.key))}
+              onRemove={() => remove(i.key)}
               onPick={(f) => replaceItem(i.key, f)}
               onSearch={() => setPickFor(i.key)}
             />
@@ -233,11 +278,23 @@ export default function MealEditorScreen() {
             <ReportWrong foodId={firstFood} />
           </View>
         ) : null}
+        {editing ? (
+          <View style={{ paddingHorizontal: 16, gap: 10 }}>
+            {!skipped ? (
+              <Button variant="secondary" fullWidth onPress={togglePlate} icon={<Icon name={isPlate ? 'check' : 'plus'} size={16} color={G} />}>
+                {isPlate ? 'Saved as my plate' : 'Save as my plate'}
+              </Button>
+            ) : null}
+            <Button variant="ghost" fullWidth onPress={deleteMeal} accent={COLORS.danger}>
+              {confirmDelete ? (skipped ? 'Tap again to undo the skip' : 'Tap again to delete') : skipped ? 'Undo skipped' : 'Delete this meal'}
+            </Button>
+          </View>
+        ) : null}
         {error ? <Text style={{ color: COLORS.danger, paddingHorizontal: 16, fontSize: 14, fontFamily: BG[600] }}>{error}</Text> : null}
       </ScrollView>
 
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 16, paddingTop: 10, paddingBottom: insets.bottom + 12, backgroundColor: COLORS.bg }}>
-        <Button fullWidth size="lg" disabled={draft.items.length === 0} saving={saving} onPress={save}>
+        <Button fullWidth size="lg" disabled={draft.items.length === 0 || skipped} saving={saving} onPress={save}>
           {incomplete ? `Save without ${missing[0]}${missing.length > 1 ? ` +${missing.length - 1}` : ''}` : editing ? 'Save changes' : 'Looks right, log it'}
         </Button>
       </View>

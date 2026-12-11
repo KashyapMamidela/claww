@@ -224,7 +224,7 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
     startCheck({ source: 'search', mealType, dish: picked.name, items: [{ key: 's0', heard: picked.name, food: picked, qty, unit: g.unit, grams: Math.round(g.grams) }] });
     reset();
     onClose();
-    router.push('/scan-check');
+    router.push('/meal-editor');
   };
 
   return (

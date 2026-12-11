@@ -3,6 +3,8 @@
 
 // ─── Usuals: what you eat most, one tap ──────────────────────────────────────────────────────────────────────
 
+export type MicroSet = { fibreG?: number | null; ironMg?: number | null; calciumMg?: number | null; vitcMg?: number | null; b12Ug?: number | null; sodiumMg?: number | null };
+
 export interface LoggedMeal {
   description: string;
   calories: number | null;
@@ -11,6 +13,8 @@ export interface LoggedMeal {
   fats_g: number | null;
   meal_type: string | null;
   logged_at: string;
+  items?: { food: string; unit: string; qty: number; grams: number }[] | null;
+  nutrients?: MicroSet | null;
 }
 
 export interface Usual {
@@ -22,6 +26,9 @@ export interface Usual {
   fats: number;
   count: number;
   mealType: string | null;
+  /** D5: what the meal was made of, kept so a one-tap usual logs its items and micronutrients too. */
+  items?: { food: string; unit: string; qty: number; grams: number }[];
+  nutrients?: MicroSet;
 }
 
 export const USUALS_DAYS = 14;
@@ -56,6 +63,8 @@ export function usualsFrom(meals: LoggedMeal[], now: Date = new Date()): Usual[]
       fats: Math.round(latest.fats_g ?? 0),
       count: rows.length,
       mealType,
+      ...(latest.items?.length ? { items: latest.items } : {}),
+      ...(latest.nutrients ? { nutrients: latest.nutrients } : {}),
       latest: new Date(latest.logged_at).getTime(),
     });
   }
@@ -263,4 +272,14 @@ export function dailyTargets(saved: { calories: number; protein_g: number; carbs
 export function leftTodayLine(goals: DailyTargets, consumedKcal: number, proteinG: number): string {
   if (goals.source === 'none') return 'Set your target to see what is left today';
   return `${Math.max(0, goals.kcal - consumedKcal).toLocaleString('en-IN')} kcal and ${Math.max(0, goals.protein - proteinG)} g protein left today`;
+}
+
+// ─── D7: the same meal logged twice by accident ──────────────────────────────────────────────────────────────
+
+export const AGAIN_MINUTES = 5;
+
+/** The meal of this type logged in the last 5 minutes, if any: logging another asks "Log it again?". */
+export function loggedJustNow<T extends { meal_type: string | null; logged_at: string; plan_status?: string | null }>(meals: T[], mealType: string, now: Date = new Date()): T | null {
+  const from = now.getTime() - AGAIN_MINUTES * 60_000;
+  return meals.find((m) => m.meal_type === mealType && m.plan_status !== 'skipped' && new Date(m.logged_at).getTime() >= from && new Date(m.logged_at).getTime() <= now.getTime()) ?? null;
 }

@@ -55,6 +55,8 @@ export default function ScanScreen() {
   const [outcome, setOutcome] = useState<ScanOutcome | null>(null);
   const [context, setContext] = useState<ScanContext>(DEFAULT_CONTEXT);
   const [past, setPast] = useState<Awaited<ReturnType<typeof getPastScans>>>([]);
+  // R25: the answers sheet waits for the saved answers, so the rows never change under a finger.
+  const [answersReady, setAnswersReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const [torch, setTorch] = useState(false);
   const [photoH, setPhotoH] = useState(300);
@@ -71,11 +73,17 @@ export default function ScanScreen() {
   const leaving = useRef(false);
 
   useEffect(() => {
-    if (!userId) return;
-    getPastScans(userId).then((p) => {
-      setPast(p);
-      setContext(habitContext(p));
-    });
+    if (!userId) {
+      setAnswersReady(true);
+      return;
+    }
+    getPastScans(userId)
+      .then((p) => {
+        setPast(p);
+        setContext(habitContext(p));
+      })
+      .catch(() => {})
+      .finally(() => setAnswersReady(true));
   }, [userId]);
 
   const start = (uri: string, base64: string, mimeType: string, width?: number, height?: number) => {
@@ -272,7 +280,8 @@ export default function ScanScreen() {
       {photo ? (
         <View style={{ flex: 1, backgroundColor: COLORS.card, borderTopLeftRadius: 28, borderTopRightRadius: 28, marginTop: -26, overflow: 'hidden', borderTopWidth: 1, borderColor: 'rgba(255,255,255,0.08)' }}>
           <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: insets.bottom + 18, gap: 18 }}>
-            <ScanQuestions
+            {!answersReady ? <View style={{ height: 230 }} accessibilityLabel="Loading your saved answers" /> : null}
+            {answersReady ? <ScanQuestions
               context={context}
               onChange={setContext}
               reading={reading}
@@ -282,7 +291,7 @@ export default function ScanScreen() {
               rows={rowsFor(prefs, oilNeeded, expanded)}
               onShowAll={() => setExpanded(true)}
               oilAuto={oilAuto && !expanded}
-            />
+            /> : null}
             {blocked ? (
               <View accessibilityRole="alert" style={{ gap: 10, padding: 14, borderRadius: 16, backgroundColor: 'rgba(245,158,11,0.1)', borderWidth: 1, borderColor: 'rgba(245,158,11,0.35)' }}>
                 <Text style={{ color: COLORS.fg, fontSize: 15, lineHeight: 21, fontFamily: BG[600] }}>{blockedText}</Text>

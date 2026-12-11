@@ -3,6 +3,9 @@ import { num } from '../lib/format';
 import { mealTitle } from '../lib/mealPlanMeal';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { plannedPortionsOk, openPlannedInEditor } from '../lib/plannedGate';
+import { plannedTime } from '../lib/plannedPortion';
+
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS, FONT, BG, bg } from '../lib/theme';
 import { useAppState, type MealLogRow } from '../lib/appState';
@@ -96,7 +99,12 @@ export default function CatchUpScreen() {
       await removeMeal(prev.rowId);
       current = current.filter((m) => m.id !== prev.rowId);
     }
-    const row = await saveMeal(cap(slot) as MealType, saved);
+    const planned = plannedFor(slot);
+    if (a.kind === 'planned' && planned && !(await plannedPortionsOk(planned))) {
+      await openPlannedInEditor(planned, router.push);
+      return;
+    }
+    const row = await saveMeal(cap(slot) as MealType, saved.planStatus === 'skipped' ? { ...saved, loggedAt: plannedTime(slot).toISOString() } : saved);
     if (!row) {
       setBusy(false);
       setError('Could not save that. Check your connection and try again.');
