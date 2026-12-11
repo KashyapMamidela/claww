@@ -20,7 +20,7 @@ const DEFAULT_DAYS = defaultWeekdays(4).map((d) => weekdayIndex(d) as number);
 
 export default function OnboardingTrain() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ name: string; age: string; gender: string; goalChoice: string }>();
+  const params = useLocalSearchParams<{ name: string; age: string; gender: string; goalChoice: string; diet?: string }>();
   // Kept in the order picked: the first is the main style and gets the most days.
   const [picked, setPicked] = useState<TrainStyle[]>(['gym']);
   const [weekdays, setWeekdays] = useState<number[]>(DEFAULT_DAYS);
@@ -30,10 +30,10 @@ export default function OnboardingTrain() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.bg }}>
-      <OnboardingTopBar step={4} totalSteps={6} accent={AREA_COLORS.workouts} showBack />
+      <OnboardingTopBar step={5} totalSteps={7} accent={AREA_COLORS.workouts} showBack />
       <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 24, paddingBottom: 24, gap: 14 }}>
         <View style={{ gap: 6 }}>
-          <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>Set up your plan · step 2 of 4 · about a minute</Text>
+          <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>Set up your plan · step 3 of 5 · about a minute</Text>
           <Text style={{ color: COLORS.fg, fontSize: 34, fontVariant: ['tabular-nums'], letterSpacing: -0.8, lineHeight: 38, fontFamily: BG[800] }}>How do you like to train?</Text>
           <Text style={{ color: COLORS.textMuted, fontSize: 15, lineHeight: 22, fontFamily: BG[400] }}>Pick any. We mix them into one week.</Text>
         </View>

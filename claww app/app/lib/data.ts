@@ -73,7 +73,9 @@ export type DietaryRestriction =
   | 'nut_allergy'
   | 'shellfish_allergy'
   | 'halal'
-  | 'kosher';
+  | 'kosher'
+  | 'eggetarian'
+  | 'jain';
 
 export interface PersonalizationProfile {
   name?: string;
@@ -82,6 +84,8 @@ export interface PersonalizationProfile {
   workoutDefaults?: WorkoutDefaults | null;
   /** Polish step 2: the goal picked in onboarding (fat, gain, muscle, strong, fit); the profile goal column keeps the four-value mapping. */
   goalChoice?: string;
+  /** Plan 6 (R44): how the person eats, asked once in onboarding. Non-veg leaves no restriction, so the choice is kept too. */
+  dietChoice?: 'veg' | 'egg' | 'nonveg' | 'vegan' | 'jain';
   /** Plan 5 (R70): what the user has at home: none, dumbbells, bands, pull_up_bar, kettlebell, bench. Empty list = nothing. */
   equipment?: string[];
   nutritionDefaults?: NutritionDefaults | null;

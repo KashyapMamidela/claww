@@ -30,7 +30,7 @@ export default function OnboardingGender() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.bg }}>
-      <OnboardingTopBar step={2} totalSteps={6} accent={COLORS.blue} showBack />
+      <OnboardingTopBar step={2} totalSteps={7} accent={COLORS.blue} showBack />
       <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 32, paddingBottom: 20 }}>
         <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>Last thing about you</Text>
         <Text style={{ color: COLORS.fg, fontSize: 34, fontVariant: ['tabular-nums'], letterSpacing: -0.8, lineHeight: 38, marginTop: 6, fontFamily: BG[800] }}>How do you identify?</Text>

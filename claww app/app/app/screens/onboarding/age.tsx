@@ -41,7 +41,7 @@ export default function OnboardingAge() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.bg }}>
-      <OnboardingTopBar step={1} totalSteps={6} accent={A} showBack />
+      <OnboardingTopBar step={1} totalSteps={7} accent={A} showBack />
       <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 32, paddingBottom: 20 }}>
         <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>{name ? `Nice to meet you, ${name}` : 'Step two'}</Text>
         <Text style={{ color: COLORS.fg, fontSize: 34, fontVariant: ['tabular-nums'], letterSpacing: -0.8, lineHeight: 38, marginTop: 6, fontFamily: BG[800] }}>How old are you?</Text>

@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { COLORS, FONT, BG, bg } from '../../../lib/theme';
 import { useAppState } from '../../../lib/appState';
+import { dietFromRestrictions } from '../../../lib/resourceDefaults';
 import { basicsSummary, hasBasics, profileBasics, useProfile } from '../../../lib/profile';
 import { track } from '../../../lib/analytics';
 import { COOK_OPTIONS, DIET_OPTIONS, SOURCES } from '../../../lib/resourceDefaults';
@@ -50,6 +51,13 @@ export default function MealSetupWhere() {
     // fill once when the profile arrives; never overwrite what is being typed
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [basics.heightCm, basics.weightKg, basics.age]);
+
+  // R44: the diet answered in onboarding is already here; the person only changes it if it is wrong.
+  useEffect(() => {
+    const saved = profile?.personalization_profile?.dietChoice ?? dietFromRestrictions(profile?.personalization_profile?.dietaryRestrictions ?? []);
+    if (saved && getDraft().diet === null) setDraft(patchDraft({ diet: saved }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [profile]);
 
   const update = (patch: Partial<MealSetupDraft>) => setDraft(patchDraft(patch));
   const showInputs = (!known && !loading) || editing;
