@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ScrollView, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, ScrollView, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { COLORS, FONT, BG, bg } from '../../lib/theme';
 import { useAppState, type MealLogRow, type MealType } from '../../lib/appState';
-import { searchFoodDb, recordFoodUse, breakDownFood } from '../../lib/foodDb';
+import { searchFoodDb, recordFoodUse, breakDownFood, foodsStatus } from '../../lib/foodDb';
 import { defaultUnit, gramsFor, nutrientsFor, parseQuery, quickQuantities, unitLabel, unitsFor, type Food } from '../../lib/foodLookup';
 import { BottomSheet } from '../ui/BottomSheet';
 import { Skeleton } from '../ui/Skeleton';
@@ -55,6 +55,15 @@ export function tidyName(raw: string): string {
 }
 
 // A wait under 300 ms shows nothing (no flash); longer, three rows shaped like results, which the real rows replace.
+function LoadingFoods() {
+  return (
+    <View style={{ paddingVertical: 28, alignItems: 'center', gap: 10 }}>
+      <ActivityIndicator color="#9A9AA3" />
+      <Text style={{ color: '#9A9AA3', fontSize: 14 }}>Loading foods…</Text>
+    </View>
+  );
+}
+
 function SearchSkeleton() {
   const [show, setShow] = useState(false);
   useEffect(() => {
@@ -305,7 +314,7 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
                   ))}
                 </View>
               ) : null}
-              {searching && results.length === 0 ? <SearchSkeleton /> : null}
+              {searching && results.length === 0 ? (foodsStatus() === 'loading' ? <LoadingFoods /> : <SearchSkeleton />) : null}
               {results.map((f) => (
                 <PressScale key={f.id} onPress={() => choose(f)} accessibilityRole="button" accessibilityLabel={`${f.name}, ${Math.round(f.kcal100g)} kilocalories per 100 grams`}>
                   <View style={{ minHeight: 56, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: COLORS.border, flexDirection: 'row', alignItems: 'center', gap: 10 }}>

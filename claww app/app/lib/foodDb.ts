@@ -12,6 +12,7 @@ import { chooseFoodList, pickCacheSet, resolveFood, searchFoods, type Food, type
 const CACHE_KEY = 'claww.foodCache.v1';
 const USE_KEY = 'claww.foodUses.v1';
 const CACHE_SIZE = 200;
+const LIST_KEY = 'claww.foodList.v2';
 
 interface CacheShape {
   at: number;
@@ -91,6 +92,11 @@ export async function loadFoods(): Promise<Food[]> {
   if (memory) return memory;
   // Offline: don't hammer the network on every keystroke; try the full list again after a short pause.
   if (fallback && Date.now() - fallback.at < RETRY_AFTER_MS) return fallback.foods;
+  return (await fetchFoods()).foods;
+}
+
+/** Reads the whole table from Supabase (or the offline fallback). `online` says whether the fresh read worked. */
+async function fetchFoods(): Promise<{ foods: Food[]; online: boolean }> {
   // Retired rows (junk combinations, merged duplicates) stay in the table but are hidden here. An older database has no column yet.
   // Supabase returns 1,000 rows per request at most, so the table is read in pages (name is unique, so the order is stable).
   const readAll = (cols: string) => fetchAllPages<FoodRow>((from, to) => supabase.from('foods').select(cols).order('name').range(from, to) as unknown as PromiseLike<{ data: FoodRow[] | null; error: unknown }>);
@@ -102,7 +108,7 @@ export async function loadFoods(): Promise<Food[]> {
   const foods = chooseFoodList({ online, cached });
   if (!online) {
     fallback = { foods, at: Date.now() };
-    return foods;
+    return { foods, online: false };
   }
   fallback = null;
   memory = online;
@@ -112,7 +118,50 @@ export async function loadFoods(): Promise<Food[]> {
   } catch {
     // No cache is fine; the next start fetches again.
   }
-  return online;
+  return { foods: online, online: true };
+}
+
+// Plan 6 task 1: the full list is saved too, so the first search after a cold start has every food at once.
+// shortcut: one AsyncStorage value of about 1-2 MB; if Android refuses to read it back, the load just runs fresh.
+let status: 'idle' | 'loading' | 'ready' | 'error' = 'idle';
+let started: Promise<void> | null = null;
+
+export function foodsStatus(): typeof status {
+  return status;
+}
+
+export function preloadFoods(): Promise<void> {
+  if (started) return started;
+  status = 'loading';
+  started = (async () => {
+    try {
+      const raw = await AsyncStorage.getItem(LIST_KEY);
+      const saved = raw ? (JSON.parse(raw) as CacheShape).foods : null;
+      if (saved?.length && !memory) {
+        memory = saved;
+        status = 'ready';
+      }
+    } catch {
+      // An unreadable saved copy is the same as none.
+    }
+    const had = memory;
+    memory = had; // the saved copy answers searches until the fresh read replaces it
+    const fresh = await fetchFoods().catch(() => ({ foods: [] as Food[], online: false }));
+    if (fresh.online) {
+      status = 'ready';
+      try {
+        await AsyncStorage.setItem(LIST_KEY, JSON.stringify({ at: Date.now(), foods: fresh.foods } satisfies CacheShape));
+      } catch {
+        // Too big or storage full: the next start loads fresh.
+      }
+    } else if (had) {
+      memory = had; // a failed load keeps the saved copy
+      status = 'ready';
+    } else {
+      status = fresh.foods.length ? 'ready' : 'error';
+    }
+  })();
+  return started;
 }
 
 export async function searchFoodDb(query: string, limit = 8): Promise<Food[]> {
@@ -144,4 +193,6 @@ export async function breakDownFood(query: string): Promise<{ ok: true; saved: b
 export function clearFoodMemory(): void {
   memory = null;
   fallback = null;
+  started = null;
+  status = 'idle';
 }
