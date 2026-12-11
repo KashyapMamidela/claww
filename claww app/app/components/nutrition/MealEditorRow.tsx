@@ -135,7 +135,7 @@ export function MealEditorRow({ item, food, suggestions, lookAlikes = [], onNudg
           <Text style={{ color: '#fff', fontSize: 14, fontFamily: BG[700] }}>Remove</Text>
         </View>
       )}
-      onSwipeableOpen={(dir) => dir === 'right' && onRemove()}
+      onSwipeableOpen={() => onRemove()}
     >
       {body}
     </Swipeable>

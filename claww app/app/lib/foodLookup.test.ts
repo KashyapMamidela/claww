@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  chooseFoodList, defaultUnit, gramsFor, matchScore, normalise, nutrientsFor, parseQuery, pickCacheSet, resolveFood, searchFoods, unitsFor,
+  chooseFoodList, defaultUnit, gramsFor, matchScore, normalise, nutrientsFor, parseQuery, pickCacheSet, resolveFood, searchFoods, unitLabel, unitsFor,
   type Food,
 } from './foodLookup';
 
@@ -132,5 +132,12 @@ describe('chooseFoodList (v2 plan 3, R55)', () => {
   it('is empty with neither, and an empty online table is a real answer', () => {
     expect(chooseFoodList({ online: null, cached: null })).toEqual([]);
     expect(chooseFoodList({ online: [], cached: many(200) })).toEqual([]);
+  });
+});
+
+describe('unitLabel', () => {
+  it('does not put a 1 in front of a unit that already starts with a number', () => {
+    expect(unitLabel({ unit: '2 roti', grams: 80 })).toBe('2 roti · 80 g');
+    expect(unitLabel({ unit: 'roti', grams: 40 })).toBe('1 roti · 40 g');
   });
 });

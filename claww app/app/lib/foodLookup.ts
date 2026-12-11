@@ -290,7 +290,7 @@ export function findUnit(food: Food, word: string): FoodUnit | undefined {
 
 /** "1 small bowl (katori) · 150 g" for the unit picker; grams read "grams". */
 export function unitLabel(u: FoodUnit): string {
-  return u.unit === 'g' ? 'grams' : `1 ${u.unit} · ${Math.round(u.grams * 10) / 10} g`;
+  return u.unit === 'g' ? 'grams' : `${/^[\d½¼¾]/.test(u.unit) ? '' : '1 '}${u.unit} · ${Math.round(u.grams * 10) / 10} g`;
 }
 
 /** Quick quantity chips: half, one, one and a half, two of a unit; 50 / 100 / 150 / 200 for grams. */
