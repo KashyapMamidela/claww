@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { COLORS, BG } from '../../lib/theme';
 import { Chip } from '../ui/Chip';
+import { Stepper } from '../ui/Stepper';
 import { Icon } from '../ui/Icon';
-import { unitLabel, unitsFor, type Food } from '../../lib/foodLookup';
+import { unitLabel, unitName, unitsFor, type Food } from '../../lib/foodLookup';
 import Swipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import { itemNutrients, stepFor, type DraftItem } from '../../lib/mealDraft';
 import { looksLikeHerb } from '../../lib/draftBuild';
@@ -68,7 +69,6 @@ export function MealEditorRow({ item, food, suggestions, lookAlikes = [], onNudg
 
   const units = food ? unitsFor(food) : [];
   const step = stepFor(item.unit);
-  const dim = { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 12, borderWidth: 1, borderColor: COLORS.border } as const;
   const body = (
     <View style={{ gap: 10, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: COLORS.border, backgroundColor: COLORS.bg }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -82,15 +82,17 @@ export function MealEditorRow({ item, food, suggestions, lookAlikes = [], onNudg
         </Pressable>
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <Pressable onPress={() => onStep(-1)} disabled={item.quantity <= step} accessibilityRole="button" accessibilityLabel={`One ${item.unit} less`} style={[dim, { opacity: item.quantity <= step ? 0.4 : 1 }]}>
-          <Icon name="minus" size={18} color={COLORS.fg} />
-        </Pressable>
-        <Text style={{ color: COLORS.fg, fontSize: 20, fontFamily: BG[800], minWidth: 48, textAlign: 'center' }}>{fmt(item.quantity)}</Text>
-        <Pressable onPress={() => onStep(1)} accessibilityRole="button" accessibilityLabel={`One ${item.unit} more`} style={dim}>
-          <Icon name="plus" size={18} color={COLORS.fg} />
-        </Pressable>
-        <Text style={{ color: COLORS.textMuted, fontSize: 14, fontFamily: BG[600], flexShrink: 1 }} numberOfLines={1}>{item.unit === 'g' ? '' : item.unit}</Text>
-        <View style={{ flex: 1 }} />
+        <View style={{ flex: 1 }}>
+          <Stepper
+            inline
+            label={item.name}
+            value={fmt(item.quantity)}
+            unit={item.unit === 'g' ? 'g' : unitName(item.unit)}
+            onDecrement={() => onStep(-1)}
+            onIncrement={() => onStep(1)}
+            decrementDisabled={item.quantity <= step}
+          />
+        </View>
         <Pressable onPress={() => food && setOpen((o) => !o)} accessibilityRole="button" accessibilityLabel={`${Math.round(item.grams)} grams. Change the unit`} hitSlop={6} style={{ minHeight: 44, minWidth: 44, justifyContent: 'center', paddingHorizontal: 12, borderRadius: 12, borderWidth: 1, borderColor: COLORS.border }}>
           <Text style={{ color: COLORS.fg, fontSize: 14, fontFamily: BG[700] }}>{Math.round(item.grams)} g {food ? '▾' : ''}</Text>
         </Pressable>

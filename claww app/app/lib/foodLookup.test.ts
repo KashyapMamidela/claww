@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  chooseFoodList, defaultUnit, gramsFor, matchScore, normalise, nutrientsFor, parseQuery, pickCacheSet, resolveFood, searchFoods, unitLabel, unitsFor,
+  chooseFoodList, defaultUnit, gramsFor, matchScore, normalise, nutrientsFor, parseQuery, pickCacheSet, resolveFood, searchFoods, unitLabel, unitName, unitsFor,
   type Food,
 } from './foodLookup';
 
@@ -135,9 +135,16 @@ describe('chooseFoodList (v2 plan 3, R55)', () => {
   });
 });
 
-describe('unitLabel', () => {
-  it('does not put a 1 in front of a unit that already starts with a number', () => {
-    expect(unitLabel({ unit: '2 roti', grams: 80, isDefault: false })).toBe('2 roti · 80 g');
-    expect(unitLabel({ unit: 'roti', grams: 40, isDefault: false })).toBe('1 roti · 40 g');
+describe('unit names', () => {
+  it('shows short names: units only, no amounts, no brackets', () => {
+    expect(unitName('small bowl (katori)')).toBe('bowl');
+    expect(unitName('medium bowl')).toBe('bowl');
+    expect(unitName('roti')).toBe('roti');
+    expect(unitName('glass (250 ml)')).toBe('glass');
+    expect(unitLabel({ unit: 'small bowl (katori)', grams: 150, isDefault: false })).toBe('bowl');
+    expect(unitLabel({ unit: 'g', grams: 1, isDefault: false })).toBe('grams');
+  });
+  it('katori still finds the food (search alias, not a rename)', () => {
+    expect(parseQuery('1 katori dal').unitWord).toBe('katori');
   });
 });

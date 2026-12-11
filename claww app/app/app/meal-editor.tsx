@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Image, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { Alert, BackHandler, Image, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS, BG } from '../lib/theme';
@@ -9,10 +9,13 @@ import { hasPlate } from '../lib/plates';
 import { useAppState, type MealType } from '../lib/appState';
 import { uploadMealPhoto } from '../lib/data';
 import { getEditorSession, setEditorSession } from '../lib/mealEditorSession';
-import { addItem, applyStyle, draftTotals, nudgeGrams, removeItem, scaleItems, setItemQuantity, stepItem, toMealLog, type MealDraft } from '../lib/mealDraft';
+import { addItem, applyStyle, draftTotals, needsOilChoice, visibleMicros, nudgeGrams, removeItem, scaleItems, setItemQuantity, stepItem, toMealLog, type MealDraft } from '../lib/mealDraft';
 import { foodToDraftItem, searchWordFor } from '../lib/draftBuild';
 import { loadFoods, recordFoodUse, searchFoodDb } from '../lib/foodDb';
 import type { Food } from '../lib/foodLookup';
+import { useProfile } from '../lib/profile';
+import { dailyTargets, leavesLine, loggedNote, microTargets } from '../lib/nutritionLogic';
+import { rememberQuantity } from '../lib/unitMemory';
 import { confirmLogAgain } from '../lib/confirmAgain';
 import { requestFood } from '../lib/foodRequests';
 import { ensureMealPlans, replanToday } from '../lib/mealPlanData';
@@ -36,7 +39,6 @@ import { ReportWrong } from '../components/nutrition/ReportWrong';
 
 const G = COLORS.green;
 const AMBER = COLORS.amber;
-const SAUCY = /curry|biryani|masala|gravy|korma|sabzi|sabji|bhaji|kootu|poriyal/i;
 const BUTTON_H = 56;
 
 const fmt = (n: number | null, d = 0) => (n === null ? '–' : String(Math.round(n * 10 ** d) / 10 ** d));
@@ -58,6 +60,24 @@ export default function MealEditorScreen() {
   const [pendingTime, setPendingTime] = useState<TimeValue | null>(null);
   const signedPhoto = useSignedMealPhoto(session?.editing?.photo_url);
   const { plates } = usePlates(userId);
+  const { profile } = useProfile(userId);
+  const [initial] = useState(() => JSON.stringify(session?.draft ?? null));
+  const dirty = !!draft && JSON.stringify(draft) !== initial;
+  // Leaving with unsaved changes asks first; a meal nobody touched leaves at once.
+  const leave = () => {
+    const out = () => { setEditorSession(null); router.back(); };
+    if (!dirty || saving) return out();
+    Alert.alert('Discard changes?', undefined, [{ text: 'Keep editing', style: 'cancel' }, { text: 'Discard', style: 'destructive', onPress: out }]);
+  };
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (!dirty || saving) return false;
+      leave();
+      return true;
+    });
+    return () => sub.remove();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dirty, saving]);
 
   useEffect(() => {
     loadFoods().then((all) => setFoodsById(new Map(all.map((f) => [f.id, f])))).catch(() => {});
@@ -86,7 +106,14 @@ export default function MealEditorScreen() {
   const editing = session.editing;
   const { totals, incomplete, missing } = draftTotals(draft);
   const estimated = draft.items.some((i) => i.estimated) || incomplete;
-  const hasSaucy = draft.items.some((i) => i.per100 && SAUCY.test(i.name) && i.key !== 'oil');
+  const hasSaucy = needsOilChoice(draft);
+  const goals = dailyTargets(profile?.personalization_profile?.nutritionDefaults ?? null);
+  const today = new Date().toDateString();
+  const eaten = meals.filter((m) => m.plan_status !== 'skipped' && m.id !== editing?.id && new Date(m.logged_at).toDateString() === today);
+  const eatenKcal = eaten.reduce((a, m) => a + (m.calories ?? 0), 0);
+  const eatenProtein = eaten.reduce((a, m) => a + (m.protein_g ?? 0), 0);
+  const leaves = leavesLine(goals, eatenKcal, eatenProtein, totals.kcal, totals.proteinG);
+  const micros = visibleMicros(totals as never, microTargets(profile?.age ?? null, profile?.gender === 'male' ? 'male' : profile?.gender === 'female' ? 'female' : null));
   const firstFood = draft.items.find((i) => i.foodId !== null)?.foodId ?? null;
   const set = (d: MealDraft) => setDraft(d);
 
@@ -167,10 +194,11 @@ export default function MealEditorScreen() {
       setError('Could not log it. Check your connection and try again.');
       return;
     }
-    draft.items.forEach((i) => i.foodId !== null && recordFoodUse(i.foodId).catch(() => {}));
+    draft.items.forEach((i) => { if (i.foodId !== null) { recordFoodUse(i.foodId).catch(() => {}); rememberQuantity(i.name, i.quantity, i.unit).catch(() => {}); } });
     session.afterSave?.({ photoPath, draft });
     replanToday(userId, [...meals, row]).catch(() => {});
     setEditorSession(null);
+    toast.show({ message: loggedNote(goals, eatenProtein + totals.proteinG) });
     router.dismissTo('/(tabs)/nutrition');
   };
 
@@ -211,7 +239,7 @@ export default function MealEditorScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: COLORS.bg }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingTop: insets.top + 6, paddingBottom: 8 }}>
-        <BackTile onPress={() => { setEditorSession(null); router.back(); }} />
+        <BackTile onPress={leave} />
         <View style={{ flex: 1 }}>
           <Text style={{ color: COLORS.fg, fontSize: 20, fontFamily: BG[800] }}>{editing ? 'Edit your meal' : 'Check your meal'}</Text>
           <Pressable onPress={openTime} accessibilityRole="button" accessibilityLabel="Change the time you ate" hitSlop={6} style={{ alignSelf: 'flex-start', minHeight: 32, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
@@ -246,16 +274,19 @@ export default function MealEditorScreen() {
             <Text style={{ color: incomplete ? AMBER : COLORS.textMuted, fontSize: 12, fontFamily: BG[700], letterSpacing: 0.6 }}>
               {incomplete ? 'INCOMPLETE' : estimated ? 'TOTAL · ESTIMATED' : 'TOTAL'}
             </Text>
-            <Text style={{ color: COLORS.fg, fontSize: 36, fontFamily: BG[800], marginTop: 2 }}>{fmt(totals.kcal)} <Text style={{ fontSize: 16, color: COLORS.textMuted }}>kcal</Text></Text>
+            <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 22, marginTop: 2 }}>
+              <Text style={{ color: COLORS.fg, fontSize: 36, fontFamily: BG[800] }}>{fmt(totals.kcal)} <Text style={{ fontSize: 16, color: COLORS.textMuted }}>kcal</Text></Text>
+              <Text style={{ color: COLORS.fg, fontSize: 36, fontFamily: BG[800] }}>{fmt(totals.proteinG)} <Text style={{ fontSize: 16, color: COLORS.textMuted }}>g protein</Text></Text>
+            </View>
             {incomplete ? <Text style={{ color: AMBER, fontSize: 13, fontFamily: BG[600], marginTop: 2 }}>Without {missing.join(', ')}. Pick the food below to count it.</Text> : null}
+            {leaves ? <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[600], marginTop: 6 }}>{leaves}</Text> : null}
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16, marginTop: 10 }}>
-              <Text style={{ color: COLORS.fg, fontSize: 14, fontFamily: BG[700] }}>Protein {fmt(totals.proteinG)} g</Text>
               <Text style={{ color: COLORS.fg, fontSize: 14, fontFamily: BG[700] }}>Carbs {fmt(totals.carbsG)} g</Text>
               <Text style={{ color: COLORS.fg, fontSize: 14, fontFamily: BG[700] }}>Fat {fmt(totals.fatG)} g</Text>
             </View>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14, marginTop: 8 }}>
-              {([['Fibre', totals.fibreG, 'g'], ['Iron', totals.ironMg, 'mg'], ['Calcium', totals.calciumMg, 'mg'], ['Vit C', totals.vitcMg, 'mg'], ['B12', totals.b12Ug, 'µg'], ['Sodium', totals.sodiumMg, 'mg']] as const).filter(([, v]) => v !== null && v > 0).map(([l, v, u]) => (
-                <Text key={l} style={{ color: COLORS.textMuted, fontSize: 12, fontFamily: BG[600] }}>{l} {fmt(v, 1)} {u}</Text>
+              {micros.map((m) => (
+                <Text key={m.key} style={{ color: COLORS.textMuted, fontSize: 12, fontFamily: BG[600] }}>{m.label} {fmt(m.value, 1)} {m.unit}</Text>
               ))}
             </View>
           </Surface>
@@ -321,8 +352,8 @@ export default function MealEditorScreen() {
       </ScrollView>
 
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 16, paddingTop: 10, paddingBottom: insets.bottom + 12, backgroundColor: COLORS.bg }}>
-        <Button fullWidth size="lg" disabled={draft.items.length === 0 || skipped} saving={saving} onPress={save}>
-          {incomplete ? `Save without ${missing[0]}${missing.length > 1 ? ` +${missing.length - 1}` : ''}` : editing ? 'Save changes' : 'Looks right, log it'}
+        <Button fullWidth size="lg" accent={G} accentDeep={COLORS.greenDeep} disabled={draft.items.length === 0 || skipped} saving={saving} onPress={save}>
+          {incomplete ? `Save without ${missing[0]}${missing.length > 1 ? ` +${missing.length - 1}` : ''}` : editing ? 'Save changes' : 'Log it'}
         </Button>
       </View>
 

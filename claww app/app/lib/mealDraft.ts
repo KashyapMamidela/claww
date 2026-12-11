@@ -141,7 +141,7 @@ export function scaleItems(d: MealDraft, factor: number): MealDraft {
 export const addItem = (d: MealDraft, item: DraftItem): MealDraft => withItems(d, [...d.items, item]);
 export const removeItem = (d: MealDraft, key: string): MealDraft => withItems(d, d.items.filter((i) => i.key !== key));
 
-const SAUCY = /curry|biryani|masala|gravy|korma|kurma|sabzi|sabji|bhaji|dal tadka|kootu|poriyal|fry/i;
+const SAUCY = /curry|biryani|masala|gravy|korma|kurma|sabzi|sabji|bhaji|dal|dhal|sambar|rasam|chole|rajma|kootu|poriyal|fry/i;
 const FAT_ONLY: Nutrients = { grams: 100, kcal: 900, proteinG: 0, carbsG: 0, fatG: 100, fibreG: null, ironMg: null, calciumMg: null, vitcMg: null, b12Ug: null, sodiumMg: null, sugarG: null, costInr: null };
 const TSP_PER_BOWL: Record<NonNullable<MealDraft['oil']>, number> = { less: 1, normal: 2, more: 3 };
 
@@ -184,4 +184,14 @@ export function toMealLog(d: MealDraft): MealLogInsert {
     nutrients,
     incomplete,
   };
+}
+
+/** Home or Restaurant, and how much oil, only matter for curries, sabzi, dal and biryani. */
+export const needsOilChoice = (d: MealDraft): boolean => d.items.some((i) => i.per100 && i.key !== 'oil' && SAUCY.test(i.name));
+
+const MICROS = [['fibreG', 'Fibre', 'g'], ['ironMg', 'Iron', 'mg'], ['calciumMg', 'Calcium', 'mg'], ['vitcMg', 'Vit C', 'mg'], ['b12Ug', 'B12', 'µg'], ['sodiumMg', 'Sodium', 'mg']] as const;
+type MicroKey = (typeof MICROS)[number][0];
+/** Micronutrients that matter: at least 1 % of the day's target (so "Sodium 0.8 mg" stays out). */
+export function visibleMicros(totals: Record<MicroKey, number | null>, targets: Record<MicroKey, number>) {
+  return MICROS.filter(([k]) => (totals[k] ?? 0) >= targets[k] * 0.01).map(([key, label, unit]) => ({ key, label, unit, value: totals[key] as number }));
 }

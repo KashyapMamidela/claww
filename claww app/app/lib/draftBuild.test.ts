@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { foodToDraftItem, looksLikeHerb, scanItemToDraft, searchWordFor, toLocalIso } from './draftBuild';
+import { foodToDraftItem, looksLikeHerb, startAmount, scanItemToDraft, searchWordFor, toLocalIso } from './draftBuild';
 import { draftTotals } from './mealDraft';
 import type { Food } from './foodLookup';
 
@@ -36,5 +36,16 @@ describe('draftFromLog', () => {
     expect(d.id).toBe('abc');
     expect(d.source).toBe('edit');
     expect(d.at.startsWith('2026-12-10T20:30')).toBe(true);
+  });
+});
+
+describe('startAmount (remember the last quantity)', () => {
+  it('starts at what the person logged last time, if it is still a unit of the food', () => {
+    expect(startAmount(roti, { qty: 3, unit: 'piece' })).toEqual({ qty: 3, unit: 'piece' });
+  });
+  it('falls back to the usual start when nothing is remembered or the unit is gone', () => {
+    expect(startAmount(roti, null)).toEqual({ qty: 1, unit: 'piece' });
+    expect(startAmount(roti, { qty: 3, unit: 'katori' })).toEqual({ qty: 1, unit: 'piece' });
+    expect(startAmount(roti, { qty: 0, unit: 'piece' })).toEqual({ qty: 1, unit: 'piece' });
   });
 });

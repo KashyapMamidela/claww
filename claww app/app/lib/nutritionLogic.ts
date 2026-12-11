@@ -274,6 +274,20 @@ export function leftTodayLine(goals: DailyTargets, consumedKcal: number, protein
   return `${Math.max(0, goals.kcal - consumedKcal).toLocaleString('en-IN')} kcal and ${Math.max(0, goals.protein - proteinG)} g protein left today`;
 }
 
+/** Under the total: what the day has left once this meal is counted. Null with no saved target. */
+export function leavesLine(goals: DailyTargets, eatenKcal: number, eatenProtein: number, mealKcal: number, mealProtein: number): string | null {
+  if (goals.source === 'none') return null;
+  const kcal = Math.max(0, Math.round(goals.kcal - eatenKcal - mealKcal));
+  const protein = Math.max(0, Math.round(goals.protein - eatenProtein - mealProtein));
+  return `Leaves ${kcal.toLocaleString('en-IN')} kcal · ${protein} g protein today`;
+}
+
+/** The short note after logging. */
+export function loggedNote(goals: DailyTargets, proteinSoFar: number): string {
+  if (goals.source === 'none' || goals.protein <= 0) return 'Logged';
+  return `Logged · protein ${Math.round((proteinSoFar / goals.protein) * 100)} % of today`;
+}
+
 // ─── D7: the same meal logged twice by accident ──────────────────────────────────────────────────────────────
 
 export const AGAIN_MINUTES = 5;

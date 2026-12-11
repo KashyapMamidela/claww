@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  dailyTargets, dayLine, leftTodayLine, mealsLoggedCount, microTargets, proteinGapNote, rateMeal, sodiumOver, sumMicros, usualsFrom,
+  dailyTargets, dayLine, leavesLine, loggedNote, leftTodayLine, mealsLoggedCount, microTargets, proteinGapNote, rateMeal, sodiumOver, sumMicros, usualsFrom,
   type DayNeeds, type LoggedMeal,
 } from './nutritionLogic';
 
@@ -141,5 +141,20 @@ describe('usuals keep their items (D5) and double logs ask (D7)', () => {
     expect(loggedJustNow([mk(6)], 'Lunch', NOW2)).toBeNull();
     expect(loggedJustNow([mk(2, 'Dinner')], 'Lunch', NOW2)).toBeNull();
     expect(loggedJustNow([mk(2, 'Lunch', 'skipped')], 'Lunch', NOW2)).toBeNull();
+  });
+});
+
+describe('what the meal leaves, and the note after logging', () => {
+  const goals = dailyTargets({ calories: 2000, protein_g: 120, carbs_g: 200, fats_g: 60 });
+  it('"Leaves X kcal · Y g protein today" counts this meal and what was already eaten', () => {
+    expect(leavesLine(goals, 500, 40, 412, 15)).toBe('Leaves 1,088 kcal · 65 g protein today');
+  });
+  it('says nothing without a target, and never goes below zero', () => {
+    expect(leavesLine(dailyTargets(null), 0, 0, 400, 10)).toBeNull();
+    expect(leavesLine(goals, 1900, 110, 400, 30)).toBe('Leaves 0 kcal · 0 g protein today');
+  });
+  it('the note after logging gives protein as a share of the day', () => {
+    expect(loggedNote(goals, 60)).toBe('Logged · protein 50 % of today');
+    expect(loggedNote(dailyTargets(null), 60)).toBe('Logged');
   });
 });

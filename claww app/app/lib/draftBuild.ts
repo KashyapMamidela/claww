@@ -1,7 +1,7 @@
 // Plan 6 task 3: turns what each logging path already has (a food, a scanned item, a logged meal) into the editor's draft.
 // Pure: no React Native, no Supabase.
 
-import { defaultUnit, gramsFor, nutrientsFor, type Food } from './foodLookup';
+import { defaultUnit, gramsFor, nutrientsFor, unitsFor, type Food } from './foodLookup';
 import type { ScanItem } from './engine';
 import { isEstimateFood } from './mealCheckLogic';
 import type { DraftItem, DraftMealType, MealDraft } from './mealDraft';
@@ -42,4 +42,11 @@ export const looksLikeHerb = (name: string): boolean => SKIP_WORDS.some((w) => n
 /** A logged meal as a draft: the same meal type, time and name it was saved with (D9), its lines as items. */
 export function draftFromLog(meal: { id: string; description: string; meal_type: DraftMealType | null; logged_at: string }, items: ScanItem[]): MealDraft {
   return newDraft({ id: meal.id, name: meal.description, mealType: meal.meal_type ?? 'Snack', source: 'edit', items: items.map(scanItemToDraft), at: new Date(meal.logged_at) });
+}
+
+/** Where a food's amount starts: what was logged last time (3 roti if they always log 3), else the usual start. */
+export function startAmount(food: Food, last: { qty: number; unit: string } | null): { qty: number; unit: string } {
+  if (last && last.qty > 0 && unitsFor(food).some((x) => x.unit === last.unit)) return { qty: last.qty, unit: last.unit };
+  const def = defaultUnit(food);
+  return { qty: def.unit === 'g' ? 100 : 1, unit: def.unit };
 }

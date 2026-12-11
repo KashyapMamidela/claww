@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addItem, applyStyle, draftTotals, nudgeGrams, removeItem, scaleItems, setItemQuantity, stepFor, stepItem, toMealLog, type DraftItem, type MealDraft } from './mealDraft';
+import { addItem, applyStyle, draftTotals, needsOilChoice, visibleMicros, nudgeGrams, removeItem, scaleItems, setItemQuantity, stepFor, stepItem, toMealLog, type DraftItem, type MealDraft } from './mealDraft';
 
 const n = (kcal: number, p: number, c: number, f: number) => ({ grams: 100, kcal, proteinG: p, carbsG: c, fatG: f, fibreG: null, ironMg: null, calciumMg: null, vitcMg: null, b12Ug: null, sodiumMg: null, sugarG: null, costInr: null });
 const rice: DraftItem = { key: 'a', foodId: 1, name: 'Rice, cooked', quantity: 200, unit: 'g', grams: 200, per100: n(130, 3, 28, 0.3), estimated: false };
@@ -82,5 +82,21 @@ describe('mealDraft', () => {
     expect(d.items[0].grams).toBe(100);
     expect(d.items[1].grams).toBe(75);
     expect(draftTotals(d).totals.kcal).toBeCloseTo((260 + 225) / 2, 0);
+  });
+});
+
+describe('editor choices', () => {
+  const dal: DraftItem = { key: 'd', foodId: 5, name: 'Dal tadka', quantity: 1, unit: 'bowl', grams: 150, per100: n(120, 7, 14, 4), estimated: false };
+  it('Home/Restaurant and Oil show for curries, sabzi, dal and biryani, not for roti', () => {
+    expect(needsOilChoice(draft([dal]))).toBe(true);
+    expect(needsOilChoice(draft([curry]))).toBe(true);
+    expect(needsOilChoice(draft([{ ...rice, name: 'Veg biryani' }]))).toBe(true);
+    expect(needsOilChoice(draft([{ ...rice, name: 'Aloo sabzi' }]))).toBe(true);
+    expect(needsOilChoice(draft([rice]))).toBe(false);
+  });
+  it('hides micronutrients under 1 % of the daily target', () => {
+    const t = { fibreG: 11.7, ironMg: 4.5, calciumMg: 79.9, vitcMg: 6.1, b12Ug: 0, sodiumMg: 0.8 };
+    const goal = { fibreG: 38, ironMg: 8, calciumMg: 1000, vitcMg: 90, b12Ug: 2.4, sodiumMg: 2300 };
+    expect(visibleMicros(t, goal).map((x) => x.key)).toEqual(['fibreG', 'ironMg', 'calciumMg', 'vitcMg']);
   });
 });

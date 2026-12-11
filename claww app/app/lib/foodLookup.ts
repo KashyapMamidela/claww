@@ -289,8 +289,14 @@ export function findUnit(food: Food, word: string): FoodUnit | undefined {
 }
 
 /** "1 small bowl (katori) · 150 g" for the unit picker; grams read "grams". */
+/** The short name people say: no brackets, no size word ("small bowl (katori)" -> "bowl"). Search still knows katori. */
+export function unitName(unit: string): string {
+  return unit.replace(/\s*\(.*?\)/g, '').replace(/^(small|medium|large|big)\s+/i, '').trim() || unit;
+}
+
+/** The unit picker lists units only (roti, bowl, cup, grams), never amounts. */
 export function unitLabel(u: FoodUnit): string {
-  return u.unit === 'g' ? 'grams' : `${/^[\d½¼¾]/.test(u.unit) ? '' : '1 '}${u.unit} · ${Math.round(u.grams * 10) / 10} g`;
+  return u.unit === 'g' ? 'grams' : unitName(u.unit);
 }
 
 /** Quick quantity chips: half, one, one and a half, two of a unit; 50 / 100 / 150 / 200 for grams. */

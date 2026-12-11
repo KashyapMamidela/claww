@@ -18,6 +18,8 @@ export interface StepperProps {
   incrementDisabled?: boolean;
   /** What is being changed, for screen readers ("Weight", "Reps"). */
   label: string;
+  /** One line, "2 roti", for lists (the food editor); the default stacks the unit under the value. */
+  inline?: boolean;
 }
 
 // Hold a button to keep stepping: after 350 ms it repeats every 90 ms, so 20 kg is one hold instead of eight taps.
@@ -69,15 +71,23 @@ export function StepButton({ icon, onPress, disabled, a11y, size = 44, radius = 
   );
 }
 
-export function Stepper({ value, unit, onDecrement, onIncrement, decrementDisabled, incrementDisabled, label }: StepperProps) {
+export function Stepper({ value, unit, onDecrement, onIncrement, decrementDisabled, incrementDisabled, label, inline }: StepperProps) {
   return (
     <Well padding={4} radius={16}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }} accessibilityRole="adjustable" accessibilityLabel={label} accessibilityValue={{ text: `${value} ${unit}` }}>
         <StepButton icon="minus" onPress={onDecrement} disabled={decrementDisabled} a11y={`Less ${label.toLowerCase()}`} />
-        <View style={{ flex: 1, alignItems: 'center' }}>
-          <Text style={{ color: COLORS.fg, fontSize: 22, fontFamily: BG[800], fontVariant: ['tabular-nums'], lineHeight: 28 }}>{value}</Text>
-          <Text style={{ color: COLORS.textMuted, fontSize: 11, fontFamily: BG[600] }}>{unit}</Text>
-        </View>
+        {inline ? (
+          <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 }}>
+            <Text numberOfLines={1} style={{ color: COLORS.fg, fontSize: 20, fontFamily: BG[800], fontVariant: ['tabular-nums'] }}>
+              {value} <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[600] }}>{unit}</Text>
+            </Text>
+          </View>
+        ) : (
+          <View style={{ flex: 1, alignItems: 'center' }}>
+            <Text style={{ color: COLORS.fg, fontSize: 22, fontFamily: BG[800], fontVariant: ['tabular-nums'], lineHeight: 28 }}>{value}</Text>
+            <Text style={{ color: COLORS.textMuted, fontSize: 11, fontFamily: BG[600] }}>{unit}</Text>
+          </View>
+        )}
         <StepButton icon="plus" onPress={onIncrement} disabled={incrementDisabled} a11y={`More ${label.toLowerCase()}`} />
       </View>
     </Well>

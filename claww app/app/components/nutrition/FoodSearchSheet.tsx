@@ -14,7 +14,8 @@ import { ErrorCard } from '../ui/ErrorCard';
 import { Icon } from '../ui/Icon';
 import { PressScale } from '../ui/PressScale';
 import { platesFor, type SavedPlate } from '../../lib/plates';
-import { rememberUnit, rememberedUnit } from '../../lib/unitMemory';
+import { rememberUnit, rememberedQuantity } from '../../lib/unitMemory';
+import { startAmount } from '../../lib/draftBuild';
 import { recordPlateUse, usePlates } from '../../lib/platesData';
 import { Stepper } from '../ui/Stepper';
 import { startCheck } from '../../lib/mealCheck';
@@ -185,14 +186,15 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
     }
     setPicked(food);
     setError(null);
-    setUnit(def.unit);
-    setQty(def.unit === 'g' ? 100 : 1);
-    // Polish step 6b: start in the unit this food was last measured in.
-    rememberedUnit(food.name).then((u) => {
-      if (u && unitsFor(food).some((x) => x.unit === u)) {
-        setUnit(u);
-        setQty(u === 'g' ? 100 : 1);
-      }
+    const first = startAmount(food, null);
+    setUnit(first.unit);
+    setQty(first.qty);
+    // Start where this food was last logged (3 roti if they always log 3).
+    rememberedQuantity(food.name).then((last) => {
+      if (!last) return;
+      const a = startAmount(food, last);
+      setUnit(a.unit);
+      setQty(a.qty);
     });
   };
 
@@ -289,7 +291,7 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
             {!picked.reviewed ? <Text style={{ color: COLORS.textFaint, fontSize: 13, fontFamily: BG[400] }}>Values are from the food database and are still being reviewed.</Text> : null}
             {error ? <ErrorCard message={error} onRetry={log} retrying={saving} /> : null}
             <Button variant="primary" accent={G} accentDeep={COLORS.greenDeep} size="lg" fullWidth saving={saving} onPress={log}>
-              {onPickFood ? 'Add to the plate' : 'Check and log'}
+              {onPickFood ? 'Add to the plate' : 'Log it'}
             </Button>
           </>
         ) : (

@@ -31,3 +31,29 @@ export async function rememberUnit(foodName: string, unit: string): Promise<void
   if (keys.length > 200) delete m[keys[0]];
   await AsyncStorage.setItem(KEY, JSON.stringify(m)).catch(() => {});
 }
+
+const QTY_KEY = 'claww.foodQty';
+let qtyCache: Record<string, { qty: number; unit: string }> | null = null;
+async function loadQty() {
+  if (qtyCache) return qtyCache;
+  try {
+    const raw = await AsyncStorage.getItem(QTY_KEY);
+    qtyCache = raw ? JSON.parse(raw) : {};
+  } catch {
+    qtyCache = {};
+  }
+  return qtyCache!;
+}
+
+/** The amount last logged for a food, so it starts there next time (3 roti if they always log 3). */
+export async function rememberedQuantity(foodName: string): Promise<{ qty: number; unit: string } | null> {
+  return (await loadQty())[norm(foodName)] ?? null;
+}
+
+export async function rememberQuantity(foodName: string, qty: number, unit: string): Promise<void> {
+  const m = await loadQty();
+  m[norm(foodName)] = { qty, unit };
+  const keys = Object.keys(m);
+  if (keys.length > 200) delete m[keys[0]];
+  await AsyncStorage.setItem(QTY_KEY, JSON.stringify(m)).catch(() => {});
+}
