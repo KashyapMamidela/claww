@@ -116,6 +116,28 @@ export function nudgeGrams(d: MealDraft, key: string, delta: number): MealDraft 
   );
 }
 
+const HALF_UNITS = /bowl|katori|cup|glass|plate|tbsp|tsp|spoon|scoop|ladle|serving/i;
+
+/** How much one tap on + or - changes an item, in its own unit: 1 for pieces (roti, idli, egg), a half for bowls and cups, 10 for grams. */
+export function stepFor(unit: string): number {
+  const u = unit.trim().toLowerCase();
+  if (u === 'g' || u === 'ml') return 10;
+  return HALF_UNITS.test(u) ? 0.5 : 1;
+}
+
+/** One tap of the item's stepper: +1 or -1 step in its own unit. Never below one step (removing is a separate action). */
+export function stepItem(d: MealDraft, key: string, dir: 1 | -1): MealDraft {
+  const item = d.items.find((i) => i.key === key);
+  if (!item) return d;
+  const step = stepFor(item.unit);
+  return setItemQuantity(d, key, Math.max(step, round1(item.quantity + dir * step)));
+}
+
+/** "I ate half" / "I shared it": every item scaled by the same factor. */
+export function scaleItems(d: MealDraft, factor: number): MealDraft {
+  return withItems(d, d.items.map((i) => ({ ...i, quantity: round1(i.quantity * factor), grams: round1(i.grams * factor) })));
+}
+
 export const addItem = (d: MealDraft, item: DraftItem): MealDraft => withItems(d, [...d.items, item]);
 export const removeItem = (d: MealDraft, key: string): MealDraft => withItems(d, d.items.filter((i) => i.key !== key));
 

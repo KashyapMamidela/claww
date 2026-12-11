@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addItem, applyStyle, draftTotals, nudgeGrams, removeItem, setItemQuantity, toMealLog, type DraftItem, type MealDraft } from './mealDraft';
+import { addItem, applyStyle, draftTotals, nudgeGrams, removeItem, scaleItems, setItemQuantity, stepFor, stepItem, toMealLog, type DraftItem, type MealDraft } from './mealDraft';
 
 const n = (kcal: number, p: number, c: number, f: number) => ({ grams: 100, kcal, proteinG: p, carbsG: c, fatG: f, fibreG: null, ironMg: null, calciumMg: null, vitcMg: null, b12Ug: null, sodiumMg: null, sugarG: null, costInr: null });
 const rice: DraftItem = { key: 'a', foodId: 1, name: 'Rice, cooked', quantity: 200, unit: 'g', grams: 200, per100: n(130, 3, 28, 0.3), estimated: false };
@@ -58,5 +58,29 @@ describe('mealDraft', () => {
     expect(log.incomplete).toBe(true);
     expect(log.items).toHaveLength(1);
     expect(log.calories).toBe(260);
+  });
+
+  it('step rules: pieces go by 1, bowls and cups by a half, grams by 10 (stepFor)', () => {
+    for (const u of ['roti', 'idli', 'dosa', 'egg', 'piece', 'slice']) expect(stepFor(u)).toBe(1);
+    for (const u of ['small bowl', 'katori', 'cup', 'glass', 'plate', 'tbsp']) expect(stepFor(u)).toBe(0.5);
+    expect(stepFor('g')).toBe(10);
+    expect(stepFor('ml')).toBe(10);
+  });
+  it('2 roti to 3 roti is one tap and keeps grams per roti', () => {
+    const roti: DraftItem = { key: 'r', foodId: 3, name: 'Roti', quantity: 2, unit: 'roti', grams: 80, per100: n(295, 9, 49, 9), estimated: false };
+    const d = stepItem(draft([roti]), 'r', 1);
+    expect(d.items[0].quantity).toBe(3);
+    expect(d.items[0].grams).toBe(120);
+    expect(stepItem(draft([curry]), 'b', 1).items[0].quantity).toBe(1.5);
+  });
+  it('stepping down stops at one step, never zero (delete is separate)', () => {
+    expect(stepItem(draft([curry]), 'b', -1).items[0].quantity).toBe(0.5);
+    expect(stepItem(stepItem(draft([curry]), 'b', -1), 'b', -1).items[0].quantity).toBe(0.5);
+  });
+  it('"I ate half" scales every item and the totals', () => {
+    const d = scaleItems(draft([rice, curry]), 0.5);
+    expect(d.items[0].grams).toBe(100);
+    expect(d.items[1].grams).toBe(75);
+    expect(draftTotals(d).totals.kcal).toBeCloseTo((260 + 225) / 2, 0);
   });
 });

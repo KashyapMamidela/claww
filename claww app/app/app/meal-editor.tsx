@@ -9,7 +9,7 @@ import { hasPlate } from '../lib/plates';
 import { useAppState, type MealType } from '../lib/appState';
 import { uploadMealPhoto } from '../lib/data';
 import { getEditorSession, setEditorSession } from '../lib/mealEditorSession';
-import { addItem, applyStyle, draftTotals, nudgeGrams, removeItem, setItemQuantity, toMealLog, type MealDraft } from '../lib/mealDraft';
+import { addItem, applyStyle, draftTotals, nudgeGrams, removeItem, scaleItems, setItemQuantity, stepItem, toMealLog, type MealDraft } from '../lib/mealDraft';
 import { foodToDraftItem, searchWordFor } from '../lib/draftBuild';
 import { loadFoods, recordFoodUse, searchFoodDb } from '../lib/foodDb';
 import type { Food } from '../lib/foodLookup';
@@ -20,7 +20,8 @@ import { BackTile } from '../components/ui/BackTile';
 import { Button } from '../components/ui/Button';
 import { Chip } from '../components/ui/Chip';
 import { Icon } from '../components/ui/Icon';
-import { StepButton } from '../components/ui/Stepper';
+import { BottomSheet } from '../components/ui/BottomSheet';
+import { TimeWheelPicker, dateToTimeValue, timeValueToDate, type TimeValue } from '../components/ui/TimeWheelPicker';
 import { Surface } from '../components/ui/Surface';
 import { useToast } from '../components/ui/Toast';
 import { MealTypePicker } from '../components/nutrition/MealTypePicker';
@@ -53,6 +54,8 @@ export default function MealEditorScreen() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [timeOpen, setTimeOpen] = useState(false);
+  const [pendingTime, setPendingTime] = useState<TimeValue | null>(null);
   const signedPhoto = useSignedMealPhoto(session?.editing?.photo_url);
   const { plates } = usePlates(userId);
 
@@ -91,7 +94,15 @@ export default function MealEditorScreen() {
   const remove = (key: string) => {
     const gone = draft.items.find((i) => i.key === key);
     if (gone && !gone.per100 && userId) requestFood(userId, gone.name, draft.source === 'scan' ? 'scan' : 'describe');
+    const index = draft.items.findIndex((i) => i.key === key);
     set(removeItem(draft, key));
+    if (gone) {
+      toast.show({
+        message: `Removed ${gone.name}`,
+        actionLabel: 'Undo',
+        onAction: () => setDraft((d) => (d && !d.items.some((i) => i.key === key) ? { ...d, items: [...d.items.slice(0, index), gone, ...d.items.slice(index)] } : d)),
+      });
+    }
   };
 
   // R26: the scanner's other guesses, as foods the person can switch to with one tap.
@@ -126,6 +137,8 @@ export default function MealEditorScreen() {
       fats_g: log.fats_g,
       items: log.items,
       nutrients: log.nutrients,
+      // The draft keeps local time without an offset; the database needs a real instant.
+      loggedAt: Number.isNaN(new Date(log.loggedAt).getTime()) ? undefined : new Date(log.loggedAt).toISOString(),
     };
     const type = draft.mealType as MealType;
     if (editing) {
@@ -187,15 +200,26 @@ export default function MealEditorScreen() {
   };
 
   const when = new Date(draft.at.length > 10 ? draft.at : Date.now());
+  const openTime = () => {
+    setPendingTime(dateToTimeValue(when));
+    setTimeOpen(true);
+  };
+  const saveTime = () => {
+    if (pendingTime) set({ ...draft, at: timeValueToDate(pendingTime, when).toISOString() });
+    setTimeOpen(false);
+  };
   return (
     <View style={{ flex: 1, backgroundColor: COLORS.bg }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingTop: insets.top + 6, paddingBottom: 8 }}>
         <BackTile onPress={() => { setEditorSession(null); router.back(); }} />
         <View style={{ flex: 1 }}>
           <Text style={{ color: COLORS.fg, fontSize: 20, fontFamily: BG[800] }}>{editing ? 'Edit your meal' : 'Check your meal'}</Text>
-          <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>
-            {when.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })} · {when.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}
-          </Text>
+          <Pressable onPress={openTime} accessibilityRole="button" accessibilityLabel="Change the time you ate" hitSlop={6} style={{ alignSelf: 'flex-start', minHeight: 32, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[600] }}>
+              {when.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })} · {when.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}
+            </Text>
+            <Icon name="chevron-down" size={14} color={COLORS.textMuted} />
+          </Pressable>
         </View>
       </View>
 
@@ -203,25 +227,19 @@ export default function MealEditorScreen() {
         {draft.photoUri || signedPhoto ? <Image source={{ uri: (draft.photoUri || signedPhoto) as string }} style={{ marginHorizontal: 16, height: 170, borderRadius: 20 }} resizeMode="cover" accessibilityLabel="Your photo" /> : null}
 
         <View style={{ paddingHorizontal: 16, gap: 12 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, borderBottomWidth: 1, borderBottomColor: COLORS.border }}>
           <TextInput
             value={draft.name}
             onChangeText={(t) => set({ ...draft, name: t })}
             accessibilityLabel="Meal name"
             placeholder="Name this meal"
             placeholderTextColor={COLORS.textMuted}
-            style={{ color: COLORS.fg, fontSize: 18, fontFamily: BG[700], minHeight: 44, borderBottomWidth: 1, borderBottomColor: COLORS.border }}
+            style={{ flex: 1, color: COLORS.fg, fontSize: 18, fontFamily: BG[700], minHeight: 44 }}
           />
-        </View>
-        <MealTypePicker value={draft.mealType as MealType} onChange={(t) => set({ ...draft, mealType: t })} />
-
-        <View style={{ paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-          <Text style={{ color: COLORS.fg, fontSize: 15, fontFamily: BG[700] }}>Servings</Text>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-            <StepButton icon="minus" a11y="Fewer servings" disabled={draft.servings <= 0.5} onPress={() => set({ ...draft, servings: Math.max(0.5, draft.servings - 0.5) })} />
-            <Text style={{ color: COLORS.fg, fontSize: 20, fontFamily: BG[800], minWidth: 36, textAlign: 'center' }}>{draft.servings}</Text>
-            <StepButton icon="plus" a11y="More servings" onPress={() => set({ ...draft, servings: draft.servings + 0.5 })} />
+          <Icon name="pencil" size={16} color={COLORS.textMuted} />
           </View>
         </View>
+        <MealTypePicker value={draft.mealType as MealType} onChange={(t) => set({ ...draft, mealType: t })} />
 
         <View style={{ paddingHorizontal: 16 }}>
           <Surface padding={16} radius={22}>
@@ -236,7 +254,7 @@ export default function MealEditorScreen() {
               <Text style={{ color: COLORS.fg, fontSize: 14, fontFamily: BG[700] }}>Fat {fmt(totals.fatG)} g</Text>
             </View>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14, marginTop: 8 }}>
-              {([['Fibre', totals.fibreG, 'g'], ['Iron', totals.ironMg, 'mg'], ['Calcium', totals.calciumMg, 'mg'], ['Vit C', totals.vitcMg, 'mg'], ['B12', totals.b12Ug, 'µg'], ['Sodium', totals.sodiumMg, 'mg']] as const).map(([l, v, u]) => (
+              {([['Fibre', totals.fibreG, 'g'], ['Iron', totals.ironMg, 'mg'], ['Calcium', totals.calciumMg, 'mg'], ['Vit C', totals.vitcMg, 'mg'], ['B12', totals.b12Ug, 'µg'], ['Sodium', totals.sodiumMg, 'mg']] as const).filter(([, v]) => v !== null && v > 0).map(([l, v, u]) => (
                 <Text key={l} style={{ color: COLORS.textMuted, fontSize: 12, fontFamily: BG[600] }}>{l} {fmt(v, 1)} {u}</Text>
               ))}
             </View>
@@ -252,6 +270,8 @@ export default function MealEditorScreen() {
               suggestions={suggest[i.key] ?? []}
               lookAlikes={lookAlikesFor(i.choices, i.foodId)}
               onNudge={(d) => set(nudgeGrams(draft, i.key, d))}
+              onStep={(dir) => set(stepItem(draft, i.key, dir))}
+              onScaleAll={(f) => set(scaleItems(draft, f))}
               onQuantity={(q, u, g) => set(setItemQuantity(draft, i.key, q, u, g))}
               onRemove={() => remove(i.key)}
               onPick={(f) => replaceItem(i.key, f)}
@@ -305,6 +325,14 @@ export default function MealEditorScreen() {
           {incomplete ? `Save without ${missing[0]}${missing.length > 1 ? ` +${missing.length - 1}` : ''}` : editing ? 'Save changes' : 'Looks right, log it'}
         </Button>
       </View>
+
+      <BottomSheet visible={timeOpen} onClose={() => setTimeOpen(false)}>
+        <View style={{ padding: 20, paddingBottom: 28, gap: 16 }}>
+          <Text style={{ color: COLORS.fg, fontSize: 16, fontFamily: BG[800] }}>When did you eat this?</Text>
+          {timeOpen && pendingTime ? <TimeWheelPicker initialValue={pendingTime} onChange={setPendingTime} /> : null}
+          <Button fullWidth onPress={saveTime}>Done</Button>
+        </View>
+      </BottomSheet>
 
       <FoodSearchSheet
         visible={pickFor !== null}

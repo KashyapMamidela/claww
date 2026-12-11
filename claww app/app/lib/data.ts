@@ -903,6 +903,7 @@ export async function updateMealLog(userId: string, id: string, mealType: MealTy
     carbs_g: Math.round(meal.carbs_g),
     fats_g: Math.round(meal.fats_g),
     meal_type: mealType,
+    ...(meal.loggedAt ? { logged_at: meal.loggedAt } : {}),
   };
   const extras = {
     ...(meal.items ? { items: meal.items } : {}),
