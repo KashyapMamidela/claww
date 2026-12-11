@@ -16,6 +16,10 @@ export interface DraftItem {
   /** Nutrients per 100 g (grams = 100), or null when the food is not matched yet. */
   per100: Nutrients | null;
   estimated: boolean;
+  /** The scanner swapped in a food this person can eat for one they cannot (R26): the editor says "check this". */
+  check?: boolean;
+  /** Look-alike foods to switch to with one tap (names). */
+  choices?: string[];
 }
 
 export interface MealDraft {

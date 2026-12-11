@@ -16,6 +16,8 @@ export interface MealEditorRowProps {
   item: DraftItem;
   food: Food | null;
   suggestions: Food[];
+  /** Other foods the scanner thought this could be; one tap switches. */
+  lookAlikes?: Food[];
   onNudge: (delta: number) => void;
   onQuantity: (quantity: number, unit?: string, gramsPerUnit?: number) => void;
   onRemove: () => void;
@@ -25,7 +27,7 @@ export interface MealEditorRowProps {
 
 const fmt = (q: number) => (Number.isInteger(q) ? String(q) : String(Math.round(q * 10) / 10));
 
-export function MealEditorRow({ item, food, suggestions, onNudge, onQuantity, onRemove, onPick, onSearch }: MealEditorRowProps) {
+export function MealEditorRow({ item, food, suggestions, lookAlikes = [], onNudge, onQuantity, onRemove, onPick, onSearch }: MealEditorRowProps) {
   const [open, setOpen] = useState(false);
   const n = itemNutrients(item);
   const unmatched = !item.per100;
@@ -64,6 +66,7 @@ export function MealEditorRow({ item, food, suggestions, onNudge, onQuantity, on
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         <View style={{ flex: 1 }}>
           <Text style={{ color: COLORS.fg, fontSize: 16, fontFamily: BG[700] }}>{item.name}</Text>
+          {item.check ? <Text style={{ color: AMBER, fontSize: 13, fontFamily: BG[600] }}>Check this: swapped for a food that fits your diet</Text> : null}
           <Pressable onPress={() => food && setOpen((o) => !o)} accessibilityRole="button" accessibilityLabel={`${fmt(item.quantity)} ${item.unit}, ${Math.round(item.grams)} grams. Change the unit`} hitSlop={6} style={{ minHeight: 32, justifyContent: 'center' }}>
             <Text style={{ color: COLORS.textMuted, fontSize: 14, fontFamily: BG[600] }}>
               {fmt(item.quantity)} {item.unit} · {Math.round(item.grams)} g · {Math.round(n?.kcal ?? 0)} kcal{item.estimated ? ' (estimated)' : ''}
@@ -80,6 +83,12 @@ export function MealEditorRow({ item, food, suggestions, onNudge, onQuantity, on
           <Icon name="trash-2" size={18} color={COLORS.textMuted} />
         </Pressable>
       </View>
+      {lookAlikes.length > 0 ? (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+          <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[600] }}>Or was it</Text>
+          {lookAlikes.map((f) => (<Chip key={f.id} accent={AMBER} onPress={() => onPick(f)}>{f.name}</Chip>))}
+        </View>
+      ) : null}
       {open && food ? (
         <View style={{ gap: 10 }}>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>

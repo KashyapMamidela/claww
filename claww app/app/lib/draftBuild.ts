@@ -15,8 +15,8 @@ export function foodToDraftItem(food: Food, quantity: number, unit: string | und
 
 /** A scanned item. No matched food means no numbers: the editor asks for the food instead of counting it as zero (D3). */
 export function scanItemToDraft(i: ScanItem): DraftItem {
-  if (!i.food) return { key: i.key, foodId: null, name: i.heard, quantity: i.qty, unit: i.unit, grams: i.grams, per100: null, estimated: true };
-  return { key: i.key, foodId: i.food.id, name: i.food.name, quantity: i.qty, unit: i.unit, grams: i.grams, per100: nutrientsFor(i.food as unknown as Food, 100), estimated: isEstimateFood(i.food) };
+  if (!i.food) return { key: i.key, foodId: null, name: i.heard, quantity: i.qty, unit: i.unit, grams: i.grams, per100: null, estimated: true, ...(i.choices?.length ? { choices: i.choices } : {}) };
+  return { key: i.key, foodId: i.food.id, name: i.food.name, quantity: i.qty, unit: i.unit, grams: i.grams, per100: nutrientsFor(i.food as unknown as Food, 100), estimated: isEstimateFood(i.food), ...(i.check ? { check: true } : {}), ...(i.choices?.length ? { choices: i.choices } : {}) };
 }
 
 export function newDraft(p: { name: string; mealType: DraftMealType; source: MealDraft['source']; items: DraftItem[]; at?: Date; photoUri?: string | null; id?: string }): MealDraft {

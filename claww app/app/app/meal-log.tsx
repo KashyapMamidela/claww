@@ -5,6 +5,10 @@ import { scanPlate, setScanSession } from '../lib/scanner';
 import { DEFAULT_CONTEXT, PORTION_FACTOR } from '../lib/engine';
 import { describeToItems } from '../lib/describeMeal';
 import { startCheck } from '../lib/mealCheck';
+import { SUGGESTIONS, resolveChip } from '../lib/describeChips';
+import { loadFoods } from '../lib/foodDb';
+import { foodToDraftItem, newDraft } from '../lib/draftBuild';
+import { setEditorSession } from '../lib/mealEditorSession';
 import { estimateItem } from '../lib/mealCheckLogic';
 import { BackTile } from '../components/ui/BackTile';
 import { Image, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native';
@@ -36,44 +40,6 @@ import { Segmented } from '../components/ui/Segmented';
 import { ErrorCard } from '../components/ui/ErrorCard';
 
 const G = { deep: COLORS.greenDeep, bright: COLORS.green, border: COLORS.greenBorder };
-
-interface Suggestion {
-  label: string;
-  violates: DietaryRestriction[];
-}
-
-const SUGGESTIONS: Record<string, Suggestion[]> = {
-  Breakfast: [
-    { label: '2 idli with sambar', violates: [] },
-    { label: '2 egg omelette and toast', violates: ['vegan', 'vegetarian', 'gluten_free'] },
-    { label: 'Masala dosa', violates: [] },
-    { label: 'Poha', violates: [] },
-    { label: 'Oats with milk', violates: ['vegan', 'dairy_free', 'gluten_free'] },
-    { label: 'Chai and 2 biscuits', violates: ['vegan', 'dairy_free', 'gluten_free'] },
-  ],
-  Lunch: [
-    { label: 'Dal, rice and sabzi', violates: [] },
-    { label: '2 roti with paneer curry', violates: ['vegan', 'dairy_free', 'gluten_free'] },
-    { label: 'Chicken curry and rice', violates: ['vegetarian', 'vegan'] },
-    { label: 'Rajma chawal', violates: [] },
-    { label: 'Curd rice', violates: ['vegan', 'dairy_free'] },
-    { label: 'Veg biryani and raita', violates: ['vegan', 'dairy_free'] },
-  ],
-  Snack: [
-    { label: 'Chai and samosa', violates: ['vegan', 'dairy_free', 'gluten_free'] },
-    { label: 'Banana', violates: [] },
-    { label: 'Roasted chana', violates: [] },
-    { label: 'Protein shake', violates: [] },
-    { label: 'Handful of peanuts', violates: ['nut_allergy'] },
-  ],
-  Dinner: [
-    { label: '2 roti with dal', violates: ['gluten_free'] },
-    { label: 'Chicken curry and 2 roti', violates: ['vegetarian', 'vegan', 'gluten_free'] },
-    { label: 'Khichdi with curd', violates: ['vegan', 'dairy_free'] },
-    { label: 'Egg curry and rice', violates: ['vegetarian', 'vegan'] },
-    { label: 'Paneer bhurji and roti', violates: ['vegan', 'dairy_free', 'gluten_free'] },
-  ],
-};
 
 const PORTIONS: { value: PortionSize; label: string; hint: string }[] = [
   { value: 'small', label: 'Small', hint: '~0.7x' },
@@ -182,6 +148,15 @@ export default function MealLogScreen() {
     });
   };
 
+  // R27: a chip is looked up in the food database and opens the editor with its foods; only a chip with a food we do not have falls back to the text box.
+  const openChip = async (label: string) => {
+    const foods = await loadFoods().catch(() => []);
+    const hit = resolveChip(label, foods);
+    if (!hit) return setText(label);
+    const type = ((mealType as string) || mealForClock(new Date().getHours())) as Parameters<typeof newDraft>[0]['mealType'];
+    setEditorSession({ draft: newDraft({ name: label, mealType: type, source: 'describe', items: hit.map((r, n) => foodToDraftItem(r.food, r.qty, r.unit, `c${n}`)) }) });
+    router.push('/meal-editor');
+  };
   const allSuggestions = SUGGESTIONS[mealType ?? ''] ?? SUGGESTIONS.Snack;
   const suggestions = allSuggestions.filter((s) => !s.violates.some((v) => dietaryRestrictions.includes(v)));
   const canSubmit = (text.trim().length > 0 || photo) && !saving;
@@ -492,7 +467,7 @@ export default function MealLogScreen() {
           {suggestions.length > 0 ? (
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }} keyboardShouldPersistTaps="handled">
               {suggestions.map((s) => (
-                <Chip key={s.label} active={text === s.label} accent={G.bright} accentDeep={G.deep} onPress={() => setText(s.label)}>
+                <Chip key={s.label} active={text === s.label} accent={G.bright} accentDeep={G.deep} onPress={() => openChip(s.label)}>
                   {s.label}
                 </Chip>
               ))}

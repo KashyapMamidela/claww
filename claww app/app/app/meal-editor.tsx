@@ -94,6 +94,12 @@ export default function MealEditorScreen() {
     set(removeItem(draft, key));
   };
 
+  // R26: the scanner's other guesses, as foods the person can switch to with one tap.
+  const lookAlikesFor = (names: string[] | undefined, current: number | null): Food[] => {
+    if (!names?.length) return [];
+    const all = Array.from(foodsById.values());
+    return names.map((n) => all.find((f) => f.name === n)).filter((f): f is Food => !!f && f.id !== current);
+  };
   const replaceItem = (key: string, food: Food) => set({ ...draft, items: draft.items.map((i) => (i.key === key ? foodToDraftItem(food, 1, undefined, key) : i)) });
 
   const onPicked = (food: Food, qty?: number, unit?: string) => {
@@ -244,6 +250,7 @@ export default function MealEditorScreen() {
               item={i}
               food={i.foodId !== null ? foodsById.get(i.foodId) ?? null : null}
               suggestions={suggest[i.key] ?? []}
+              lookAlikes={lookAlikesFor(i.choices, i.foodId)}
               onNudge={(d) => set(nudgeGrams(draft, i.key, d))}
               onQuantity={(q, u, g) => set(setItemQuantity(draft, i.key, q, u, g))}
               onRemove={() => remove(i.key)}
