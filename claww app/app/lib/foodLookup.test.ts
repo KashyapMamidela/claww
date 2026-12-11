@@ -137,7 +137,7 @@ describe('chooseFoodList (v2 plan 3, R55)', () => {
 
 describe('unitLabel', () => {
   it('does not put a 1 in front of a unit that already starts with a number', () => {
-    expect(unitLabel({ unit: '2 roti', grams: 80 })).toBe('2 roti · 80 g');
-    expect(unitLabel({ unit: 'roti', grams: 40 })).toBe('1 roti · 40 g');
+    expect(unitLabel({ unit: '2 roti', grams: 80, isDefault: false })).toBe('2 roti · 80 g');
+    expect(unitLabel({ unit: 'roti', grams: 40, isDefault: false })).toBe('1 roti · 40 g');
   });
 });
