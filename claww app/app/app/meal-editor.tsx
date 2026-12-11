@@ -1,0 +1,257 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { Image, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { COLORS, BG } from '../lib/theme';
+import { useAppState, type MealType } from '../lib/appState';
+import { uploadMealPhoto } from '../lib/data';
+import { getEditorSession, setEditorSession } from '../lib/mealEditorSession';
+import { addItem, applyStyle, draftTotals, nudgeGrams, removeItem, setItemQuantity, toMealLog, type MealDraft } from '../lib/mealDraft';
+import { foodToDraftItem, searchWordFor } from '../lib/draftBuild';
+import { loadFoods, recordFoodUse, searchFoodDb } from '../lib/foodDb';
+import type { Food } from '../lib/foodLookup';
+import { ensureMealPlans, replanToday } from '../lib/mealPlanData';
+import { BackTile } from '../components/ui/BackTile';
+import { Button } from '../components/ui/Button';
+import { Chip } from '../components/ui/Chip';
+import { Icon } from '../components/ui/Icon';
+import { StepButton } from '../components/ui/Stepper';
+import { Surface } from '../components/ui/Surface';
+import { useToast } from '../components/ui/Toast';
+import { MealTypePicker } from '../components/nutrition/MealTypePicker';
+import { MealEditorRow } from '../components/nutrition/MealEditorRow';
+import { FoodSearchSheet } from '../components/nutrition/FoodSearchSheet';
+import { ReportWrong } from '../components/nutrition/ReportWrong';
+
+// Plan 6 task 3 (owner's case 8, "Edit your meal"): one editor for every meal. Photo, name, meal type, servings, the
+// totals (with "estimated" and "Incomplete" when an item is unmatched), one row per food, Add food, Home or Restaurant
+// and oil for curries, This looks wrong, Save. Nothing is hidden behind the Save button: the list ends one button height
+// above the bottom (D11) and chip rows wrap (D10).
+
+const G = COLORS.green;
+const AMBER = COLORS.amber;
+const SAUCY = /curry|biryani|masala|gravy|korma|sabzi|sabji|bhaji|kootu|poriyal/i;
+const BUTTON_H = 56;
+
+const fmt = (n: number | null, d = 0) => (n === null ? '–' : String(Math.round(n * 10 ** d) / 10 ** d));
+
+export default function MealEditorScreen() {
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const toast = useToast();
+  const { userId, meals, saveMeal, editMeal } = useAppState();
+  const session = getEditorSession();
+  const [draft, setDraft] = useState<MealDraft | null>(session?.draft ?? null);
+  const [foodsById, setFoodsById] = useState<Map<number, Food>>(new Map());
+  const [suggest, setSuggest] = useState<Record<string, Food[]>>({});
+  const [pickFor, setPickFor] = useState<string | 'add' | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    loadFoods().then((all) => setFoodsById(new Map(all.map((f) => [f.id, f])))).catch(() => {});
+  }, []);
+
+  // The 5 closest foods for each item that matched nothing.
+  const unmatchedKey = useMemo(() => (draft?.items ?? []).filter((i) => !i.per100).map((i) => `${i.key}:${i.name}`).join('|'), [draft?.items]);
+  useEffect(() => {
+    let live = true;
+    (draft?.items ?? []).filter((i) => !i.per100 && !suggest[i.key]).forEach((i) => {
+      searchFoodDb(searchWordFor(i.name), 5).then((r) => live && setSuggest((s) => ({ ...s, [i.key]: r }))).catch(() => {});
+    });
+    return () => { live = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [unmatchedKey]);
+
+  if (!session || !draft) {
+    return (
+      <View style={{ flex: 1, backgroundColor: COLORS.bg, alignItems: 'center', justifyContent: 'center', padding: 24, gap: 12 }}>
+        <Text style={{ color: COLORS.fg, fontSize: 16, fontFamily: BG[700] }}>Nothing to edit here.</Text>
+        <Button onPress={() => router.back()}>Back</Button>
+      </View>
+    );
+  }
+
+  const editing = session.editing;
+  const { totals, incomplete, missing } = draftTotals(draft);
+  const estimated = draft.items.some((i) => i.estimated) || incomplete;
+  const hasSaucy = draft.items.some((i) => i.per100 && SAUCY.test(i.name) && i.key !== 'oil');
+  const firstFood = draft.items.find((i) => i.foodId !== null)?.foodId ?? null;
+  const set = (d: MealDraft) => setDraft(d);
+
+  const replaceItem = (key: string, food: Food) => set({ ...draft, items: draft.items.map((i) => (i.key === key ? foodToDraftItem(food, 1, undefined, key) : i)) });
+
+  const onPicked = (food: Food, qty?: number, unit?: string) => {
+    const key = pickFor;
+    setPickFor(null);
+    if (!key) return;
+    if (key === 'add') set(addItem(draft, foodToDraftItem(food, qty ?? 1, unit, `n${Date.now()}`)));
+    else {
+      const old = draft.items.find((i) => i.key === key);
+      set({ ...draft, items: draft.items.map((i) => (i.key === key ? foodToDraftItem(food, old?.quantity ?? 1, undefined, key) : i)) });
+    }
+  };
+
+  const save = async () => {
+    if (!userId || saving || draft.items.length === 0) return;
+    setSaving(true);
+    setError(null);
+    const log = toMealLog(draft);
+    const meal = {
+      description: log.description,
+      calories: log.calories,
+      protein_g: log.protein_g,
+      carbs_g: log.carbs_g,
+      fats_g: log.fats_g,
+      items: log.items,
+      nutrients: log.nutrients,
+    };
+    const type = draft.mealType as MealType;
+    if (editing) {
+      const ok = await editMeal(editing.id, type, meal);
+      if (!ok) {
+        setSaving(false);
+        setError('Could not save the change. Check your connection and try again.');
+        return;
+      }
+      replanToday(userId, meals.map((m) => (m.id === editing.id ? ({ ...m, ...meal, meal_type: type } as typeof m) : m))).catch(() => {});
+      setEditorSession(null);
+      toast.show({ message: 'Meal updated' });
+      router.back();
+      return;
+    }
+    const photoPath = session.photo ? await uploadMealPhoto(userId, session.photo.base64, session.photo.mimeType) : null;
+    const plan = await ensureMealPlans(userId).catch(() => null);
+    const planned = !!plan?.meals.some((m) => m.meal === type.toLowerCase());
+    const row = await saveMeal(type, { ...meal, photoPath, planStatus: planned ? 'swapped' : 'extra', ...(session.context ? { context: session.context } : {}) });
+    if (!row) {
+      setSaving(false);
+      setError('Could not log it. Check your connection and try again.');
+      return;
+    }
+    draft.items.forEach((i) => i.foodId !== null && recordFoodUse(i.foodId).catch(() => {}));
+    replanToday(userId, [...meals, row]).catch(() => {});
+    setEditorSession(null);
+    router.dismissTo('/(tabs)/nutrition');
+  };
+
+  const when = new Date(draft.at.length > 10 ? draft.at : Date.now());
+  return (
+    <View style={{ flex: 1, backgroundColor: COLORS.bg }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingTop: insets.top + 6, paddingBottom: 8 }}>
+        <BackTile onPress={() => { setEditorSession(null); router.back(); }} />
+        <View style={{ flex: 1 }}>
+          <Text style={{ color: COLORS.fg, fontSize: 20, fontFamily: BG[800] }}>{editing ? 'Edit your meal' : 'Check your meal'}</Text>
+          <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>
+            {when.toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })} · {when.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}
+          </Text>
+        </View>
+      </View>
+
+      <ScrollView contentContainerStyle={{ paddingBottom: BUTTON_H + insets.bottom + 40, gap: 14 }} keyboardShouldPersistTaps="handled">
+        {draft.photoUri ? <Image source={{ uri: draft.photoUri }} style={{ marginHorizontal: 16, height: 170, borderRadius: 20 }} resizeMode="cover" accessibilityLabel="Your photo" /> : null}
+
+        <View style={{ paddingHorizontal: 16, gap: 12 }}>
+          <TextInput
+            value={draft.name}
+            onChangeText={(t) => set({ ...draft, name: t })}
+            accessibilityLabel="Meal name"
+            placeholder="Name this meal"
+            placeholderTextColor={COLORS.textMuted}
+            style={{ color: COLORS.fg, fontSize: 18, fontFamily: BG[700], minHeight: 44, borderBottomWidth: 1, borderBottomColor: COLORS.border }}
+          />
+        </View>
+        <MealTypePicker value={draft.mealType as MealType} onChange={(t) => set({ ...draft, mealType: t })} />
+
+        <View style={{ paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+          <Text style={{ color: COLORS.fg, fontSize: 15, fontFamily: BG[700] }}>Servings</Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <StepButton icon="minus" a11y="Fewer servings" disabled={draft.servings <= 0.5} onPress={() => set({ ...draft, servings: Math.max(0.5, draft.servings - 0.5) })} />
+            <Text style={{ color: COLORS.fg, fontSize: 20, fontFamily: BG[800], minWidth: 36, textAlign: 'center' }}>{draft.servings}</Text>
+            <StepButton icon="plus" a11y="More servings" onPress={() => set({ ...draft, servings: draft.servings + 0.5 })} />
+          </View>
+        </View>
+
+        <View style={{ paddingHorizontal: 16 }}>
+          <Surface padding={16} radius={22}>
+            <Text style={{ color: incomplete ? AMBER : COLORS.textMuted, fontSize: 12, fontFamily: BG[700], letterSpacing: 0.6 }}>
+              {incomplete ? 'INCOMPLETE' : estimated ? 'TOTAL · ESTIMATED' : 'TOTAL'}
+            </Text>
+            <Text style={{ color: COLORS.fg, fontSize: 36, fontFamily: BG[800], marginTop: 2 }}>{fmt(totals.kcal)} <Text style={{ fontSize: 16, color: COLORS.textMuted }}>kcal</Text></Text>
+            {incomplete ? <Text style={{ color: AMBER, fontSize: 13, fontFamily: BG[600], marginTop: 2 }}>Without {missing.join(', ')}. Pick the food below to count it.</Text> : null}
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16, marginTop: 10 }}>
+              <Text style={{ color: COLORS.fg, fontSize: 14, fontFamily: BG[700] }}>Protein {fmt(totals.proteinG)} g</Text>
+              <Text style={{ color: COLORS.fg, fontSize: 14, fontFamily: BG[700] }}>Carbs {fmt(totals.carbsG)} g</Text>
+              <Text style={{ color: COLORS.fg, fontSize: 14, fontFamily: BG[700] }}>Fat {fmt(totals.fatG)} g</Text>
+            </View>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14, marginTop: 8 }}>
+              {([['Fibre', totals.fibreG, 'g'], ['Iron', totals.ironMg, 'mg'], ['Calcium', totals.calciumMg, 'mg'], ['Vit C', totals.vitcMg, 'mg'], ['B12', totals.b12Ug, 'µg'], ['Sodium', totals.sodiumMg, 'mg']] as const).map(([l, v, u]) => (
+                <Text key={l} style={{ color: COLORS.textMuted, fontSize: 12, fontFamily: BG[600] }}>{l} {fmt(v, 1)} {u}</Text>
+              ))}
+            </View>
+          </Surface>
+        </View>
+
+        <View style={{ paddingHorizontal: 16 }}>
+          {draft.items.map((i) => (
+            <MealEditorRow
+              key={i.key}
+              item={i}
+              food={i.foodId !== null ? foodsById.get(i.foodId) ?? null : null}
+              suggestions={suggest[i.key] ?? []}
+              onNudge={(d) => set(nudgeGrams(draft, i.key, d))}
+              onQuantity={(q, u, g) => set(setItemQuantity(draft, i.key, q, u, g))}
+              onRemove={() => set(removeItem(draft, i.key))}
+              onPick={(f) => replaceItem(i.key, f)}
+              onSearch={() => setPickFor(i.key)}
+            />
+          ))}
+          <Pressable onPress={() => setPickFor('add')} accessibilityRole="button" style={{ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Icon name="plus" size={18} color={G} />
+            <Text style={{ color: G, fontSize: 15, fontFamily: BG[700] }}>Add food</Text>
+          </Pressable>
+        </View>
+
+        {hasSaucy ? (
+          <View style={{ paddingHorizontal: 16, gap: 10 }}>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+              <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[700], width: 70 }}>Cooked</Text>
+              <Chip active={(draft.style ?? 'home') === 'home'} onPress={() => set(applyStyle(draft, 'home', draft.oil ?? 'normal'))}>Home</Chip>
+              <Chip active={draft.style === 'restaurant'} onPress={() => set(applyStyle(draft, 'restaurant', draft.oil ?? 'normal'))}>Restaurant</Chip>
+            </View>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+              <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[700], width: 70 }}>Oil</Text>
+              {(['less', 'normal', 'more'] as const).map((o) => (
+                <Chip key={o} active={(draft.oil ?? 'normal') === o} onPress={() => set(applyStyle(draft, draft.style ?? 'home', o))}>{o[0].toUpperCase() + o.slice(1)}</Chip>
+              ))}
+            </View>
+          </View>
+        ) : null}
+
+        {firstFood !== null ? (
+          <View style={{ paddingHorizontal: 16 }}>
+            <ReportWrong foodId={firstFood} />
+          </View>
+        ) : null}
+        {error ? <Text style={{ color: COLORS.danger, paddingHorizontal: 16, fontSize: 14, fontFamily: BG[600] }}>{error}</Text> : null}
+      </ScrollView>
+
+      <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 16, paddingTop: 10, paddingBottom: insets.bottom + 12, backgroundColor: COLORS.bg }}>
+        <Button fullWidth size="lg" disabled={draft.items.length === 0} saving={saving} onPress={save}>
+          {incomplete ? `Save without ${missing[0]}${missing.length > 1 ? ` +${missing.length - 1}` : ''}` : editing ? 'Save changes' : 'Looks right, log it'}
+        </Button>
+      </View>
+
+      <FoodSearchSheet
+        visible={pickFor !== null}
+        mealType={draft.mealType as MealType}
+        recent={[]}
+        initialQuery={pickFor && pickFor !== 'add' ? searchWordFor(draft.items.find((i) => i.key === pickFor)?.name ?? '') : undefined}
+        onPickFood={onPicked}
+        onClose={() => setPickFor(null)}
+        onLogged={() => setPickFor(null)}
+      />
+    </View>
+  );
+
+}
