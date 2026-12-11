@@ -50,10 +50,10 @@ describe('household units', () => {
     expect(tea.find((u) => u.unit === 'glass')!.grams).toBe('250');
     expect(tea.some((u) => u.unit === 'cup')).toBe(true);
   });
-  it('the seed turns off a stale default unit (an old "katori" row) without deleting it', () => {
+  it('the seed turns off a stale default unit and deletes nothing but a duplicate katori row', () => {
     const sql = buildSql(data) as string;
     expect(sql).toMatch(/UPDATE food_units[\s\S]*is_default = false/);
-    expect(sql).not.toMatch(/DELETE FROM food_units/);
+    expect(sql.match(/DELETE FROM food_units/g)).toHaveLength(1);
   });
   it('"1 katori dal" still finds the renamed unit', () => {
     const foods: Food[] = foodsForLookup(data);
@@ -88,5 +88,15 @@ describe('raw dry staples', () => {
       expect([...names].sort(), f.name).toEqual(['g', 'tbsp', 'tsp']);
       for (const n of names) expect(/cup|bowl|plate|spoon|glass|serving/i.test(n), `${f.name}: ${n}`).toBe(false);
     }
+  });
+});
+
+describe('re-seeding old katori rows', () => {
+  it('deletes only an old katori unit that a small bowl (katori) with equal grams replaces', () => {
+    const sql = buildSql(loadFoods());
+    const del = /DELETE FROM food_units[\s\S]*?\)\s*,?\s*\n/.exec(sql)?.[0] ?? '';
+    expect(del).toMatch(/fu\.unit = 'katori'/);
+    expect(del).toMatch(/v\.unit = 'small bowl \(katori\)'/);
+    expect(del).toMatch(/v\.grams = fu\.grams/);
   });
 });

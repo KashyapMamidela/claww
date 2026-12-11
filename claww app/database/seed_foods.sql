@@ -21562,8 +21562,13 @@ ins AS (
   SELECT f.id, v.unit, v.grams, v.is_default FROM v JOIN foods f ON f.name = v.food
   ON CONFLICT (food_id, unit) DO UPDATE SET grams = EXCLUDED.grams, is_default = EXCLUDED.is_default
   RETURNING 1
+),
+del AS (
+  DELETE FROM food_units fu USING foods f, v
+  WHERE fu.food_id = f.id AND fu.unit = 'katori' AND v.food = f.name AND v.unit = 'small bowl (katori)' AND v.grams = fu.grams
+  RETURNING 1
 )
--- A unit that was renamed ("katori" is now "small bowl (katori)") stays in the table but stops being the default; nothing is deleted.
+-- A unit that was renamed ("katori" is now "small bowl (katori)") stops being the default, and is deleted when the new unit has the same grams (the picker would show one size twice).
 UPDATE food_units fu SET is_default = false FROM foods f
 WHERE fu.food_id = f.id AND fu.is_default AND f.name IN (SELECT food FROM v)
   AND NOT EXISTS (SELECT 1 FROM v WHERE v.food = f.name AND v.unit = fu.unit);
