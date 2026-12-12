@@ -18,6 +18,7 @@ import {
   proteinHitDays,
   setsPerMuscle,
   strengthSeries,
+  trendLine,
   summarizeSleep,
   toTrainLogs,
   type TrainLog,
@@ -133,6 +134,28 @@ describe('strength trend', () => {
     const [sq] = strengthSeries(logs, ['Barbell Back Squat'], makeBuckets('week', 8, NOW));
     expect(sq.delta).toBeNull();
     expect(sq.last).toBe(116.7);
+  });
+});
+
+describe('Simple strength line', () => {
+  const buckets = makeBuckets('week', 8, NOW);
+  const logs = [log('Bench Press', at(8, 15), 8, 60), log('Bench Press', at(9, 6), 6, 65)];
+  it('records the heaviest weight a week, not the estimate', () => {
+    const [b] = strengthSeries(logs, ['Bench Press'], buckets, 'heaviest');
+    expect(b.values[4]).toBe(60);
+    expect(b.values[7]).toBe(65);
+    expect(b.delta).toBe(5);
+  });
+  it('says it in plain words', () => {
+    const [b] = strengthSeries(logs, ['Bench Press'], buckets, 'heaviest');
+    expect(trendLine(b, buckets)).toBe('Up 5 kg in 3 weeks');
+    const held = strengthSeries([log('Bench Press', at(8, 15), 8, 60), log('Bench Press', at(9, 1), 8, 60)], ['Bench Press'], buckets, 'heaviest')[0];
+    expect(trendLine(held, buckets)).toBe('Held for 2 weeks');
+    const down = strengthSeries([log('Bench Press', at(8, 15), 8, 65), log('Bench Press', at(8, 22), 8, 60)], ['Bench Press'], buckets, 'heaviest')[0];
+    expect(trendLine(down, buckets)).toBe('Down 5 kg in 1 week');
+  });
+  it('has no line with one week of data', () => {
+    expect(trendLine(strengthSeries(logs.slice(0, 1), ['Bench Press'], buckets, 'heaviest')[0], buckets)).toBeNull();
   });
 });
 

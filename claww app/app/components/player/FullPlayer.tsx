@@ -36,7 +36,12 @@ import { Button } from '../ui/Button';
 import { BottomSheet } from '../ui/BottomSheet';
 import { Stepper } from '../ui/Stepper';
 import { TickButton } from '../ui/TickButton';
-import { SetDial, SetDots } from './SetDial';
+import { SetDots } from './SetDial';
+import { DrumDial } from '../ui/DrumDial';
+import { BodyMap, viewsFor } from '../BodyMap';
+import { formMuscles } from '../ExerciseGuideSheet';
+import { workedLine } from '../../lib/exerciseForm';
+import { useDisplayMode } from '../../lib/useDisplayMode';
 import { SessionIntro } from './SessionIntro';
 import { DEFAULT_REST_SECONDS, minutesFor } from '../../lib/planStory';
 import { ElapsedClock, KcalText } from './clocks';
@@ -112,6 +117,7 @@ export function FullPlayer({ visible, onMinimize, reason, intro = false, onIntro
   const reduced = useReducedMotion();
   const { userId } = useAppState();
   const { profile } = useProfile(userId);
+  const simple = useDisplayMode().mode === 'simple';
   const {
     status,
     workout,
@@ -235,12 +241,15 @@ export function FullPlayer({ visible, onMinimize, reason, intro = false, onIntro
   const timedTarget = timed ? targetMinutes(modality, exercise.sets, exercise.reps) : 0;
   const metaLine = timed
     ? [muscle, `${timedTarget} min`, modality === 'cardio' ? 'cardio' : modality].filter(Boolean).join(' · ')
-    : [muscle ? muscle.charAt(0).toUpperCase() + muscle.slice(1) : null, `${state.rows.length} × ${plannedReps}`, `${restText(restSecondsForExercise(exercise.name))} rest`].filter(Boolean).join(' · ');
+    : [muscle ? muscle.charAt(0).toUpperCase() + muscle.slice(1) : null, simple ? setsLabel(state.rows.length) : `${state.rows.length} × ${plannedReps}`, simple ? null : `${restText(restSecondsForExercise(exercise.name))} rest`].filter(Boolean).join(' · ');
+  const formNow = forms[exercise.name];
+  const workedText = workedLine(formNow);
+  const figure = formNow ? formMuscles(formNow) : [];
   const barbell = isBarbellLift(exercise.name);
   const barKg = profile?.bar_weight_kg && profile.bar_weight_kg > 0 ? profile.bar_weight_kg : 20;
   const markShown = !!rx && targetDiffers(rx.planWeightKg, rx.todayWeightKg);
   // The pen mark carries the engine's reason; without a mark, the reason stays as a line under the meta.
-  const reasonLine = markShown ? null : reason || rx?.reason || null;
+  const reasonLine = markShown ? null : reason || rx?.reason || (simple && !timed ? 'Same as last time' : null);
   const workDoneAny = state.rows.some((r) => r.done);
   const firstWorkKg = state.rows[0]?.weight ?? 0;
   const warmups = rx?.role === 'main' && !workDoneAny && !state.skipped ? warmupSets(firstWorkKg, barbell ? barKg : 0) : [];
@@ -348,8 +357,14 @@ export function FullPlayer({ visible, onMinimize, reason, intro = false, onIntro
                       <View style={{ flex: 1 }}>
                         <Text style={{ color: COLORS.fg, fontSize: 28, fontVariant: ['tabular-nums'], letterSpacing: -0.6, lineHeight: 32, fontFamily: BG[800] }}>{exercise.name}</Text>
                         <Text style={{ color: COLORS.textMuted, fontSize: 13, marginTop: 4, fontFamily: BG[400] }}>{metaLine}</Text>
+                        {workedText ? <Text style={{ color: COLORS.textMuted, fontSize: 13, marginTop: 2, fontFamily: BG[400] }}>{workedText}</Text> : null}
                         {reasonLine ? <Text style={{ color: COLORS.fg, fontSize: 20, lineHeight: 24, marginTop: 6, fontFamily: FONT_HAND, fontWeight: '700' }}>{reasonLine}</Text> : null}
                       </View>
+                      {figure.length > 0 && !timed ? (
+                        <View style={{ width: 46, height: 58, alignItems: 'center', justifyContent: 'center' }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                          <BodyMap muscles={figure} height={58} views={viewsFor(figure.map((m) => m.muscle))} />
+                        </View>
+                      ) : null}
                       {/* Premium X5: How to, Swap and editing the numbers sit behind one button so the screen has one job. */}
                       <PressScale onPress={() => setMoreOpen(true)} accessibilityRole="button" accessibilityLabel="More for this exercise: how to, swap, change numbers" hitSlop={4}>
                         <View style={{ width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.07)' }}>
@@ -454,19 +469,25 @@ export function FullPlayer({ visible, onMinimize, reason, intro = false, onIntro
                           />
                           <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[700] }}>
                             {`Set ${setIndex + 1} of ${state.rows.length}`}
-                            {rowHint(currentRow, true, repMax) ? ` \u00b7 ${rowHint(currentRow, true, repMax)}` : ''}
+                            {rowHint(currentRow, true, simple ? null : repMax) ? ` \u00b7 ${rowHint(currentRow, true, simple ? null : repMax)}` : ''}
                           </Text>
                         </View>
-                        <SetDial
-                          weight={showKgStepper ? currentRow.weight : null}
-                          reps={currentRow.reps}
-                          kgStep={kgStep}
-                          onWeightChange={(v) => updateSetRow(exerciseIndex, setIndex, { weight: v })}
-                          onRepsChange={(v) => updateSetRow(exerciseIndex, setIndex, { reps: Math.round(v) })}
-                          onOpenWeight={() => setPicker({ kind: 'kg', exIdx: exerciseIndex, setIdx: setIndex })}
-                          onOpenReps={() => setPicker({ kind: 'reps', exIdx: exerciseIndex, setIdx: setIndex })}
-                          seconds={exercise.doseType === 'seconds'}
-                        />
+                        <View style={{ flexDirection: 'row', gap: 10 }}>
+                          {showKgStepper ? (
+                            <DrumDial label="kg" noun="Weight" unit="kilograms" value={currentRow.weight} min={0} max={300} step={kgStep} plan={currentRow.prescribedWeight > 0 ? currentRow.prescribedWeight : null} onChange={(v) => updateSetRow(exerciseIndex, setIndex, { weight: v })} />
+                          ) : null}
+                          <DrumDial
+                            label={exercise.doseType === 'seconds' ? 'sec' : 'reps'}
+                            noun={exercise.doseType === 'seconds' ? 'Hold time' : 'Reps'}
+                            unit={exercise.doseType === 'seconds' ? 'seconds' : 'reps'}
+                            value={currentRow.reps}
+                            min={exercise.doseType === 'seconds' ? 5 : 1}
+                            max={exercise.doseType === 'seconds' ? 300 : 40}
+                            step={exercise.doseType === 'seconds' ? 5 : 1}
+                            plan={exercise.reps}
+                            onChange={(v) => updateSetRow(exerciseIndex, setIndex, { reps: Math.round(v) })}
+                          />
+                        </View>
                         {lastSet ? (
                           <PressScale
                             disabled={!lastDiffers}
@@ -483,7 +504,7 @@ export function FullPlayer({ visible, onMinimize, reason, intro = false, onIntro
                             </View>
                           </PressScale>
                         ) : null}
-                        {RIR_CHIP_ENABLED ? (
+                        {RIR_CHIP_ENABLED && !simple ? (
                           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                             <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[500], flexShrink: 1 }}>How did it feel?</Text>
                             {(['easy', 'good', 'hard'] as const).map((v) => (

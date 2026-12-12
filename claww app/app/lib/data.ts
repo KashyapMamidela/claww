@@ -26,6 +26,7 @@ import { queuePhoto } from './photoQueue';
 import { toExerciseForm, type ExerciseForm, type ExerciseFormRow } from './exerciseForm';
 import type { ReminderSettings } from './reminderPlan';
 import type { DayActivity } from './activityMath';
+import { withDisplayMode, type DisplayMode } from './displayMode';
 
 export { computeNutritionSample, type ActivityLevel, type Goal, type NutritionDefaults } from './nutrition';
 
@@ -96,6 +97,8 @@ export interface PersonalizationProfile {
   reminders?: Partial<ReminderSettings>;
   /** Daily steps goal (V2 PHASE 4.2); DEFAULT_STEPS_GOAL when unset. */
   stepsGoal?: number;
+  /** Task 10: Simple or Detailed numbers, once the user has chosen (lib/displayMode.ts). */
+  displayMode?: DisplayMode;
   /** Polish step 4: the Burned ring's goal in kcal when the user set one; otherwise derived from the profile (lib/burnGoal.ts). */
   burnedGoal?: number;
   /** Polish step 6: plates the user saved from logged meals (see lib/plates.ts). */
@@ -201,6 +204,17 @@ export async function saveBurnedGoal(userId: string, burnedGoal: number): Promis
   invalidateProfile();
   if (error) {
     console.warn('[Claww] Failed to save burned goal:', error.message);
+    return false;
+  }
+  return true;
+}
+
+export async function saveDisplayMode(userId: string, mode: DisplayMode): Promise<boolean> {
+  const profile = await getProfile(userId);
+  const { error } = await supabase.from('profiles').update({ personalization_profile: withDisplayMode(profile?.personalization_profile, mode) }).eq('id', userId);
+  invalidateProfile();
+  if (error) {
+    console.warn('[Claww] Failed to save display mode:', error.message);
     return false;
   }
   return true;

@@ -21,6 +21,8 @@ export interface TrackerCardProps {
  * A Progress card, built like the "This week" cards above it: the area's glow, its stamp in the corner, a dot and a
  * label. Tapping opens the card's full-screen chart (V2 PHASE 9).
  */
+const noop = () => {};
+
 export function TrackerCard({ label, color, right, children, onPress, stamp }: TrackerCardProps) {
   const body = (
     <TintTile color={color} watermark={stamp} watermarkSize={96} padding={16} radius={20}>
@@ -41,7 +43,7 @@ export function TrackerCard({ label, color, right, children, onPress, stamp }: T
   );
   if (!onPress) return body;
   return (
-    <PressScale onPress={onPress} scaleTo={0.985} accessibilityRole="button" accessibilityLabel={`${label}. Open chart.`}>
+    <PressScale onPress={onPress} onLongPress={noop} delayLongPress={300} scaleTo={0.985} accessibilityRole="button" accessibilityLabel={`${label}. Open chart.`}>
       {body}
     </PressScale>
   );

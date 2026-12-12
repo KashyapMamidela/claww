@@ -1,3 +1,4 @@
+import { useDisplayMode } from '../lib/useDisplayMode';
 import React, { useCallback, useState } from 'react';
 import { Medallion } from '../components/ui/Medallion';
 import { BackTile } from '../components/ui/BackTile';
@@ -65,6 +66,7 @@ export default function ProfileScreen() {
   const [confirmSignOut, setConfirmSignOut] = useState(false); // v2 plan 1 (R37): sign out asks first
   const [workoutCount, setWorkoutCount] = useState(0);
   const [volume, setVolume] = useState(0);
+  const { mode: displayMode } = useDisplayMode();
   const [achievements, setAchievements] = useState<Achievement[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [deleteModalVisible, setDeleteModalVisible] = useState(false);
@@ -135,7 +137,7 @@ export default function ProfileScreen() {
 
   const stats = [
     { label: 'Workouts', value: String(workoutCount), icon: 'flame', color: '#FF4500' },
-    { label: 'kg lifted', value: volume >= 1000 ? `${(volume / 1000).toFixed(1)}K` : String(Math.round(volume)), icon: 'zap', color: '#A855F7' },
+    ...(displayMode === 'detailed' ? [{ label: 'kg lifted', value: volume >= 1000 ? `${(volume / 1000).toFixed(1)}K` : String(Math.round(volume)), icon: 'zap', color: '#A855F7' }] : []),
     { label: 'XP', value: xp.toLocaleString(), icon: 'trophy', color: P },
     { label: 'Streak', value: `${streak}d`, icon: 'star', color: '#00D68F' },
   ];

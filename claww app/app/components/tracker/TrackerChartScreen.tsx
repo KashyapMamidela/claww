@@ -30,6 +30,7 @@ import { Surface } from '../ui/Surface';
 import { PressScale } from '../ui/PressScale';
 import { Skeleton } from '../ui/Skeleton';
 import type { ChartKind } from './TrackerBody';
+import { useDisplayMode } from '../../lib/useDisplayMode';
 
 const BLUE = AREA_COLORS.workouts;
 const TEAL = AREA_COLORS.recovery;
@@ -77,6 +78,7 @@ export interface TrackerChartScreenProps {
  * already loaded; only steps ask the phone for the range's counts.
  */
 export function TrackerChartScreen({ kind, data, stepsGoal, onClose }: TrackerChartScreenProps) {
+  const { mode } = useDisplayMode();
   // Steps open on the week, matching the card they came from; the other charts open on the month.
   const [range, setRange] = useState<Range>(kind === 'steps' ? 'week' : 'month');
   const [steps, setSteps] = useState<number[] | null | undefined>(undefined);
@@ -172,7 +174,7 @@ export function TrackerChartScreen({ kind, data, stepsGoal, onClose }: TrackerCh
                 <Text style={{ color: BLUE, fontSize: 15, fontFamily: BG[700] }}>
                   {r.weight > 0 ? `${r.weight} kg × ${r.reps}` : `Bodyweight × ${r.reps}`}
                   <Text style={{ color: COLORS.textMuted, fontWeight: '500' }}>
-                    {r.weight > 0 ? `  ·  est. 1RM ${r.score} kg` : ''}  ·  {new Date(r.achievedAt).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' })}
+                    {r.weight > 0 && mode === 'detailed' ? `  ·  est. 1RM ${r.score} kg` : ''}  ·  {new Date(r.achievedAt).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' })}
                   </Text>
                 </Text>
               </View>
