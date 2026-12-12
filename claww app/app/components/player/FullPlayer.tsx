@@ -298,9 +298,6 @@ export function FullPlayer({ visible, onMinimize, reason, intro = false, onIntro
         <View style={{ flex: 1, paddingTop: insets.top + 6 }}>
           <GestureDetector gesture={dragDown}>
           <View collapsable={false}>
-          <View style={{ alignItems: 'center', paddingBottom: 2 }} accessibilityLabel="Drag down to put the player away">
-            <View style={{ width: 40, height: 5, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.22)' }} />
-          </View>
           {/* Header: close, session, exercise n of N with the elapsed clock, kcal, and the exercise list */}
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10 }}>
             <PressScale onPress={onMinimize} accessibilityRole="button" accessibilityLabel="Close the player (the workout keeps running)">
@@ -437,6 +434,8 @@ export function FullPlayer({ visible, onMinimize, reason, intro = false, onIntro
                       </View>
                     ) : null}
                   </ScrollView>
+                  {/* Content that scrolls under the dial fades out instead of being cut in a hard line. */}
+                  <LinearGradient pointerEvents="none" colors={['rgba(5,5,5,0)', COLORS.bg]} style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 28 }} />
                 </Animated.View>
               </GestureDetector>
 

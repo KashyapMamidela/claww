@@ -8,6 +8,10 @@ export interface SectionLabelProps {
   dot?: boolean;
 }
 
+// shortcut: only plain-string labels are re-cased; acronyms inside them go lowercase, pass a node to keep them.
+export const sentenceCase = (t: React.ReactNode) =>
+  typeof t === 'string' && t === t.toUpperCase() ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : t;
+
 export function SectionLabel({ children, color = '#22C55E', dot = true }: SectionLabelProps) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
@@ -22,7 +26,7 @@ export function SectionLabel({ children, color = '#22C55E', dot = true }: Sectio
           }}
         />
       )}
-      <Text style={{ color, fontSize: 11, letterSpacing: 0.9, fontFamily: BG[700] }}>{children}</Text>
+      <Text style={{ color, fontSize: 12, fontFamily: BG[700] }}>{sentenceCase(children)}</Text>
     </View>
   );
 }

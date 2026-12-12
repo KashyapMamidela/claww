@@ -1,5 +1,5 @@
 import { moveDayItemLabel } from '../lib/penDays';
-import { Button } from '../components/ui/Button';
+import { BottomSheet } from '../components/ui/BottomSheet';
 import { BackTile } from '../components/ui/BackTile';
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, Share, Text, View } from 'react-native';
@@ -87,6 +87,7 @@ export default function WeekReviewScreen() {
   const { userName } = useAppState();
   const letterRef = useRef<View>(null);
   const [sharing, setSharing] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -143,8 +144,8 @@ export default function WeekReviewScreen() {
   };
 
   const sections = [
-    { label: 'WORKOUTS', list: workoutMarks, color: COLORS.blue },
-    { label: 'NUTRITION', list: foodMarks, color: COLORS.green },
+    { label: 'Workouts', list: workoutMarks, color: COLORS.blue },
+    { label: 'Nutrition', list: foodMarks, color: COLORS.green },
   ];
 
   return (
@@ -157,18 +158,21 @@ export default function WeekReviewScreen() {
             <Display>Week review</Display>
             <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[400] }}>{dateLine(now, blockWeek, BLOCK_WEEKS)}</Text>
           </View>
+          <Pressable onPress={() => setShareOpen(true)} accessibilityRole="button" accessibilityLabel="Share or watch your week" hitSlop={6} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
+            <Icon name="share-2" size={20} color={COLORS.fg} />
+          </Pressable>
         </View>
 
         <Hero variant={facts ? headlineTone(facts) : "green"} accessibilityLabel="The week in one line">
-          <Text style={{ color: 'rgba(255,255,255,0.75)', fontSize: 13, letterSpacing: 0.9, fontFamily: BG[700] }}>{blockWeek ? `WEEK ${blockWeek} IN ONE LINE` : 'THIS WEEK IN ONE LINE'}</Text>
+          <Text style={{ color: 'rgba(255,255,255,0.75)', fontSize: 13, fontFamily: BG[700] }}>{blockWeek ? `Week ${blockWeek} in one line` : 'This week in one line'}</Text>
           <Text style={{ color: '#fff', fontSize: 22, fontVariant: ['tabular-nums'], letterSpacing: -0.4, lineHeight: 30, marginTop: 8, fontFamily: BG[800] }}>{line}</Text>
-          <View style={{ flexDirection: 'row', gap: 8, marginTop: 14 }}>
+          {marks.length > 0 ? <View style={{ flexDirection: 'row', gap: 8, marginTop: 14 }}>
             {[`${counts.kept} kept`, `${counts.undone} undone`, ...(counts.active > 0 ? [`${counts.active} to decide`] : [])].map((t) => (
               <View key={t} style={{ minHeight: 34, paddingHorizontal: 14, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.14)', justifyContent: 'center' }}>
                 <Text style={{ color: '#fff', fontSize: 15, fontFamily: BG[800] }}>{t}</Text>
               </View>
             ))}
-          </View>
+          </View> : null}
         </Hero>
 
         {!pen.loaded ? (
@@ -178,17 +182,6 @@ export default function WeekReviewScreen() {
           </View>
         ) : null}
 
-        {marks.length === 0 && pen.loaded ? (
-<Rise i={0}>
-          <Surface padding={18}>
-            <Text style={{ color: COLORS.fg, fontSize: 17, fontFamily: BG[800] }}>Nothing marked this week</Text>
-            <Text style={{ color: COLORS.textMuted, fontSize: 15, lineHeight: 20, marginTop: 4, fontFamily: BG[400] }}>
-              Your plan ran as written. Marks appear only when your own logs show a reason to change something.
-            </Text>
-          </Surface>
-</Rise>
-        ) : null}
-
         {sections.map(({ label, list, color }) =>
           list.length === 0 ? null : (
 <Rise key={label} i={1}>
@@ -196,7 +189,7 @@ export default function WeekReviewScreen() {
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                   <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: color }} />
-                  <Text style={{ color, fontSize: 15, letterSpacing: 0.9, fontFamily: BG[800] }}>{label}</Text>
+                  <Text style={{ color, fontSize: 15, fontFamily: BG[800] }}>{label}</Text>
                 </View>
                 <Text style={{ color: COLORS.fg, fontSize: 17, fontFamily: FONT_HAND }}>{`${list.length} ${list.length === 1 ? 'mark' : 'marks'}`}</Text>
               </View>
@@ -208,30 +201,28 @@ export default function WeekReviewScreen() {
           )
         )}
 
-        <Text style={{ color: COLORS.textMuted, fontSize: 15, lineHeight: 20, fontFamily: BG[400] }}>
-          Undo puts your old plan back for that item. Every mark is made from your own logs, never guessed.
-        </Text>
-
-        {/* Premium F5: the week as a four-card story. */}
-        <Button variant="ghost" size="lg" fullWidth onPress={() => router.push('/pen-knows')}>
-          What your coach knows
-        </Button>
-
-        <Button variant="secondary" size="lg" fullWidth accent={COLORS.blue} icon={<Icon name="play" size={15} color={COLORS.blue} />} onPress={() => router.push('/recap')}>
-          Watch your week
-        </Button>
-
-        <Pressable onPress={shareLetter} disabled={sharing || !facts} accessibilityRole="button" accessibilityLabel="Share your week as a picture" style={{ minHeight: 50, borderRadius: 25, borderWidth: 1, borderColor: COLORS.borderStrong, alignItems: 'center', justifyContent: 'center', flexDirection: 'row', gap: 8 }}>
-          <Icon name="share-2" size={18} color={COLORS.fg} />
-          <Text style={{ color: COLORS.fg, fontSize: 17, fontFamily: BG[800] }}>{sharing ? 'Preparing…' : 'Share your week'}</Text>
-        </Pressable>
-
         {facts?.weekOver === false ? null : (
           <Pressable onPress={() => router.replace('/(tabs)')} accessibilityRole="button" style={{ minHeight: 50, borderRadius: 25, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' }}>
             <Text style={{ color: '#0A0A0B', fontSize: 17, fontFamily: BG[800] }}>{next ? `Start week ${next}` : 'Start next week'}</Text>
           </Pressable>
         )}
+        <Pressable onPress={() => router.push('/pen-knows')} accessibilityRole="link" accessibilityLabel="What your coach knows" style={{ alignSelf: 'center', minHeight: 44, justifyContent: 'center' }}>
+          <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[600] }}>What your coach knows ›</Text>
+        </Pressable>
       </ScrollView>
+      <BottomSheet visible={shareOpen} onClose={() => setShareOpen(false)}>
+        <View style={{ paddingHorizontal: 20, paddingBottom: 16 }}>
+          {[
+            { label: 'Share your week', icon: 'share-2', onPress: () => { setShareOpen(false); shareLetter(); } },
+            { label: 'Watch your week', icon: 'play', onPress: () => { setShareOpen(false); router.push('/recap'); } },
+          ].map((o) => (
+            <Pressable key={o.label} onPress={o.onPress} accessibilityRole="button" accessibilityLabel={o.label} style={{ minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+              <Icon name={o.icon} size={20} color={COLORS.fg} />
+              <Text style={{ color: COLORS.fg, fontSize: 17, fontFamily: BG[700] }}>{o.label}</Text>
+            </Pressable>
+          ))}
+        </View>
+      </BottomSheet>
       <View pointerEvents="none" style={{ position: 'absolute', left: -SHARE_WIDTH * 2, top: 0 }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         <LetterCard
           ref={letterRef}

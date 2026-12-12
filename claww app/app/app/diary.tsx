@@ -109,7 +109,7 @@ export default function DiaryScreen() {
           </PressScale>
         </View>
         <View>
-          <SectionLabel color={G}>FOOD DIARY</SectionLabel>
+          <SectionLabel color={G}>Food diary</SectionLabel>
           <Display>{title}</Display>
         </View>
 

@@ -268,7 +268,9 @@ export default function NutritionTab() {
   const openAdd = (type: MealType) => router.push({ pathname: '/scan', params: { mealType: type } });
   const addType: MealType = upNext ?? 'Snack';
 
-  const size = 150;
+  // Before anything is logged the plan leads and the empty ring shrinks; it grows back as the day fills.
+  const planFirst = consumed === 0 && !!upSlot?.planned;
+  const size = planFirst ? 104 : 150;
   const sw = 12;
   const pct = goals.kcal > 0 ? (consumed / goals.kcal) * 100 : 0;
   const line = dayLine(meals.filter((m) => m.plan_status !== 'skipped').map((m) => m.meal_type ?? ''), protein, targets ? goals.protein : null);
@@ -306,7 +308,7 @@ export default function NutritionTab() {
           }}
         >
           <View>
-            <SectionLabel color={G}>{dayLabel(new Date()).toUpperCase()}</SectionLabel>
+            <SectionLabel color={G}>{dayLabel(new Date())}</SectionLabel>
             {/* v2 plan 3 (R80): targets and plan come from the last saved profile when there is no signal */}
             {offline && targets ? <Text accessibilityRole="text" style={{ color: COLORS.amber, fontSize: 12, marginTop: 4, fontFamily: BG[600] }}>Offline · last saved targets</Text> : null}
           </View>
@@ -366,6 +368,14 @@ export default function NutritionTab() {
               <Skeleton height={120} borderRadius={20} />
             </View>
           ) : (
+            <>
+            {planFirst && upSlot?.planned ? (
+              <Surface padding={16} borderColor={COLORS.greenBorder}>
+                <Text accessibilityRole="text" style={{ color: COLORS.fg, fontSize: 22, fontFamily: BG[800] }}>
+                  {`${slotLabel(upSlot.slot)} at ${plannedTime(upSlot.slot).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true }).toLowerCase()} \u00b7 ${mealTitle(upSlot.planned)}`}
+                </Text>
+              </Surface>
+            ) : null}
             <Rise i={0}>
             <Surface padding={18}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 18 }}>
@@ -400,6 +410,7 @@ export default function NutritionTab() {
               <Text style={{ color: COLORS.textMuted, fontSize: 13, marginTop: pen ? 4 : 14, fontFamily: BG[400] }}>{line}</Text>
             </Surface>
             </Rise>
+            </>
           )}
 
           {/* Premium N1: Scan a meal is the one big green button; Search and Barcode sit under it, tinted. The diary is the card at the bottom. */}

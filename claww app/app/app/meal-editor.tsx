@@ -57,6 +57,8 @@ export default function MealEditorScreen() {
   const [error, setError] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [timeOpen, setTimeOpen] = useState(false);
+  const [typeOpen, setTypeOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [pendingTime, setPendingTime] = useState<TimeValue | null>(null);
   const signedPhoto = useSignedMealPhoto(session?.editing?.photo_url);
   const { plates } = usePlates(userId);
@@ -267,12 +269,15 @@ export default function MealEditorScreen() {
           <Icon name="pencil" size={16} color={COLORS.textMuted} />
           </View>
         </View>
-        <MealTypePicker value={draft.mealType as MealType} onChange={(t) => set({ ...draft, mealType: t })} />
+        <Pressable onPress={() => setTypeOpen(true)} accessibilityRole="button" accessibilityLabel={`Meal type: ${draft.mealType}. Change it`} style={{ marginHorizontal: 16, alignSelf: 'flex-start', minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+          <Text style={{ color: COLORS.fg, fontSize: 16, fontFamily: BG[700] }}>{draft.mealType}</Text>
+          <Icon name="chevron-down" size={16} color={COLORS.textMuted} />
+        </Pressable>
 
         <View style={{ paddingHorizontal: 16 }}>
           <Surface padding={16} radius={22}>
-            <Text style={{ color: incomplete ? AMBER : COLORS.textMuted, fontSize: 12, fontFamily: BG[700], letterSpacing: 0.6 }}>
-              {incomplete ? 'INCOMPLETE' : estimated ? 'TOTAL · ESTIMATED' : 'TOTAL'}
+            <Text style={{ color: incomplete ? AMBER : COLORS.textMuted, fontSize: 12, fontFamily: BG[700] }}>
+              {incomplete ? 'Incomplete' : estimated ? 'Total · estimated' : 'Total'}
             </Text>
             <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 22, marginTop: 2 }}>
               <Text style={{ color: COLORS.fg, fontSize: 36, fontFamily: BG[800] }}>{fmt(totals.kcal)} <Text style={{ fontSize: 16, color: COLORS.textMuted }}>kcal</Text></Text>
@@ -280,15 +285,23 @@ export default function MealEditorScreen() {
             </View>
             {incomplete ? <Text style={{ color: AMBER, fontSize: 13, fontFamily: BG[600], marginTop: 2 }}>Without {missing.join(', ')}. Pick the food below to count it.</Text> : null}
             {leaves ? <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[600], marginTop: 6 }}>{leaves}</Text> : null}
+            <Pressable onPress={() => setMoreOpen((v) => !v)} accessibilityRole="button" accessibilityState={{ expanded: moreOpen }} accessibilityLabel="Carbs, fat and micronutrients" style={{ minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 }}>
+              <Text style={{ color: COLORS.textMuted, fontSize: 14, fontFamily: BG[700] }}>Carbs, fat and more</Text>
+              <Icon name={moreOpen ? 'chevron-up' : 'chevron-down'} size={14} color={COLORS.textMuted} />
+            </Pressable>
+            {moreOpen ? (
+              <View>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 16, marginTop: 10 }}>
-              <Text style={{ color: COLORS.fg, fontSize: 14, fontFamily: BG[700] }}>Carbs {fmt(totals.carbsG)} g</Text>
-              <Text style={{ color: COLORS.fg, fontSize: 14, fontFamily: BG[700] }}>Fat {fmt(totals.fatG)} g</Text>
-            </View>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14, marginTop: 8 }}>
-              {micros.map((m) => (
-                <Text key={m.key} style={{ color: COLORS.textMuted, fontSize: 12, fontFamily: BG[600] }}>{m.label} {fmt(m.value, 1)} {m.unit}</Text>
-              ))}
-            </View>
+                <Text style={{ color: COLORS.fg, fontSize: 14, fontFamily: BG[700] }}>Carbs {fmt(totals.carbsG)} g</Text>
+                <Text style={{ color: COLORS.fg, fontSize: 14, fontFamily: BG[700] }}>Fat {fmt(totals.fatG)} g</Text>
+              </View>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14, marginTop: 8 }}>
+                {micros.map((m) => (
+                  <Text key={m.key} style={{ color: COLORS.textMuted, fontSize: 12, fontFamily: BG[600] }}>{m.label} {fmt(m.value, 1)} {m.unit}</Text>
+                ))}
+              </View>
+              </View>
+            ) : null}
           </Surface>
         </View>
 
@@ -362,6 +375,13 @@ export default function MealEditorScreen() {
           <Text style={{ color: COLORS.fg, fontSize: 16, fontFamily: BG[800] }}>When did you eat this?</Text>
           {timeOpen && pendingTime ? <TimeWheelPicker initialValue={pendingTime} onChange={setPendingTime} /> : null}
           <Button fullWidth onPress={saveTime}>Done</Button>
+        </View>
+      </BottomSheet>
+
+      <BottomSheet visible={typeOpen} onClose={() => setTypeOpen(false)}>
+        <View style={{ paddingBottom: 24, gap: 12 }}>
+          <Text style={{ color: COLORS.fg, fontSize: 16, fontFamily: BG[800], paddingHorizontal: 20 }}>Meal type</Text>
+          <MealTypePicker value={draft.mealType as MealType} onChange={(t) => { set({ ...draft, mealType: t }); setTypeOpen(false); }} />
         </View>
       </BottomSheet>
 

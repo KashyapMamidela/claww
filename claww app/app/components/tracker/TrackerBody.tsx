@@ -182,9 +182,9 @@ export function TrackerBody({ data, steps, stepsGoal, onOpen, now = new Date(), 
                     <Text style={{ color: COLORS.textMuted, fontSize: 20, letterSpacing: 0, fontFamily: BG[600] }}> kg</Text>
                   </Text>
                   {top.delta !== null && top.delta !== 0 ? (
-                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, height: 28, borderRadius: 14, backgroundColor: tint(top.delta > 0 ? COLORS.green : COLORS.amber, 0.16) }}>
-                      <Icon name={top.delta > 0 ? 'arrow-up-right' : 'trending-up'} size={14} color={top.delta > 0 ? COLORS.green : COLORS.amber} strokeWidth={2.6} />
-                      <Text style={{ color: top.delta > 0 ? COLORS.green : COLORS.amber, fontSize: 15, fontVariant: ['tabular-nums'], fontFamily: BG[800] }}>{`${top.delta > 0 ? '+' : ''}${top.delta} kg`}</Text>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, height: 28, borderRadius: 14, backgroundColor: tint(top.delta > 0 ? COLORS.green : COLORS.textMuted, 0.16) }}>
+                      <Icon name={top.delta > 0 ? 'arrow-up-right' : 'trending-down'} size={14} color={top.delta > 0 ? COLORS.green : COLORS.textMuted} strokeWidth={2.6} />
+                      <Text style={{ color: top.delta > 0 ? COLORS.green : COLORS.textMuted, fontSize: 15, fontVariant: ['tabular-nums'], fontFamily: BG[800] }}>{`${top.delta > 0 ? '+' : ''}${top.delta} kg`}</Text>
                     </View>
                   ) : null}
                 </View>

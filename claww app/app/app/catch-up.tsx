@@ -147,7 +147,7 @@ export default function CatchUpScreen() {
     <View style={{ flex: 1, backgroundColor: COLORS.bg }}>
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingTop: insets.top + 12, paddingHorizontal: 16, paddingBottom: insets.bottom + 40, gap: 14 }}>
         <Pressable onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Back" style={{ minHeight: 44, justifyContent: 'center' }}>
-          <SectionLabel color={G}>{`TODAY · ${clockLabel(new Date()).toUpperCase()}`}</SectionLabel>
+          <SectionLabel color={G}>{`Today · ${clockLabel(new Date())}`}</SectionLabel>
         </Pressable>
         <Display>Quick catch-up</Display>
 

@@ -1,4 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react';
+import { sentenceCase } from '../ui/SectionLabel';
 import { sessionName } from '../../lib/format';
 import { ActivitySheet } from '../workouts/ActivityCard';
 import { LineChart } from '../charts/LineChart';
@@ -57,7 +58,7 @@ function Card({ color, label, right, onPress, children, glow }: { color: string;
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: color }} />
-          <Text style={{ color, fontSize: 13, letterSpacing: 0.9, fontFamily: BG[800] }}>{label}</Text>
+          <Text style={{ color, fontSize: 14, fontFamily: BG[800] }}>{sentenceCase(label)}</Text>
         </View>
         {right}
       </View>
@@ -136,6 +137,7 @@ export function TrackerToday({ weekSteps, weekLabels, stepsGoal, onOpen }: Track
       if (!userId) return;
       let cancelled = false;
       (async () => {
+        try {
         const profile = await getProfile(userId);
         const [steps, water, logs, acts, sets, inputs, workout, todayStats] = await Promise.all([
           getTodaySteps(),
@@ -177,6 +179,10 @@ export function TrackerToday({ weekSteps, weekLabels, stepsGoal, onOpen }: Track
           proteinPct: inputs.proteinPct === null ? null : inputs.proteinPct * 100,
           sessionFocus: focus,
         };
+        } catch {
+          // A failed load shows the empty cards instead of a skeleton that never ends.
+          if (!cancelled) setReady(true);
+        }
       })();
       return () => {
         cancelled = true;

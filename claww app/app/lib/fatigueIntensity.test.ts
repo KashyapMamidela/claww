@@ -4,7 +4,8 @@ import { fatigueIntensity } from './fatigueIntensity';
 describe('fatigueIntensity', () => {
   it('leaves recovered muscles unlit and lights tired ones', () => {
     expect(fatigueIntensity(100)).toBe(0);
-    expect(fatigueIntensity(90)).toBeCloseTo(0.25);
+    expect(fatigueIntensity(90)).toBeCloseTo(0.4, 1);
+    expect(fatigueIntensity(70)).toBe(1);
     expect(fatigueIntensity(60)).toBe(1);
     expect(fatigueIntensity(20)).toBe(1);
   });

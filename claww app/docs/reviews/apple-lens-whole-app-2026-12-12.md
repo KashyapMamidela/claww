@@ -126,3 +126,16 @@ These already got shorter and pre-filled (Plan 4b). The Apple check left: every 
 6. **Progress led by the body (L)**, and numbers one level deeper everywhere.
 
 Each needs a mockup and your OK first (process v2). Sonnet builds, and each screen is checked on the phone before it's called done.
+
+## 5. Craft batch, 2026-12-12: what was done and what was noted for later
+
+Done (three parallel Sonnet sessions, checked on the phone): the pencil is gone; labels are sentence case; Home has one header with "Fills when..." ring lines; Progress has skeletons; Week review has one main button and a share icon; the + sheet has 4 tiles; the camera has Photo · Search · Barcode modes; Train names the day once, has no empty pills and leaves space under the live bar; the player has one grabber; Food leads with the plan; the meal editor shows kcal and protein first; the body map is polished.
+
+Noted for later, with when:
+| Item | When |
+|---|---|
+| Home sleep card still asks one question with 3 answers (drag-the-hours row) | Next craft batch |
+| Mid-week Week review is one line on an empty screen: show the sessions so far and the marks made this week | Task 11 (the five places) |
+| The barcode screen has no Photo / Search mode row | With the "one way to log" item |
+| The meal editor shows the meal type and the time on two rows (could be one line) | Next craft batch |
+| Progress shows a 6 s skeleton on a dev build | Measure on the next APK |

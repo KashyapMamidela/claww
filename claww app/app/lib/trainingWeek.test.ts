@@ -135,19 +135,19 @@ describe('heroKicker', () => {
   const labels = ['Monday', 'Wednesday'];
   const FRI = new Date(2026, 9, 9, 10, 0); // a rest day
   it('says missed Monday on a Friday rest day, never TODAY', () => {
-    expect(heroKicker(labels, 'Monday', 'Full Body', 'missed', true, FRI)).toBe('MISSED MONDAY · DO IT TODAY');
+    expect(heroKicker(labels, 'Monday', 'Full Body', 'missed', true, FRI)).toBe('Missed Monday · do it today');
   });
   it('says upcoming for a later planned day', () => {
     const TUE = new Date(2026, 9, 6, 10, 0);
-    expect(heroKicker(labels, 'Wednesday', 'Upper', 'upcoming', false, TUE)).toBe('UPCOMING · WEDNESDAY · UPPER');
+    expect(heroKicker(labels, 'Wednesday', 'Upper', 'upcoming', false, TUE)).toBe('Upcoming · Wednesday · Upper');
   });
   it('says TODAY on the planned weekday and DONE for a finished earlier day', () => {
     const WED = new Date(2026, 9, 7, 10, 0);
-    expect(heroKicker(labels, 'Wednesday', 'Upper', 'suggested', true, WED)).toBe('TODAY · UPPER');
-    expect(heroKicker(labels, 'Monday', 'Full Body', 'completed', false, WED)).toBe('DONE MONDAY · FULL BODY');
+    expect(heroKicker(labels, 'Wednesday', 'Upper', 'suggested', true, WED)).toBe('Today · Upper');
+    expect(heroKicker(labels, 'Monday', 'Full Body', 'completed', false, WED)).toBe('Done Monday · Full body');
   });
   it('keeps the old wording on Day 1 / Day 2 plans', () => {
-    expect(heroKicker(['Day 1', 'Day 2'], 'Day 2', 'Pull', 'upcoming', false, FRI)).toBe('DAY 2 · PULL');
-    expect(heroKicker(['Day 1', 'Day 2'], 'Day 1', 'Push', 'suggested', true, FRI)).toBe('TODAY · PUSH');
+    expect(heroKicker(['Day 1', 'Day 2'], 'Day 2', 'Pull', 'upcoming', false, FRI)).toBe('Day 2 · Pull');
+    expect(heroKicker(['Day 1', 'Day 2'], 'Day 1', 'Push', 'suggested', true, FRI)).toBe('Today · Push');
   });
 });

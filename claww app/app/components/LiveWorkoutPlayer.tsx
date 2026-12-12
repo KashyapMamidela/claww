@@ -217,7 +217,7 @@ export function LiveWorkoutPlayer({ bottomOffset = 10 }: LiveWorkoutPlayerProps)
           <GestureDetector gesture={pan}>
           <View collapsable={false}>
           <LinearGradient
-            colors={['#0A1628', '#0F2044', 'rgba(29,78,216,0.92)']}
+            colors={['#0A1628', '#0F2044', '#1D4ED8']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={{ borderRadius: 18, borderWidth: 1, borderColor: 'rgba(59,130,246,0.40)', paddingHorizontal: 14, paddingTop: 6, paddingBottom: 10 }}

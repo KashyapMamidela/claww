@@ -75,11 +75,11 @@ function Header({ title, line, score, levelNum, locked }: HeaderProps) {
   return (
     <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
       <View style={{ flex: 1, paddingRight: 12 }}>
-        <Text style={{ color: GD, fontSize: 11, letterSpacing: 1.1, fontFamily: BG[700] }}>{title}</Text>
+        <Text style={{ color: GD, fontSize: 11, fontFamily: BG[700] }}>{title}</Text>
         <Text style={{ color: GD, fontSize: 13, marginTop: 5, fontFamily: BG[400] }}>{line}</Text>
       </View>
       <ProgressRing size={68} rings={[{ r: 31, strokeWidth: 6, color: W, pct: locked ? 0 : score }]} trackColor="rgba(255,255,255,0.07)">
-        <Text style={{ color: GD, fontSize: 11, letterSpacing: 0.6, fontFamily: BG[700] }}>LEVEL</Text>
+        <Text style={{ color: GD, fontSize: 11, fontFamily: BG[700] }}>Level</Text>
         <Text style={{ color: W, fontSize: 22, fontVariant: ['tabular-nums'], fontFamily: BG[800] }}>{levelNum}</Text>
       </ProgressRing>
     </View>
@@ -120,6 +120,8 @@ export default function TrackerTab() {
         setData(tracker);
         setSteps(stepsWeek);
         setLoaded(true);
+      }).catch(() => {
+        if (!cancelled) setLoaded(true);
       });
       return () => {
         cancelled = true;
@@ -132,7 +134,7 @@ export default function TrackerTab() {
   // CLAWW Score is capped XP (the same number Profile and Home's badge show).
   const score = Math.min(1000, xp);
   const level = getLevelInfo(xp);
-  const monthYear = new Date().toLocaleDateString(undefined, { month: 'short', year: 'numeric' }).toUpperCase();
+  const monthYear = new Date().toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
 
   const reportText = useMemo(
     () =>
@@ -167,7 +169,7 @@ export default function TrackerTab() {
           }}
         >
           <Header
-            title={locked ? `${monthYear} · BUILDING YOUR BASELINE` : `${monthYear} · PERFORMANCE`}
+            title={locked ? `${monthYear} · building your baseline` : `${monthYear} · performance`}
             line={locked ? `${workoutsCompleted} of ${UNLOCK_AT} workout days logged` : `Level ${level.level} · ${level.xpForNextLevel - level.xpIntoLevel} XP to Level ${level.level + 1}`}
             score={(level.xpIntoLevel / level.xpForNextLevel) * 100}
             levelNum={level.level}
@@ -201,7 +203,7 @@ export default function TrackerTab() {
             >
               <Icon name="lock" size={16} color={AREA_COLORS.score} />
               <Text style={{ flex: 1, color: '#D4D4D8', fontSize: 13, lineHeight: 18, fontFamily: BG[400] }}>
-                Unlocks after {UNLOCK_AT} workout days. {remaining} more to go. Here is a preview of what it will show.
+                {workoutsCompleted === 0 ? 'Log your first workout and your progress starts filling in here.' : `Unlocks after ${UNLOCK_AT} workout days, ${remaining} more to go.`}
               </Text>
             </View>
           ) : null}

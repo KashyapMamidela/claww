@@ -69,16 +69,12 @@ export function QuickLogProvider({ children }: { children: React.ReactNode }) {
         <View style={{ paddingHorizontal: 20, paddingBottom: 12, gap: 14 }}>
           <Text style={{ color: COLORS.fg, fontSize: 22, fontFamily: BG[800] }}>Quick log</Text>
           <View style={{ flexDirection: 'row', gap: 12 }}>
-            <Action icon="camera" color={AREA_COLORS.nutrition} title="Scan a meal" sub="Photo of your plate" onPress={() => { close(); router.push('/scan'); }} />
-            <Action icon="utensils" color={AREA_COLORS.nutrition} title="Add food" sub="Search or describe" onPress={() => { close(); router.push('/meal-log'); }} />
-          </View>
-          <View style={{ flexDirection: 'row', gap: 12 }}>
+            <Action icon="camera" color={AREA_COLORS.nutrition} title="Food" sub="Scan your plate" onPress={() => { close(); router.push('/scan'); }} />
             <Action icon="droplets" color={AREA_COLORS.water} title="Water" sub="Add 250 ml" onPress={addWater} />
-            <Action icon="moon" color={AREA_COLORS.sleep} title="Sleep" sub="Last night" onPress={() => { close(); setTimeout(() => setSleepOpen(true), 350); }} />
           </View>
           <View style={{ flexDirection: 'row', gap: 12 }}>
+            <Action icon="moon" color={AREA_COLORS.sleep} title="Sleep" sub="Last night" onPress={() => { close(); setTimeout(() => setSleepOpen(true), 350); }} />
             <Action icon="zap" color={AREA_COLORS.activity} title="Activity" sub="Start a sport or walk" onPress={() => { close(); setTimeout(() => setActivityOpen(true), 350); }} />
-            <Action icon="scan-line" color={AREA_COLORS.nutrition} title="Barcode" sub="Packaged food" onPress={() => { close(); router.push('/barcode'); }} />
           </View>
         </View>
       </BottomSheet>

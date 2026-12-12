@@ -38,7 +38,7 @@ function Pill({ label, tone }: { label: string; tone: 'up' | 'down' | 'hold' | '
   const color = tone === 'up' ? COLORS.green : tone === 'down' ? COLORS.amber : tone === 'info' ? E : COLORS.textMuted;
   return (
     <View style={{ paddingHorizontal: 9, paddingVertical: 3, borderRadius: 100, backgroundColor: tint(color, 0.16) }}>
-      <Text style={{ color, fontSize: 11, letterSpacing: 0.3, fontFamily: BG[800] }}>{label.toUpperCase()}</Text>
+      <Text style={{ color, fontSize: 12, fontFamily: BG[800] }}>{label}</Text>
     </View>
   );
 }

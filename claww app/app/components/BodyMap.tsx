@@ -1,6 +1,7 @@
-import React, { memo, useId, useMemo } from 'react';
+import React, { memo, useEffect, useId, useMemo } from 'react';
 import { View } from 'react-native';
 import Svg, { Defs, G, LinearGradient, Path, Stop } from 'react-native-svg';
+import Animated, { useAnimatedProps, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 import { SHAPES, type Shape } from './muscle-map/shapes';
 import { COLORS } from '../lib/theme';
 import { MUSCLE_IDS, type Muscle } from './muscle-map/muscleIds';
@@ -27,18 +28,16 @@ export interface BodyMapProps {
 // Open Muscle Map (MIT) drawn on our dark theme: the silhouette shows as thin grooves between muscles.
 const SILHOUETTE = '#24252D';
 const UNLIT = '#3A3C47';
-const PANEL = '#31333C';
 // At small sizes there are no grooves to show, so the body outline itself must read on dark tiles.
 const SILHOUETTE_SMALL = '#3A3C47';
 
-const VIEWBOX = { both: '0 0 1254 1254', front: '0 0 627 1254', back: '627 0 627 1254' } as const;
+/** Lit muscles ease in over this long when their intensity changes. */
+const FADE_MS = 300;
+/** Below this height the sculpt gradient is made stronger so lit muscles still look shaded. */
+const SCULPT_STRONG_PX = 120;
+const AnimatedPath = Animated.createAnimatedComponent(Path);
 
-function hexToRgba(hex: string, alpha: number): string {
-  const m = /^#([0-9a-fA-F]{6})$/.exec(hex);
-  if (!m) return hex;
-  const n = parseInt(m[1], 16);
-  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
-}
+const VIEWBOX = { both: '0 0 1254 1254', front: '0 0 627 1254', back: '627 0 627 1254' } as const;
 
 /** Which side of the body each muscle is drawn on. */
 const FRONT: Muscle[] = ['shoulders', 'chest', 'biceps', 'core', 'quads', 'calves'];
@@ -58,6 +57,24 @@ function shapesFor(sex: 'male' | 'female', views: 'both' | 'front' | 'back'): Sh
   return list;
 }
 
+
+/** One muscle: a grey base with the lit colour fading in on top. */
+function MuscleShape({ shape, alpha, color, gradId, reduced }: { shape: Shape; alpha: number; color: string; gradId?: string; reduced: boolean }) {
+  const p = useSharedValue(alpha); // starts at its value, so first paint doesn't fade
+  useEffect(() => {
+    p.set(reduced ? alpha : withTiming(alpha, { duration: FADE_MS }));
+  }, [alpha, reduced, p]);
+  const litProps = useAnimatedProps(() => ({ fillOpacity: p.get() }));
+  const gradProps = useAnimatedProps(() => ({ fillOpacity: Math.min(1, p.get() / 0.35) }));
+  return (
+    <G transform={shape.t}>
+      {shape.p.map(([d, t], j) => <Path key={j} d={d} transform={t} fill={UNLIT} />)}
+      {shape.p.map(([d, t], j) => <AnimatedPath key={`l${j}`} d={d} transform={t} fill={color} animatedProps={litProps} />)}
+      {gradId && shape.p.map(([d, t], j) => <AnimatedPath key={`g${j}`} d={d} transform={t} fill={`url(#${gradId})`} animatedProps={gradProps} />)}
+    </G>
+  );
+}
+
 /**
  * Front-and-back body map with each major muscle lit by intensity. One component for the
  * player's form strip, the exercise guide, Train and the Tracker's recovery map. Artwork:
@@ -66,17 +83,19 @@ function shapesFor(sex: 'male' | 'female', views: 'both' | 'front' | 'back'): Sh
 function BodyMapBase({ muscles, height = 64, color = COLORS.blue, views = 'both', sex = 'male' }: BodyMapProps) {
   const gradId = useId().replace(/[^a-zA-Z0-9]/g, '');
   const fills = useMemo(() => {
-    const byId = new Map<string, string>();
+    // id -> fill opacity (0 = not lit). Every muscle the caller passes is listed, so it can fade in later.
+    const byId = new Map<string, number>();
     for (const m of muscles) {
       const i = Math.max(0, Math.min(1, m.intensity));
-      if (i <= 0) continue;
-      const next = hexToRgba(color, 0.35 + 0.65 * i);
+      const a = i <= 0 ? 0 : 0.35 + 0.65 * i;
       for (const id of MUSCLE_IDS[m.muscle]) {
-        if (!byId.has(id) || i >= 0.5) byId.set(id, next);
+        if (!byId.has(id) || a > (byId.get(id) ?? 0)) byId.set(id, a);
       }
     }
     return byId;
-  }, [muscles, color]);
+  }, [muscles]);
+  const reduced = useReducedMotion();
+  const strong = height < SCULPT_STRONG_PX;
 
   const small = height < SMALL_PX;
   const width = views === 'both' ? height : height / 2;
@@ -92,18 +111,22 @@ function BodyMapBase({ muscles, height = 64, color = COLORS.blue, views = 'both'
         <Defs>
           {/* Sculpted look: each lit muscle fades light to dark top to bottom. */}
           <LinearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0" stopColor="#fff" stopOpacity="0.18" />
-            <Stop offset="1" stopColor="#000" stopOpacity="0.4" />
+            <Stop offset="0" stopColor="#fff" stopOpacity={strong ? 0.3 : 0.18} />
+            <Stop offset="1" stopColor="#000" stopOpacity={strong ? 0.6 : 0.4} />
           </LinearGradient>
         </Defs>
         {shapes.map((s, i) => {
-          const lit = s.m ? fills.get(s.m) : undefined;
-          if (small && s.m !== null && !lit) return null;
-          const fill = s.m === null ? (small ? SILHOUETTE_SMALL : SILHOUETTE) : s.m === '' ? PANEL : lit ?? UNLIT;
+          const a = s.m ? fills.get(s.m) : undefined;
+          if (s.m && a !== undefined) {
+            if (small && a === 0) return null;
+            return <MuscleShape key={i} shape={s} alpha={a} color={color} gradId={small ? undefined : gradId} reduced={reduced} />;
+          }
+          if (small && s.m) return null;
+          // Silhouette, head, hands and feet share one colour so they don't draw the eye.
+          const fill = s.m ? UNLIT : small ? SILHOUETTE_SMALL : SILHOUETTE;
           return (
             <G key={i} transform={s.t}>
               {s.p.map(([d, t], j) => <Path key={j} d={d} transform={t} fill={fill} />)}
-              {lit && !small && s.p.map(([d, t], j) => <Path key={`g${j}`} d={d} transform={t} fill={`url(#${gradId})`} />)}
             </G>
           );
         })}

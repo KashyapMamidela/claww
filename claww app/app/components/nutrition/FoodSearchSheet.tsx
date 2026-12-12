@@ -310,7 +310,7 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
             <ScrollView style={{ maxHeight: 360 }} keyboardShouldPersistTaps="handled">
               {query.trim().length < 2 && !onPickFood && myPlates.length > 0 ? (
                 <View style={{ gap: 4, paddingBottom: 8 }}>
-                  <Text style={{ color: G, fontSize: 13, letterSpacing: 0.9, fontFamily: BG[700] }}>MY PLATES</Text>
+                  <Text style={{ color: G, fontSize: 14, fontFamily: BG[700] }}>My plates</Text>
                   {myPlates.map((p) => (
                     <PressScale key={p.id} onPress={() => logPlate(p)} disabled={saving} accessibilityRole="button" accessibilityLabel={`Log my plate: ${p.name}, ${p.kcal} kilocalories`}>
                       <View style={{ minHeight: 56, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: COLORS.border, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
@@ -369,7 +369,7 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
               ) : null}
               {query.trim().length < 2 && recent.length > 0 ? (
                 <View style={{ gap: 8, paddingTop: 4 }}>
-                  <Text style={{ color: COLORS.textMuted, fontSize: 13, letterSpacing: 0.9, fontFamily: BG[700] }}>RECENT</Text>
+                  <Text style={{ color: COLORS.textMuted, fontSize: 14, fontFamily: BG[700] }}>Recent</Text>
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
                     {recent.slice(0, 6).map((r) => (
                       <Chip key={r} accent={G} onPress={() => setQuery(r.replace(/^[\d.½\s]+(g|ml|tsp|tbsp|katori|glass|cup|roti|piece)?\s*/i, ''))}>

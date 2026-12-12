@@ -273,6 +273,18 @@ export default function ScanScreen() {
             <Pressable onPress={fromGallery} accessibilityRole="button" style={{ minHeight: 44, justifyContent: 'center' }}>
               <Text style={{ color: '#fff', fontSize: 15, fontFamily: BG[700] }}>Choose a photo instead</Text>
             </Pressable>
+            {/* Modes, like the iPhone Camera: Photo is this view; Search and Barcode go where the Food tab's buttons go. */}
+            <View style={{ flexDirection: 'row', gap: 4 }} accessibilityRole="tablist">
+              {[
+                { label: 'Photo', on: true, onPress: () => {} },
+                { label: 'Search', on: false, onPress: logByName },
+                { label: 'Barcode', on: false, onPress: () => router.replace('/barcode') },
+              ].map((m) => (
+                <Pressable key={m.label} onPress={m.onPress} accessibilityRole="tab" accessibilityState={{ selected: m.on }} accessibilityLabel={m.label} style={{ minHeight: 44, paddingHorizontal: 16, borderRadius: 22, justifyContent: 'center', backgroundColor: m.on ? 'rgba(255,255,255,0.18)' : 'transparent' }}>
+                  <Text style={{ color: m.on ? '#fff' : 'rgba(255,255,255,0.7)', fontSize: 15, fontFamily: BG[700] }}>{m.label}</Text>
+                </Pressable>
+              ))}
+            </View>
           </View>
         ) : null}
       </View>

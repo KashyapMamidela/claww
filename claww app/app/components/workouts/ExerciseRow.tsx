@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Skeleton } from '../ui/Skeleton';
 import { Surface } from '../ui/Surface';
 import { Pressable, Text, View } from 'react-native';
 import { COLORS, FONT, FONT_HAND, BG, bg } from '../../lib/theme';
@@ -49,11 +48,9 @@ export function ExerciseRow({ index, name, sub, setsText, weightText, lastText, 
           {sub ? <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>{sub}</Text> : null}
         </View>
         <View style={{ alignItems: 'flex-end' }}>
-          {setsText === null ? (
-            <Skeleton width={56} height={18} borderRadius={6} />
-          ) : (
+          {setsText ? (
             <Text style={{ color: COLORS.fg, fontSize: 17, fontVariant: ['tabular-nums'], fontFamily: BG[800] }}>{setsText}</Text>
-          )}
+          ) : null}
           {lastText ? <Text style={{ color: COLORS.textFaint, fontSize: 13, fontVariant: ['tabular-nums'], fontFamily: BG[400] }}>{lastText}</Text> : null}
           {weightText && !marked ? <Text style={{ color: COLORS.textMuted, fontSize: 15, fontVariant: ['tabular-nums'], fontFamily: BG[400] }}>{weightText}</Text> : null}
           {marked ? (

@@ -267,7 +267,7 @@ export function TrackerChartScreen({ kind, data, stepsGoal, onClose }: TrackerCh
               </View>
             </Surface>
           </PressScale>
-          <Text style={{ flex: 1, color, fontSize: 13, letterSpacing: 0.7, fontFamily: BG[800] }}>{title.toUpperCase()}</Text>
+          <Text style={{ flex: 1, color, fontSize: 15, fontFamily: BG[800] }}>{title}</Text>
         </View>
         <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32, gap: 16 }} showsVerticalScrollIndicator={false}>
           {ranged ? (
