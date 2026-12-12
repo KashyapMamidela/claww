@@ -44,6 +44,8 @@ import { restSecondsFor } from './engine';
 import { lockActionStep, lockScreenContent } from './lockScreen';
 import { endLiveActivity, syncLiveActivity } from './liveActivity';
 import { isTimedModality, targetMinutes } from './timedExercise';
+import { saveModeOutcomes } from './ladderData';
+import { holdMinutes } from './trainingModes';
 import { hideSessionNotification, onSessionNotificationAction, showSessionNotification } from '../modules/claww-session-notification';
 
 /** Rest for an exercise the session knows nothing about (no catalog entry); NG PHASE 3.2 sets rest by role. */
@@ -192,6 +194,7 @@ export function WorkoutSessionProvider({ children }: { children: React.ReactNode
   const sessionIdRef = useRef<string | null>(null);
   const lastRunRef = useRef<{ sessionId: string; prescribed: PrescribedExercise[]; rowsByName: Record<string, { reps: number; weight: number; done: boolean }[]>; date: string } | null>(null);
   const prescribedRef = useRef<PrescribedExercise[]>([]);
+  const timedMinutesRef = useRef<Record<string, number>>({}); // logged minutes per timed exercise, for held poses
   const [prescribed, setPrescribed] = useState<PrescribedExercise[]>([]);
 
   const setPlan = useCallback((next: ExerciseState[]) => {
@@ -252,6 +255,7 @@ export function WorkoutSessionProvider({ children }: { children: React.ReactNode
       const dayExercises = w.plan.days[startDayIndex]?.exercises ?? [];
       touched.current = new Set();
       sessionIdRef.current = rx?.sessionId ?? newClientId();
+      timedMinutesRef.current = {};
       setSessionId(sessionIdRef.current);
       prescribedRef.current = rx?.prescribed ?? [];
       setPrescribed(prescribedRef.current);
@@ -339,6 +343,7 @@ export function WorkoutSessionProvider({ children }: { children: React.ReactNode
         });
       }
       const nextTargets: SessionSummary['nextTargets'] = {};
+      let strengthOutcomes: ReturnType<typeof sessionOutcomes> = [];
       // V2 PHASE 7.3: the performance step for each exercise, saved as next session's starting point.
       if (userId && sessionIdRef.current && prescribedRef.current.length > 0) {
         const rowsByName: Record<string, { reps: number; weight: number; done: boolean }[]> = {};
@@ -348,8 +353,13 @@ export function WorkoutSessionProvider({ children }: { children: React.ReactNode
         const date = localDateKey(startedAt);
         const outcomes = sessionOutcomes(prescribedRef.current, rowsByName, date);
         saveSessionOutcomes(userId, sessionIdRef.current, outcomes).catch(() => {});
+        strengthOutcomes = outcomes;
         lastRunRef.current = { sessionId: sessionIdRef.current, prescribed: prescribedRef.current, rowsByName, date };
         for (const o of outcomes) nextTargets[o.name] = { weightKg: o.evaluation.state.next.weightKg, reps: o.evaluation.state.next.repTarget, sets: o.evaluation.state.next.sets };
+      }
+      // Task 9: held poses grow, ladders climb or step down, once the session is over.
+      if (userId && workout && sessionIdRef.current && (strengthOutcomes.length > 0 || Object.keys(timedMinutesRef.current).length > 0)) {
+        saveModeOutcomes({ userId, sessionId: sessionIdRef.current, workoutId: workout.id, plan: workout.plan, dayIndex, outcomes: strengthOutcomes, minutes: timedMinutesRef.current, date: localDateKey(startedAt) }).catch(() => {});
       }
       const totals = sessionTotals(finalPlan);
       const exercises = workout?.plan.days[dayIndex]?.exercises ?? [];
@@ -455,6 +465,7 @@ export function WorkoutSessionProvider({ children }: { children: React.ReactNode
         if (!r.done) next = markDone(next, exIdx, s);
       });
       setPlan(next);
+      timedMinutesRef.current[exercise.name] = input.minutes;
       bumpXp(5); // one block earns what one set does (see logWorkoutSet)
       logWorkoutSet(userId, {
         exerciseName: exercise.name,
@@ -652,7 +663,7 @@ export function WorkoutSessionProvider({ children }: { children: React.ReactNode
   // The current exercise's target minutes when it is a timed block (cardio, yoga, mobility), else null.
   const currentExercise = exercises[exerciseIndex];
   const currentModality = currentExercise ? modalities[currentExercise.name] ?? null : null;
-  const timedMinutesNow = currentExercise && isTimedModality(currentModality) ? targetMinutes(currentModality, currentExercise.sets, currentExercise.reps) : null;
+  const timedMinutesNow = currentExercise && isTimedModality(currentModality) ? (currentExercise.doseType === 'seconds' ? holdMinutes(currentExercise.sets, currentExercise.seconds ?? currentExercise.reps) : targetMinutes(currentModality, currentExercise.sets, currentExercise.reps)) : null;
   useEffect(() => {
     const ex = exercises[exerciseIndex];
     const st = plan[exerciseIndex];

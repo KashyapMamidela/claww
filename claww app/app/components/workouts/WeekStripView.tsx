@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import Animated, { cancelAnimation, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withTiming, type SharedValue } from 'react-native-reanimated';
-import { COLORS, FONT, FONT_HAND, BG, bg } from '../../lib/theme';
+import { AREA_COLORS, COLORS, FONT, FONT_HAND, BG, bg } from '../../lib/theme';
 import type { StripCell, WeekStrip } from '../../lib/weekStrip';
 import { Icon } from '../ui/Icon';
 import { Surface } from '../ui/Surface';
@@ -10,6 +10,7 @@ import { Surface } from '../ui/Surface';
 // rest days are dim and not tappable, today is marked by its glowing dot only, and the selected day is filled.
 
 const A = COLORS.blue;
+const TEAL = AREA_COLORS.recovery; // mobility days in a mixed week
 
 /** Task 8: in edit mode the day pills wiggle a little, like icons on a home screen. Reduce motion turns it off. */
 function Wiggle({ on, index, children }: { on: boolean; index: number; children: React.ReactNode }) {
@@ -46,8 +47,9 @@ function Cell({ cell, selected, onPress, editing, onLongPress }: { cell: StripCe
   const missed = cell.state === 'missed';
   const done = cell.state === 'done';
   const today = cell.state === 'today';
+  const tone = cell.kind === 'mobility' ? TEAL : A;
   const fg = selected ? '#fff' : rest ? COLORS.textFaint : COLORS.fg;
-  const a11y = `${cell.letter === 'T' || cell.letter === 'S' ? '' : ''}${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][cell.weekday]} ${cell.dateNumber}: ${rest ? 'rest day' : cell.label}${done ? ', done' : ''}${missed ? ', missed' : ''}${today ? ', today' : ''}`;
+  const a11y = `${cell.letter === 'T' || cell.letter === 'S' ? '' : ''}${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][cell.weekday]} ${cell.dateNumber}: ${rest ? 'rest day' : cell.label}${done ? ', done' : ''}${missed ? ', missed' : ''}${today ? ', today' : ''}${cell.kind === 'mobility' ? ', mobility' : cell.kind === 'strength' ? ', strength' : ''}`;
   return (
     <Pressable
       onPress={onPress}
@@ -82,7 +84,7 @@ function Cell({ cell, selected, onPress, editing, onLongPress }: { cell: StripCe
         ) : missed ? (
           <View style={{ width: 10, height: 10, borderRadius: 5, borderWidth: 2, borderColor: COLORS.amber }} />
         ) : (
-          <View style={[{ width: 10, height: 10, borderRadius: 5, borderWidth: 2, borderColor: selected ? '#fff' : A }, today ? ({ boxShadow: `0px 0px 8px ${A}` } as object) : null]} />
+          <View style={[{ width: 10, height: 10, borderRadius: 5, borderWidth: 2, borderColor: selected ? '#fff' : tone }, today ? ({ boxShadow: `0px 0px 8px ${tone}` } as object) : null]} />
         )}
       </View>
     </Pressable>
@@ -101,6 +103,16 @@ export function WeekStripView({ strip, selectedPlanIndex, onSelect, editing, onL
           </Wiggle>
         ))}
       </View>
+      {strip.mixed ? (
+        <View style={{ flexDirection: 'row', gap: 16, paddingHorizontal: 6, paddingTop: 8 }} accessible accessibilityLabel="Blue is a strength day, teal is a mobility day">
+          {([['Strength', A], ['Mobility', TEAL]] as const).map(([t, c]) => (
+            <View key={t} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: c }} />
+              <Text style={{ color: COLORS.textMuted, fontSize: 12, fontFamily: BG[700] }}>{t}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
       {strip.note ? (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 6, paddingTop: 8 }}>
           <Icon name="arrow-up-right" size={14} color={COLORS.textMuted} />

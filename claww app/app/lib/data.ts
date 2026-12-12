@@ -7,7 +7,7 @@ import { computeRecoveryScore, proteinShare } from './engine';
 import { invalidateProfile } from './profileStore';
 import { decode } from 'base64-arraybuffer';
 import { supabase } from './supabase';
-import { painArea, parseInjuries, type Injury, type InjuryPart } from './engine';
+import { painArea, parseInjuries, type Injury, type InjuryPart, type TrainMode } from './engine';
 import { dateKey } from './planStreak';
 import { activityKcal, activityMet, OTHER_ACTIVITY_MET } from './activities';
 import { setsKcal, type KcalRow } from './setsKcal';
@@ -63,6 +63,8 @@ export interface WorkoutDefaults {
   splitPreference?: SplitPreference;
   /** How hard the sessions are: easy has fewer sets, hard one more set on the main lifts. Absent means standard. */
   intensity?: WorkoutIntensity;
+  /** Task 9: "How do you train?". Old profiles have none; resolveTrainMode maps their equipment (gym, home, none). */
+  mode?: TrainMode;
 }
 
 export type DietaryRestriction =
@@ -271,7 +273,9 @@ export interface WorkoutIntakeInput {
   /** The style of week; 'auto' lets the days decide. */
   splitPreference?: SplitPreference;
   intensity?: WorkoutIntensity;
-  /** Only sent when the place is home; cleared otherwise. */
+  /** Task 9: the answer to "How do you train?"; `equipment` above is written from it for older readers. */
+  mode?: TrainMode;
+  /** Only sent when the place is home (or the mode is calisthenics, then just the pull-up bar); cleared otherwise. */
   ownedEquipment?: string[];
 }
 
@@ -291,7 +295,7 @@ export async function saveWorkoutIntake(userId: string, input: WorkoutIntakeInpu
   const existing = profile?.personalization_profile?.workoutDefaults ?? null;
   const nextPersonalization: PersonalizationProfile = {
     ...(profile?.personalization_profile ?? {}),
-    ...(input.equipment === 'home' ? (input.ownedEquipment ? { equipment: input.ownedEquipment } : {}) : { equipment: undefined }),
+    ...(input.equipment === 'home' || input.mode === 'calisthenics' ? (input.ownedEquipment ? { equipment: input.ownedEquipment } : {}) : { equipment: undefined }),
     workoutDefaults: {
       modalities: existing?.modalities ?? ['strength'],
       activityLevel: existing?.activityLevel ?? 'moderate',
@@ -299,6 +303,7 @@ export async function saveWorkoutIntake(userId: string, input: WorkoutIntakeInpu
       daysPerWeek: input.daysPerWeek,
       ...(input.splitPreference ? { splitPreference: input.splitPreference } : {}),
       ...(input.intensity ? { intensity: input.intensity } : {}),
+      ...(input.mode ? { mode: input.mode } : {}),
       // The structured injuries replace the old free text, so the two can't disagree.
       injuries: undefined,
     },
@@ -1378,6 +1383,8 @@ export interface PlanExercise {
   sets: number;
   reps: number;
   doseType?: 'reps' | 'seconds' | 'distance';
+  /** Hold time per set for a timed yoga or mobility pose. */
+  seconds?: number;
 }
 
 export interface PlanDay {

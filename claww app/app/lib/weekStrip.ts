@@ -16,12 +16,16 @@ export interface StripCell {
   state: StripState;
   /** Index into the plan's days, or null for a rest day. */
   planIndex: number | null;
+  /** Task 9: in a mixed week, strength days are blue and mobility days teal. */
+  kind?: 'strength' | 'mobility';
 }
 
 export interface WeekStrip {
   cells: StripCell[];
   /** Handwritten note under the strip when a planned day was missed, else null. */
   note: string | null;
+  /** True for a mixed week: the strip shows the blue / teal legend. */
+  mixed?: boolean;
 }
 
 const LETTERS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
@@ -32,11 +36,12 @@ export function shortLabel(focus: string): string {
   return first.length > 0 ? first : 'Session';
 }
 
-export function weekStrip(days: { day: string; focus: string }[], eventsDesc: DayEventLike[], now: Date): WeekStrip | null {
+export function weekStrip(days: { day: string; focus: string; kind?: 'strength' | 'mobility' }[], eventsDesc: DayEventLike[], now: Date): WeekStrip | null {
   const states = computeWeekdayStates(days.map((d) => d.day), eventsDesc, now);
   if (!states) return null;
   const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
   const todayIdx = (now.getDay() + 6) % 7;
+  const mixed = days.some((d) => d.kind === 'mobility') && days.some((d) => d.kind === 'strength');
   const cells: StripCell[] = [];
   let note: string | null = null;
   for (let w = 0; w < 7; w++) {
@@ -64,7 +69,8 @@ export function weekStrip(days: { day: string; focus: string }[], eventsDesc: Da
       label: planned ? shortLabel(days[planIndex].focus) : 'Rest',
       state,
       planIndex: planned ? planIndex : null,
+      kind: mixed && planned ? days[planIndex].kind : undefined,
     });
   }
-  return { cells, note };
+  return { cells, note, mixed };
 }

@@ -3,13 +3,14 @@ import { logGenerationFailure } from '../_shared/generationFailures.ts';
 import { computeRecoveryScore, proteinShare } from '../_shared/recovery.ts';
 import { applyTrainingWeekdays, deriveAllowedEquipment } from '../_shared/planning.ts';
 import { ALL_BLUEPRINTS as BLUEPRINTS } from '../_shared/blueprints/all.ts';
-import { buildStyledPlan, cleanStyles, needsStyledPlan } from '../_shared/stylePlan.ts';
+import { FLOW_BLUEPRINTS } from '../_shared/blueprints/index.ts';
+import { buildStyledPlan, CALISTHENICS_PREFERRED, cleanStyles, needsStyledPlan } from '../_shared/stylePlan.ts';
 import { injuriesFromText, parseInjuries } from '../_shared/injuryRules.ts';
 import {
-  applyBeginnerRamp, applyBlockWeek, applyIntensity, applyRegenerationReason, fillBlueprint, fitPlan, INTENSITIES, nextBlockState, pickBlueprint, splitFromPreference, toPlan,
+  applyBeginnerRamp, applyBlockWeek, applyIntensity, applyRegenerationReason, buildModePlan, fillBlueprint, fitPlan, INTENSITIES, nextBlockState, pickBlueprint, splitFromPreference, toPlan,
   type BlockState, type Intensity, type CatalogRow, type PlanOut,
 } from '../_shared/planTree.ts';
-import { eligibilityFor } from '../_shared/eligibility.ts';
+import { eligibilityFor, resolveTrainMode } from '../_shared/eligibility.ts';
 import { UnauthorizedError, requireUser, userClientFromRequest } from '../_shared/supabaseClient.ts';
 import { reportEdgeError } from '../_shared/sentry.ts';
 
@@ -142,13 +143,18 @@ Deno.serve(async (req: Request) => {
     // Polish step 3: a week built from several ways to train (calisthenics, yoga, mobility, or a mix) uses the
     // style-aware builder, which also needs the yoga and mobility rows. Plain gym or home keeps the original path.
     const styles = cleanStyles((workoutDefaults as { styles?: unknown } | undefined)?.styles);
-    const styled = needsStyledPlan(styles);
+    // Task 9: "How do you train?" decides the week. Calisthenics, yoga and mixed (and an old "no equipment" profile) go to the
+    // mode builder; gym and home keep the original path exactly, and the older multi-style choice only applies when no mode is stored.
+    const storedMode = (workoutDefaults as { mode?: unknown } | undefined)?.mode;
+    const trainMode = resolveTrainMode(profile?.equipment, storedMode);
+    const modePlan = trainMode === 'calisthenics' || trainMode === 'yoga' || trainMode === 'mixed';
+    const styled = !modePlan && storedMode === undefined && needsStyledPlan(styles);
 
     const V2_COLS = ', modes, level, equipment_list, dose_type, default_dose, joint_load, inversion, min_age_ok';
     const readCatalog = (v2: boolean) => supabase
       .from('exercises')
       .select('id, name, modality, equipment, primary_muscle, movement_pattern, role, stimulus_type' + (v2 ? V2_COLS : ''))
-      .in('modality', styled ? ['strength', 'yoga', 'mobility'] : ['strength'])
+      .in('modality', styled || trainMode === 'yoga' || trainMode === 'mixed' ? ['strength', 'yoga', 'mobility'] : ['strength'])
       .in('equipment', deriveAllowedEquipment(profile?.equipment));
     // The v2 columns exist only once the plan 5 SQL is applied; until then read the old ones.
     let { data: catalog, error: catalogError } = await readCatalog(true);
@@ -158,6 +164,32 @@ Deno.serve(async (req: Request) => {
       const detail = catalogError?.message ?? 'exercise catalog is empty';
       console.error('[generate-plan] FELL BACK: could not read the exercise catalog:', detail);
       await logGenerationFailure(supabase, user.id, 'generate-plan', 'grounding_emptied', detail);
+    } else if (modePlan) {
+      const result = buildModePlan({
+        profile: planProfile,
+        mode: trainMode,
+        catalog: catalog as CatalogRow[],
+        blueprints: BLUEPRINTS,
+        flowBlueprints: FLOW_BLUEPRINTS,
+        seed: user.id,
+        blockNumber: block.blockNumber,
+        blockWeek: block.blockWeek,
+        ownedEquipment: (personalizationProfile as { equipment?: string[] } | null)?.equipment ?? null,
+        age: profile?.age ?? null,
+        dislikes,
+        reason,
+        variant: reason === 'wrong_focus' ? Math.floor(Date.now() / 1000) : 0,
+        prefer: CALISTHENICS_PREFERRED,
+      });
+      if (result.plan.days.length === 0) {
+        console.error('[generate-plan] FELL BACK: the training-mode week filled with no sessions.');
+        await logGenerationFailure(supabase, user.id, 'generate-plan', 'grounding_emptied', `mode ${trainMode} filled with no sessions`);
+      } else {
+        plan = result.plan;
+        blueprintId = result.blueprintId;
+        generated = true;
+        console.log(`[generate-plan] MODE ${trainMode}: ${result.summary} for user ${user.id} (${plan.days.length} days, block ${block.blockNumber} week ${block.blockWeek}).`);
+      }
     } else if (styled) {
       const result = buildStyledPlan({
         profile: planProfile,

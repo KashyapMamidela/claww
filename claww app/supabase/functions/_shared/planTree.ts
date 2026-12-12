@@ -6,7 +6,7 @@
 import type { Blueprint, BlueprintGoal, BlueprintPlace, BlueprintSlot } from './blueprints/schema.ts';
 import { SPLIT_LABELS, trainsOnceAWeek, type Split } from './blueprints/splits.ts';
 import { avoidsImpact, contraindicatedPatterns, isExerciseAllowed, type Injury } from './injuryRules.ts';
-import { eligible, type EligibilityUser } from './eligibility.ts';
+import { eligible, levelForMonths, userEquipmentFor, type EligibilityUser, type TrainMode } from './eligibility.ts';
 
 // ─── Picking ──────────────────────────────────────────────────────────────
 
@@ -221,8 +221,11 @@ export function fillBlueprint(blueprint: Blueprint, catalog: CatalogRow[], opts:
   const dislikes = new Set((opts.dislikes ?? []).map((d) => d.trim().toLowerCase()));
   const block = opts.blockNumber ?? 1;
   const variant = opts.variant ?? 0;
-  const pool = catalog.filter(
-    (e) => e.modality === 'strength' && e.retired !== true && opts.allowedEquipment.includes(e.equipment) && !!e.movement_pattern && !dislikes.has(e.name.trim().toLowerCase()) && (!opts.eligibility || eligible(e, opts.eligibility))
+  // Task 9: a yoga or mobility week draws only yoga and mobility rows held for seconds; every other mode keeps the strength rows.
+  const flow = opts.eligibility?.mode === 'yoga';
+  const isFlowRow = (e: CatalogRow) => (e.modality === 'yoga' || e.modality === 'mobility') && e.dose_type === 'seconds' && !!e.default_dose?.seconds;
+  const pool = (flow ? catalog.filter(isFlowRow).map((e) => (e.movement_pattern ? e : { ...e, movement_pattern: e.modality })) : catalog.filter((e) => e.modality === 'strength')).filter(
+    (e) => e.retired !== true && opts.allowedEquipment.includes(e.equipment) && !!e.movement_pattern && !dislikes.has(e.name.trim().toLowerCase()) && (!opts.eligibility || eligible(e, opts.eligibility))
   );
   const banned = contraindicatedPatterns(opts.injuries);
   const loadedMains = (opts.trainingMonths ?? 0) >= 12 && opts.allowedEquipment.includes('gym');
@@ -240,17 +243,17 @@ export function fillBlueprint(blueprint: Blueprint, catalog: CatalogRow[], opts:
       for (const pattern of patterns) {
         if (banned.has(pattern)) { sawInjury = true; continue; }
         let cands = pool.filter((e) => e.movement_pattern === pattern && isExerciseAllowed(e, opts.injuries) && !dayUsed.has(e.name));
-        if (loadedMains && slot.role === 'main') {
+        if (loadedMains && slot.role === 'main' && !flow) {
           const loaded = cands.filter((e) => e.loadable === true);
           if (loaded.length > 0) cands = loaded; // with none loaded, a bodyweight main beats an empty slot
         }
         if (cands.length === 0) continue;
-        if (slot.role === 'main' && pattern === slot.pattern && mainByPattern.has(pattern) && cands.some((e) => e.name === mainByPattern.get(pattern)!.name)) {
+        if (!flow && slot.role === 'main' && pattern === slot.pattern && mainByPattern.has(pattern) && cands.some((e) => e.name === mainByPattern.get(pattern)!.name)) {
           chosen = mainByPattern.get(pattern)!;
           break;
         }
-        const wantMain = slot.role === 'main';
-        const keyBase = slot.role === 'main' ? `${opts.seed}|${pattern}|main` : `${opts.seed}|b${block}|v${variant}|${di}|${si}|${pattern}`;
+        const wantMain = slot.role === 'main' && !flow;
+        const keyBase = slot.role === 'main' && !flow ? `${opts.seed}|${pattern}|main` : `${opts.seed}|b${block}|v${variant}|${di}|${si}|${pattern}`;
         cands.sort((a, b) => {
           const ra = (a.role === 'main') === wantMain ? 0 : 1;
           const rb = (b.role === 'main') === wantMain ? 0 : 1;
@@ -258,13 +261,13 @@ export function fillBlueprint(blueprint: Blueprint, catalog: CatalogRow[], opts:
           const pa = opts.prefer?.has(a.name) ? 0 : 1;
           const pb = opts.prefer?.has(b.name) ? 0 : 1;
           if (pa !== pb) return pa - pb;
-          const ua = slot.role !== 'main' && weekUsed.has(a.name) ? 1 : 0;
-          const ub = slot.role !== 'main' && weekUsed.has(b.name) ? 1 : 0;
+          const ua = (flow || slot.role !== 'main') && weekUsed.has(a.name) ? 1 : 0;
+          const ub = (flow || slot.role !== 'main') && weekUsed.has(b.name) ? 1 : 0;
           if (ua !== ub) return ua - ub;
           return hash(`${keyBase}|${a.name}`) - hash(`${keyBase}|${b.name}`) || a.name.localeCompare(b.name);
         });
         chosen = cands[0];
-        if (slot.role === 'main' && pattern === slot.pattern) mainByPattern.set(pattern, chosen);
+        if (!flow && slot.role === 'main' && pattern === slot.pattern) mainByPattern.set(pattern, chosen);
         break;
       }
       if (chosen) {
@@ -578,7 +581,7 @@ export interface PlanExerciseOut {
 }
 
 export interface PlanOut {
-  days: { day: string; focus: string; exercises: PlanExerciseOut[] }[];
+  days: { day: string; focus: string; exercises: PlanExerciseOut[]; /** Task 9: a mixed week marks each day; the week strip colours it. */ kind?: 'strength' | 'mobility' }[];
   notes?: string;
 }
 
@@ -613,4 +616,120 @@ export function toPlan(plan: FilledPlan, weekdayNames?: string[] | null): PlanOu
 /** True when an injury rules out jumping and impact work (used by the fill and the app's card text). */
 export function plansAroundImpact(injuries: Injury[]): boolean {
   return avoidsImpact(injuries);
+}
+
+// ─── Training modes (task 9) ──────────────────────────────────────────────
+
+/** Mixed week: with 2 to 6 days, 3 strength days at most (2: 1+1, 3: 2+1, 4: 3+1, 5: 3+2, 6: 3+3), the rest mobility. */
+export function mixedCounts(days: number): { strength: number; mobility: number } {
+  const n = Math.max(2, Math.min(6, Math.round(days)));
+  const strength = Math.min(3, n - 1);
+  return { strength, mobility: n - strength };
+}
+
+/** Strength and mobility days in week order: a mobility day follows a strength day whenever one is left, so strength days are never back to back while a mobility day fits. */
+export function mixedOrder(days: number): ('strength' | 'mobility')[] {
+  let { strength, mobility } = mixedCounts(days);
+  const out: ('strength' | 'mobility')[] = [];
+  while (strength > 0 || mobility > 0) {
+    if (out[out.length - 1] === 'strength' && mobility > 0) { out.push('mobility'); mobility--; }
+    else if (strength > 0) { out.push('strength'); strength--; }
+    else { out.push('mobility'); mobility--; }
+  }
+  return out;
+}
+
+export interface ModeInput {
+  profile: PlanProfile;
+  mode: TrainMode;
+  catalog: CatalogRow[];
+  blueprints: Blueprint[];
+  /** The yoga and mobility weeks (blueprints/flow). */
+  flowBlueprints: Blueprint[];
+  seed: string;
+  blockNumber: number;
+  blockWeek: number;
+  /** The kit the user ticked (profile personalization_profile.equipment). */
+  ownedEquipment?: string[] | null;
+  age?: number | null;
+  dislikes?: string[];
+  reason?: string | null;
+  variant?: number;
+  /** Exercises to choose first (calisthenics progressions). */
+  prefer?: Set<string>;
+}
+
+export interface ModeResult {
+  plan: PlanOut;
+  /** For workouts.blueprint_id; the main strength blueprint, else the flow one. */
+  blueprintId: string | null;
+  summary: string;
+}
+
+const TIERS_FOR: Record<string, string[]> = { gym: ['none', 'home', 'gym'], home: ['none', 'home'], none: ['none'] };
+
+/** A repeated list of days: a blueprint with fewer sessions than the week needs runs round again. */
+const cycle = <T,>(list: T[], n: number): T[] => (list.length === 0 ? [] : Array.from({ length: n }, (_, i) => list[i % list.length]));
+
+/**
+ * Calisthenics, yoga and mixed weeks. Gym and home never come here (generate-plan keeps its own path for them).
+ * Deterministic, no model: the same user and inputs give the same plan.
+ */
+export function buildModePlan(input: ModeInput): ModeResult {
+  const { profile, mode, catalog } = input;
+  const level = levelForMonths(profile.trainingMonths);
+  const days = Math.max(1, Math.round(profile.daysPerWeek));
+  const common = { seed: input.seed, injuries: profile.injuries, trainingMonths: profile.trainingMonths, blockNumber: input.blockNumber, dislikes: input.dislikes, variant: input.variant ?? 0 };
+
+  const strengthDays = (kind: 'calisthenics' | 'home', count: number) => {
+    const place = kind === 'calisthenics' ? 'none' : 'home';
+    const p: PlanProfile = { ...profile, equipment: place, daysPerWeek: Math.max(2, count) };
+    const picked = pickBlueprint(p, input.blueprints);
+    const eligibility: EligibilityUser = { mode: kind, level, equipment: userEquipmentFor(place, input.ownedEquipment, kind === 'calisthenics' ? 'calisthenics' : null), age: input.age ?? null, injuries: profile.injuries };
+    const filled = fillBlueprint(applyIntensity(picked.blueprint, p.intensity), catalog, { ...common, allowedEquipment: TIERS_FOR[place], eligibility, prefer: kind === 'calisthenics' ? input.prefer : undefined });
+    const fitted = fitPlan(filled, p, picked.blueprint.goal);
+    const adjusted = applyBlockWeek(applyRegenerationReason(fitted.plan, input.reason ?? null), input.blockWeek);
+    return { blueprintId: picked.blueprint.id, days: cycle(toPlan(adjusted).days, count) };
+  };
+
+  const flowDays = (id: string, count: number) => {
+    const bp = input.flowBlueprints.find((b) => b.id === id) ?? input.flowBlueprints[0];
+    if (!bp) return { blueprintId: null as string | null, days: [] as PlanOut['days'] };
+    const eligibility: EligibilityUser = { mode: 'yoga', level, equipment: userEquipmentFor('none', input.ownedEquipment, 'yoga'), age: input.age ?? null, injuries: profile.injuries };
+    const filled = fillBlueprint({ ...bp, days: cycle(bp.days, count) }, catalog, { ...common, allowedEquipment: TIERS_FOR.home, eligibility });
+    // A pose keeps its own dose (2 x 45 s, 1 x 90 s): the catalog says how many rounds, the blueprint only how long the session is.
+    const timed = { ...filled, days: filled.days.map((d) => ({ ...d, slots: d.slots.map((s) => ({ ...s, sets: s.exercise.default_dose?.sets ?? s.sets })) })) };
+    return { blueprintId: bp.id as string | null, days: toPlan(timed).days };
+  };
+
+  let out: PlanOut['days'] = [];
+  let blueprintId: string | null = null;
+  let summary = '';
+  if (mode === 'calisthenics') {
+    const r = strengthDays('calisthenics', days);
+    out = r.days.map((d) => ({ ...d, kind: 'strength' as const }));
+    blueprintId = r.blueprintId;
+    summary = `${days} days calisthenics`;
+  } else if (mode === 'yoga') {
+    const r = flowDays('flow-yoga', days);
+    out = r.days.map((d) => ({ ...d, kind: 'mobility' as const }));
+    blueprintId = r.blueprintId;
+    summary = `${days} days yoga and mobility`;
+  } else if (mode === 'mixed') {
+    const order = mixedOrder(days);
+    const s = strengthDays('home', order.filter((k) => k === 'strength').length);
+    const m = flowDays('flow-mobility', order.filter((k) => k === 'mobility').length);
+    let si = 0;
+    let mi = 0;
+    for (const kind of order) {
+      const d = kind === 'strength' ? s.days[si++] : m.days[mi++];
+      if (d) out.push({ ...d, kind });
+    }
+    blueprintId = s.blueprintId;
+    summary = `${s.days.length} strength + ${m.days.length} mobility days`;
+  } else {
+    throw new Error(`buildModePlan does not build ${mode}: gym and home keep the original path`);
+  }
+  out = out.map((d, i) => ({ ...d, day: `Day ${i + 1}` }));
+  return { plan: { days: out, notes: out.length > 0 ? `Your week: ${summary}.` : undefined }, blueprintId, summary };
 }

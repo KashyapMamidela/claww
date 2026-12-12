@@ -58,6 +58,8 @@ import { computeRepRange, startingPrescription } from '../../lib/engine';
 import { daySummary, newStateFor, type PrescribedExercise } from '../../lib/sessionPrescription';
 import { DEFAULT_REST_SECONDS, dayMinutes as planDayMinutes } from '../../lib/planStory';
 import { restSecondsFor } from '../../lib/engine';
+import { getLadderRows } from '../../lib/ladderData';
+import { doseText, ladderFor, ladderNote, type LadderRow } from '../../lib/trainingModes';
 import { Hero } from '../../components/ui/Hero';
 import { WeekStripView } from '../../components/workouts/WeekStripView';
 import { ExerciseRow } from '../../components/workouts/ExerciseRow';
@@ -198,6 +200,10 @@ export default function WorkoutsTab() {
   }, [userId, workout, selectedDay]);
   const [starting, setStarting] = useState(false);
   const [guideName, setGuideName] = useState<string | null>(null);
+  const [ladderRows, setLadderRows] = useState<LadderRow[]>([]);
+  useEffect(() => {
+    getLadderRows().then(setLadderRows).catch(() => {});
+  }, []);
   const [recoveryHints, setRecoveryHints] = useState<Record<string, string>>({});
   const [skipping, setSkipping] = useState(false);
   const [showRegenCard, setShowRegenCard] = useState(false);
@@ -753,11 +759,13 @@ export default function WorkoutsTab() {
                     index={i + 1}
                     name={ex.name}
                     sub={sub}
-                    setsText={`${sets} × ${repMin === repMax ? repMin : `${repMin}–${repMax}`}`}
+                    setsText={ex.doseType === 'seconds' ? doseText(ex, sets, repMin, repMax) : `${sets} × ${repMin === repMax ? repMin : `${repMin}–${repMax}`}`}
                     weightText={weight !== null && weight > 0 ? `${Math.round(weight * 100) / 100} kg` : null}
                     muscle={entry?.primaryMuscle && MUSCLE_SET.has(entry.primaryMuscle) ? (entry.primaryMuscle as Muscle) : null}
                     lastText={(lastKg[catalogKey(ex.name)] ?? 0) > 0 ? `last: ${Math.round(lastKg[catalogKey(ex.name)] * 100) / 100} kg` : null}
                     mark={markByName.get(ex.name)}
+                    ladder={p?.meta?.ladder ? ladderFor(ex.name, ladderRows) : null}
+                    ladderNote={p?.meta?.ladder ? ladderNote(repMax) : undefined}
                     onOpenGuide={() => setGuideName(ex.name)}
                   />
                 );

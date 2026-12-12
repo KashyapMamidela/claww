@@ -43,6 +43,7 @@ import { ElapsedClock, KcalText } from './clocks';
 import { TargetCard } from './TargetCard';
 import { SwapSheet } from './SwapSheet';
 import { TimedBlock } from './TimedBlock';
+import { doseText } from '../../lib/trainingModes';
 import { isTimedModality, targetMinutes, usesDistance } from '../../lib/timedExercise';
 import { Chip } from '../ui/Chip';
 import { isBarbellLift, targetDiffers, warmupSets } from '../../lib/plateMath';
@@ -364,6 +365,7 @@ export function FullPlayer({ visible, onMinimize, reason, intro = false, onIntro
                           exerciseName={exercise.name}
                           targetMinutes={timedTarget}
                           withDistance={usesDistance(exercise.name)}
+                          doseLabel={exercise.doseType === 'seconds' ? doseText(exercise, exercise.sets, exercise.seconds ?? exercise.reps, exercise.seconds ?? exercise.reps) : undefined}
                           onDone={(input) => logTimedExercise(exerciseIndex, input)}
                         />
                       )

@@ -5,6 +5,7 @@ import { COLORS, FONT, FONT_HAND, BG, bg } from '../../lib/theme';
 import type { PlanMark } from '../../lib/planMarks';
 import { Icon } from '../ui/Icon';
 import { BodyMap, type Muscle } from '../BodyMap';
+import { rungText, type Ladder } from '../../lib/trainingModes';
 
 // NG PHASE 12 (screen 06): one numbered exercise in "Today's exercises". When the engine marked today's number,
 // the old value is struck, the new one bold with the pen underline, the short note in Caveat, and a tap opens the
@@ -26,13 +27,17 @@ export interface ExerciseRowProps {
   /** Primary muscle, lit on the tile. */
   muscle?: Muscle | null;
   mark?: PlanMark;
+  /** Task 9: the progression chain for a calisthenics or mixed move, with the pen note under it. */
+  ladder?: Ladder | null;
+  ladderNote?: string;
   onOpenGuide: () => void;
 }
 
 const BACK = new Set<Muscle>(['back', 'triceps', 'hamstrings', 'glutes', 'calves']);
 
-export function ExerciseRow({ index, name, sub, setsText, weightText, lastText, muscle, mark, onOpenGuide }: ExerciseRowProps) {
+export function ExerciseRow({ index, name, sub, setsText, weightText, lastText, muscle, mark, ladder, ladderNote, onOpenGuide }: ExerciseRowProps) {
   const [open, setOpen] = useState(false);
+  const [rungs, setRungs] = useState(false);
   const marked = !!mark && mark.kind === 'weight';
   return (
     <Surface radius={18} padding={14} borderColor={open ? 'rgba(59,130,246,0.55)' : undefined}>
@@ -87,6 +92,40 @@ export function ExerciseRow({ index, name, sub, setsText, weightText, lastText, 
           >
             <Text style={{ color: COLORS.fg, fontSize: 15, fontFamily: BG[800] }}>Keep the mark</Text>
           </Pressable>
+        </View>
+      ) : null}
+      {ladder ? (
+        <View style={{ gap: 8 }}>
+          <Pressable
+            onPress={() => setRungs((v) => !v)}
+            accessibilityRole="button"
+            accessibilityState={{ expanded: rungs }}
+            accessibilityLabel={`${rungText(ladder)}. ${rungs ? 'Hide' : 'Show'} the ladder`}
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44 }}
+          >
+            <Text style={{ color: A, fontSize: 13, fontVariant: ['tabular-nums'], fontFamily: BG[800] }}>{rungText(ladder)}</Text>
+            <View style={{ flexDirection: 'row', gap: 3, flex: 1 }}>
+              {ladder.names.map((n, r) => (
+                <View key={n} style={{ flex: 1, maxWidth: 28, height: 5, borderRadius: 3, backgroundColor: r <= ladder.index ? A : 'rgba(255,255,255,0.14)' }} />
+              ))}
+            </View>
+            <Icon name={rungs ? 'chevron-up' : 'chevron-down'} size={14} color={COLORS.textMuted} />
+          </Pressable>
+          {rungs ? (
+            <View style={{ borderRadius: 14, backgroundColor: 'rgba(0,0,0,0.35)', padding: 12, gap: 6 }}>
+              {ladder.names.map((n, r) => {
+                const state = r < ladder.index ? 'Done' : r === ladder.index ? 'Now' : r === ladder.index + 1 ? 'Next' : '';
+                return (
+                  <View key={n} accessible accessibilityLabel={`${n}${state ? `, ${state}` : ''}`} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 28 }}>
+                    <Icon name={r < ladder.index ? 'check' : 'circle'} size={14} color={r === ladder.index ? A : COLORS.textMuted} />
+                    <Text style={{ flex: 1, color: r === ladder.index ? COLORS.fg : COLORS.textMuted, fontSize: 15, fontFamily: r === ladder.index ? BG[800] : BG[400] }}>{n}</Text>
+                    <Text style={{ color: r === ladder.index ? A : COLORS.textFaint, fontSize: 12, fontFamily: BG[800] }}>{state}</Text>
+                  </View>
+                );
+              })}
+              {ladderNote ? <Text style={{ color: COLORS.pen, fontSize: 20, fontFamily: FONT_HAND, marginTop: 4 }}>{ladderNote}</Text> : null}
+            </View>
+          ) : null}
         </View>
       ) : null}
     </View>

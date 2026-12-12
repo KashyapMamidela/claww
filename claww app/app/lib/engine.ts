@@ -26,3 +26,6 @@ export { MEAL_TEMPLATES, ADD_ONS } from '../../supabase/functions/_shared/mealTe
 export type { MealTemplate, AddOn } from '../../supabase/functions/_shared/mealTypes';
 export { applyContext, candidateChips, coreName, DEFAULT_CONTEXT, gramsFor as scanGramsFor, itemNutrients, matchFood, resolveItems, roundQty, routeScan, setQuantity, stepFor as scanStepFor, switchUnit as scanSwitchUnit, unitChoices as scanUnitChoices, totalsOf, CONFIDENCE_MIN, OIL_FOOD, PORTION_FACTOR, OIL_TSP } from '../../supabase/functions/_shared/scanMath';
 export type { ScanContext, ScanFood, ScanItem, Oil, Place, Portion, Nutrients as ScanNutrients } from '../../supabase/functions/_shared/scanMath';
+export { TRAIN_MODES, equipmentForMode, resolveTrainMode } from '../../supabase/functions/_shared/eligibility';
+export type { TrainMode } from '../../supabase/functions/_shared/eligibility';
+export { mixedCounts, mixedOrder } from '../../supabase/functions/_shared/planTree';
