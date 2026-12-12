@@ -47,7 +47,6 @@ import { isTimedModality, targetMinutes, usesDistance } from '../../lib/timedExe
 import { Chip } from '../ui/Chip';
 import { isBarbellLift, targetDiffers, warmupSets } from '../../lib/plateMath';
 import { RestSheet } from './RestView';
-import { FormStrip } from './FormStrip';
 import { ExerciseGuideSheet } from '../ExerciseGuideSheet';
 import { ValuePickerSheet, type PickerKind } from './ValuePickerSheet';
 import { setsLabel } from '../../lib/plural';

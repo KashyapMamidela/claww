@@ -25,6 +25,7 @@ import { BarChart } from '../charts/BarChart';
 import { LineChart } from '../charts/LineChart';
 import { HeatGrid } from '../charts/HeatGrid';
 import { BodyMap, type Muscle } from '../BodyMap';
+import { fatigueIntensity } from '../../lib/fatigueIntensity';
 import { CountUp } from '../ui/CountUp';
 import { Icon } from '../ui/Icon';
 import { Rise } from '../ui/Rise';
@@ -219,7 +220,7 @@ export function TrackerBody({ data, steps, stepsGoal, onOpen, now = new Date(), 
                 <Text style={{ color: COLORS.pen, fontSize: 22, lineHeight: 26, fontFamily: FONT_HAND, fontWeight: '700' }}>{`${cap(v.low.muscle)} is the one to go easy on, ${v.low.score} %`}</Text>
               ) : null}
               <View style={{ alignItems: 'center' }}>
-                <BodyMap height={150} color={TEAL} muscles={recoveryMuscles.map((m) => ({ muscle: m as Muscle, intensity: (data.recovery[m].score as number) / 100 }))} />
+                <BodyMap height={150} color={TEAL} muscles={recoveryMuscles.map((m) => ({ muscle: m as Muscle, intensity: fatigueIntensity(data.recovery[m].score as number) }))} />
               </View>
               <View>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>

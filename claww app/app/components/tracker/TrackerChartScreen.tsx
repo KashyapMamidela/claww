@@ -24,6 +24,7 @@ import { BarChart } from '../charts/BarChart';
 import { LineChart } from '../charts/LineChart';
 import { HeatGrid } from '../charts/HeatGrid';
 import { BodyMap, type Muscle } from '../BodyMap';
+import { fatigueIntensity } from '../../lib/fatigueIntensity';
 import { Icon } from '../ui/Icon';
 import { Surface } from '../ui/Surface';
 import { PressScale } from '../ui/PressScale';
@@ -185,7 +186,7 @@ export function TrackerChartScreen({ kind, data, stepsGoal, onClose }: TrackerCh
         return (
           <>
             <View style={{ alignItems: 'center', paddingVertical: 12, borderRadius: 16, backgroundColor: '#0B0B0D' }}>
-              <BodyMap height={260} color={TEAL} muscles={rows.map((r) => ({ muscle: r.muscle as Muscle, intensity: (r.score as number) / 100 }))} />
+              <BodyMap height={260} color={TEAL} muscles={rows.map((r) => ({ muscle: r.muscle as Muscle, intensity: fatigueIntensity(r.score as number) }))} />
             </View>
             <View style={{ gap: 10 }}>
               {rows.map((r) => (

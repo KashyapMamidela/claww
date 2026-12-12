@@ -1,12 +1,11 @@
-import React from 'react';
+import React, { memo, useId, useMemo } from 'react';
 import { View } from 'react-native';
-import Svg, { Circle, Ellipse, G, Rect } from 'react-native-svg';
+import Svg, { Defs, G, LinearGradient, Path, Stop } from 'react-native-svg';
+import { SHAPES, type Shape } from './muscle-map/shapes';
 import { COLORS } from '../lib/theme';
+import { MUSCLE_IDS, type Muscle } from './muscle-map/muscleIds';
 
-/** The major muscle list the catalog uses (V2 PHASE 6.2). */
-export type Muscle = 'chest' | 'back' | 'shoulders' | 'biceps' | 'triceps' | 'quads' | 'hamstrings' | 'glutes' | 'calves' | 'core';
-
-export const MUSCLES: Muscle[] = ['chest', 'back', 'shoulders', 'biceps', 'triceps', 'quads', 'hamstrings', 'glutes', 'calves', 'core'];
+export { MUSCLES, type Muscle } from './muscle-map/muscleIds';
 
 export interface MuscleIntensity {
   muscle: Muscle;
@@ -21,10 +20,18 @@ export interface BodyMapProps {
   color?: string;
   /** Show only the side(s) that contain lit muscles. Default shows both. */
   views?: 'both' | 'front' | 'back';
+  /** Which body to draw. Default male. */
+  sex?: 'male' | 'female';
 }
 
-const BASE = 'rgba(255,255,255,0.08)';
-const NEUTRAL = 'rgba(255,255,255,0.05)';
+// Open Muscle Map (MIT) drawn on our dark theme: the silhouette shows as thin grooves between muscles.
+const SILHOUETTE = '#24252D';
+const UNLIT = '#3A3C47';
+const PANEL = '#31333C';
+// At small sizes there are no grooves to show, so the body outline itself must read on dark tiles.
+const SILHOUETTE_SMALL = '#3A3C47';
+
+const VIEWBOX = { both: '0 0 1254 1254', front: '0 0 627 1254', back: '627 0 627 1254' } as const;
 
 function hexToRgba(hex: string, alpha: number): string {
   const m = /^#([0-9a-fA-F]{6})$/.exec(hex);
@@ -37,75 +44,75 @@ function hexToRgba(hex: string, alpha: number): string {
 const FRONT: Muscle[] = ['shoulders', 'chest', 'biceps', 'core', 'quads', 'calves'];
 const BACK: Muscle[] = ['shoulders', 'back', 'triceps', 'glutes', 'hamstrings', 'calves'];
 
+/** Below this height the 114 paths turn to mush: draw only the silhouette and the lit muscles. */
+const SMALL_PX = 60;
+
+const shapeCache = new Map<string, Shape[]>();
+function shapesFor(sex: 'male' | 'female', views: 'both' | 'front' | 'back'): Shape[] {
+  const key = `${sex}:${views}`;
+  let list = shapeCache.get(key);
+  if (!list) {
+    list = SHAPES[sex].filter((s) => views === 'both' || s.v === (views === 'back' ? 'r' : 'f'));
+    shapeCache.set(key, list);
+  }
+  return list;
+}
+
 /**
- * A simple front-and-back body map with each major muscle lit by intensity
- * (V2 PHASE 2.6). One component for the player's form strip, the exercise
- * guide and the Tracker's recovery map (V2 PHASE 9) — pass any list of
- * muscles and 0..1 intensities. Stylized on purpose; the shapes are a
- * placeholder for a designer's version.
+ * Front-and-back body map with each major muscle lit by intensity. One component for the
+ * player's form strip, the exercise guide, Train and the Tracker's recovery map. Artwork:
+ * Open Muscle Map (MIT, components/muscle-map/LICENSE); a rendered realistic body replaces it later.
  */
-export function BodyMap({ muscles, height = 64, color = COLORS.blue, views = 'both' }: BodyMapProps) {
-  const level = new Map<Muscle, number>();
-  for (const m of muscles) level.set(m.muscle, Math.max(level.get(m.muscle) ?? 0, Math.max(0, Math.min(1, m.intensity))));
-  const fill = (muscle: Muscle) => {
-    const i = level.get(muscle) ?? 0;
-    return i > 0 ? hexToRgba(color, 0.25 + 0.75 * i) : BASE;
-  };
+function BodyMapBase({ muscles, height = 64, color = COLORS.blue, views = 'both', sex = 'male' }: BodyMapProps) {
+  const gradId = useId().replace(/[^a-zA-Z0-9]/g, '');
+  const fills = useMemo(() => {
+    const byId = new Map<string, string>();
+    for (const m of muscles) {
+      const i = Math.max(0, Math.min(1, m.intensity));
+      if (i <= 0) continue;
+      const next = hexToRgba(color, 0.35 + 0.65 * i);
+      for (const id of MUSCLE_IDS[m.muscle]) {
+        if (!byId.has(id) || i >= 0.5) byId.set(id, next);
+      }
+    }
+    return byId;
+  }, [muscles, color]);
 
-  const showFront = views !== 'back';
-  const showBack = views !== 'front';
-  const figures = (showFront ? 1 : 0) + (showBack ? 1 : 0);
-  const vbWidth = 60 * figures;
-  const width = (height * vbWidth) / 124;
-
-  const front = (x: number) => (
-    <G key="front" x={x}>
-      <Circle cx={30} cy={9} r={6.5} fill={NEUTRAL} />
-      <Ellipse cx={17} cy={24} rx={6} ry={4.5} fill={fill('shoulders')} />
-      <Ellipse cx={43} cy={24} rx={6} ry={4.5} fill={fill('shoulders')} />
-      <Rect x={19.5} y={21} width={10} height={13} rx={4} fill={fill('chest')} />
-      <Rect x={30.5} y={21} width={10} height={13} rx={4} fill={fill('chest')} />
-      <Ellipse cx={11.5} cy={37} rx={3.6} ry={7} fill={fill('biceps')} />
-      <Ellipse cx={48.5} cy={37} rx={3.6} ry={7} fill={fill('biceps')} />
-      <Ellipse cx={9.5} cy={52} rx={2.8} ry={6.5} fill={NEUTRAL} />
-      <Ellipse cx={50.5} cy={52} rx={2.8} ry={6.5} fill={NEUTRAL} />
-      <Rect x={22} y={36} width={16} height={22} rx={5} fill={fill('core')} />
-      <Ellipse cx={25} cy={74} rx={5} ry={13} fill={fill('quads')} />
-      <Ellipse cx={35} cy={74} rx={5} ry={13} fill={fill('quads')} />
-      <Ellipse cx={25} cy={102} rx={3.6} ry={10} fill={fill('calves')} />
-      <Ellipse cx={35} cy={102} rx={3.6} ry={10} fill={fill('calves')} />
-    </G>
-  );
-
-  const back = (x: number) => (
-    <G key="back" x={x}>
-      <Circle cx={30} cy={9} r={6.5} fill={NEUTRAL} />
-      <Ellipse cx={17} cy={24} rx={6} ry={4.5} fill={fill('shoulders')} />
-      <Ellipse cx={43} cy={24} rx={6} ry={4.5} fill={fill('shoulders')} />
-      <Rect x={20} y={21} width={20} height={26} rx={6} fill={fill('back')} />
-      <Ellipse cx={11.5} cy={37} rx={3.6} ry={7} fill={fill('triceps')} />
-      <Ellipse cx={48.5} cy={37} rx={3.6} ry={7} fill={fill('triceps')} />
-      <Ellipse cx={9.5} cy={52} rx={2.8} ry={6.5} fill={NEUTRAL} />
-      <Ellipse cx={50.5} cy={52} rx={2.8} ry={6.5} fill={NEUTRAL} />
-      <Rect x={23} y={48} width={14} height={9} rx={4} fill={NEUTRAL} />
-      <Ellipse cx={25} cy={63} rx={5.5} ry={5.5} fill={fill('glutes')} />
-      <Ellipse cx={35} cy={63} rx={5.5} ry={5.5} fill={fill('glutes')} />
-      <Ellipse cx={25} cy={81} rx={4.6} ry={10} fill={fill('hamstrings')} />
-      <Ellipse cx={35} cy={81} rx={4.6} ry={10} fill={fill('hamstrings')} />
-      <Ellipse cx={25} cy={103} rx={4} ry={9} fill={fill('calves')} />
-      <Ellipse cx={35} cy={103} rx={4} ry={9} fill={fill('calves')} />
-    </G>
-  );
+  const small = height < SMALL_PX;
+  const width = views === 'both' ? height : height / 2;
+  const shapes = shapesFor(sex, views);
+  const label = useMemo(() => {
+    const lit = muscles.filter((m) => m.intensity > 0).map((m) => m.muscle);
+    return lit.length ? `Body map, ${lit.join(', ')} highlighted` : 'Body map';
+  }, [muscles]);
 
   return (
-    <View style={{ width, height }} accessibilityRole="image">
-      <Svg width={width} height={height} viewBox={`0 0 ${vbWidth} 124`}>
-        {showFront ? front(0) : null}
-        {showBack ? back(showFront ? 60 : 0) : null}
+    <View style={{ width, height }} accessibilityRole="image" accessibilityLabel={label}>
+      <Svg width={width} height={height} viewBox={VIEWBOX[views]}>
+        <Defs>
+          {/* Sculpted look: each lit muscle fades light to dark top to bottom. */}
+          <LinearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor="#fff" stopOpacity="0.18" />
+            <Stop offset="1" stopColor="#000" stopOpacity="0.4" />
+          </LinearGradient>
+        </Defs>
+        {shapes.map((s, i) => {
+          const lit = s.m ? fills.get(s.m) : undefined;
+          if (small && s.m !== null && !lit) return null;
+          const fill = s.m === null ? (small ? SILHOUETTE_SMALL : SILHOUETTE) : s.m === '' ? PANEL : lit ?? UNLIT;
+          return (
+            <G key={i} transform={s.t}>
+              {s.p.map(([d, t], j) => <Path key={j} d={d} transform={t} fill={fill} />)}
+              {lit && !small && s.p.map(([d, t], j) => <Path key={`g${j}`} d={d} transform={t} fill={`url(#${gradId})`} />)}
+            </G>
+          );
+        })}
       </Svg>
     </View>
   );
 }
+
+export const BodyMap = memo(BodyMapBase);
 
 /** Which body-map views are worth showing for a set of muscles (only the side(s) they're on). */
 export function viewsFor(muscles: Muscle[]): 'both' | 'front' | 'back' {
