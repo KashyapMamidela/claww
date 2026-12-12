@@ -28,14 +28,14 @@ export interface PlanPart {
 
 type ScoreProfile = Pick<PlanProfile, 'sessionMinutes' | 'injuries' | 'intensity' | 'equipment'>;
 
-const TIERS: Record<string, string[]> = { none: ['none'], home: ['none', 'home'], gym: ['none', 'home', 'gym'] };
+export const TIERS: Record<string, string[]> = { none: ['none'], home: ['none', 'home'], gym: ['none', 'home', 'gym'] };
 /** The pattern that trains each big muscle best: what a one-tap fix adds. */
-const MAIN_PATTERN: Record<string, string> = { quads: 'squat', hamstrings: 'hinge', glutes: 'hinge', chest: 'horizontal_push', back: 'horizontal_pull', shoulders: 'vertical_push' };
-const NICE: Record<string, string> = { squat: 'a squat', hinge: 'a hinge', horizontal_push: 'a press', horizontal_pull: 'a row', vertical_push: 'an overhead press' };
+export const MAIN_PATTERN: Record<string, string> = { quads: 'squat', hamstrings: 'hinge', glutes: 'hinge', chest: 'horizontal_push', back: 'horizontal_pull', shoulders: 'vertical_push' };
+export const NICE: Record<string, string> = { squat: 'a squat', hinge: 'a hinge', horizontal_push: 'a press', horizontal_pull: 'a row', vertical_push: 'an overhead press' };
 
-const patternOf = (s: FilledSlot) => s.exercise.movement_pattern ?? s.pattern;
-const clone = (p: FilledPlan): FilledPlan => ({ ...p, days: p.days.map((d) => ({ ...d, slots: d.slots.map((s) => ({ ...s })) })) });
-const names = (p: FilledPlan) => new Set(p.days.flatMap((d) => d.slots.map((s) => s.exercise.name)));
+export const patternOf = (s: FilledSlot) => s.exercise.movement_pattern ?? s.pattern;
+export const clone = (p: FilledPlan): FilledPlan => ({ ...p, days: p.days.map((d) => ({ ...d, slots: d.slots.map((s) => ({ ...s })) })) });
+export const names = (p: FilledPlan) => new Set(p.days.flatMap((d) => d.slots.map((s) => s.exercise.name)));
 const ratioFrac = (r: number, lo: number, hi: number) => (r < lo ? Math.max(0, r / lo) : r > hi ? hi / r : 1);
 
 function addExercise(plan: FilledPlan, pattern: string, catalog: CatalogRow[], profile: ScoreProfile, preferDayWithout?: string): FilledPlan | null {
@@ -70,12 +70,17 @@ function restPoints(days: FilledDay[]): number {
   return ok / (days.length - 1);
 }
 
+/** Weekly set bounds for the big muscles: an easy plan may sit 30 % lower at the bottom. */
+export function setBounds(goal: BlueprintGoal, intensity?: string | null): { min: number; max: number } {
+  const base = WEEKLY_SETS[goal];
+  return intensity === 'easy' ? { min: Math.floor(base.min * 0.7), max: base.max } : base;
+}
+
 export function planScore(plan: FilledPlan, profile: ScoreProfile, goal: BlueprintGoal, catalog: CatalogRow[] = []): { score: number; parts: PlanPart[] } {
   const parts: PlanPart[] = [];
   const weekly = weeklyMuscleSets(plan);
   const excused = excusedMuscles(profile.injuries);
-  const base = WEEKLY_SETS[goal];
-  const bounds = profile.intensity === 'easy' ? { min: Math.floor(base.min * 0.7), max: base.max } : base;
+  const bounds = setBounds(goal, profile.intensity);
   const needed = plan.weeklyFrequency === 1 ? 1 : 2;
   const muscles = TWICE_A_WEEK.filter((m) => !excused.has(m));
   const w = (m: string) => weekly[m] ?? { sets: 0, days: 0 };

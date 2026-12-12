@@ -582,24 +582,29 @@ export interface PlanOut {
   notes?: string;
 }
 
+/** One filled slot as the plan JSON stores it (the same shape generate-plan returns). */
+export function slotToJson(s: FilledSlot) {
+  return {
+    exerciseId: s.exercise.id,
+    name: s.exercise.name,
+    sets: s.sets,
+    ...(s.exercise.dose_type === 'seconds'
+      ? { reps: s.exercise.default_dose?.seconds ?? 30, repMin: s.exercise.default_dose?.seconds ?? 30, repMax: s.exercise.default_dose?.seconds ?? 30 }
+      : { reps: Math.floor((s.repRange[0] + s.repRange[1]) / 2), repMin: s.repRange[0], repMax: s.repRange[1] }),
+    role: s.role,
+    restSec: s.restSec,
+    rir: s.rir,
+    ...(s.exercise.dose_type === 'seconds' ? { doseType: 'seconds' as const, seconds: s.exercise.default_dose?.seconds ?? 30 } : {}),
+  };
+}
+
 /** The shape generate-plan has always returned, plus the slot details the player can use. */
 export function toPlan(plan: FilledPlan, weekdayNames?: string[] | null): PlanOut {
   return {
     days: plan.days.map((d, i) => ({
       day: weekdayNames?.[i] ?? `Day ${i + 1}`,
       focus: d.name,
-      exercises: d.slots.map((s) => ({
-        exerciseId: s.exercise.id,
-        name: s.exercise.name,
-        sets: s.sets,
-        ...(s.exercise.dose_type === 'seconds'
-          ? { reps: s.exercise.default_dose?.seconds ?? 30, repMin: s.exercise.default_dose?.seconds ?? 30, repMax: s.exercise.default_dose?.seconds ?? 30 }
-          : { reps: Math.floor((s.repRange[0] + s.repRange[1]) / 2), repMin: s.repRange[0], repMax: s.repRange[1] }),
-        role: s.role,
-        restSec: s.restSec,
-        rir: s.rir,
-        ...(s.exercise.dose_type === 'seconds' ? { doseType: 'seconds' as const, seconds: s.exercise.default_dose?.seconds ?? 30 } : {}),
-      })),
+      exercises: d.slots.map(slotToJson),
     })),
     notes: plan.adjustments.length > 0 ? plan.adjustments.join('. ') + '.' : undefined,
   };

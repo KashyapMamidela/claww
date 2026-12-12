@@ -10,7 +10,7 @@ export { wordsFor, chooseNote, validateReworded, NOTE_MAX } from '../../supabase
 export { computeRecoveryScore, proteinShare, recoveryAvailable, learningLine } from '../../supabase/functions/_shared/recovery';
 export { sleepConfidence, twoSignals, gate, pickFact, weightTrend } from '../../supabase/functions/_shared/inputs';
 export type { RecoveryResult } from '../../supabase/functions/_shared/recovery';
-export { pickBlueprint, goalToBlueprintGoal, equipmentToPlace, fillBlueprint, fitPlan, checkPlan, sessionMinutes, blueprintDayMinutes, BLOCK_WEEKS, toPlan } from '../../supabase/functions/_shared/planTree';
+export { pickBlueprint, goalToBlueprintGoal, equipmentToPlace, fillBlueprint, fitPlan, checkPlan, sessionMinutes, blueprintDayMinutes, BLOCK_WEEKS, toPlan, slotToJson } from '../../supabase/functions/_shared/planTree';
 export type { PlanProfile, PickResult } from '../../supabase/functions/_shared/planTree';
 export { distributeStyleDays, needsStyledPlan, buildStyledPlan, cleanStyles as cleanTrainStyles } from '../../supabase/functions/_shared/stylePlan';
 export type { TrainStyle } from '../../supabase/functions/_shared/stylePlan';

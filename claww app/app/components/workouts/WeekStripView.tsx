@@ -1,5 +1,6 @@
 import React from 'react';
 import { Pressable, Text, View } from 'react-native';
+import Animated, { cancelAnimation, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withTiming, type SharedValue } from 'react-native-reanimated';
 import { COLORS, FONT, FONT_HAND, BG, bg } from '../../lib/theme';
 import type { StripCell, WeekStrip } from '../../lib/weekStrip';
 import { Icon } from '../ui/Icon';
@@ -10,7 +11,37 @@ import { Surface } from '../ui/Surface';
 
 const A = COLORS.blue;
 
-function Cell({ cell, selected, onPress }: { cell: StripCell; selected: boolean; onPress: () => void }) {
+/** Task 8: in edit mode the day pills wiggle a little, like icons on a home screen. Reduce motion turns it off. */
+function Wiggle({ on, index, children }: { on: boolean; index: number; children: React.ReactNode }) {
+  const reduced = useReducedMotion();
+  const r = useSharedValue(0);
+  React.useEffect(() => {
+    if (!on || reduced) {
+      cancelAnimation(r);
+      r.value = 0;
+      return;
+    }
+    r.value = withSequence(withTiming(index % 2 ? -1.2 : 1.2, { duration: 80 + (index % 3) * 30 }), withRepeat(withTiming(index % 2 ? 1.2 : -1.2, { duration: 160 }), -1, true));
+    return () => cancelAnimation(r);
+  }, [on, reduced, index, r]);
+  const style = useAnimatedStyle(() => ({ transform: [{ rotate: `${r.value}deg` }] }));
+  return <Animated.View style={[{ flex: 1 }, style]}>{children}</Animated.View>;
+}
+
+/** Part 2: the weekday pill a dragged row hovers over grows and lights up. */
+function Drop({ hover, weekday, children }: { hover?: SharedValue<number>; weekday: number; children: React.ReactNode }) {
+  const reduced = useReducedMotion();
+  const grow = useAnimatedStyle(() => ({ transform: [{ scale: hover && hover.value === weekday ? withTiming(1.14, { duration: reduced ? 0 : 140 }) : withTiming(1, { duration: reduced ? 0 : 140 }) }], zIndex: hover && hover.value === weekday ? 5 : 0 }));
+  const glow = useAnimatedStyle(() => ({ opacity: hover && hover.value === weekday ? withTiming(1, { duration: reduced ? 0 : 140 }) : withTiming(0, { duration: reduced ? 0 : 140 }) }));
+  return (
+    <Animated.View style={[{ flex: 1 }, grow]}>
+      <Animated.View pointerEvents="none" style={[{ position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, borderRadius: 22, borderWidth: 2, borderColor: A, backgroundColor: 'rgba(59,130,246,0.38)', boxShadow: `0px 0px 14px ${A}` }, glow]} />
+      {children}
+    </Animated.View>
+  );
+}
+
+function Cell({ cell, selected, onPress, editing, onLongPress }: { cell: StripCell; selected: boolean; onPress: () => void; editing?: boolean; onLongPress?: () => void }) {
   const rest = cell.planIndex === null;
   const missed = cell.state === 'missed';
   const done = cell.state === 'done';
@@ -20,10 +51,12 @@ function Cell({ cell, selected, onPress }: { cell: StripCell; selected: boolean;
   return (
     <Pressable
       onPress={onPress}
-      disabled={rest}
+      onLongPress={onLongPress}
+      disabled={rest && !onLongPress}
       accessibilityRole="button"
       accessibilityState={{ selected, disabled: rest }}
       accessibilityLabel={a11y}
+      accessibilityHint={onLongPress ? 'Hold to edit your week' : undefined}
       style={{ flex: 1 }}
     >
       <View
@@ -34,7 +67,8 @@ function Cell({ cell, selected, onPress }: { cell: StripCell; selected: boolean;
           justifyContent: 'center',
           gap: 2,
           borderWidth: 1,
-          borderColor: selected ? A : 'transparent',
+          borderStyle: editing && !selected && !rest ? 'dashed' : 'solid',
+          borderColor: selected ? A : editing && !rest ? COLORS.borderStrong : 'transparent',
           backgroundColor: selected ? 'rgba(59,130,246,0.30)' : 'transparent',
         }}
       >
@@ -55,12 +89,16 @@ function Cell({ cell, selected, onPress }: { cell: StripCell; selected: boolean;
   );
 }
 
-export function WeekStripView({ strip, selectedPlanIndex, onSelect }: { strip: WeekStrip; selectedPlanIndex: number; onSelect: (planIndex: number) => void }) {
+export function WeekStripView({ strip, selectedPlanIndex, onSelect, editing, onLongPress, hover }: { strip: WeekStrip; selectedPlanIndex: number; onSelect: (planIndex: number) => void; editing?: boolean; onLongPress?: () => void; hover?: SharedValue<number> }) {
   return (
     <Surface padding={10}>
       <View style={{ flexDirection: 'row', gap: 2 }}>
-        {strip.cells.map((c) => (
-          <Cell key={c.weekday} cell={c} selected={c.planIndex !== null && c.planIndex === selectedPlanIndex} onPress={() => c.planIndex !== null && onSelect(c.planIndex)} />
+        {strip.cells.map((c, i) => (
+          <Wiggle key={c.weekday} on={!!editing && c.planIndex !== null} index={i}>
+            <Drop hover={hover} weekday={c.weekday}>
+              <Cell cell={c} selected={c.planIndex !== null && c.planIndex === selectedPlanIndex} onPress={() => c.planIndex !== null && onSelect(c.planIndex)} editing={editing} onLongPress={editing ? undefined : onLongPress} />
+            </Drop>
+          </Wiggle>
         ))}
       </View>
       {strip.note ? (

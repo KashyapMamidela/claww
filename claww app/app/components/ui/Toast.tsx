@@ -15,6 +15,8 @@ export interface ToastInput {
   onAction?: () => void;
   /** Milliseconds, default 5000. */
   duration?: number;
+  /** No haptic (editing the plan keeps its three haptic moments to itself). */
+  silent?: boolean;
 }
 
 interface ToastCtx {
@@ -36,7 +38,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   const show = useCallback(
     (t: ToastInput) => {
       if (timer.current) clearTimeout(timer.current);
-      if (t.actionLabel) warning();
+      if (t.actionLabel && !t.silent) warning();
       setToast(t);
       timer.current = setTimeout(() => setToast(null), t.duration ?? 5000);
     },

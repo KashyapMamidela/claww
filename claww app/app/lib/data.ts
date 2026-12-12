@@ -1418,7 +1418,10 @@ export async function loadLatestWorkout(userId: string): Promise<{ workout: Work
   }
   if (res.error) console.warn('[Claww] Failed to load latest workout:', res.error.message);
   const settled = await settleSaved<WorkoutRow | null>('plan', userId, null, res.error ? { ok: false } : { ok: true, value: res.data as WorkoutRow | null });
-  return { workout: settled.value, unknown: settled.source === 'none' };
+  // Task 8: a plan saved with Done while offline is still waiting on the phone; it is the current plan until it is sent.
+  const waiting = ((await queuedRowsFor('workouts', userId)) as unknown as WorkoutRow[]).sort((a, b) => b.created_at.localeCompare(a.created_at))[0];
+  const current = waiting && (!settled.value || waiting.created_at > settled.value.created_at) ? waiting : settled.value;
+  return { workout: current, unknown: !current && settled.source === 'none' };
 }
 
 export async function getLatestWorkout(userId: string): Promise<WorkoutRow | null> {

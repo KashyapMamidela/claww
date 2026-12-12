@@ -61,6 +61,7 @@ import { restSecondsFor } from '../../lib/engine';
 import { Hero } from '../../components/ui/Hero';
 import { WeekStripView } from '../../components/workouts/WeekStripView';
 import { ExerciseRow } from '../../components/workouts/ExerciseRow';
+import { PlanEditor } from '../../components/workouts/PlanEditor';
 import { ActivityCard } from '../../components/workouts/ActivityCard';
 import { useToast } from '../../components/ui/Toast';
 import { weekStrip } from '../../lib/weekStrip';
@@ -175,6 +176,8 @@ export default function WorkoutsTab() {
   const [events, setEvents] = useState<WorkoutDayEvent[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [selectedDay, setSelectedDay] = useState(0);
+  // Task 8: a long press on the week turns the plan editable in place.
+  const [editing, setEditing] = useState(false);
   // While a finger is on the day deck the page does not scroll, so a swipe on the deck is never a scroll.
   // Polish step 1: a plan made by the old builder gets a one-time offer to rebuild it.
   const [dismissedOldPlan, setDismissedOldPlan] = useState<string | null | undefined>(undefined);
@@ -412,6 +415,7 @@ export default function WorkoutsTab() {
   const prescribedByName = new Map(prescribed.map((p) => [p.name, p]));
   const blueprint = BLUEPRINTS.find((b) => b.id === workout.blueprint_id) ?? null;
   const prescriptionReady = prescribedKey === `${workout.id}:${selectedDay}`;
+  const startEditing = () => { if (workout.plan.days.length > 0 && sessionStatus === 'idle') setEditing(true); };
   const summary = daySummary(day.exercises, prescriptionReady ? prescribed : null);
   const totalSets = summary.sets;
   // v2 plan 3b: one formula for minutes (the engine's sets and each exercise's own rest), the same as Home and the session intro.
@@ -523,6 +527,25 @@ export default function WorkoutsTab() {
     }
   };
 
+  if (editing && userId) {
+    return (
+      <PlanEditor
+        userId={userId}
+        workout={workout}
+        events={events}
+        selectedDay={selectedDay}
+        onSelectDay={setSelectedDay}
+        onExit={(saved) => {
+          setEditing(false);
+          if (saved) {
+            setWorkout(saved);
+            reloadPlan().catch(() => {});
+          }
+        }}
+      />
+    );
+  }
+
   return (
     <View style={{ flex: 1, backgroundColor: '#050505' }}>
       <ScrollView ref={scrollRef} {...hideBar} key={pull.key} refreshControl={pull.refreshControl} showsVerticalScrollIndicator={false}>
@@ -627,7 +650,7 @@ export default function WorkoutsTab() {
           ) : null}
 
           {strip ? (
-            <Rise i={0}><WeekStripView strip={strip} selectedPlanIndex={selectedDay} onSelect={setSelectedDay} /></Rise>
+            <Rise i={0}><WeekStripView strip={strip} selectedPlanIndex={selectedDay} onSelect={setSelectedDay} onLongPress={startEditing} /></Rise>
           ) : (
             <View>
               <Text style={{ color: COLORS.textMuted, fontSize: 11, letterSpacing: 0.7, marginBottom: 8, fontFamily: BG[700] }}>
@@ -643,6 +666,7 @@ export default function WorkoutsTab() {
                     key={`${d.day}-${i}`}
                     activeOpacity={0.8}
                     onPress={() => setSelectedDay(i)}
+                    onLongPress={startEditing}
                     style={{
                       paddingHorizontal: 14,
                       paddingVertical: 9,

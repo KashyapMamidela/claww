@@ -76,3 +76,12 @@ export function dialGrab(): void {
   if (Platform.OS === 'android') Vibration.vibrate(8);
   else Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Soft).catch(() => {});
 }
+
+// Task 8 (editing the plan): a row lifted and a row dropped. With setDone for a fix applied these are the three
+// haptic moments of edit mode; nothing else buzzes there.
+export function pickUp(): void {
+  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+}
+export function drop(): void {
+  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+}
