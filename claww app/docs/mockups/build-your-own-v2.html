@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLAWW · Edit your plan (mockup v2)</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050505; --surface:#0F0F10; --card:#151517; --card2:#1A1A1D;
+    --fg:#fff; --gray:#A1A1AA; --muted:#9A9AA3; --faint:#8A8A93;
+    --border:rgba(255,255,255,.08); --border2:rgba(255,255,255,.14);
+    --blue:#3B82F6; --blueMid:#2563EB; --blueDim:rgba(59,130,246,.14); --blueBorder:rgba(59,130,246,.30);
+    --green:#22C55E; --amber:#F59E0B; --amberDim:rgba(245,158,11,.12); --amberBorder:rgba(245,158,11,.30);
+    /* body fills: one variable per muscle so each phone can colour its own figure */
+    --skin:#1B1B20; --cut:#2C2C33;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#000;color:var(--fg);font-family:Inter,system-ui,sans-serif;padding:32px 24px 64px;-webkit-font-smoothing:antialiased}
+  .intro{max-width:1180px;margin:0 auto 28px}
+  .intro h1{font-size:28px;font-weight:800;letter-spacing:-.02em}
+  .intro p{color:var(--gray);font-size:15px;line-height:1.55;max-width:72ch;margin-top:6px}
+  .row{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;max-width:1600px;margin:0 auto}
+  .col{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .cap{width:340px;color:var(--gray);font-size:13.5px;line-height:1.5}
+  .cap b{color:var(--fg);font-weight:700}
+
+  .phone{width:340px;height:720px;border-radius:42px;background:var(--bg);border:1px solid #222;position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(37,99,235,.08)}
+  .status{height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:12px;font-weight:700;color:#ddd}
+  .scroll{position:absolute;top:34px;left:0;right:0;bottom:0;overflow:hidden;padding:0 16px}
+  .top{display:flex;align-items:center;justify-content:space-between;padding:6px 0 10px}
+  .top h2{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .top small{display:block;color:var(--muted);font-size:12.5px;font-weight:500;margin-top:2px;letter-spacing:0}
+  .done{border:0;border-radius:999px;padding:9px 16px;font:700 14px Inter;color:#fff;background:linear-gradient(90deg,var(--blueMid),var(--blue))}
+  .pen{font-family:Caveat,cursive;font-size:19px;color:#ececf1;line-height:1}
+
+  /* body */
+  .bodywrap{position:relative;display:flex;justify-content:center;gap:4px;height:236px;margin:2px 0 6px}
+  .bodywrap svg{height:236px}
+  .flip{position:absolute;right:0;top:4px;font-size:11.5px;font-weight:700;color:var(--muted);border:1px solid var(--border2);border-radius:999px;padding:5px 10px}
+  .bal{position:absolute;left:0;top:4px}
+  .bal b{display:block;font-size:13px;font-weight:700}
+  .bal span{font-size:11.5px;color:var(--muted)}
+  .glow{filter:drop-shadow(0 0 6px rgba(245,158,11,.75))}
+
+  /* week strip in edit mode */
+  .days{display:flex;gap:6px;margin-bottom:10px}
+  .day{flex:1;text-align:center;border-radius:15px;padding:7px 0 6px;background:var(--card);border:1px dashed var(--border2)}
+  .day b{display:block;font-size:12.5px}
+  .day span{font-size:10px;color:var(--muted)}
+  .day.on{background:var(--blueDim);border:1px solid var(--blueBorder)}
+  .day.rest{opacity:.5}
+  .day.target{border:1.5px solid var(--blue);background:rgba(59,130,246,.22);transform:scale(1.06)}
+  .wiggle{animation:wig .32s ease-in-out infinite alternate}
+  .wiggle:nth-child(2n){animation-delay:.12s}
+  @keyframes wig{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+  @media (prefers-reduced-motion:reduce){.wiggle{animation:none}}
+
+  .dayhead{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 4px}
+  .dayhead b{font-size:15px;font-weight:800}
+  .dayhead span{font-size:12px;color:var(--muted)}
+  .ex{display:flex;align-items:center;gap:10px;padding:9px 10px;margin-bottom:6px;border-radius:16px;background:var(--card);border:1px solid var(--border)}
+  .grip{color:#55555c;font-size:14px;letter-spacing:-2px;flex:none;width:12px}
+  .ex .nm{flex:1;font-weight:700;font-size:14px;line-height:1.2}
+  .ex .nm small{display:block;color:var(--muted);font-weight:500;font-size:11.5px;margin-top:2px}
+  .sets{font-size:13px;font-weight:700;color:#e5e5ea;border:1px solid var(--border2);border-radius:999px;padding:4px 10px;flex:none}
+  .ex.new{border-color:var(--blueBorder);background:linear-gradient(90deg,rgba(59,130,246,.16),var(--card) 70%)}
+  .ex.lift{transform:translate(18px,-128px) rotate(-2deg) scale(1.04);box-shadow:0 18px 40px rgba(0,0,0,.7),0 0 0 1px var(--blueBorder);position:relative;z-index:3;background:#1c1c21}
+  .ex.ghostslot{border:1px dashed var(--border2);background:transparent;height:46px}
+  .swipe{position:relative;overflow:hidden;border-radius:16px;margin-bottom:6px}
+  .swipe .ex{margin:0;transform:translateX(-78px)}
+  .swipe .rm{position:absolute;right:0;top:0;bottom:0;width:78px;background:#26262b;color:#d4d4d8;display:grid;place-items:center;font-size:12.5px;font-weight:700}
+
+  .penline{display:flex;align-items:center;gap:8px;margin:6px 2px 0}
+  .penline .u{border-bottom:2px solid var(--amber);padding-bottom:1px}
+
+  /* anchored fix bubble */
+  .bubble{position:absolute;left:16px;right:16px;top:212px;border-radius:22px;background:rgba(24,24,28,.86);backdrop-filter:blur(20px) saturate(160%);border:1px solid var(--border2);padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.6);z-index:4}
+  .bubble:before{content:"";position:absolute;top:-8px;left:124px;width:16px;height:16px;background:rgba(24,24,28,.95);border-left:1px solid var(--border2);border-top:1px solid var(--border2);transform:rotate(45deg)}
+  .bubble .k{font-size:12px;color:var(--amber);font-weight:700}
+  .bubble h3{font-size:17px;font-weight:800;letter-spacing:-.01em;margin-top:3px}
+  .bubble p{color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.4}
+  .bubble .acts{display:flex;gap:8px;margin-top:12px}
+  .btn{flex:1;border:0;border-radius:999px;padding:12px;font:700 14.5px Inter;color:#fff;background:linear-gradient(90deg,var(--blueMid),var(--blue));text-align:center}
+  .btn.ghost{flex:none;padding:12px 14px;background:var(--card2);border:1px solid var(--border2);color:#e5e5ea}
+  .scrim{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:2}
+
+  .toast{position:absolute;left:14px;right:14px;bottom:18px;border-radius:20px;background:rgba(28,28,32,.9);backdrop-filter:blur(18px);border:1px solid var(--border2);padding:12px 14px;display:flex;align-items:center;gap:10px;font-size:13.5px;z-index:5}
+  .toast b{font-weight:700}
+  .toast .undo{margin-left:auto;color:var(--blue);font-weight:800}
+  .check{width:22px;height:22px;border-radius:50%;background:rgba(34,197,94,.16);color:var(--green);display:grid;place-items:center;font-size:13px;font-weight:900;flex:none}
+
+  /* detail */
+  .part{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--border)}
+  .part:first-child{border-top:0}
+  .part .n{flex:1;font-size:14px;font-weight:600}
+  .part .n small{display:block;color:var(--muted);font-weight:500;font-size:11.5px;margin-top:1px}
+  .meter{width:86px;height:6px;border-radius:9px;background:#222227;overflow:hidden}
+  .meter i{display:block;height:100%;background:var(--blue);border-radius:9px}
+  .meter.a i{background:var(--amber)}
+  .big{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:14px}
+
+  .notes{max-width:1180px;margin:44px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+  .note{background:#0c0c0e;border:1px solid #1d1d21;border-radius:20px;padding:18px 20px}
+  .note h3{font-size:16px;font-weight:800;margin-bottom:8px}
+  .note li{color:var(--gray);font-size:14px;line-height:1.55;margin:0 0 6px 18px}
+  .note li b{color:#fff}
+</style>
+</head>
+<body>
+
+<!-- one anatomical figure, coloured per phone through CSS variables -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="front" viewBox="0 0 120 260">
+      <!-- silhouette -->
+      <path fill="var(--skin)" stroke="var(--cut)" stroke-width=".8" d="M60 4c8 0 13 6 13 15 0 7-3 12-6 14l1 6c9 2 20 5 25 11 4 5 5 14 6 24l3 22c1 7 4 14 5 22l2 14c0 3-3 4-5 2l-6-14c-3-6-5-12-6-19l-3-17-2 14c-1 7 0 12 1 18l4 20c2 12 3 25 2 38l-2 30c-1 9 0 17 1 25 0 3-2 5-5 5h-6c-2 0-3-2-3-4l1-22c0-9-1-17-2-25l-4-30-4 30c-1 8-2 16-2 25l1 22c0 2-1 4-3 4h-6c-3 0-5-2-5-5 1-8 2-16 1-25l-2-30c-1-13 0-26 2-38l4-20c1-6 2-11 1-18l-2-14-3 17c-1 7-3 13-6 19l-6 14c-2 2-5 1-5-2l2-14c1-8 4-15 5-22l3-22c1-10 2-19 6-24 5-6 16-9 25-11l1-6c-3-2-6-7-6-14 0-9 5-15 13-15z"/>
+      <!-- traps / delts -->
+      <path fill="var(--sh,var(--skin))" stroke="var(--cut)" stroke-width=".7" d="M31 52c4-6 10-8 15-8-3 4-5 9-6 15-4 1-8 2-11 4 0-4 0-8 2-11zM89 52c-4-6-10-8-15-8 3 4 5 9 6 15 4 1 8 2 11 4 0-4 0-8-2-11z"/>
+      <!-- pecs -->
+      <path fill="var(--ch,var(--skin))" stroke="var(--cut)" stroke-width=".7" d="M42 50c6-2 12-2 17 0v20c-6 3-13 3-19 0-3-3-3-10-1-14 1-3 2-5 3-6zM78 50c-6-2-12-2-17 0v20c6 3 13 3 19 0 3-3 3-10 1-14-1-3-2-5-3-6z"/>
+      <!-- biceps -->
+      <path fill="var(--bi,var(--skin))" stroke="var(--cut)" stroke-width=".7" d="M28 66c3-2 7-2 9 0 1 7 0 15-2 21-3 1-6 1-8-1-1-7-1-14 1-20zM92 66c-3-2-7-2-9 0-1 7 0 15 2 21 3 1 6 1 8-1 1-7 1-14-1-20z"/>
+      <!-- forearms -->
+      <path fill="var(--skin)" stroke="var(--cut)" stroke-width=".6" d="M25 92c3 0 6 0 8 2-1 8-3 15-6 22-2 0-4-1-5-2 0-8 1-15 3-22zM95 92c-3 0-6 0-8 2 1 8 3 15 6 22 2 0 4-1 5-2 0-8-1-15-3-22z"/>
+      <!-- abs: six blocks + obliques -->
+      <g fill="var(--co,var(--skin))" stroke="var(--cut)" stroke-width=".6">
+        <rect x="51" y="74" width="8.5" height="10" rx="3"/><rect x="60.5" y="74" width="8.5" height="10" rx="3"/>
+        <rect x="51" y="86" width="8.5" height="10" rx="3"/><rect x="60.5" y="86" width="8.5" height="10" rx="3"/>
+        <rect x="51.5" y="98" width="8" height="11" rx="3"/><rect x="60.5" y="98" width="8" height="11" rx="3"/>
+        <path d="M43 76c2 10 4 22 7 34l-4 2c-3-9-5-20-6-31zM77 76c-2 10-4 22-7 34l4 2c3-9 5-20 6-31z"/>
+      </g>
+      <!-- quads: lateralis, rectus, medialis on each leg -->
+      <g fill="var(--qu,var(--skin))" stroke="var(--cut)" stroke-width=".7" class="qg">
+        <path d="M40 122c3-2 6-2 8 0-1 14-2 28-2 42-3 2-6 1-8-1-1-14 0-28 2-41z"/>
+        <path d="M49 120c3-1 6 0 7 2 0 15-1 30-3 44-2 1-4 1-5 0 0-15 0-31 1-46z"/>
+        <path d="M54 150c2 4 3 10 2 17-2 2-4 2-5 1 0-6 1-12 3-18z"/>
+        <path d="M80 122c-3-2-6-2-8 0 1 14 2 28 2 42 3 2 6 1 8-1 1-14 0-28-2-41z"/>
+        <path d="M71 120c-3-1-6 0-7 2 0 15 1 30 3 44 2 1 4 1 5 0 0-15 0-31-1-46z"/>
+        <path d="M66 150c-2 4-3 10-2 17 2 2 4 2 5 1 0-6-1-12-3-18z"/>
+      </g>
+      <!-- shins -->
+      <path fill="var(--skin)" stroke="var(--cut)" stroke-width=".6" d="M42 180c3-1 6-1 8 1-1 14-1 28 0 42-3 1-5 1-7-1-2-14-2-28-1-42zM78 180c-3-1-6-1-8 1 1 14 1 28 0 42 3 1 5 1 7-1 2-14 2-28 1-42z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="intro">
+  <h1>Edit your plan · mockup v2</h1>
+  <p>Hold your week on the Train tab and the plan becomes editable in place. There's no builder screen, no score number on the main view, no Save button. The body shows how balanced your week is. Tap a muscle that glows amber to get one fix. Drag exercises to reorder them or move them to another day. Edits save as you make them, with Undo. Tap Done to finish. <b style="color:#fff">The body art here is a placeholder.</b> The final figure is a rendered, realistic body (see the whole-app report).</p>
+</div>
+
+<div class="row">
+
+  <!-- 1 · edit mode -->
+  <div class="col">
+    <div class="phone">
+      <div class="status"><span>7:40</span><span>●●● 5G 78%</span></div>
+      <div class="scroll">
+        <div class="top"><div><h2>Your week</h2><small>Editing · changes save as you go</small></div><button class="done">Done</button></div>
+        <div class="bodywrap" style="--ch:rgba(59,130,246,.75);--sh:rgba(59,130,246,.55);--bi:rgba(59,130,246,.45);--co:rgba(59,130,246,.3);--qu:rgba(245,158,11,.55)">
+          <div class="bal"><b>Legs are light</b><span>Everything else is covered</span></div>
+          <svg viewBox="0 0 120 260"><use href="#front"/></svg>
+          <div class="flip">Back ⇄</div>
+        </div>
+        <div class="days">
+          <div class="day wiggle"><b>M</b><span>Push</span></div>
+          <div class="day wiggle"><b>T</b><span>Pull</span></div>
+          <div class="day on"><b>W</b><span>Legs</span></div>
+          <div class="day wiggle rest"><b>T</b><span>Rest</span></div>
+          <div class="day wiggle"><b>F</b><span>Upper</span></div>
+          <div class="day wiggle"><b>S</b><span>Arms</span></div>
+          <div class="day wiggle rest"><b>S</b><span>Rest</span></div>
+        </div>
+        <div class="dayhead"><b>Wednesday · Legs</b><span>4 exercises · 48 min</span></div>
+        <div class="ex"><span class="grip">⋮⋮</span><div class="nm">Leg Press<small>Quads · glutes</small></div><span class="sets">3 sets</span></div>
+        <div class="ex"><span class="grip">⋮⋮</span><div class="nm">Romanian Deadlift<small>Hamstrings · glutes</small></div><span class="sets">3 sets</span></div>
+        <div class="swipe"><div class="ex"><span class="grip">⋮⋮</span><div class="nm">Leg Curl<small>Hamstrings</small></div><span class="sets">3 sets</span></div><div class="rm">Remove</div></div>
+        <div class="penline"><span class="pen u">quads 3 of 10 sets</span><span class="pen" style="color:var(--muted)">· tap the body</span></div>
+      </div>
+    </div>
+    <p class="cap"><b>1 · Edit in place.</b> You hold the week on Train and the days start to wiggle. The body is the whole verdict: covered muscles fill blue and the quads glow amber. Rows have a grip for reordering and swipe left to remove. The only words are a Coach's Pen note. No 78/100.</p>
+  </div>
+
+  <!-- 2 · tap the problem -->
+  <div class="col">
+    <div class="phone">
+      <div class="status"><span>7:40</span><span>●●● 5G 78%</span></div>
+      <div class="scroll">
+        <div class="top"><div><h2>Your week</h2><small>Editing · changes save as you go</small></div><button class="done">Done</button></div>
+        <div class="bodywrap" style="--ch:rgba(59,130,246,.75);--sh:rgba(59,130,246,.55);--bi:rgba(59,130,246,.45);--co:rgba(59,130,246,.3);--qu:rgba(245,158,11,.9)">
+          <svg viewBox="0 0 120 260" class="glow"><use href="#front"/></svg>
+        </div>
+        <div class="days">
+          <div class="day"><b>M</b><span>Push</span></div><div class="day"><b>T</b><span>Pull</span></div><div class="day on"><b>W</b><span>Legs</span></div><div class="day rest"><b>T</b><span>Rest</span></div><div class="day"><b>F</b><span>Upper</span></div><div class="day"><b>S</b><span>Arms</span></div><div class="day rest"><b>S</b><span>Rest</span></div>
+        </div>
+      </div>
+      <div class="scrim"></div>
+      <div class="bubble">
+        <div class="k">Quads · 3 of 10 sets this week</div>
+        <h3>Add Back Squat to Wednesday</h3>
+        <p>It goes first, as the day's big lift. 3 sets of 6–8 takes the quads to 6 sets and adds 9 min.</p>
+        <div class="acts"><div class="btn">Add it</div><div class="btn ghost">Other options</div></div>
+      </div>
+    </div>
+    <p class="cap"><b>2 · Tap the problem to get the fix.</b> One tap on the amber muscle opens a small sheet that points at it. It holds one fix, already worked out: which exercise, which day, which position, and what changes. "Other options" opens the 3 next-best choices. The list of problems and the score screen are gone.</p>
+  </div>
+
+  <!-- 3 · fixed -->
+  <div class="col">
+    <div class="phone">
+      <div class="status"><span>7:40</span><span>●●● 5G 78%</span></div>
+      <div class="scroll">
+        <div class="top"><div><h2>Your week</h2><small>Editing · changes save as you go</small></div><button class="done">Done</button></div>
+        <div class="bodywrap" style="--ch:rgba(59,130,246,.75);--sh:rgba(59,130,246,.55);--bi:rgba(59,130,246,.45);--co:rgba(59,130,246,.3);--qu:rgba(59,130,246,.6)">
+          <div class="bal"><b>Balanced</b><span>Every muscle twice a week</span></div>
+          <svg viewBox="0 0 120 260"><use href="#front"/></svg>
+          <div class="flip">Back ⇄</div>
+        </div>
+        <div class="days">
+          <div class="day wiggle"><b>M</b><span>Push</span></div><div class="day wiggle"><b>T</b><span>Pull</span></div><div class="day on"><b>W</b><span>Legs</span></div><div class="day wiggle rest"><b>T</b><span>Rest</span></div><div class="day wiggle"><b>F</b><span>Upper</span></div><div class="day wiggle"><b>S</b><span>Arms</span></div><div class="day wiggle rest"><b>S</b><span>Rest</span></div>
+        </div>
+        <div class="dayhead"><b>Wednesday · Legs</b><span>5 exercises · 57 min</span></div>
+        <div class="ex new"><span class="grip">⋮⋮</span><div class="nm">Barbell Back Squat<small>Quads · glutes · big lift</small></div><span class="sets">3 sets</span></div>
+        <div class="ex"><span class="grip">⋮⋮</span><div class="nm">Leg Press<small>Quads · glutes</small></div><span class="sets">3 sets</span></div>
+        <div class="ex"><span class="grip">⋮⋮</span><div class="nm">Romanian Deadlift<small>Hamstrings · glutes</small></div><span class="sets">3 sets</span></div>
+      </div>
+      <div class="toast"><span class="check">✓</span><span><b>Added Back Squat</b> to Wednesday</span><span class="undo">Undo</span></div>
+    </div>
+    <p class="cap"><b>3 · The body answers.</b> The quads fill blue as the sheet closes, with a light haptic as it lands. The new exercise slides in at the top with a soft blue wash for a moment. Undo stays in the toast. The headline changes from "Legs are light" to "Balanced". No score number.</p>
+  </div>
+
+  <!-- 4 · drag to another day -->
+  <div class="col">
+    <div class="phone">
+      <div class="status"><span>7:40</span><span>●●● 5G 78%</span></div>
+      <div class="scroll">
+        <div class="top"><div><h2>Your week</h2><small>Drop on a day to move it</small></div><button class="done">Done</button></div>
+        <div class="bodywrap" style="--ch:rgba(59,130,246,.75);--sh:rgba(59,130,246,.55);--bi:rgba(59,130,246,.45);--co:rgba(59,130,246,.3);--qu:rgba(59,130,246,.6);opacity:.55">
+          <svg viewBox="0 0 120 260"><use href="#front"/></svg>
+        </div>
+        <div class="days">
+          <div class="day"><b>M</b><span>Push</span></div><div class="day"><b>T</b><span>Pull</span></div><div class="day on"><b>W</b><span>Legs</span></div><div class="day rest"><b>T</b><span>Rest</span></div><div class="day target"><b>F</b><span>Upper</span></div><div class="day"><b>S</b><span>Arms</span></div><div class="day rest"><b>S</b><span>Rest</span></div>
+        </div>
+        <div class="dayhead"><b>Wednesday · Legs</b><span>5 exercises · 57 min</span></div>
+        <div class="ex"><span class="grip">⋮⋮</span><div class="nm">Barbell Back Squat<small>Quads · glutes · big lift</small></div><span class="sets">3 sets</span></div>
+        <div class="ex ghostslot"></div>
+        <div class="ex lift"><span class="grip">⋮⋮</span><div class="nm">Leg Press<small>→ Friday · quads twice a week</small></div><span class="sets">3 sets</span></div>
+        <div class="ex"><span class="grip">⋮⋮</span><div class="nm">Romanian Deadlift<small>Hamstrings · glutes</small></div><span class="sets">3 sets</span></div>
+      </div>
+    </div>
+    <p class="cap"><b>4 · Move it with your finger.</b> The row lifts under your finger, follows it exactly and leaves a gap where it was. The target day grows and lights up. While you hover, the row's own line tells you the result ("quads twice a week"). Let go and it settles into place with no bounce. Dropping on a rest day turns it into a training day.</p>
+  </div>
+
+  <!-- 5 · detail, one level deeper -->
+  <div class="col">
+    <div class="phone">
+      <div class="status"><span>7:40</span><span>●●● 5G 78%</span></div>
+      <div class="scroll">
+        <div class="top"><div><h2>Plan balance</h2><small>Tap the headline above the body to get here</small></div></div>
+        <div class="card" style="margin-bottom:12px">
+          <div style="display:flex;align-items:flex-end;gap:10px"><span class="big">86</span><span style="color:var(--muted);font-size:13px;padding-bottom:5px">of 100 · up from 78</span></div>
+          <div class="pen" style="margin-top:8px">squat fixed your legs</div>
+        </div>
+        <div class="card">
+          <div class="part"><div class="n">Sets per muscle<small>10+ a week each</small></div><div class="meter"><i style="width:92%"></i></div></div>
+          <div class="part"><div class="n">Twice a week<small>Every muscle</small></div><div class="meter"><i style="width:100%"></i></div></div>
+          <div class="part"><div class="n">Big lifts first<small>Squat leads Wednesday</small></div><div class="meter"><i style="width:100%"></i></div></div>
+          <div class="part"><div class="n">Rest between muscles<small>Back on Tue and Fri</small></div><div class="meter a"><i style="width:62%"></i></div></div>
+          <div class="part"><div class="n">Fits your time<small>Max 57 min · you have 60</small></div><div class="meter"><i style="width:95%"></i></div></div>
+          <div class="part"><div class="n">Your equipment and knee<small>All safe</small></div><div class="meter"><i style="width:100%"></i></div></div>
+        </div>
+      </div>
+      <div class="toast" style="bottom:18px"><span class="check" style="background:rgba(59,130,246,.16);color:var(--blue)">i</span><span>On Done: <b>Plan updated</b> · old one kept in Plan history</span></div>
+    </div>
+    <p class="cap"><b>5 · The number lives one level deeper.</b> For people who want the maths: the 0–100 score and each part, using the same <code>planScore</code> as task 7. A beginner can go a whole year without opening it. Tapping Done shows one confirmation, and the old plan goes to Plan history.</p>
+  </div>
+
+</div>
+
+<div class="notes">
+  <div class="note">
+    <h3>What changed from v1</h3>
+    <ul>
+      <li><b>4 screens → 1 mode.</b> Removed the start screen, the separate builder, the score sheet and the sticky score bar.</li>
+      <li><b>The body is the verdict.</b> The score moves one level deeper. The main view shows "Legs are light" or "Balanced".</li>
+      <li><b>Problem and fix are one gesture.</b> You tap the amber muscle and get one fix.</li>
+      <li><b>Drag to reorder, drag to another day, swipe to remove.</b> You can fix by hand everything the score checks.</li>
+      <li><b>No Save button.</b> Edits save as you go, with Undo. Done replaces the plan and the old one goes to Plan history.</li>
+      <li><b>Inter</b>, the app's font, replaces Urbanist.</li>
+    </ul>
+  </div>
+  <div class="note">
+    <h3>Rules for the build</h3>
+    <ul>
+      <li><b>Beginners can edit too.</b> If a change would drop a muscle below once a week, the Pen notes it on the day. It never blocks.</li>
+      <li><b>"Start empty"</b> becomes "Clear this day" on a day's ⋯ menu.</li>
+      <li><b>Motion:</b> no bounce on anything that just appears. The dragged row follows the finger exactly and settles smoothly when you let go. The wiggle stops when Reduce motion is on.</li>
+      <li><b>Haptics on 3 moments only:</b> pick up, drop, and a fix applied.</li>
+      <li><b>Fix logic</b> reuses <code>planScore</code>'s fixes. The bubble shows the top fix for the muscle you tapped.</li>
+    </ul>
+  </div>
+  <div class="note">
+    <h3>Open points</h3>
+    <ul>
+      <li><b>Body art</b> is the biggest quality gap. Plan: a rendered realistic body, with a separate shape per muscle that can be coloured (see the report).</li>
+      <li><b>Dragging between days</b> is real work in React Native (gesture-handler and Reanimated). Build it after the tap-to-fix path.</li>
+      <li><b>Back view</b> covers hamstrings, glutes, back and calves, behind the "Back ⇄" switch. A tap on the figure flips it with the same motion.</li>
+    </ul>
+  </div>
+</div>
+
+</body>
+</html>
