@@ -99,7 +99,7 @@ export default function MealSetupFoods() {
         ))}
 
         <Surface padding={16}>
-          <SectionLabel color={G}>NOT ON THE LIST?</SectionLabel>
+          <SectionLabel color={G}>Not on the list?</SectionLabel>
           <Text style={{ color: COLORS.textMuted, fontSize: 14, lineHeight: 20, marginTop: 4, fontFamily: BG[400] }}>
             Add any food you can get, such as rajma, ragi malt or sattu. The plan uses it to top up protein.
           </Text>

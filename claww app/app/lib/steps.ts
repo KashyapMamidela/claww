@@ -1,4 +1,4 @@
-import { Linking, Platform } from 'react-native';
+import { AppState, InteractionManager, Linking, Platform } from 'react-native';
 import { Pedometer } from 'expo-sensors';
 import * as HealthConnect from 'react-native-health-connect';
 import { KCAL_PER_STEP_PER_KG } from './stepsConstants';
@@ -75,19 +75,41 @@ async function ensureHealthConnectReady(): Promise<'ready' | 'needs-install' | '
   }
 }
 
+const WANTED = [
+  { accessType: 'read', recordType: 'Steps' },
+  { accessType: 'read', recordType: 'ActiveCaloriesBurned' },
+] as const;
+
+// Crash fix: Home, Tracker and momentData all call this on mount/focus, and each
+// used to fire requestPermission at once, often mid screen-transition, when the
+// activity has no decor view yet (NPE in Activity.requestPermissions). Now: read
+// what is granted without prompting; ask at most once per app session, in one
+// shared call, after transitions finish and only while the app is in front.
+let permissionAsk: Promise<void> | null = null;
+
+async function grantedPermissions() {
+  const have = await HealthConnect.getGrantedPermissions();
+  if (have.length >= WANTED.length) return have;
+  if (!permissionAsk) {
+    if (AppState.currentState !== 'active') return have;
+    permissionAsk = new Promise<void>((resolve) => {
+      InteractionManager.runAfterInteractions(() => {
+        HealthConnect.requestPermission([...WANTED]).then(() => {}, () => {}).then(resolve);
+      });
+    });
+  }
+  await permissionAsk;
+  return HealthConnect.getGrantedPermissions();
+}
+
 async function getStepsAndCaloriesAndroid(): Promise<StepsResult> {
   const readiness = await ensureHealthConnectReady();
   if (readiness === 'needs-install') return NEEDS_INSTALL;
   if (readiness !== 'ready') return UNAVAILABLE;
 
   try {
-    // Idempotent: if both are already granted, this returns immediately
-    // with no system prompt. A user can grant one and deny the other —
-    // handled independently below, not all-or-nothing.
-    const granted = await HealthConnect.requestPermission([
-      { accessType: 'read', recordType: 'Steps' },
-      { accessType: 'read', recordType: 'ActiveCaloriesBurned' },
-    ]);
+    // A user can grant one and deny the other — handled independently below.
+    const granted = await grantedPermissions();
     const hasSteps = granted.some((p) => 'recordType' in p && p.recordType === 'Steps');
     if (!hasSteps) return UNAVAILABLE;
 

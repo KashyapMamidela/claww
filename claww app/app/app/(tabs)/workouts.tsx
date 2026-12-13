@@ -13,6 +13,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { setHeaderAction } from '../../lib/headerAction';
 import { useFocusEffect } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTabBottomPad } from '../../lib/useTabBottomPad';
@@ -57,9 +58,14 @@ import { computeRepRange, startingPrescription } from '../../lib/engine';
 import { daySummary, newStateFor, type PrescribedExercise } from '../../lib/sessionPrescription';
 import { DEFAULT_REST_SECONDS, dayMinutes as planDayMinutes } from '../../lib/planStory';
 import { restSecondsFor } from '../../lib/engine';
+import { getLadderRows } from '../../lib/ladderData';
+import { simpleDose } from '../../lib/simpleText';
+import { useDisplayMode } from '../../lib/useDisplayMode';
+import { doseText, ladderFor, ladderNote, type LadderRow } from '../../lib/trainingModes';
 import { Hero } from '../../components/ui/Hero';
 import { WeekStripView } from '../../components/workouts/WeekStripView';
 import { ExerciseRow } from '../../components/workouts/ExerciseRow';
+import { PlanEditor } from '../../components/workouts/PlanEditor';
 import { ActivityCard } from '../../components/workouts/ActivityCard';
 import { useToast } from '../../components/ui/Toast';
 import { weekStrip } from '../../lib/weekStrip';
@@ -157,6 +163,7 @@ const prescriptionCache = new Map<string, PrescribedExercise[]>();
 export default function WorkoutsTab() {
   useRenderCount('WorkoutsTab');
   const { userId, bumpXp, planUnknown, reloadPlan } = useAppState();
+  const simpleNumbers = useDisplayMode().mode === 'simple';
   const toast = useToast();
   const insets = useSafeAreaInsets();
   const tabPad100 = useTabBottomPad(100);
@@ -174,6 +181,8 @@ export default function WorkoutsTab() {
   const [events, setEvents] = useState<WorkoutDayEvent[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [selectedDay, setSelectedDay] = useState(0);
+  // Task 8: a long press on the week turns the plan editable in place.
+  const [editing, setEditing] = useState(false);
   // While a finger is on the day deck the page does not scroll, so a swipe on the deck is never a scroll.
   // Polish step 1: a plan made by the old builder gets a one-time offer to rebuild it.
   const [dismissedOldPlan, setDismissedOldPlan] = useState<string | null | undefined>(undefined);
@@ -194,6 +203,10 @@ export default function WorkoutsTab() {
   }, [userId, workout, selectedDay]);
   const [starting, setStarting] = useState(false);
   const [guideName, setGuideName] = useState<string | null>(null);
+  const [ladderRows, setLadderRows] = useState<LadderRow[]>([]);
+  useEffect(() => {
+    getLadderRows().then(setLadderRows).catch(() => {});
+  }, []);
   const [recoveryHints, setRecoveryHints] = useState<Record<string, string>>({});
   const [skipping, setSkipping] = useState(false);
   const [showRegenCard, setShowRegenCard] = useState(false);
@@ -204,6 +217,24 @@ export default function WorkoutsTab() {
   const [equipment, setEquipment] = useState<Equipment>('gym');
   const [pickerOpen, setPickerOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  // The plan's More options button lives in the shared header, left of the avatar.
+  const showMore = sessionStatus === 'idle' && !showRegenCard && !regenerating;
+  useFocusEffect(
+    useCallback(() => {
+      setHeaderAction(
+        showMore ? (
+          <PressScale onPress={() => setMenuOpen(true)} accessibilityRole="button" accessibilityLabel="More options for your plan" hitSlop={4}>
+            <Surface radius={12} padding={0} grain={0.06} shadow={false} style={{ width: 40, height: 40 }}>
+              <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+                <Icon name="more-horizontal" size={19} color="#D4D4D8" />
+              </View>
+            </Surface>
+          </PressScale>
+        ) : null
+      );
+      return () => setHeaderAction(null);
+    }, [showMore])
+  );
   // NG PHASE 12: what the engine would prescribe for the selected day, for the marks and weights in the list.
   const [prescribed, setPrescribed] = useState<PrescribedExercise[]>([]);
   // Which plan day `prescribed` belongs to. Until it matches the selected day the rows show placeholders, so the
@@ -393,6 +424,7 @@ export default function WorkoutsTab() {
   const prescribedByName = new Map(prescribed.map((p) => [p.name, p]));
   const blueprint = BLUEPRINTS.find((b) => b.id === workout.blueprint_id) ?? null;
   const prescriptionReady = prescribedKey === `${workout.id}:${selectedDay}`;
+  const startEditing = () => { if (workout.plan.days.length > 0 && sessionStatus === 'idle') setEditing(true); };
   const summary = daySummary(day.exercises, prescriptionReady ? prescribed : null);
   const totalSets = summary.sets;
   // v2 plan 3b: one formula for minutes (the engine's sets and each exercise's own rest), the same as Home and the session intro.
@@ -401,8 +433,10 @@ export default function WorkoutsTab() {
     const entry = prescribedByName.get(name)?.entry;
     return entry ? restSecondsFor(entry.role, entry.stimulusType) : DEFAULT_REST_SECONDS;
   };
-  const weekLabel = workout.block_week ? `WEEK ${workout.block_week} OF 6` : null;
-  const todayName = WEEKDAY_NAMES[(nowDate.getDay() + 6) % 7].toUpperCase();
+  // One small line above the session name: the week, plus the day's state when it isn't today's session.
+  const kicker = heroKicker(dayLabels, day.day, day.focus, selectedState.state, isSuggested, nowDate);
+  const stateWord = kicker.startsWith('Today') ? null : kicker.split(' \u00b7 ')[0];
+  const weekLabel = [workout.block_week ? `Week ${workout.block_week} of 6` : null, stateWord].filter(Boolean).join(' \u00b7 ') || null;
   const heroMuscles = (() => {
     const out: { muscle: Muscle; intensity: number }[] = [];
     const seen = new Set<string>();
@@ -502,6 +536,25 @@ export default function WorkoutsTab() {
     }
   };
 
+  if (editing && userId) {
+    return (
+      <PlanEditor
+        userId={userId}
+        workout={workout}
+        events={events}
+        selectedDay={selectedDay}
+        onSelectDay={setSelectedDay}
+        onExit={(saved) => {
+          setEditing(false);
+          if (saved) {
+            setWorkout(saved);
+            reloadPlan().catch(() => {});
+          }
+        }}
+      />
+    );
+  }
+
   return (
     <View style={{ flex: 1, backgroundColor: '#050505' }}>
       <ScrollView ref={scrollRef} {...hideBar} key={pull.key} refreshControl={pull.refreshControl} showsVerticalScrollIndicator={false}>
@@ -509,28 +562,10 @@ export default function WorkoutsTab() {
           style={{
             paddingHorizontal: 16,
             paddingTop: insets.top + HEADER_CONTENT_HEIGHT + 8,
-            paddingBottom: tabPad100,
+            paddingBottom: tabPad100 + (sessionStatus === 'idle' ? 0 : 72), // clears the live session bar
             gap: 16,
           }}
         >
-          <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' }}>
-            <View>
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 3 }}>
-                <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: A }} />
-                <Text style={{ color: A, fontSize: 11, letterSpacing: 0.9, fontFamily: BG[700] }}>{weekLabel ? `${todayName} \u00b7 ${weekLabel}` : 'YOUR PLAN'}</Text>
-              </View>
-            </View>
-            {sessionStatus === 'idle' && !showRegenCard && !regenerating ? (
-              <PressScale onPress={() => setMenuOpen(true)} accessibilityRole="button" accessibilityLabel="More options for your plan" hitSlop={4}>
-                <Surface radius={12} padding={0} grain={0.06} shadow={false} style={{ width: 44, height: 44 }}>
-                  <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-                    <Icon name="more-horizontal" size={20} color="#D4D4D8" />
-                  </View>
-                </Surface>
-              </PressScale>
-            ) : null}
-          </View>
-
           {regenerating ? (
             <View
               style={{
@@ -624,7 +659,7 @@ export default function WorkoutsTab() {
           ) : null}
 
           {strip ? (
-            <Rise i={0}><WeekStripView strip={strip} selectedPlanIndex={selectedDay} onSelect={setSelectedDay} /></Rise>
+            <Rise i={0}><WeekStripView strip={strip} selectedPlanIndex={selectedDay} onSelect={setSelectedDay} onLongPress={startEditing} /></Rise>
           ) : (
             <View>
               <Text style={{ color: COLORS.textMuted, fontSize: 11, letterSpacing: 0.7, marginBottom: 8, fontFamily: BG[700] }}>
@@ -640,6 +675,7 @@ export default function WorkoutsTab() {
                     key={`${d.day}-${i}`}
                     activeOpacity={0.8}
                     onPress={() => setSelectedDay(i)}
+                    onLongPress={startEditing}
                     style={{
                       paddingHorizontal: 14,
                       paddingVertical: 9,
@@ -677,9 +713,7 @@ export default function WorkoutsTab() {
                 <BodyMap muscles={heroMuscles} height={84} color="#BFDBFE" views="both" />
               </View>
             ) : null}
-            <Text style={{ color: 'rgba(255,255,255,0.75)', fontSize: 13, letterSpacing: 0.9, fontFamily: BG[700] }}>
-              {heroKicker(dayLabels, day.day, day.focus, selectedState.state, isSuggested, nowDate)}
-            </Text>
+            {weekLabel ? <Text style={{ color: 'rgba(255,255,255,0.75)', fontSize: 13, fontFamily: BG[700] }}>{weekLabel}</Text> : null}
             <Text style={{ color: '#fff', fontSize: 28, fontVariant: ['tabular-nums'], letterSpacing: -0.5, marginTop: 6, paddingRight: heroMuscles.length > 0 ? 78 : 0, fontFamily: BG[800] }}>{sessionName(day.focus)}</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>
               {[`${day.exercises.length} exercise${day.exercises.length === 1 ? '' : 's'}`, ...(prescriptionReady ? [`~${dayMin} min`, setsLabel(totalSets)] : [])].map((t) => (
@@ -693,9 +727,6 @@ export default function WorkoutsTab() {
               <Text style={{ color: 'rgba(255,255,255,0.78)', fontSize: 13, flex: 1, fontFamily: BG[400] }}>
                 {blueprint ? `${blueprint.title.split(',')[0]} plan${blueprint.reviewed ? ' \u00b7 trainer reviewed' : ''}` : 'Your plan'}
               </Text>
-              <TouchableOpacity onPress={() => scrollRef.current?.scrollTo({ y: Math.max(0, exercisesY.current - 12), animated: true })} accessibilityRole="button" accessibilityLabel="See the exercises" style={{ minHeight: 44, justifyContent: 'center' }}>
-                <Text style={{ color: '#fff', fontSize: 15, fontFamily: BG[800] }}>Exercises {'\u203a'}</Text>
-              </TouchableOpacity>
             </View>
             {sessionStatus === 'idle' && (canStart || selectedState.state === 'missed') ? (
               <View style={{ marginTop: 14 }}>
@@ -712,7 +743,7 @@ export default function WorkoutsTab() {
 
           <View onLayout={(e) => { exercisesY.current = e.nativeEvent.layout.y; }}>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-              <SectionHeader>{heroKicker(dayLabels, day.day, day.focus, selectedState.state, isSuggested, nowDate).startsWith('TODAY') ? "Today's exercises" : `${day.day}'s exercises`}</SectionHeader>
+              <SectionHeader>{heroKicker(dayLabels, day.day, day.focus, selectedState.state, isSuggested, nowDate).startsWith('Today') ? "Today's exercises" : `${day.day}'s exercises`}</SectionHeader>
               {marks.length > 0 ? <Text style={{ color: COLORS.textMuted, fontSize: 17, fontFamily: FONT_HAND }}>{marks.length} mark{marks.length === 1 ? '' : 's'} today</Text> : null}
             </View>
             <View style={{ gap: 10 }}>
@@ -731,11 +762,13 @@ export default function WorkoutsTab() {
                     index={i + 1}
                     name={ex.name}
                     sub={sub}
-                    setsText={`${sets} × ${repMin === repMax ? repMin : `${repMin}–${repMax}`}`}
+                    setsText={ex.doseType === 'seconds' ? doseText(ex, sets, repMin, repMax) : simpleNumbers ? simpleDose(sets, managed ? p!.prescription.reps : null) : `${sets} × ${repMin === repMax ? repMin : `${repMin}–${repMax}`}`}
                     weightText={weight !== null && weight > 0 ? `${Math.round(weight * 100) / 100} kg` : null}
                     muscle={entry?.primaryMuscle && MUSCLE_SET.has(entry.primaryMuscle) ? (entry.primaryMuscle as Muscle) : null}
                     lastText={(lastKg[catalogKey(ex.name)] ?? 0) > 0 ? `last: ${Math.round(lastKg[catalogKey(ex.name)] * 100) / 100} kg` : null}
                     mark={markByName.get(ex.name)}
+                    ladder={p?.meta?.ladder ? ladderFor(ex.name, ladderRows) : null}
+                    ladderNote={p?.meta?.ladder ? ladderNote(repMax) : undefined}
                     onOpenGuide={() => setGuideName(ex.name)}
                   />
                 );

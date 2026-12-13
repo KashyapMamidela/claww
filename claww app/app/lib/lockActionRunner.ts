@@ -4,6 +4,7 @@ import { supabase } from './supabase';
 import { getLastNightSleep, getTodaysMealLogs, insertSleepLog, logWater, saveMeal, type MealType } from './data';
 import { ensureMealPlans } from './mealPlanData';
 import { plannedToMeal } from './mealPlanMeal';
+import { plannedPortionsOk } from './plannedGate';
 import { refreshReminders } from './reminderSync';
 import { ACTION_ATE, ACTION_ELSE, ACTION_SLEEP_YES, ACTION_WATER, lockEffect, type LockData } from './lockActions';
 
@@ -67,7 +68,9 @@ export async function runLockAction(response: Notifications.NotificationResponse
     if (!logged.some((m) => (m.meal_type ?? '').toLowerCase() === effect.slot)) {
       const plan = await ensureMealPlans(userId);
       const planned = plan?.meals.find((m) => m.meal === effect.slot);
-      if (planned) await saveMeal(userId, cap(effect.slot), plannedToMeal(planned));
+      // R58: an unusual portion is shown first, so the lock-screen shortcut opens the app instead of logging it.
+      if (planned && (await plannedPortionsOk(planned))) await saveMeal(userId, cap(effect.slot), plannedToMeal(planned));
+      else if (planned) openNutrition(effect.slot);
       else openNutrition(effect.slot); // no plan to log from: let the user pick
     }
   }

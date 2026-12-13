@@ -124,7 +124,7 @@ export function ExerciseGuideSheet({ name, form: formProp, onClose }: ExerciseGu
                   </View>
                   {form.commonMistake ? (
                     <View style={{ padding: 14, borderRadius: 14, backgroundColor: COLORS.dangerDim, borderWidth: 1, borderColor: COLORS.dangerBorder }}>
-                      <Text style={{ color: COLORS.danger, fontSize: 11, letterSpacing: 0.7, marginBottom: 4, fontFamily: BG[800] }}>COMMON MISTAKE</Text>
+                      <Text style={{ color: COLORS.danger, fontSize: 12, marginBottom: 4, fontFamily: BG[800] }}>Common mistake</Text>
                       <Text style={{ color: '#fff', fontSize: 15, lineHeight: 20, fontFamily: BG[400] }}>{form.commonMistake}</Text>
                     </View>
                   ) : null}

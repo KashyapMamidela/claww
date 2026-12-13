@@ -85,7 +85,7 @@ describe('missing dishes', () => {
       if (!c.expected.split(' / ').some((e) => top.includes(normName(e)))) miss.push(`${q} -> ${top.join(' / ')}`);
     }
     expect(miss).toEqual([]);
-  });
+  }, 30_000); // 21 searches over the whole food list: slow when the full suite runs in parallel (timed out at 5 s once)
   it('the top 200 list has no US frozen vegetables', () => {
     expect(readFileSync('../database/foods/top200.txt', 'utf8').split('\n')).not.toContain('mixed veg');
   });

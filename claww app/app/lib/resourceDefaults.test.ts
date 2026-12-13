@@ -169,12 +169,14 @@ describe('diet and restrictions', () => {
     expect(restrictionsForDiet('veg', ['nut_allergy', 'vegan'])).toEqual(['vegetarian', 'nut_allergy']);
     expect(restrictionsForDiet('vegan', ['halal'])).toEqual(['vegan', 'halal']);
     expect(restrictionsForDiet('nonveg', ['vegetarian', 'halal'])).toEqual(['halal']);
-    expect(restrictionsForDiet('jain', [])).toEqual(['vegetarian']);
-    expect(restrictionsForDiet('egg', [])).toEqual(['vegetarian']);
+    expect(restrictionsForDiet('jain', [])).toEqual(['jain']);
+    expect(restrictionsForDiet('egg', [])).toEqual(['eggetarian']);
   });
   it('reads a starting diet back', () => {
     expect(dietFromRestrictions(['vegan'])).toBe('vegan');
     expect(dietFromRestrictions(['vegetarian'])).toBe('veg');
+    expect(dietFromRestrictions(['eggetarian'])).toBe('egg');
+    expect(dietFromRestrictions(['jain'])).toBe('jain');
     expect(dietFromRestrictions([])).toBeNull();
   });
 });

@@ -36,6 +36,8 @@ export interface Blueprint {
   split: string;
   rationale: string;
   days: BlueprintDay[];
+  /** Task 9: a yoga or mobility week (timed holds). Kept out of the strength picker and out of BLUEPRINTS. */
+  flow?: boolean;
 }
 
 export const BLUEPRINT_GOALS: BlueprintGoal[] = ['muscle', 'fat_loss', 'strength', 'general'];
@@ -45,7 +47,7 @@ export const SLOT_ROLES: SlotRole[] = ['main', 'accessory', 'isolation'];
 export const KNOWN_PATTERNS = [
   'squat', 'hinge', 'lunge', 'horizontal_push', 'horizontal_pull', 'vertical_push', 'vertical_pull',
   'knee_extension', 'knee_flexion', 'calf_raise', 'elbow_flexion', 'elbow_extension', 'back_extension',
-  'core_anti_extension', 'core_anti_lateral', 'core_anti_rotation', 'core_flexion',
+  'core_anti_extension', 'core_anti_lateral', 'core_anti_rotation', 'core_flexion', 'yoga', 'mobility',
 ];
 
 const isInt = (v: unknown): v is number => typeof v === 'number' && Number.isInteger(v);

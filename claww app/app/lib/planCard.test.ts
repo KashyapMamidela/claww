@@ -56,5 +56,6 @@ describe('planBarLine (plan 4b)', () => {
   it('says how much of the time the user gave the plan uses', () => {
     expect(planBarLine({ title: 'Upper / Lower', days: 6, minutes: 55 }, 60)).toBe('Upper / Lower · 6 days · 55 / 60 min');
     expect(planBarLine({ title: 'Full body', days: 1, minutes: 40 }, 45)).toBe('Full body · 1 day · 40 / 45 min');
+    expect(planBarLine({ title: 'Strength + mobility · 3 + 3 days', days: 6, minutes: 60 }, 60)).toBe('Strength + mobility · 3 + 3 days · 60 / 60 min');
   });
 });

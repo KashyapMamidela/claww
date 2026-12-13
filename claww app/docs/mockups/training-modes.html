@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLAWW · Training modes (mockup)</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050505; --card:#151517; --fg:#fff; --gray:#A1A1AA; --muted:#9A9AA3;
+    --border:rgba(255,255,255,.08); --border2:rgba(255,255,255,.14);
+    --blue:#3B82F6; --blueMid:#2563EB; --blueDim:rgba(59,130,246,.14); --blueBorder:rgba(59,130,246,.30);
+    --teal:#14B8A6; --tealDim:rgba(20,184,166,.14); --tealBorder:rgba(20,184,166,.32);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#000;color:var(--fg);font-family:Inter,system-ui,sans-serif;padding:32px 24px 64px;-webkit-font-smoothing:antialiased}
+  .intro{max-width:1180px;margin:0 auto 28px}
+  .intro h1{font-size:28px;font-weight:800;letter-spacing:-.02em}
+  .intro p{color:var(--gray);font-size:15px;line-height:1.55;max-width:72ch;margin-top:6px}
+  .row{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;max-width:1600px;margin:0 auto}
+  .col{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .cap{width:340px;color:var(--gray);font-size:13.5px;line-height:1.5}
+  .cap b{color:var(--fg)}
+  .phone{width:340px;height:720px;border-radius:42px;background:var(--bg);border:1px solid #222;position:relative;overflow:hidden}
+  .status{height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:12px;font-weight:700;color:#ddd}
+  .scroll{position:absolute;top:34px;left:0;right:0;bottom:0;padding:0 16px}
+  .top{padding:6px 0 12px}
+  .top h2{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .top small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+  .pen{font-family:Caveat,cursive;font-size:19px;color:#ececf1;line-height:1.05}
+
+  /* setup step */
+  .done-step{display:flex;justify-content:space-between;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--border);margin-bottom:8px;font-size:13.5px}
+  .done-step span{color:var(--muted)}
+  .q{font-size:17px;font-weight:800;margin:14px 0 10px}
+  .tile{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid var(--border);margin-bottom:8px}
+  .tile .ic{width:34px;height:34px;border-radius:11px;background:#1f1f24;display:grid;place-items:center;font-size:16px;flex:none}
+  .tile b{display:block;font-size:14.5px}
+  .tile small{color:var(--muted);font-size:12px}
+  .tile.on{background:var(--blueDim);border-color:var(--blueBorder)}
+  .kit{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 10px 46px}
+  .chip{font-size:12px;font-weight:600;padding:7px 11px;border-radius:999px;border:1px solid var(--border2);color:#ddd}
+  .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+
+  /* week + sessions */
+  .days{display:flex;gap:6px;margin-bottom:12px}
+  .day{flex:1;text-align:center;border-radius:14px;padding:7px 0 6px;background:var(--card);border:1px solid var(--border)}
+  .day b{display:block;font-size:12px}
+  .day span{font-size:9.5px;color:var(--muted)}
+  .day.s{background:var(--blueDim);border-color:var(--blueBorder)}
+  .day.m{background:var(--tealDim);border-color:var(--tealBorder)}
+  .day.today{outline:1.5px solid #fff;outline-offset:-1.5px}
+  .hero{border-radius:20px;padding:14px;margin-bottom:10px;background:linear-gradient(140deg,#1d4ed8,#2563eb 55%,#1e3a8a)}
+  .hero.t{background:linear-gradient(140deg,#0f766e,#14b8a6 60%,#115e59)}
+  .hero small{font-size:11.5px;opacity:.85}
+  .hero b{display:block;font-size:19px;font-weight:800;margin:2px 0}
+  .hero span{font-size:12px;opacity:.85}
+  .ex{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:6px;border-radius:16px;background:var(--card);border:1px solid var(--border)}
+  .ex .nm{flex:1;font-weight:700;font-size:14px}
+  .ex .nm small{display:block;color:var(--muted);font-weight:500;font-size:11.5px;margin-top:2px}
+  .dose{font-size:12.5px;font-weight:700;border:1px solid var(--border2);border-radius:999px;padding:4px 10px;flex:none}
+  .ladder{display:flex;gap:4px;margin-top:6px}
+  .rung{height:5px;width:22px;border-radius:3px;background:#2a2a30}
+  .rung.on{background:var(--blue)}
+  .rung.next{background:repeating-linear-gradient(90deg,var(--blue) 0 3px,transparent 3px 6px)}
+  .ladderbox{border-radius:18px;padding:12px 14px;background:var(--card);border:1px solid var(--blueBorder);margin:10px 0}
+  .step{display:flex;align-items:center;gap:8px;font-size:13px;padding:4px 0;color:var(--muted)}
+  .step i{width:8px;height:8px;border-radius:50%;background:#2a2a30;flex:none}
+  .step.done{color:#cfcfd4}.step.done i{background:var(--blue)}
+  .step.now{color:#fff;font-weight:700}.step.now i{background:#fff;box-shadow:0 0 0 3px var(--blueDim)}
+  .legend{display:flex;gap:14px;font-size:11.5px;color:var(--muted);margin:-4px 0 10px}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Task 9 · Training modes</h1>
+  <p>One question replaces two. Today setup asks “Where you train” (gym, home, no equipment). The new question is “How do you train?”, with five answers, and it takes that question’s place. No setup step is added. The mode decides which exercises are used, how a dose is written (reps or seconds) and how progress happens. Gym and Home plans look the same as today.</p>
+  <p><b>The new idea is the ladder.</b> Calisthenics has no plates to add, so a lift gets harder by moving to the next variation. For example: incline push-up, then push-up, then decline push-up, then dip. Hit the top of the rep range in two sessions and you move up one rung. Fall short of the bottom twice and you step down one. It uses the same engine rule as adding weight, and the chains already exist in the library: 7 full ladders and 19 linked moves.</p>
+</div>
+
+<div class="row">
+
+  <!-- 1. setup -->
+  <div class="col">
+    <div class="phone"><div class="status"><span>9:41</span><span>●●● 5G</span></div>
+      <div class="scroll">
+        <div class="top"><h2>Your plan</h2><small>Step 3 of 6</small></div>
+        <div class="done-step">Goal <span>Build muscle</span></div>
+        <div class="done-step">Days a week <span>4</span></div>
+        <div class="q">How do you train?</div>
+        <div class="tile"><div class="ic">🏋️</div><div><b>Gym</b><small>Machines, barbells, everything</small></div></div>
+        <div class="tile on"><div class="ic">🏠</div><div><b>Home</b><small>With what you own</small></div></div>
+        <div class="kit"><span class="chip on">Dumbbells</span><span class="chip on">Bands</span><span class="chip">Pull-up bar</span><span class="chip">Kettlebell</span><span class="chip">Bench</span></div>
+        <div class="tile"><div class="ic">🤸</div><div><b>Calisthenics</b><small>Your body, climb harder moves</small></div></div>
+        <div class="tile"><div class="ic">🧘</div><div><b>Yoga and mobility</b><small>Timed holds and flows</small></div></div>
+        <div class="tile"><div class="ic">🔁</div><div><b>Mixed</b><small>Strength days and mobility days</small></div></div>
+      </div>
+    </div>
+    <p class="cap"><b>Setup.</b> Five tiles take the place of “Where you train”. Tapping Home shows the kit chips right under it, as setup already does. The old “No equipment” answer becomes Calisthenics, and existing profiles are mapped to the new answers. The last tile you pick stays highlighted.</p>
+  </div>
+
+  <!-- 2. calisthenics -->
+  <div class="col">
+    <div class="phone"><div class="status"><span>9:41</span><span>●●● 5G</span></div>
+      <div class="scroll">
+        <div class="top"><h2>Train</h2><small>Calisthenics · week 1 of 6</small></div>
+        <div class="days"><div class="day s today"><b>M</b><span>Push</span></div><div class="day"><b>T</b><span>—</span></div><div class="day s"><b>W</b><span>Pull</span></div><div class="day"><b>T</b><span>—</span></div><div class="day s"><b>F</b><span>Legs</span></div><div class="day s"><b>S</b><span>Core</span></div><div class="day"><b>S</b><span>—</span></div></div>
+        <div class="hero"><small>Today</small><b>Push</b><span>4 moves · ~35 min · no equipment</span></div>
+        <div class="ex"><div class="nm">Push-up<small>Rung 2 of 4</small><div class="ladder"><i class="rung on"></i><i class="rung on"></i><i class="rung next"></i><i class="rung"></i></div></div><span class="dose">3 × 8–12</span></div>
+        <div class="ex"><div class="nm">Pike push-up<small>Shoulders</small></div><span class="dose">3 × 6–10</span></div>
+        <div class="ex"><div class="nm">Bench dip<small>Triceps</small></div><span class="dose">3 × 8–12</span></div>
+        <div class="ex"><div class="nm">Plank<small>Rung 2 of 4</small><div class="ladder"><i class="rung on"></i><i class="rung on"></i><i class="rung"></i><i class="rung"></i></div></div><span class="dose">3 × 40 s</span></div>
+        <div class="ladderbox">
+          <div class="step done"><i></i>Incline push-up</div>
+          <div class="step now"><i></i>Push-up</div>
+          <div class="step"><i></i>Decline push-up</div>
+          <div class="step"><i></i>Bodyweight dip</div>
+          <div class="pen" style="margin-top:6px">12 clean reps twice and you climb</div>
+        </div>
+      </div>
+    </div>
+    <p class="cap"><b>Calisthenics.</b> No machines or barbells, ever. A move that belongs to a ladder shows its rung as a short bar. Tap the move and the full ladder opens, with a handwritten note that says how to climb. When you climb, the next session starts on the new move at the bottom of its rep range, and Home marks the change with the pen.</p>
+  </div>
+
+  <!-- 3. yoga -->
+  <div class="col">
+    <div class="phone"><div class="status"><span>9:41</span><span>●●● 5G</span></div>
+      <div class="scroll">
+        <div class="top"><h2>Train</h2><small>Yoga and mobility · week 1 of 6</small></div>
+        <div class="days"><div class="day m today"><b>M</b><span>Hips</span></div><div class="day"><b>T</b><span>—</span></div><div class="day m"><b>W</b><span>Spine</span></div><div class="day"><b>T</b><span>—</span></div><div class="day m"><b>F</b><span>Flow</span></div><div class="day"><b>S</b><span>—</span></div><div class="day"><b>S</b><span>—</span></div></div>
+        <div class="hero t"><small>Today</small><b>Open the hips</b><span>6 poses · 25 min · a mat</span></div>
+        <div class="ex"><div class="nm">Cat-cow flow<small>Warm-up</small></div><span class="dose">2 × 45 s</span></div>
+        <div class="ex"><div class="nm">Low lunge<small>Each side</small></div><span class="dose">2 × 40 s</span></div>
+        <div class="ex"><div class="nm">Lizard pose<small>Each side</small></div><span class="dose">2 × 30 s</span></div>
+        <div class="ex"><div class="nm">Bridge pose<small>Glutes, back</small></div><span class="dose">3 × 30 s</span></div>
+        <div class="ex"><div class="nm">Pigeon pose<small>Each side</small></div><span class="dose">2 × 60 s</span></div>
+        <div class="ex"><div class="nm">Child’s pose<small>Cool-down</small></div><span class="dose">1 × 90 s</span></div>
+        <div class="pen" style="margin-top:8px">Holds grow 5 s a week once they feel easy</div>
+      </div>
+    </div>
+    <p class="cap"><b>Yoga and mobility.</b> Only poses from the yoga and mobility library, and every dose is in seconds. The player runs these on the timer it already has for timed exercises, with no set rows and no weight. Progress happens by holding longer: holds grow 5 seconds a week, up to a cap set for each pose. Inversions are left out for anyone whose injury rules block them.</p>
+  </div>
+
+  <!-- 4. mixed -->
+  <div class="col">
+    <div class="phone"><div class="status"><span>9:41</span><span>●●● 5G</span></div>
+      <div class="scroll">
+        <div class="top"><h2>Train</h2><small>Mixed · week 1 of 6</small></div>
+        <div class="days"><div class="day s today"><b>M</b><span>Upper</span></div><div class="day m"><b>T</b><span>Mob</span></div><div class="day s"><b>W</b><span>Lower</span></div><div class="day"><b>T</b><span>—</span></div><div class="day s"><b>F</b><span>Full</span></div><div class="day m"><b>S</b><span>Flow</span></div><div class="day"><b>S</b><span>—</span></div></div>
+        <div class="legend"><span><i style="background:var(--blue)"></i>Strength</span><span><i style="background:var(--teal)"></i>Mobility</span></div>
+        <div class="hero"><small>Today</small><b>Upper body</b><span>5 exercises · ~45 min · dumbbells</span></div>
+        <div class="ex"><div class="nm">Dumbbell bench press<small>Chest</small></div><span class="dose">3 × 8–12</span></div>
+        <div class="ex"><div class="nm">One-arm row<small>Back</small></div><span class="dose">3 × 8–12</span></div>
+        <div class="ex"><div class="nm">Overhead press<small>Shoulders</small></div><span class="dose">3 × 8–12</span></div>
+        <div class="ex"><div class="nm">Push-up<small>Rung 2 of 4</small><div class="ladder"><i class="rung on"></i><i class="rung on"></i><i class="rung"></i><i class="rung"></i></div></div><span class="dose">2 × max</span></div>
+        <div class="ex" style="border-color:var(--tealBorder)"><div class="nm">Tomorrow · Mobility<small>Hips and spine, 20 min</small></div><span class="dose" style="border-color:var(--tealBorder)">6 poses</span></div>
+        <div class="pen" style="margin-top:8px">Mobility days follow strength days</div>
+      </div>
+    </div>
+    <p class="cap"><b>Mixed.</b> Strength days and mobility days take turns, and a strength day is never followed by another one when a mobility day fits between them. With 4 days that means 3 strength days and 1 mobility day. With 5 or 6 days, it is 3 strength days and 2 or 3 mobility days. The strength days use your kit. In the week strip, blue is strength and teal is mobility.</p>
+  </div>
+
+</div>
+</body>
+</html>

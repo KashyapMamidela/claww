@@ -19,6 +19,8 @@ import { DEFAULT_REMINDER_SETTINGS, normalizeReminderSettings, type ReminderSett
 import { ReminderSettingsCard } from '../components/ReminderSettingsCard';
 import { Icon } from '../components/ui/Icon';
 import { Badge } from '../components/ui/Badge';
+import { Segmented } from '../components/ui/Segmented';
+import { useDisplayMode } from '../lib/useDisplayMode';
 import { StatusBarShield } from '../components/ui/StatusBarShield';
 
 const P = '#A1A1AA';
@@ -34,6 +36,7 @@ export default function SettingsScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const { userId } = useAppState();
+  const { mode: displayMode, setMode: setDisplayMode } = useDisplayMode();
   const [usage, setUsage] = useState<{ plan: number; meal: number } | null>(null);
   const [notificationsOn, setNotificationsOn] = useState(false);
   const [notificationsBusy, setNotificationsBusy] = useState(false);
@@ -105,6 +108,21 @@ export default function SettingsScreen() {
           <BackTile onPress={() => router.back()} />
           <Text style={{ color: '#fff', fontSize: 28, fontFamily: BG[800] }}>Settings</Text>
         </View>
+
+<Rise i={0}>
+        <Surface radius={20} padding={16}>
+          <Text style={{ color: '#fff', fontSize: 15, fontFamily: BG[600], marginBottom: 10 }}>Numbers</Text>
+          <Segmented
+            accessibilityLabel="Numbers"
+            options={[{ value: 'simple', label: 'Simple' }, { value: 'detailed', label: 'Detailed' }]}
+            value={displayMode}
+            onChange={setDisplayMode}
+          />
+          <Text style={{ color: COLORS.textMuted, fontSize: 13, marginTop: 10, fontFamily: BG[400] }}>
+            Simple shows one number and one cue per card. Detailed adds reps left, volume and estimated max. Hold any card to peek.
+          </Text>
+        </Surface>
+</Rise>
 
         {/* Generation caps are internal plumbing: shown only in dev and preview builds. */}
         {SHOW_DEV_TOOLS ? (

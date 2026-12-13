@@ -332,3 +332,54 @@ describe('vision providers: order, timeout and validation', () => {
     expect(stripJsonFence('```\n{"a":1}\n```')).toBe('{"a":1}');
   });
 });
+
+// Plan 6 task 5: diet-aware scanning (R26, R23), curry before plain ingredient (D8), no loose wrong food (D4).
+describe('scanner rules: diet, curry, strict matches', () => {
+  const food = (id: number, name: string, kind: 'ingredient' | 'dish', diet: 'veg' | 'nonveg' | 'vegan' | 'egg' | null, aliases: string[] = []): ScanFood => ({
+    id, name, aliases, kind, diet, kcal100g: 100, protein100g: 5, carbs100g: 10, fat100g: 3, fibre100g: null, ironMg100g: null, calciumMg100g: null, vitcMg100g: null, b12Ug100g: null, sodiumMg100g: null,
+    units: [{ unit: 'katori', grams: 150, isDefault: true }],
+  });
+  const foods = [
+    food(1, 'Chicken', 'ingredient', 'nonveg'), food(2, 'Soya chunks', 'ingredient', 'vegan'), food(3, 'Paneer', 'ingredient', 'veg'),
+    food(4, 'Potato', 'ingredient', 'vegan'), food(5, 'Aloo sabzi', 'dish', 'vegan', ['potato fry']), food(6, 'Egg', 'ingredient', 'egg'),
+  ];
+  const veg = { dietaryRestrictions: ['Vegetarian'], avoid: [] as string[] };
+
+  it('a vegetarian never gets chicken: the first allowed candidate is used and marked check this (R26, R23)', () => {
+    const [r] = resolveItems([{ name: 'chicken pieces', quantity: 1, unit: 'katori', candidates: ['soya chunks', 'paneer'] }], foods, veg);
+    expect(r.food?.name).toBe('Soya chunks');
+    expect(r.check).toBe(true);
+    expect(r.choices).toEqual(['Soya chunks', 'Paneer']);
+  });
+  it('with no allowed candidate the item is left for the person to pick, never chicken', () => {
+    const [r] = resolveItems([{ name: 'chicken pieces', quantity: 1, unit: 'katori' }], foods, veg);
+    expect(r.food).toBeNull();
+  });
+  it('a non-vegetarian still gets chicken, and an eggetarian gets egg but a vegetarian does not', () => {
+    expect(resolveItems([{ name: 'chicken', quantity: 1, unit: 'katori' }], foods, { dietaryRestrictions: [], avoid: [] })[0].food?.name).toBe('Chicken');
+    expect(resolveItems([{ name: 'egg', quantity: 1, unit: 'katori' }], foods, veg)[0].food).toBeNull();
+    expect(resolveItems([{ name: 'egg', quantity: 1, unit: 'katori' }], foods, { dietaryRestrictions: ['Eggetarian'], avoid: [] })[0].food?.name).toBe('Egg');
+  });
+  it('foods on the avoid list are never chosen', () => {
+    expect(resolveItems([{ name: 'paneer', quantity: 1, unit: 'katori' }], foods, { dietaryRestrictions: [], avoid: ['paneer'] })[0].food).toBeNull();
+  });
+  it('look-alike candidates become choice chips even when the first guess is allowed', () => {
+    const [r] = resolveItems([{ name: 'paneer', quantity: 1, unit: 'katori', candidates: ['soya chunks'] }], foods, veg);
+    expect(r.food?.name).toBe('Paneer');
+    expect(r.choices).toContain('Soya chunks');
+  });
+  it('potato curry in a bowl is a curry dish, not plain potato (D8)', () => {
+    expect(matchFood('potato curry', foods)?.food.name).toBe('Aloo sabzi');
+  });
+  it('a dish name never becomes its first ingredient: paneer butter masala is not Paneer (D4)', () => {
+    expect(matchFood('paneer butter masala', foods)).toBeNull();
+  });
+  it('a plain name still matches the plain food, and descriptor words are ignored', () => {
+    expect(matchFood('chicken pieces', foods)?.food.name).toBe('Chicken');
+    expect(matchFood('boiled potato', foods)?.food.name).toBe('Potato');
+  });
+  it('the model output keeps up to 3 candidates per item', () => {
+    const out = parseModelOutput({ isFood: true, isAppropriate: true, dish: 'x', confidence: 0.9, candidates: [], items: [{ name: 'chicken', quantity: 1, unit: 'katori', candidates: ['a', 'b', 'c', 'd'] }] });
+    expect(out?.items[0].candidates).toEqual(['a', 'b', 'c']);
+  });
+});

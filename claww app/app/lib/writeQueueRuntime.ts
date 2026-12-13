@@ -47,6 +47,7 @@ async function send(item: QueuedItem<WritePayload>): Promise<SendResult> {
       return result;
     }
     invalidate(`${p.table}:`); // v2 plan 2 review: the server list now has it
+    if (p.table === 'workouts') invalidate('plan:'); // the plan screens read the plan under this key
     return data && data.length > 0 ? 'inserted' : 'duplicate';
   }
   return 'drop';

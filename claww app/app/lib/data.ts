@@ -7,7 +7,7 @@ import { computeRecoveryScore, proteinShare } from './engine';
 import { invalidateProfile } from './profileStore';
 import { decode } from 'base64-arraybuffer';
 import { supabase } from './supabase';
-import { painArea, parseInjuries, type Injury, type InjuryPart } from './engine';
+import { painArea, parseInjuries, type Injury, type InjuryPart, type TrainMode } from './engine';
 import { dateKey } from './planStreak';
 import { activityKcal, activityMet, OTHER_ACTIVITY_MET } from './activities';
 import { setsKcal, type KcalRow } from './setsKcal';
@@ -26,6 +26,7 @@ import { queuePhoto } from './photoQueue';
 import { toExerciseForm, type ExerciseForm, type ExerciseFormRow } from './exerciseForm';
 import type { ReminderSettings } from './reminderPlan';
 import type { DayActivity } from './activityMath';
+import { withDisplayMode, type DisplayMode } from './displayMode';
 
 export { computeNutritionSample, type ActivityLevel, type Goal, type NutritionDefaults } from './nutrition';
 
@@ -63,6 +64,8 @@ export interface WorkoutDefaults {
   splitPreference?: SplitPreference;
   /** How hard the sessions are: easy has fewer sets, hard one more set on the main lifts. Absent means standard. */
   intensity?: WorkoutIntensity;
+  /** Task 9: "How do you train?". Old profiles have none; resolveTrainMode maps their equipment (gym, home, none). */
+  mode?: TrainMode;
 }
 
 export type DietaryRestriction =
@@ -73,7 +76,9 @@ export type DietaryRestriction =
   | 'nut_allergy'
   | 'shellfish_allergy'
   | 'halal'
-  | 'kosher';
+  | 'kosher'
+  | 'eggetarian'
+  | 'jain';
 
 export interface PersonalizationProfile {
   name?: string;
@@ -82,6 +87,8 @@ export interface PersonalizationProfile {
   workoutDefaults?: WorkoutDefaults | null;
   /** Polish step 2: the goal picked in onboarding (fat, gain, muscle, strong, fit); the profile goal column keeps the four-value mapping. */
   goalChoice?: string;
+  /** Plan 6 (R44): how the person eats, asked once in onboarding. Non-veg leaves no restriction, so the choice is kept too. */
+  dietChoice?: 'veg' | 'egg' | 'nonveg' | 'vegan' | 'jain';
   /** Plan 5 (R70): what the user has at home: none, dumbbells, bands, pull_up_bar, kettlebell, bench. Empty list = nothing. */
   equipment?: string[];
   nutritionDefaults?: NutritionDefaults | null;
@@ -90,6 +97,8 @@ export interface PersonalizationProfile {
   reminders?: Partial<ReminderSettings>;
   /** Daily steps goal (V2 PHASE 4.2); DEFAULT_STEPS_GOAL when unset. */
   stepsGoal?: number;
+  /** Task 10: Simple or Detailed numbers, once the user has chosen (lib/displayMode.ts). */
+  displayMode?: DisplayMode;
   /** Polish step 4: the Burned ring's goal in kcal when the user set one; otherwise derived from the profile (lib/burnGoal.ts). */
   burnedGoal?: number;
   /** Polish step 6: plates the user saved from logged meals (see lib/plates.ts). */
@@ -151,6 +160,13 @@ export async function addPainArea(userId: string, part: InjuryPart): Promise<voi
   invalidateProfile();
 }
 
+/** Task 11: saves the whole injury list in the shape workout setup writes (`{ part, severity }`). */
+export async function setInjuries(userId: string, injuries: Injury[]): Promise<void> {
+  const { error } = await supabase.from('profiles').update({ injuries }).eq('id', userId);
+  if (error) throw new Error(error.message);
+  invalidateProfile();
+}
+
 // SHIP PHASE 8.3 — records the one-time soft-ask (never re-shown) and
 // whether reminders are actually on, independently: shown-but-declined and
 // shown-then-later-enabled-from-Settings are both valid states.
@@ -195,6 +211,17 @@ export async function saveBurnedGoal(userId: string, burnedGoal: number): Promis
   invalidateProfile();
   if (error) {
     console.warn('[Claww] Failed to save burned goal:', error.message);
+    return false;
+  }
+  return true;
+}
+
+export async function saveDisplayMode(userId: string, mode: DisplayMode): Promise<boolean> {
+  const profile = await getProfile(userId);
+  const { error } = await supabase.from('profiles').update({ personalization_profile: withDisplayMode(profile?.personalization_profile, mode) }).eq('id', userId);
+  invalidateProfile();
+  if (error) {
+    console.warn('[Claww] Failed to save display mode:', error.message);
     return false;
   }
   return true;
@@ -267,7 +294,9 @@ export interface WorkoutIntakeInput {
   /** The style of week; 'auto' lets the days decide. */
   splitPreference?: SplitPreference;
   intensity?: WorkoutIntensity;
-  /** Only sent when the place is home; cleared otherwise. */
+  /** Task 9: the answer to "How do you train?"; `equipment` above is written from it for older readers. */
+  mode?: TrainMode;
+  /** Only sent when the place is home (or the mode is calisthenics, then just the pull-up bar); cleared otherwise. */
   ownedEquipment?: string[];
 }
 
@@ -287,7 +316,7 @@ export async function saveWorkoutIntake(userId: string, input: WorkoutIntakeInpu
   const existing = profile?.personalization_profile?.workoutDefaults ?? null;
   const nextPersonalization: PersonalizationProfile = {
     ...(profile?.personalization_profile ?? {}),
-    ...(input.equipment === 'home' ? (input.ownedEquipment ? { equipment: input.ownedEquipment } : {}) : { equipment: undefined }),
+    ...(input.equipment === 'home' || input.mode === 'calisthenics' ? (input.ownedEquipment ? { equipment: input.ownedEquipment } : {}) : { equipment: undefined }),
     workoutDefaults: {
       modalities: existing?.modalities ?? ['strength'],
       activityLevel: existing?.activityLevel ?? 'moderate',
@@ -295,6 +324,7 @@ export async function saveWorkoutIntake(userId: string, input: WorkoutIntakeInpu
       daysPerWeek: input.daysPerWeek,
       ...(input.splitPreference ? { splitPreference: input.splitPreference } : {}),
       ...(input.intensity ? { intensity: input.intensity } : {}),
+      ...(input.mode ? { mode: input.mode } : {}),
       // The structured injuries replace the old free text, so the two can't disagree.
       injuries: undefined,
     },
@@ -645,6 +675,8 @@ export interface EstimatedMeal {
   fats_g: number;
   /** Set when a photo was captured/reused for this meal — a Storage path (see uploadMealPhoto), not a URL. */
   photoPath?: string | null;
+  /** When it was eaten (ISO), if not now: a skipped meal is stamped with the meal's planned time. */
+  loggedAt?: string;
   /** NG PHASE 8: how it was logged, what it was made of and its micronutrients (from the food database). */
   planStatus?: 'as_planned' | 'swapped' | 'extra' | 'skipped';
   items?: { food: string; unit: string; qty: number; grams: number }[];
@@ -840,7 +872,7 @@ export async function saveMeal(userId: string, mealType: MealType, meal: Estimat
   // NG PHASE 14: the meal is stored on the phone first with its own id and sent from there, so a bad signal or airplane
   // mode loses nothing; the columns an older database lacks are dropped on the way. XP is awarded when it is really saved.
   const id = newClientId();
-  const loggedAt = new Date().toISOString();
+  const loggedAt = meal.loggedAt ?? new Date().toISOString();
   const outcome = await writeOrQueue(id, {
     op: 'insert',
     table: 'meal_logs',
@@ -897,6 +929,7 @@ export async function updateMealLog(userId: string, id: string, mealType: MealTy
     carbs_g: Math.round(meal.carbs_g),
     fats_g: Math.round(meal.fats_g),
     meal_type: mealType,
+    ...(meal.loggedAt ? { logged_at: meal.loggedAt } : {}),
   };
   const extras = {
     ...(meal.items ? { items: meal.items } : {}),
@@ -1371,6 +1404,8 @@ export interface PlanExercise {
   sets: number;
   reps: number;
   doseType?: 'reps' | 'seconds' | 'distance';
+  /** Hold time per set for a timed yoga or mobility pose. */
+  seconds?: number;
 }
 
 export interface PlanDay {
@@ -1411,7 +1446,10 @@ export async function loadLatestWorkout(userId: string): Promise<{ workout: Work
   }
   if (res.error) console.warn('[Claww] Failed to load latest workout:', res.error.message);
   const settled = await settleSaved<WorkoutRow | null>('plan', userId, null, res.error ? { ok: false } : { ok: true, value: res.data as WorkoutRow | null });
-  return { workout: settled.value, unknown: settled.source === 'none' };
+  // Task 8: a plan saved with Done while offline is still waiting on the phone; it is the current plan until it is sent.
+  const waiting = ((await queuedRowsFor('workouts', userId)) as unknown as WorkoutRow[]).sort((a, b) => b.created_at.localeCompare(a.created_at))[0];
+  const current = waiting && (!settled.value || waiting.created_at > settled.value.created_at) ? waiting : settled.value;
+  return { workout: current, unknown: !current && settled.source === 'none' };
 }
 
 export async function getLatestWorkout(userId: string): Promise<WorkoutRow | null> {

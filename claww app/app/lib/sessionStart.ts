@@ -5,7 +5,8 @@
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getProfile, type WorkoutRow } from './data';
-import { computeRepRange } from './engine';
+import { computeRepRange, resolveTrainMode } from './engine';
+import { applyHolds } from './trainingModes';
 import type { ExerciseState as EngineState, RepRange } from './engine';
 import { getCatalog, getExerciseProgress, getLastWeights, getRecentLoggedSets, getRecoveryInputs, saveCheckins, savePrescriptions } from './adaptiveData';
 import { catalogKey, muscleScores, musclesForExercises, type Catalog, type Checkin, type LoggedSet, type MuscleScore } from './muscleRecovery';
@@ -28,6 +29,8 @@ export interface Bundle {
   /** Exercises the user chose "Use my old plan" for today. */
   keepPlan: Set<string>;
   injuredPatterns: string[];
+  /** Task 9: calisthenics and mixed users climb ladders. */
+  ladder?: boolean;
 }
 
 /** What a session needs from the engine: its id and every exercise's prescription. */
@@ -75,7 +78,8 @@ export async function loadBundle(userId: string, workout: WorkoutRow, dayIndex: 
   if (!managed) return null;
   const range = computeRepRange(profile?.goal ?? null, profile?.experience_level ?? null, profile?.age ?? null);
   const muscles = musclesForExercises(names, catalog);
-  return { catalog, progress, lastWeights, recentSets, sleepHours: recovery.sleepHours, sleepConfidence: recovery.sleepConfidence, proteinPct: recovery.proteinPct, range, muscles, keepPlan, injuredPatterns: injuredPatternsOf(profile?.injuries) };
+  const mode = resolveTrainMode(profile?.equipment, profile?.personalization_profile?.workoutDefaults?.mode);
+  return { ladder: mode === 'calisthenics' || mode === 'mixed', catalog, progress, lastWeights, recentSets, sleepHours: recovery.sleepHours, sleepConfidence: recovery.sleepConfidence, proteinPct: recovery.proteinPct, range, muscles, keepPlan, injuredPatterns: injuredPatternsOf(profile?.injuries) };
 }
 
 /** Muscle scores and prescriptions for a day, given the optional check-ins. Pure. */
@@ -95,6 +99,7 @@ export function planDayFor(bundle: Bundle, workout: WorkoutRow, dayIndex: number
         lastWeights: bundle.lastWeights,
         keepPlan: bundle.keepPlan,
         injuredPatterns: bundle.injuredPatterns,
+        ladder: bundle.ladder,
       })
     : [];
   return { scores, prescribed };
@@ -125,13 +130,29 @@ export async function setTodayCheckins(checkins: Record<string, Checkin>): Promi
  * Begin Workout: loads the engine's inputs, uses today's optional check-ins, saves them and the prescriptions with a new
  * session id, and returns what the session needs. Null when the engine has nothing to say: start with the plan as it is.
  */
-export async function beginSession(userId: string, workout: WorkoutRow, dayIndex: number): Promise<SessionStart | null> {
+export async function beginSession(userId: string, workoutAsSaved: WorkoutRow, dayIndex: number): Promise<SessionStart | null> {
+  // Task 9: held poses start from the length the engine grew them to (in memory only; the saved plan is untouched).
+  const held = await heldSeconds(userId, workoutAsSaved, dayIndex);
+  const workout = Object.keys(held).length > 0 ? { ...workoutAsSaved, plan: applyHolds(workoutAsSaved.plan, held) } : workoutAsSaved;
   const bundle = await loadBundle(userId, workout, dayIndex);
-  if (!bundle) return null;
+  if (!bundle) return workout === workoutAsSaved ? null : { sessionId: newClientId(), prescribed: [], workout };
   const checkins = await getTodayCheckins();
   const { prescribed } = planDayFor(bundle, workout, dayIndex, checkins);
   const sessionId = newClientId();
   saveCheckins(userId, sessionId, checkins).catch(() => {});
   savePrescriptions(userId, sessionId, prescribed).catch(() => {});
   return { sessionId, prescribed, workout: applyPrescriptions(workout, dayIndex, prescribed) };
+}
+
+/** Held poses of a day whose saved state has grown past the plan's length: name (lowercase) to seconds. */
+export async function heldSeconds(userId: string, workout: WorkoutRow, dayIndex: number): Promise<Record<string, number>> {
+  const names = (workout.plan.days[dayIndex]?.exercises ?? []).filter((e) => e.doseType === 'seconds').map((e) => e.name);
+  if (names.length === 0) return {};
+  const progress = await getExerciseProgress(userId, names).catch(() => ({} as Record<string, EngineState>));
+  const out: Record<string, number> = {};
+  for (const n of names) {
+    const s = progress[catalogKey(n)];
+    if (s && s.next.repTarget > 0) out[n.trim().toLowerCase()] = s.next.repTarget;
+  }
+  return out;
 }

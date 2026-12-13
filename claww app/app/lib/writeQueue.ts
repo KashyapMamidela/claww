@@ -3,7 +3,7 @@
 // pure part for the other writes (meals, water, sleep, pen decisions); lib/writeQueueRuntime.ts binds it to AsyncStorage
 // and Supabase. Inserts use the client id as the row's primary key and ignore duplicates, so retrying is always safe.
 
-export type InsertTable = 'meal_logs' | 'water_logs' | 'sleep_logs';
+export type InsertTable = 'meal_logs' | 'water_logs' | 'sleep_logs' | 'workouts';
 
 export type WritePayload =
   | {

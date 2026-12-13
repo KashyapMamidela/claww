@@ -55,6 +55,8 @@ export default function ScanScreen() {
   const [outcome, setOutcome] = useState<ScanOutcome | null>(null);
   const [context, setContext] = useState<ScanContext>(DEFAULT_CONTEXT);
   const [past, setPast] = useState<Awaited<ReturnType<typeof getPastScans>>>([]);
+  // R25: the answers sheet waits for the saved answers, so the rows never change under a finger.
+  const [answersReady, setAnswersReady] = useState(false);
   const [busy, setBusy] = useState(false);
   const [torch, setTorch] = useState(false);
   const [photoH, setPhotoH] = useState(300);
@@ -71,11 +73,17 @@ export default function ScanScreen() {
   const leaving = useRef(false);
 
   useEffect(() => {
-    if (!userId) return;
-    getPastScans(userId).then((p) => {
-      setPast(p);
-      setContext(habitContext(p));
-    });
+    if (!userId) {
+      setAnswersReady(true);
+      return;
+    }
+    getPastScans(userId)
+      .then((p) => {
+        setPast(p);
+        setContext(habitContext(p));
+      })
+      .catch(() => {})
+      .finally(() => setAnswersReady(true));
   }, [userId]);
 
   const start = (uri: string, base64: string, mimeType: string, width?: number, height?: number) => {
@@ -265,6 +273,18 @@ export default function ScanScreen() {
             <Pressable onPress={fromGallery} accessibilityRole="button" style={{ minHeight: 44, justifyContent: 'center' }}>
               <Text style={{ color: '#fff', fontSize: 15, fontFamily: BG[700] }}>Choose a photo instead</Text>
             </Pressable>
+            {/* Modes, like the iPhone Camera: Photo is this view; Search and Barcode go where the Food tab's buttons go. */}
+            <View style={{ flexDirection: 'row', gap: 4 }} accessibilityRole="tablist">
+              {[
+                { label: 'Photo', on: true, onPress: () => {} },
+                { label: 'Search', on: false, onPress: logByName },
+                { label: 'Barcode', on: false, onPress: () => router.replace('/barcode') },
+              ].map((m) => (
+                <Pressable key={m.label} onPress={m.onPress} accessibilityRole="tab" accessibilityState={{ selected: m.on }} accessibilityLabel={m.label} style={{ minHeight: 44, paddingHorizontal: 16, borderRadius: 22, justifyContent: 'center', backgroundColor: m.on ? 'rgba(255,255,255,0.18)' : 'transparent' }}>
+                  <Text style={{ color: m.on ? '#fff' : 'rgba(255,255,255,0.7)', fontSize: 15, fontFamily: BG[700] }}>{m.label}</Text>
+                </Pressable>
+              ))}
+            </View>
           </View>
         ) : null}
       </View>
@@ -272,7 +292,8 @@ export default function ScanScreen() {
       {photo ? (
         <View style={{ flex: 1, backgroundColor: COLORS.card, borderTopLeftRadius: 28, borderTopRightRadius: 28, marginTop: -26, overflow: 'hidden', borderTopWidth: 1, borderColor: 'rgba(255,255,255,0.08)' }}>
           <ScrollView contentContainerStyle={{ padding: 18, paddingBottom: insets.bottom + 18, gap: 18 }}>
-            <ScanQuestions
+            {!answersReady ? <View style={{ height: 230 }} accessibilityLabel="Loading your saved answers" /> : null}
+            {answersReady ? <ScanQuestions
               context={context}
               onChange={setContext}
               reading={reading}
@@ -282,7 +303,7 @@ export default function ScanScreen() {
               rows={rowsFor(prefs, oilNeeded, expanded)}
               onShowAll={() => setExpanded(true)}
               oilAuto={oilAuto && !expanded}
-            />
+            /> : null}
             {blocked ? (
               <View accessibilityRole="alert" style={{ gap: 10, padding: 14, borderRadius: 16, backgroundColor: 'rgba(245,158,11,0.1)', borderWidth: 1, borderColor: 'rgba(245,158,11,0.35)' }}>
                 <Text style={{ color: COLORS.fg, fontSize: 15, lineHeight: 21, fontFamily: BG[600] }}>{blockedText}</Text>

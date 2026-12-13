@@ -44,6 +44,22 @@ export const ADAPTIVE_CONFIG = {
     /** Sessions in a row under holdAt before a set is removed. */
     declineSessionsForSetDown: 3,
   },
+  /** Task 9, calisthenics ladder: an unloaded move with a harder link climbs instead of adding weight. */
+  ladder: {
+    /** Sessions in a row at the top of the rep range before the next session uses the harder move. */
+    sessionsToClimb: 2,
+    /** Sessions in a row under the bottom of the range before the next session uses the easier move. */
+    missesToStepDown: 2,
+  },
+  /** Task 9, yoga and mobility: a timed pose held at its full time grows a little. */
+  hold: {
+    /** Sessions in a row done at the full time before it grows. */
+    sessionsToGrow: 2,
+    stepSeconds: 5,
+    /** A pose never grows past this many times its starting time, nor past maxSeconds. */
+    capFactor: 2,
+    maxSeconds: 120,
+  },
   /** Sessions in a row without any reps/weight progress before an exercise counts as plateaued. */
   plateauSessions: 4,
   wholeBody: {
@@ -122,6 +138,9 @@ export type Command =
   | 'BLOCK_PROGRESSION'
   | 'REDUCE_SETS_TODAY'
   | 'SUGGEST_HARDER_VARIATION'
+  | 'CLIMB_LADDER'
+  | 'STEP_DOWN_LADDER'
+  | 'INCREASE_HOLD'
   | 'CALIBRATE';
 
 /** What the catalog says about an exercise (a slice of the `exercises` row). */
@@ -132,6 +151,12 @@ export interface ExerciseMeta {
   primaryMuscle: string;
   hasHarderVariation?: boolean;
   movementPattern?: string | null;
+  /** Task 9: true for the user's calisthenics and mixed weeks. An unloaded move then climbs and steps down its ladder. */
+  ladder?: boolean;
+  harderName?: string | null;
+  easierName?: string | null;
+  /** Task 9: the pose's own hold in seconds (catalog default_dose.seconds); set only for timed yoga and mobility poses. */
+  holdSeconds?: number | null;
 }
 
 /** The per-user, per-exercise state (mirrors `exercise_progress`). */
@@ -168,6 +193,8 @@ export interface SessionResult {
 }
 
 export interface SessionEvaluation {
+  /** Task 9: the next session uses this move instead (a climb or a step down); its own state starts at the bottom of the range. */
+  ladder?: { direction: 'up' | 'down'; toName: string };
   state: ExerciseState;
   ratio: number;
   topOfRange: boolean;
@@ -227,6 +254,43 @@ export function initialState(range: { repMin: number; repMax: number; startReps:
   };
 }
 
+/** The state of the move a ladder step lands on: the bottom of the same rep range, no weight, no streaks. */
+export function ladderStartState(from: ExerciseState): ExerciseState {
+  return initialState({ repMin: from.repMin, repMax: from.repMax, startReps: from.repMin, sets: from.next.sets, weightKg: null });
+}
+
+/** Task 9: a timed pose done at its full time in `sessionsToGrow` sessions in a row holds a few seconds longer. */
+function evaluateHold(state: ExerciseState, session: SessionResult, meta: ExerciseMeta, cfg: AdaptiveConfig): SessionEvaluation {
+  const ratio = performanceRatio(session);
+  const target = session.prescribed.reps;
+  const full = session.reps.length >= session.prescribed.sets && session.reps.every((r) => r >= target);
+  // repMin stays the pose's own time, so the cap does not creep up as it grows.
+  const cap = Math.min(cfg.hold.maxSeconds, Math.round((meta.holdSeconds ?? state.repMin) * cfg.hold.capFactor));
+  const performed = { weightKg: null, repTarget: target, sets: session.prescribed.sets };
+  let topStreak = full ? state.topStreak + 1 : 0;
+  let next = { ...state.next, weightKg: null };
+  let repMax = state.repMax;
+  const commands: Command[] = ['HOLD'];
+  let reason = full ? `Held the full ${target} s, ${topStreak} of ${cfg.hold.sessionsToGrow} sessions.` : `Not all holds reached ${target} s, so the time stays.`;
+  if (topStreak >= cfg.hold.sessionsToGrow) {
+    topStreak = 0;
+    const grown = Math.min(cap, target + cfg.hold.stepSeconds);
+    if (grown > target) {
+      next = { ...next, repTarget: grown };
+      repMax = grown;
+      commands.splice(0, 1, 'INCREASE_HOLD');
+      reason = `Held the full ${target} s in ${cfg.hold.sessionsToGrow} sessions running, so the hold goes to ${grown} s.`;
+    } else reason = `Held the full ${target} s in ${cfg.hold.sessionsToGrow} sessions running. This pose stays at ${target} s (its limit).`;
+  }
+  return {
+    state: { ...state, repMax, next, last: performed, topStreak, failureStreak: 0, lastSessionDate: session.date, pendingCommands: commands, pendingReason: reason },
+    ratio,
+    topOfRange: full,
+    commands,
+    reason,
+  };
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Performance -> progression (run once, when a session ends)
 // ─────────────────────────────────────────────────────────────────────────────
@@ -281,19 +345,29 @@ export function evaluateSession(
     };
   }
 
+  if (meta.holdSeconds) return evaluateHold(state, session, meta, cfg);
+
   const next = { ...state.next, weightKg: weight };
   let { topStreak, failureStreak, successCycles, declineStreak, stagnantSessions } = state;
   const commands: Command[] = [];
   let reason = '';
+  let ladder: SessionEvaluation['ladder'];
 
-  const failed = ratio < cfg.performance.failBelow;
+  // On a ladder, "under the bottom of the range" on every set counts as a miss too.
+  const belowBottom = meta.ladder === true && session.reps.length > 0 && session.reps.every((r) => r < state.repMin);
+  const failed = ratio < cfg.performance.failBelow || belowBottom;
   failureStreak = failed ? failureStreak + 1 : 0;
   declineStreak = ratio < cfg.performance.holdAt ? declineStreak + 1 : 0;
 
   if (failed) {
     topStreak = 0;
     stagnantSessions += 1;
-    if (failureStreak >= cfg.failuresForDeload) {
+    if (meta.ladder && meta.easierName && !meta.loadable && failureStreak >= cfg.ladder.missesToStepDown) {
+      commands.push('STEP_DOWN_LADDER');
+      ladder = { direction: 'down', toName: meta.easierName };
+      reason = `Under ${state.repMin} reps ${cfg.ladder.missesToStepDown} sessions running, so next time is ${meta.easierName}, an easier step on the same ladder.`;
+      failureStreak = 0;
+    } else if (failureStreak >= cfg.failuresForDeload) {
       if (meta.loadable && weight !== null) {
         // A deload must come down: on a light weight, 5% rounds back to the same number, so it steps down one notch instead.
         let lighter = roundTo(weight * (1 - cfg.deloadFraction), cfg.deloadRoundKg);
@@ -336,6 +410,12 @@ export function evaluateSession(
             commands.push('INCREASE_WEIGHT');
             reason = `Top of range ${cfg.topStreakForWeightUp} sessions running (${fmtKg(weight)} x ${state.repMax}), so the weight goes to ${fmtKg(next.weightKg)} and reps restart at ${state.repMin}.`;
           }
+        } else if (meta.ladder && meta.harderName) {
+          // Climb: the next session starts the harder move at the bottom of its range (see ladderStartState).
+          next.repTarget = state.repMax;
+          commands.push('CLIMB_LADDER');
+          ladder = { direction: 'up', toName: meta.harderName };
+          reason = `${state.repMax} clean reps ${cfg.topStreakForWeightUp} sessions running, so next time is ${meta.harderName}, one rung up.`;
         } else if (meta.hasHarderVariation) {
           next.repTarget = state.repMax;
           commands.push('SUGGEST_HARDER_VARIATION');
@@ -385,7 +465,7 @@ export function evaluateSession(
   }
 
   // Too hard: any progression is cancelled for one session; failures and decreases already stand.
-  const PROGRESSIONS: Command[] = ['INCREASE_WEIGHT', 'INCREASE_SETS', 'INCREASE_REPS', 'SUGGEST_HARDER_VARIATION'];
+  const PROGRESSIONS: Command[] = ['INCREASE_WEIGHT', 'INCREASE_SETS', 'INCREASE_REPS', 'SUGGEST_HARDER_VARIATION', 'CLIMB_LADDER'];
   if (session.feel === 'too_hard' && commands.some((c) => PROGRESSIONS.includes(c))) {
     return {
       state: {
@@ -421,6 +501,7 @@ export function evaluateSession(
     topOfRange: top,
     commands,
     reason,
+    ...(ladder ? { ladder } : {}),
   };
 }
 

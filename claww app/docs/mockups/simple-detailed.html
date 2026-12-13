@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLAWW · Simple and Detailed (mockup)</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#050505;--card:#151517;--fg:#fff;--gray:#A1A1AA;--muted:#9A9AA3;--border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.14);
+    --blue:#3B82F6;--blueDim:rgba(59,130,246,.14);--blueBorder:rgba(59,130,246,.30);--green:#22C55E;--purple:#A855F7}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#000;color:var(--fg);font-family:Inter,system-ui,sans-serif;padding:32px 24px 64px;-webkit-font-smoothing:antialiased}
+  .intro{max-width:1180px;margin:0 auto 28px}
+  .intro h1{font-size:28px;font-weight:800;letter-spacing:-.02em}
+  .intro p{color:var(--gray);font-size:15px;line-height:1.55;max-width:76ch;margin-top:8px}
+  .intro p b{color:var(--fg)}
+  h3.pair{max-width:1180px;margin:36px auto 14px;font-size:18px;font-weight:800}
+  .row{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;max-width:1180px;margin:0 auto}
+  .col{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .tag{font-size:12px;font-weight:700;color:var(--muted)}
+  .cap{width:340px;color:var(--gray);font-size:13.5px;line-height:1.5}
+  .cap b{color:var(--fg)}
+  .phone{width:340px;height:640px;border-radius:42px;background:var(--bg);border:1px solid #222;position:relative;overflow:hidden}
+  .status{height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:12px;font-weight:700;color:#ddd}
+  .scroll{position:absolute;top:34px;left:0;right:0;bottom:0;padding:0 16px}
+  .pen{font-family:Caveat,cursive;font-size:20px;color:#ececf1;line-height:1.05}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:14px;margin-bottom:10px}
+  .lbl{font-size:11px;font-weight:700;color:var(--muted)}
+  .big{font-size:34px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .mid{font-size:20px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .sub{font-size:12.5px;color:var(--muted)}
+  .hdr{display:flex;justify-content:space-between;align-items:center;padding:6px 0 12px;font-size:12.5px;color:var(--muted)}
+  .hdr b{color:var(--fg);font-size:15px}
+  .seg{display:flex;gap:4px;margin-bottom:14px}.seg i{flex:1;height:4px;border-radius:2px;background:#26262b}.seg i.on{background:var(--blue)}
+  .ex{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .meta{font-size:12.5px;color:var(--muted);margin:3px 0 12px}
+  .set{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;border:1px solid var(--border);margin-bottom:6px;font-size:14px;font-variant-numeric:tabular-nums}
+  .set .n{width:44px;color:var(--muted);font-size:12.5px}.set .v{flex:1;font-weight:700}.set .h{font-size:11px;color:var(--muted)}
+  .set.now{background:var(--blueDim);border-color:var(--blueBorder)}
+  .tick{width:26px;height:26px;border-radius:13px;border:1.5px solid var(--border2);display:grid;place-items:center;font-size:13px}
+  .tick.d{background:var(--green);border-color:var(--green);color:#000;font-weight:900}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#101012;border-top:1px solid var(--border2);border-radius:26px 26px 0 0;padding:14px 16px 18px}
+  .steps{display:flex;gap:10px;margin-bottom:10px}
+  .step{flex:1;background:#1a1a1e;border-radius:16px;padding:8px;display:flex;align-items:center;justify-content:space-between}
+  .step .pm{width:36px;height:36px;border-radius:18px;background:#26262b;display:grid;place-items:center;font-size:18px;font-weight:700}
+  .step .c{text-align:center}.step b{display:block;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}.step span{font-size:11px;color:var(--muted)}
+  .dial{flex:1;background:#1a1a1e;border-radius:16px;padding:8px 8px 9px;text-align:center;user-select:none;touch-action:none;cursor:ew-resize}
+  .du{font-size:11px;color:var(--muted)}
+  .dv{display:block;font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1;transition:transform .08s}
+  .dv.tk{transform:translateY(-2px)}
+  .slot{position:relative;height:30px;margin-top:6px;border-radius:15px;background:#050506;box-shadow:inset 0 2px 5px rgba(0,0,0,.9),inset 0 -1px 0 rgba(255,255,255,.06);overflow:hidden;padding:3px 6px}
+  .drum{height:100%;border-radius:12px;background-image:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.35) 18%,rgba(255,255,255,.10) 50%,rgba(0,0,0,.35) 82%,rgba(0,0,0,.92) 100%),repeating-linear-gradient(90deg,#3a3a42 0 2px,#17171b 2px 9px);background-size:100% 100%,9px 100%;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+  .notch{position:absolute;left:50%;top:3px;bottom:3px;width:2px;margin-left:-1px;background:var(--blue);border-radius:1px;box-shadow:0 0 8px var(--blue)}
+  .dial:active .slot{box-shadow:inset 0 2px 5px rgba(0,0,0,.9),0 0 0 1.5px var(--blueBorder)}
+  .exrow{display:flex;gap:12px;align-items:center}
+  .chips{display:flex;gap:6px;margin-bottom:10px;align-items:center;flex-wrap:wrap}
+  .chip{font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--border2);color:#ddd}
+  .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn{background:var(--blue);border-radius:18px;padding:14px;text-align:center;font-weight:800;font-size:15px}
+  .new{outline:1.5px dashed rgba(168,85,247,.7);outline-offset:3px;border-radius:12px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .stat{background:#1a1a1e;border-radius:14px;padding:10px}.stat b{display:block;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+  .up{color:var(--green);font-weight:700}
+  .seg2{display:flex;background:#0c0c0e;border-radius:14px;padding:4px;gap:4px;margin-top:10px}
+  .seg2 div{flex:1;text-align:center;padding:9px;border-radius:11px;font-size:13px;font-weight:700;color:var(--muted)}
+  .seg2 .on{background:var(--blue);color:#fff}
+  svg{display:block}
+  .note{max-width:1180px;margin:40px auto 0;color:var(--gray);font-size:14.5px;line-height:1.6}
+  .note h3{color:var(--fg);font-size:18px;margin-bottom:8px}
+  .note li{margin:4px 0 4px 20px}
+  .note b{color:var(--fg)}
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>Simple and Detailed</h1>
+  <p><b>Simple</b> shows one number and one cue per card. <b>Detailed</b> adds reps in reserve, volume and estimated max. People who have trained for under 12 months start on Simple. Everyone can switch in Settings.</p>
+  <p><b>New idea, "hold to peek":</b> on Simple, hold any number card and its Detailed version slides in. Let go and it goes back. A curious beginner can see the extra numbers without changing a setting, and nothing is ever hidden for good. Dashed purple outlines mark what only Detailed shows.</p>
+</div>
+
+<h3 class="pair">1 · Workout player</h3>
+<div class="row">
+  <div class="col"><div class="tag">SIMPLE</div>
+    <div class="phone"><div class="status"><span>6:12</span><span>●●● 84</span></div><div class="scroll">
+      <div class="hdr"><span>✕</span><b>Push A</b><span>☰</span></div>
+      <div class="seg"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      <div class="exrow"><div><div class="ex">Bench press</div><div class="meta" style="margin-bottom:0">Chest · 4 sets</div><div class="sub" style="font-size:11px">Chest, a little shoulders and triceps</div></div><div style="margin-left:auto"><svg width="46" height="58" viewBox="0 0 46 58"><circle cx="23" cy="8" r="6" fill="#2a2a30"/><rect x="9" y="16" width="28" height="30" rx="9" fill="#2a2a30"/><rect x="2" y="18" width="7" height="22" rx="3.5" fill="#2a2a30"/><rect x="37" y="18" width="7" height="22" rx="3.5" fill="#2a2a30"/><ellipse cx="17" cy="24" rx="6" ry="5" fill="#3B82F6"/><ellipse cx="29" cy="24" rx="6" ry="5" fill="#3B82F6"/><ellipse cx="9" cy="21" rx="2.5" ry="3" fill="rgba(59,130,246,.45)"/><ellipse cx="37" cy="21" rx="2.5" ry="3" fill="rgba(59,130,246,.45)"/><rect x="13" y="47" width="8" height="10" rx="3" fill="#2a2a30"/><rect x="25" y="47" width="8" height="10" rx="3" fill="#2a2a30"/></svg></div></div><div style="height:12px"></div>
+      <div class="set"><span class="n">Set 1</span><span class="v">60 kg × 8</span><span class="tick d">✓</span></div>
+      <div class="set now"><span class="n">Set 2</span><span class="v">60 kg × 8</span><span class="h">now</span><span class="tick"></span></div>
+      <div class="set"><span class="n">Set 3</span><span class="v">60 kg × 8</span><span class="tick"></span></div>
+      <div class="set"><span class="n">Set 4</span><span class="v">60 kg × 8</span><span class="tick"></span></div>
+      <div class="sheet">
+        <div class="pen" style="margin-bottom:8px">Same as last time. Smooth reps.</div>
+        <div class="steps"><div class="dial" data-v="60" data-step="2.5"><span class="du">kg</span><b class="dv">60</b><div class="slot"><div class="drum"></div><i class="notch"></i></div></div><div class="dial" data-v="8" data-step="1"><span class="du">reps</span><b class="dv">8</b><div class="slot"><div class="drum"></div><i class="notch"></i></div></div></div>
+        <div class="btn">Done · set 2</div>
+      </div>
+    </div></div>
+    <div class="cap">The plan's number and <b>one cue</b>. The worked muscle is lit on the little body to the right of the name (blue is the main muscle, faint is the helpers). <b>Changing reps or kg works the same in both modes:</b> roll the drum under each number (try it with the mouse). Each step clicks, a flick rolls further, and a tap on the left or right half is one step. Later sets take the new weight. Tap any set row to change a set you already logged. A tick logs the set as planned. Hidden here: the rep range, the "reps left" chip and volume.</div>
+  </div>
+  <div class="col"><div class="tag">DETAILED</div>
+    <div class="phone"><div class="status"><span>6:12</span><span>●●● 84</span></div><div class="scroll">
+      <div class="hdr"><span>✕</span><b>Push A</b><span>☰</span></div>
+      <div class="seg"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      <div class="exrow"><div><div class="ex">Bench press</div><div class="meta" style="margin-bottom:0">Chest · 4 sets of <span class="new">6–8</span> · rest 2:30 <span class="new">· 480 kg volume</span></div><div class="sub" style="font-size:11px">Chest, a little shoulders and triceps</div></div><div style="margin-left:auto"><svg width="46" height="58" viewBox="0 0 46 58"><circle cx="23" cy="8" r="6" fill="#2a2a30"/><rect x="9" y="16" width="28" height="30" rx="9" fill="#2a2a30"/><rect x="2" y="18" width="7" height="22" rx="3.5" fill="#2a2a30"/><rect x="37" y="18" width="7" height="22" rx="3.5" fill="#2a2a30"/><ellipse cx="17" cy="24" rx="6" ry="5" fill="#3B82F6"/><ellipse cx="29" cy="24" rx="6" ry="5" fill="#3B82F6"/><ellipse cx="9" cy="21" rx="2.5" ry="3" fill="rgba(59,130,246,.45)"/><ellipse cx="37" cy="21" rx="2.5" ry="3" fill="rgba(59,130,246,.45)"/><rect x="13" y="47" width="8" height="10" rx="3" fill="#2a2a30"/><rect x="25" y="47" width="8" height="10" rx="3" fill="#2a2a30"/></svg></div></div><div style="height:12px"></div>
+      <div class="set"><span class="n">Set 1</span><span class="v">60 kg × 8</span><span class="h new">2 left</span><span class="tick d">✓</span></div>
+      <div class="set now"><span class="n">Set 2</span><span class="v">60 kg × 8</span><span class="h">top of range</span><span class="tick"></span></div>
+      <div class="set"><span class="n">Set 3</span><span class="v">60 kg × 8</span><span class="tick"></span></div>
+      <div class="set"><span class="n">Set 4</span><span class="v">60 kg × 8</span><span class="tick"></span></div>
+      <div class="sheet">
+        <div class="steps"><div class="dial" data-v="60" data-step="2.5"><span class="du">kg</span><b class="dv">60</b><div class="slot"><div class="drum"></div><i class="notch"></i></div></div><div class="dial" data-v="8" data-step="1"><span class="du">reps</span><b class="dv">8</b><div class="slot"><div class="drum"></div><i class="notch"></i></div></div></div>
+        <div class="chips new"><span class="sub">Reps left</span><span class="chip">0</span><span class="chip">1</span><span class="chip on">2</span><span class="chip">3+</span></div>
+        <div class="btn">Done · set 2</div>
+      </div>
+    </div></div>
+    <div class="cap">The player as it is today: rep range, volume, a "reps left" chip that feeds the engine, and a "reps left" note on each logged set.</div>
+  </div>
+</div>
+
+<h3 class="pair">2 · Session complete</h3>
+<div class="row">
+  <div class="col"><div class="tag">SIMPLE</div>
+    <div class="phone"><div class="status"><span>7:05</span><span>●●● 80</span></div><div class="scroll">
+      <div class="card" style="background:linear-gradient(160deg,#1d4ed8,#1e3a8a);border:0;margin-top:10px">
+        <div class="lbl" style="color:#cfe0ff">Push A · done</div>
+        <div class="big">16 of 16 sets</div>
+        <div class="pen" style="margin-top:6px">Next time bench goes up 2.5 kg.</div>
+      </div>
+      <div class="card"><div class="lbl">New best</div><div class="mid">Bench press 60 kg × 8</div><div class="sub">2 more reps than last time</div></div>
+      <div class="card"><div class="lbl">How did that feel?</div><div class="chips" style="margin:10px 0 0"><span class="chip">Too easy</span><span class="chip on">Just right</span><span class="chip">Too hard</span></div></div>
+      <div class="btn" style="margin-top:14px">Done</div>
+    </div></div>
+    <div class="cap">The headline is <b>sets done</b>, the thing a beginner controls, plus one cue for next time. The new best uses real reps and kg.</div>
+  </div>
+  <div class="col"><div class="tag">DETAILED</div>
+    <div class="phone"><div class="status"><span>7:05</span><span>●●● 80</span></div><div class="scroll">
+      <div class="card" style="background:linear-gradient(160deg,#1d4ed8,#1e3a8a);border:0;margin-top:10px">
+        <div class="lbl" style="color:#cfe0ff">Push A · done</div>
+        <div class="big new">7,240 kg</div>
+        <div class="sub" style="color:#cfe0ff">volume <span class="up">+6 %</span> on last Push A</div>
+      </div>
+      <div class="stats" style="margin-bottom:10px"><div class="stat"><span class="sub">Sets</span><b>16 / 16</b></div><div class="stat"><span class="sub">Time</span><b>52 min</b></div><div class="stat"><span class="sub">Est. kcal</span><b>310</b></div><div class="stat new"><span class="sub">Avg reps left</span><b>1.8</b></div></div>
+      <div class="card"><div class="lbl">New best</div><div class="mid">Bench press 60 kg × 8</div><div class="sub new">Est. max 74 kg, up from 71</div></div>
+      <div class="card"><div class="lbl">How did that feel?</div><div class="chips" style="margin:10px 0 0"><span class="chip">Too easy</span><span class="chip on">Just right</span><span class="chip">Too hard</span></div></div>
+    </div></div>
+    <div class="cap">Today's card, plus average reps left and the change in estimated max.</div>
+  </div>
+</div>
+
+<h3 class="pair">3 · Progress, strength card</h3>
+<div class="row">
+  <div class="col"><div class="tag">SIMPLE</div>
+    <div class="phone"><div class="status"><span>9:30</span><span>●●● 71</span></div><div class="scroll">
+      <div style="padding:6px 0 12px;font-size:22px;font-weight:800">Progress</div>
+      <div class="card"><div class="lbl">Bench press</div><div class="big">60 kg</div><div class="sub"><span class="up">Up 5 kg</span> in 6 weeks</div>
+        <svg width="280" height="70" viewBox="0 0 280 70"><polyline points="0,58 46,52 92,52 138,40 184,34 230,26 276,18" fill="none" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/></svg>
+        <div class="sub" style="margin-top:4px">Your heaviest set each week</div></div>
+      <div class="card"><div class="lbl">Squat</div><div class="big">80 kg</div><div class="sub">Held for 2 weeks, normal before a jump</div></div>
+      <div class="card" style="opacity:.55"><div class="sub">Hold a card to see est. max and sets per muscle</div></div>
+    </div></div>
+    <div class="cap">The line is the <b>heaviest set you did</b>, a number you can check in the gym. The cue names the trend in plain words.</div>
+  </div>
+  <div class="col"><div class="tag">DETAILED</div>
+    <div class="phone"><div class="status"><span>9:30</span><span>●●● 71</span></div><div class="scroll">
+      <div style="padding:6px 0 12px;font-size:22px;font-weight:800">Progress</div>
+      <div class="card"><div class="lbl">Bench press · <span class="new">est. max</span></div><div class="big">74 kg</div><div class="sub"><span class="up">+6 kg</span> in 6 weeks · top set 60 × 8</div>
+        <svg width="280" height="70" viewBox="0 0 280 70"><polyline points="0,58 46,50 92,48 138,38 184,33 230,24 276,16" fill="none" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <div class="card new"><div class="lbl">Sets per muscle this week</div>
+        <div style="display:grid;grid-template-columns:70px 1fr 28px;gap:6px 8px;align-items:center;margin-top:8px;font-size:12px">
+          <span>Chest</span><i style="height:8px;border-radius:4px;background:#3B82F6;width:100%"></i><span>12</span>
+          <span>Back</span><i style="height:8px;border-radius:4px;background:#3B82F6;width:84%"></i><span>10</span>
+          <span>Legs</span><i style="height:8px;border-radius:4px;background:#3B82F6;width:50%"></i><span>6</span>
+        </div></div>
+    </div></div>
+    <div class="cap">The current Tracker: estimated max (Epley) and weekly sets per muscle against the target.</div>
+  </div>
+</div>
+
+<h3 class="pair">4 · The switch</h3>
+<div class="row">
+  <div class="col"><div class="tag">SETTINGS</div>
+    <div class="phone" style="height:360px"><div class="status"><span>9:31</span><span>●●● 71</span></div><div class="scroll">
+      <div style="padding:6px 0 12px;font-size:22px;font-weight:800">Settings</div>
+      <div class="card"><div style="font-weight:700">Numbers</div>
+        <div class="seg2"><div class="on">Simple</div><div>Detailed</div></div>
+        <div class="sub" style="margin-top:10px">Simple shows one number and one cue per card. Detailed adds reps left, volume and estimated max. Hold any card to peek.</div></div>
+    </div></div>
+    <div class="cap">Saved on the profile, so it follows you to a new phone. Changing it updates every screen right away.</div>
+  </div>
+  <div class="col"><div class="tag">HOLD TO PEEK (SIMPLE)</div>
+    <div class="phone" style="height:360px"><div class="status"><span>7:05</span><span>●●● 80</span></div><div class="scroll">
+      <div class="card" style="background:linear-gradient(160deg,#1d4ed8,#1e3a8a);border:0;margin-top:10px;transform:scale(.97);box-shadow:0 0 0 2px rgba(255,255,255,.25)">
+        <div class="lbl" style="color:#cfe0ff">Push A · done · holding</div>
+        <div class="big">7,240 kg</div>
+        <div class="sub" style="color:#cfe0ff">volume <span class="up">+6 %</span> · avg 1.8 reps left</div>
+      </div>
+      <div class="sub" style="text-align:center;margin-top:8px">Let go to return to "16 of 16 sets"</div>
+    </div></div>
+    <div class="cap">The card shrinks a little and shows the Detailed numbers in place, with no new screen and no setting changed. Reduce motion swaps it with a fade.</div>
+  </div>
+</div>
+
+<div class="note">
+  <h3>The drum dial (replaces − / +)</h3>
+  <ul>
+    <li><b>Shape:</b> a ribbed roller lying sideways in a recessed slot, with dark edges and a lit middle so it reads as a 3D cylinder (reference: "3D dark orange knob" on Pinterest, saved in <code>dial-refs/</code>). It fits inside the existing kg and reps boxes, which keep their size.</li>
+    <li><b>Feel:</b> a light haptic tick on every step (2.5 kg, or 1 rep), the number lifts a hair on each tick, a flick carries on and settles on a clean step, and the drum follows the finger 1:1 with no lag (Reanimated on the UI thread).</li>
+    <li><b>Control:</b> a slow drag moves one step at a time, and a tap on either half is ±1. Rolling past the plan's value gives a stronger tick, so you can feel "back to plan".</li>
+    <li><b>Access:</b> screen readers get "adjustable" with increase and decrease. Reduce motion turns off the flick, so steps only move under the finger.</li>
+  </ul>
+  <h3>What changes, and what stays</h3>
+  <ul>
+    <li><b>Simple hides:</b> the "reps left" chip and notes, rep ranges, volume (player, session complete, past days, Profile's "kg lifted"), estimated max, and sets per muscle.</li>
+    <li><b>Both modes keep:</b> the worked-muscle figure, the drum dial for kg and reps, tapping a set to change it, sets, kg × reps, rest timer, plates, warm-ups, pen marks, rings, Steps, Burned, Streak and recovery. Home's tiles already show one number each, so Home doesn't change.</li>
+    <li><b>Engine trade-off:</b> without the "reps left" chip the engine gets no reps-left data from Simple users. It already handles a missing value. "How did that feel?" stays in both modes as the signal Simple users still give.</li>
+    <li><b>Default:</b> under 12 months of training starts on Simple, from <code>profiles.training_months</code>. A chosen mode is saved and never changed by the app afterwards.</li>
+    <li><b>Out of scope:</b> no per-card setting and no third mode.</li>
+  </ul>
+</div>
+<script>
+// Drum dial: drag sideways rolls the drum; every 18 px is one step with a tick; a flick keeps rolling and settles; tap left or right half = one step.
+document.querySelectorAll('.dial').forEach(d=>{
+  const drum=d.querySelector('.drum'),out=d.querySelector('.dv'),step=+d.dataset.step,PX=18;
+  let v=+d.dataset.v,pos=0,last=0,x0=0,lastX=0,lastT=0,vel=0,moved=false,raf;
+  const fmt=n=>step<1?String(+n.toFixed(1)):String(Math.round(n));
+  const show=()=>{drum.style.backgroundPosition='0 0,'+pos+'px 0';const k=Math.round(pos/PX);if(k!==last){v=Math.max(0,v+(k-last)*step);last=k;out.textContent=fmt(v);out.classList.add('tk');setTimeout(()=>out.classList.remove('tk'),80);navigator.vibrate&&navigator.vibrate(4)}};
+  d.addEventListener('pointerdown',e=>{cancelAnimationFrame(raf);d.setPointerCapture(e.pointerId);x0=lastX=e.clientX;lastT=performance.now();moved=false;vel=0});
+  d.addEventListener('pointermove',e=>{if(!d.hasPointerCapture(e.pointerId))return;const dx=e.clientX-lastX,t=performance.now();if(Math.abs(e.clientX-x0)>6)moved=true;vel=dx/Math.max(1,t-lastT)*1000;lastX=e.clientX;lastT=t;pos+=dx;show()});
+  d.addEventListener('pointerup',e=>{
+    if(!moved){const r=d.getBoundingClientRect();pos+=(e.clientX<r.left+r.width/2?-PX:PX);show();return}
+    const target=Math.round((pos+Math.max(-4*PX,Math.min(4*PX,vel*0.08)))/PX)*PX; // a flick adds at most 4 steps
+    const go=()=>{pos+=(target-pos)*0.18;show();if(Math.abs(target-pos)>0.5)raf=requestAnimationFrame(go);else{pos=target;show()}};go();
+  });
+});
+</script>
+</body>
+</html>

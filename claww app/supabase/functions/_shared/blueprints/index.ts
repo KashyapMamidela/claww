@@ -4671,3 +4671,392 @@ export const BLUEPRINTS: Blueprint[] = [
     ]
   }
 ];
+
+// Task 9: yoga and mobility weeks from flow/*.json (timed holds), picked by the training mode, never by pickBlueprint.
+export const FLOW_BLUEPRINTS: Blueprint[] = [
+  {
+    "id": "flow-mobility",
+    "version": 1,
+    "reviewed": false,
+    "flow": true,
+    "title": "Mobility days, timed holds",
+    "goal": "general",
+    "place": "none",
+    "daysPerWeek": 2,
+    "minMonths": 0,
+    "split": "FLOW",
+    "rationale": "Short mobility sessions for the days between strength days: each joint area gets timed stretches and releases.",
+    "days": [
+      {
+        "name": "Mobility, hips and spine",
+        "slots": [
+          {
+            "pattern": "mobility",
+            "role": "main",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "mobility",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "mobility",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "mobility",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "mobility",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "mobility",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          }
+        ]
+      },
+      {
+        "name": "Mobility, shoulders and legs",
+        "slots": [
+          {
+            "pattern": "mobility",
+            "role": "main",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "mobility",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "mobility",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "mobility",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "mobility",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "mobility",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flow-yoga",
+    "version": 1,
+    "reviewed": false,
+    "flow": true,
+    "title": "Yoga and mobility, timed holds",
+    "goal": "general",
+    "place": "none",
+    "daysPerWeek": 3,
+    "minMonths": 0,
+    "split": "FLOW",
+    "rationale": "Poses held for time, a warm-up first and a long rest pose last. Holds grow 5 s at a time once they feel easy.",
+    "days": [
+      {
+        "name": "Open the hips",
+        "slots": [
+          {
+            "pattern": "mobility",
+            "role": "main",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "yoga",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "yoga",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "yoga",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "mobility",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "yoga",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          }
+        ]
+      },
+      {
+        "name": "Spine and shoulders",
+        "slots": [
+          {
+            "pattern": "mobility",
+            "role": "main",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "yoga",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "yoga",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "yoga",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "mobility",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "yoga",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          }
+        ]
+      },
+      {
+        "name": "Full flow",
+        "slots": [
+          {
+            "pattern": "yoga",
+            "role": "main",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "yoga",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "yoga",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "yoga",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "mobility",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          },
+          {
+            "pattern": "yoga",
+            "role": "accessory",
+            "sets": 2,
+            "repRange": [
+              30,
+              60
+            ],
+            "rir": 0,
+            "restSec": 15
+          }
+        ]
+      }
+    ]
+  }
+];

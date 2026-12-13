@@ -6,8 +6,8 @@ import { useLocalSearchParams, useRouter } from 'expo-router';
 import { COLORS, FONT, BG, bg } from '../lib/theme';
 import { useAppState } from '../lib/appState';
 import { basicsSummary, hasBasics, profileBasics, useProfile } from '../lib/profile';
-import { saveWorkoutIntake, type Equipment, type Goal, type SplitPreference, type WorkoutIntensity } from '../lib/data';
-import { INJURY_PARTS, SEEK_HELP_LINE, SEVERITIES, SPLIT_BLURBS, SPLIT_DAYS, SPLIT_IDS, SPLIT_LABELS, cleanTrainStyles, type Injury, type InjuryPart, type Severity, type Split } from '../lib/engine';
+import { saveWorkoutIntake, type Goal, type SplitPreference, type WorkoutIntensity } from '../lib/data';
+import { INJURY_PARTS, SEEK_HELP_LINE, SEVERITIES, SPLIT_BLURBS, SPLIT_DAYS, SPLIT_IDS, SPLIT_LABELS, cleanTrainStyles, equipmentForMode, resolveTrainMode, type Injury, type InjuryPart, type Severity, type Split, type TrainMode } from '../lib/engine';
 import { planCard, planBarLine } from '../lib/planCard';
 import { knownWorkoutSteps, stepStates, workoutStepIds } from '../lib/journey';
 import { checkBodyStat, parseBodyNumber } from '../lib/bodyStats';
@@ -41,10 +41,13 @@ const GOALS: { value: Goal; title: string; sub: string; icon: string }[] = [
   { value: 'maintenance', title: 'Stay fit', sub: 'Feel good, move well', icon: 'heart' },
 ];
 
-const PLACES: { value: Equipment; label: string }[] = [
-  { value: 'gym', label: 'Gym' },
-  { value: 'home', label: 'Home, with dumbbells' },
-  { value: 'none', label: 'No equipment' },
+// Task 9: one question, five answers. It takes the place of "Where you train"; equipment is written from it for older readers.
+const MODES: { value: TrainMode; title: string; sub: string; icon: string }[] = [
+  { value: 'gym', title: 'Gym', sub: 'Machines, barbells, everything', icon: 'dumbbell' },
+  { value: 'home', title: 'Home', sub: 'With what you own', icon: 'home' },
+  { value: 'calisthenics', title: 'Calisthenics', sub: 'Your body, climb harder moves', icon: 'trending-up' },
+  { value: 'yoga', title: 'Yoga and mobility', sub: 'Timed holds and flows', icon: 'flower-2' },
+  { value: 'mixed', title: 'Mixed', sub: 'Strength days and mobility days', icon: 'repeat' },
 ];
 
 const HOME_KIT: { value: string; label: string }[] = [
@@ -124,7 +127,8 @@ export default function WorkoutSetup() {
   const [weight, setWeight] = useState('');
   const [goal, setGoal] = useState<Goal>('muscle_gain');
   const [days, setDays] = useState(4);
-  const [place, setPlace] = useState<Equipment>('gym');
+  const [mode, setMode] = useState<TrainMode>('gym');
+  const place = equipmentForMode(mode);
   const [ownedKit, setOwnedKit] = useState<string[]>([]);
   const [months, setMonths] = useState(12);
   const [minutes, setMinutes] = useState<Minutes>('60');
@@ -143,7 +147,7 @@ export default function WorkoutSetup() {
     setSeeded(true);
     setAnswered(knownWorkoutSteps(profile));
     setGoal(goalFromProfile(profile.goal));
-    if (profile.equipment) setPlace(profile.equipment);
+    if (profile.equipment) setMode(resolveTrainMode(profile.equipment, profile.personalization_profile?.workoutDefaults?.mode));
     setOwnedKit((profile.personalization_profile as { equipment?: string[] } | null)?.equipment ?? []);
     const m = profile.training_months ?? (profile.experience_level === 'beginner' ? 0 : profile.experience_level === 'advanced' ? 36 : 12);
     setMonths(experienceOf(m) === 'new' ? 0 : experienceOf(m) === 'mid' ? 12 : 36);
@@ -159,8 +163,8 @@ export default function WorkoutSetup() {
   }, [seeded, loading, profile]);
 
   const card = useMemo(
-    () => planCard({ goal, equipment: place, daysPerWeek: days, trainingMonths: months, sessionMinutes: Number(minutes), injuries, styles, split, intensity }),
-    [goal, place, days, months, minutes, injuries, styles, split, intensity]
+    () => planCard({ goal, equipment: place, daysPerWeek: days, trainingMonths: months, sessionMinutes: Number(minutes), injuries, styles, split, intensity, mode }),
+    [goal, place, mode, days, months, minutes, injuries, styles, split, intensity]
   );
 
   const showInputs = (!known && !loading) || basicsDirty;
@@ -176,7 +180,7 @@ export default function WorkoutSetup() {
   };
   const injuryOf = (part: InjuryPart) => injuries.find((i) => i.part === part);
 
-  const ids = workoutStepIds(inOnboarding, place);
+  const ids = workoutStepIds(inOnboarding, place, true);
   const states = stepStates(ids, answered, editingStep);
   const remaining = ids.filter((i) => !answered.has(i)).length;
   const done = (id: string) => {
@@ -194,7 +198,8 @@ export default function WorkoutSetup() {
       weight: showInputs ? parseBodyNumber(weight) ?? undefined : undefined,
       goal,
       equipment: place,
-      ownedEquipment: place === 'home' ? ownedKit : undefined,
+      mode,
+      ownedEquipment: place === 'home' ? ownedKit : mode === 'calisthenics' ? ownedKit.filter((q) => q === 'pull_up_bar') : undefined,
       daysPerWeek: days,
       trainingMonths: months,
       sessionMinutes: Number(minutes),
@@ -287,13 +292,33 @@ export default function WorkoutSetup() {
                     </View>
                   ) };
                 case 'place':
-                  return { ...base, title: 'Where you train', summary: PLACES.find((p) => p.value === place)?.label ?? null, body: (
-                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-                      {PLACES.map((p) => (
-                        <Chip key={p.value} active={place === p.value} accent={A} accentDeep={COLORS.blueDeep} onPress={() => { setPlace(p.value); done('place'); }}>
-                          {p.label}
-                        </Chip>
-                      ))}
+                  return { ...base, title: 'How do you train?', doneTitle: 'Train by', summary: MODES.find((m) => m.value === mode)?.title ?? null, body: (
+                    <View style={{ gap: 8 }} accessibilityRole="radiogroup">
+                      {MODES.map((m) => {
+                        const on = mode === m.value;
+                        return (
+                          <View key={m.value}>
+                            <PressScale onPress={() => { setMode(m.value); done('place'); }} accessibilityRole="radio" accessibilityState={{ selected: on }} accessibilityLabel={`${m.title}. ${m.sub}`}>
+                              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 18, borderWidth: 1, borderColor: on ? 'rgba(59,130,246,0.30)' : COLORS.border, backgroundColor: on ? 'rgba(59,130,246,0.14)' : COLORS.card }}>
+                                <View style={{ width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? 'rgba(59,130,246,0.25)' : '#1f1f24' }}>
+                                  <Icon name={m.icon} size={17} color={on ? '#fff' : A} />
+                                </View>
+                                <View style={{ flex: 1 }}>
+                                  <Text style={{ color: COLORS.fg, fontSize: 15, fontFamily: BG[800] }}>{m.title}</Text>
+                                  <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>{m.sub}</Text>
+                                </View>
+                              </View>
+                            </PressScale>
+                            {on && m.value === 'calisthenics' ? (
+                              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 8, marginLeft: 46 }}>
+                                <Chip active={ownedKit.includes('pull_up_bar')} accent={A} accentDeep={COLORS.blueDeep} onPress={() => setOwnedKit((prev) => (prev.includes('pull_up_bar') ? prev.filter((x) => x !== 'pull_up_bar') : [...prev, 'pull_up_bar']))}>
+                                  I have a pull-up bar
+                                </Chip>
+                              </View>
+                            ) : null}
+                          </View>
+                        );
+                      })}
                     </View>
                   ) };
                 case 'equipment':

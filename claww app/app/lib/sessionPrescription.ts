@@ -89,14 +89,17 @@ export interface PrescribeDayInput {
   lastWeights?: Record<string, number>;
   /** NG PHASE 11: lowercase names the user chose "Use my old plan" for today: they get the plan's numbers, not the engine's. */
   keepPlan?: ReadonlySet<string>;
+  /** Task 9: the user trains calisthenics or mixed, so an unloaded move climbs its ladder instead of only suggesting a harder one. */
+  ladder?: boolean;
 }
 
 export function isManaged(entry: CatalogEntry | null): boolean {
   return !!entry && entry.modality === 'strength' && entry.primaryMuscle !== null && entry.loadable !== null;
 }
 
-export function metaFor(entry: CatalogEntry): ExerciseMeta {
+export function metaFor(entry: CatalogEntry, ladder = false): ExerciseMeta {
   return {
+    ...(ladder && entry.loadable !== true ? { ladder: true, harderName: entry.harderVariationName ?? null, easierName: entry.easierVariationName ?? null } : {}),
     name: entry.name,
     loadable: entry.loadable === true,
     incrementKg: entry.loadIncrementKg,
@@ -137,7 +140,7 @@ export function prescribeDay(input: PrescribeDayInput): PrescribedExercise[] {
       };
     }
     const e = entry as CatalogEntry;
-    const meta = metaFor(e);
+    const meta = metaFor(e, input.ladder);
     const stored = input.progress[catalogKey(ex.name)];
     const isNew = !stored;
     const state = stored ?? newStateFor(ex, e, input.range, input.lastWeights?.[catalogKey(ex.name)] ?? null);
@@ -162,6 +165,9 @@ export function commandPill(commands: Command[]): { label: string; tone: 'up' | 
   if (has('DECREASE_SETS')) return { label: 'Sets down', tone: 'down' };
   if (has('INCREASE_REPS')) return { label: 'Reps up', tone: 'up' };
   if (has('DECREASE_REPS')) return { label: 'Reps down', tone: 'down' };
+  if (has('CLIMB_LADDER')) return { label: 'Climb', tone: 'up' };
+  if (has('STEP_DOWN_LADDER')) return { label: 'Step down', tone: 'down' };
+  if (has('INCREASE_HOLD')) return { label: 'Hold longer', tone: 'up' };
   if (has('SUGGEST_HARDER_VARIATION')) return { label: 'Try harder', tone: 'up' };
   return { label: 'Hold', tone: 'hold' };
 }

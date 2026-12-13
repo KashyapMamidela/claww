@@ -74,6 +74,9 @@ export default function AboutScreen() {
         <Text style={{ color: COLORS.textFaint, fontSize: 11, textAlign: 'center', marginTop: 8, fontFamily: BG[400] }}>
           © 2026 CLAWW. All rights reserved.
         </Text>
+        <Text style={{ color: COLORS.textFaint, fontSize: 11, textAlign: 'center', marginTop: 4, fontFamily: BG[400] }}>
+          Body map artwork: Open Muscle Map (MIT)
+        </Text>
       </View>
       <MedicalDisclaimerModal visible={disclaimer} onClose={() => setDisclaimer(false)} />
     </ScrollView>

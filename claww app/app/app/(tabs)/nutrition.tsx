@@ -17,7 +17,8 @@ import { getProfile, getRecentMeals, saveFoodProfile, type NutritionDefaults } f
 import { normalizeFoodProfile, shouldAskFoodProfile } from '../../lib/foodProfile';
 import { nextMealFor } from '../../lib/homeMoment';
 import { dailyTargets, dayLine, leftTodayLine, proteinGapNote, rateMeal, usualsFrom, type Usual } from '../../lib/nutritionLogic';
-import { MealDetailModal } from '../../components/MealDetailModal';
+import { openLoggedMeal } from '../../lib/openEditor';
+import { confirmLogAgain } from '../../lib/confirmAgain';
 import { SlotPenMark } from '../../components/nutrition/SlotPenMark';
 import { usePenMarks } from '../../lib/usePenMarks';
 import { CatchUpBanner } from '../../components/nutrition/CatchUpBanner';
@@ -37,6 +38,9 @@ import { BottomSheet } from '../../components/ui/BottomSheet';
 import { ensureMealPlans, onMealPlansReset, replanToday, swapChoices, applySwap, type StoredPlan } from '../../lib/mealPlanData';
 import { planLine, slotLabel, slotViews, type MealSlot } from '../../lib/mealPlanView';
 import { SKIPPED } from '../../lib/catchUp';
+import { plannedPortionsOk, openPlannedInEditor } from '../../lib/plannedGate';
+import { plannedTime } from '../../lib/plannedPortion';
+
 import { JourneyList, type JourneyStep } from '../../components/ui/JourneyList';
 import { mealTodayItems } from '../../lib/todayLine';
 import { itemsText, plannedToMeal } from '../../lib/mealPlanMeal';
@@ -74,7 +78,6 @@ export default function NutritionTab() {
   const { offline } = useOfflineStatus();
   const [planLoaded, setPlanLoaded] = useState(!!cachedFood);
   const [askFoodProfile, setAskFoodProfile] = useState(false);
-  const [selectedMeal, setSelectedMeal] = useState<MealLogRow | null>(null);
   const [usuals, setUsuals] = useState<Usual[]>([]);
   const [recent, setRecent] = useState<string[]>([]);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -182,7 +185,8 @@ export default function NutritionTab() {
     const type = (u.mealType as MealType | null) ?? upNext ?? 'Snack';
     let row: MealLogRow | null = null;
     try {
-      row = await saveMeal(type, { description: u.label, calories: u.kcal, protein_g: u.protein, carbs_g: u.carbs, fats_g: u.fats, planStatus: 'extra' });
+      if (!(await confirmLogAgain(meals, type))) return;
+      row = await saveMeal(type, { description: u.label, calories: u.kcal, protein_g: u.protein, carbs_g: u.carbs, fats_g: u.fats, planStatus: 'extra', ...(u.items ? { items: u.items } : {}), ...(u.nutrients ? { nutrients: u.nutrients } : {}) });
     } finally {
       // Held a moment past the save: the same chip is not re-logged by an echo of the same tap.
       setTimeout(() => { loggingUsual.current = false; }, 600);
@@ -214,6 +218,8 @@ export default function NutritionTab() {
 
   const ateAsPlanned = async (m: PlannedMeal) => {
     if (logging) return;
+    if (!(await plannedPortionsOk(m))) return openPlannedInEditor(m, router.push);
+    if (!(await confirmLogAgain(meals, m.meal.charAt(0).toUpperCase() + m.meal.slice(1)))) return;
     setLogging(true);
     const type = (m.meal.charAt(0).toUpperCase() + m.meal.slice(1)) as MealType;
     const row = await saveMeal(type, plannedToMeal(m));
@@ -239,8 +245,9 @@ export default function NutritionTab() {
       setSearchOpen(true);
       return;
     }
+    if (kind === 'planned' && m && !(await plannedPortionsOk(m))) return openPlannedInEditor(m, router.push);
     setLogging(true);
-    const row = await saveMeal(type, kind === 'planned' && m ? plannedToMeal(m) : SKIPPED);
+    const row = await saveMeal(type, kind === 'planned' && m ? plannedToMeal(m) : { ...SKIPPED, loggedAt: plannedTime(slot).toISOString() });
     setLogging(false);
     if (row && userId) replanToday(userId, [...meals, row]).then((p) => p && setPlan(p));
   };
@@ -261,7 +268,9 @@ export default function NutritionTab() {
   const openAdd = (type: MealType) => router.push({ pathname: '/scan', params: { mealType: type } });
   const addType: MealType = upNext ?? 'Snack';
 
-  const size = 150;
+  // Before anything is logged the plan leads and the empty ring shrinks; it grows back as the day fills.
+  const planFirst = consumed === 0 && !!upSlot?.planned;
+  const size = planFirst ? 104 : 150;
   const sw = 12;
   const pct = goals.kcal > 0 ? (consumed / goals.kcal) * 100 : 0;
   const line = dayLine(meals.filter((m) => m.plan_status !== 'skipped').map((m) => m.meal_type ?? ''), protein, targets ? goals.protein : null);
@@ -299,7 +308,7 @@ export default function NutritionTab() {
           }}
         >
           <View>
-            <SectionLabel color={G}>{dayLabel(new Date()).toUpperCase()}</SectionLabel>
+            <SectionLabel color={G}>{dayLabel(new Date())}</SectionLabel>
             {/* v2 plan 3 (R80): targets and plan come from the last saved profile when there is no signal */}
             {offline && targets ? <Text accessibilityRole="text" style={{ color: COLORS.amber, fontSize: 12, marginTop: 4, fontFamily: BG[600] }}>Offline · last saved targets</Text> : null}
           </View>
@@ -359,6 +368,14 @@ export default function NutritionTab() {
               <Skeleton height={120} borderRadius={20} />
             </View>
           ) : (
+            <>
+            {planFirst && upSlot?.planned ? (
+              <Surface padding={16} borderColor={COLORS.greenBorder}>
+                <Text accessibilityRole="text" style={{ color: COLORS.fg, fontSize: 22, fontFamily: BG[800] }}>
+                  {`${slotLabel(upSlot.slot)} at ${plannedTime(upSlot.slot).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true }).toLowerCase()} \u00b7 ${mealTitle(upSlot.planned)}`}
+                </Text>
+              </Surface>
+            ) : null}
             <Rise i={0}>
             <Surface padding={18}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 18 }}>
@@ -393,6 +410,7 @@ export default function NutritionTab() {
               <Text style={{ color: COLORS.textMuted, fontSize: 13, marginTop: pen ? 4 : 14, fontFamily: BG[400] }}>{line}</Text>
             </Surface>
             </Rise>
+            </>
           )}
 
           {/* Premium N1: Scan a meal is the one big green button; Search and Barcode sit under it, tinted. The diary is the card at the bottom. */}
@@ -514,7 +532,7 @@ export default function NutritionTab() {
                   })}
                   onEdit={(id) => {
                     const v = slots.find((x) => `meal-${x.slot}` === id);
-                    if (v?.logged) setSelectedMeal(v.logged as MealLogRow);
+                    if (v?.logged) openLoggedMeal(v.logged as MealLogRow, router.push);
                   }}
                 />
               </>
@@ -547,7 +565,7 @@ export default function NutritionTab() {
                 macros={`${num(m.calories ?? 0)} kcal · P ${Math.round(m.protein_g ?? 0)} g`}
                 photoPath={(m as MealLogRow).photo_url}
                 rating={rated.find((x) => x.meal.id === m.id)?.rating}
-                onPress={() => setSelectedMeal(m as MealLogRow)}
+                onPress={() => openLoggedMeal(m as MealLogRow, router.push)}
               />
             ))}
             <Button variant="secondary" size="md" fullWidth accent={G} onPress={() => { setSearchFor('Snack'); setSearchOpen(true); }} icon={<Icon name="plus" size={16} color={G} />}>
@@ -571,7 +589,6 @@ export default function NutritionTab() {
       </ScrollView>
 
 
-      <MealDetailModal meal={selectedMeal} onClose={() => setSelectedMeal(null)} />
       <FoodSearchSheet visible={searchOpen} mealType={searchFor ?? addType} recent={recent} planned={!!upSlot?.planned} onClose={() => { setSearchOpen(false); setSearchFor(null); }} onLogged={afterOtherLog} />
 
       <BottomSheet visible={planMenu} onClose={closePlanMenu}>

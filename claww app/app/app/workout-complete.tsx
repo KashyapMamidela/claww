@@ -25,6 +25,7 @@ import { notificationsSupported } from '../lib/notifications';
 import { requestAppReview } from '../lib/rating';
 import { Button } from '../components/ui/Button';
 import { sessionName } from '../lib/format';
+import { PeekCard } from '../components/ui/PeekCard';
 import { Hero } from '../components/ui/Hero';
 import { Icon } from '../components/ui/Icon';
 import { Segmented } from '../components/ui/Segmented';
@@ -258,6 +259,24 @@ export default function WorkoutCompleteScreen() {
     </View>
   );
 
+  // Simple: "16 of 16 sets" and one pen cue; hold to peek at the volume and its change (Detailed).
+  const nextCue = best && bestNext ? `Next time: ${best.name}, ${Math.round(bestNext * 100) / 100} kg` : 'Same plan next time';
+  const heroRow = (ringBody: React.ReactNode, cue?: React.ReactNode) => (
+    <View style={{ gap: 12 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 20 }}>
+        <ProgressRing size={140} rings={[{ r: 62, strokeWidth: 10, color: '#FFFFFF', pct: setsPct, track: 'rgba(255,255,255,0.16)' }]} trackColor="rgba(255,255,255,0.16)">
+          {ringBody}
+        </ProgressRing>
+        <View style={{ flex: 1, gap: 12 }}>
+          {stat(`${summary?.setsCompleted ?? 0} ${summary?.setsCompleted === 1 ? 'set' : 'sets'}`, setsLine)}
+          {stat(`${minutes} min`, doneCardLabels().time)}
+          {stat(`${kcal} kcal`, doneCardLabels().kcal)}
+        </View>
+      </View>
+      {cue}
+    </View>
+  );
+
   // v2 plan 3 (X1): opened with no finished session (a restart, a stale link): say so and give the way out.
   if (!summary) {
     return (
@@ -296,18 +315,23 @@ export default function WorkoutCompleteScreen() {
           <Text style={{ color: '#fff', fontSize: 34, fontVariant: ['tabular-nums'], letterSpacing: -0.8, lineHeight: 38, marginTop: 14, fontFamily: BG[800] }}>
             {title},{'\n'}{userName ? userName.charAt(0).toUpperCase() + userName.slice(1) : 'you'}.
           </Text>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 20, marginTop: 18 }}>
-            <ProgressRing size={140} rings={[{ r: 62, strokeWidth: 10, color: '#FFFFFF', pct: setsPct, track: 'rgba(255,255,255,0.16)' }]} trackColor="rgba(255,255,255,0.16)">
-              <CountUp id={volumeId} value={byReps ? repsDone : volume} format={(n) => Math.round(n).toLocaleString('en-IN')} textStyle={{ color: '#fff', fontSize: 26, letterSpacing: -0.6, fontVariant: ['tabular-nums'], fontFamily: BG[800] }} />
-              <Text style={{ color: 'rgba(255,255,255,0.78)', fontSize: 13, fontFamily: BG[400] }}>{byReps ? 'reps done' : 'kg lifted'}</Text>
-              {delta ? <Text style={{ color: '#fff', fontSize: 13, marginTop: 2, fontVariant: ['tabular-nums'], fontFamily: BG[700] }}>{delta.text} vs last</Text> : null}
-            </ProgressRing>
-            <View style={{ flex: 1, gap: 12 }}>
-              {stat(`${summary?.setsCompleted ?? 0} ${summary?.setsCompleted === 1 ? 'set' : 'sets'}`, setsLine)}
-              {stat(`${minutes} min`, doneCardLabels().time)}
-              {stat(`${kcal} kcal`, doneCardLabels().kcal)}
-            </View>
-          </View>
+          <PeekCard
+            style={{ marginTop: 18 }}
+            simple={heroRow(
+              <>
+                <CountUp id={`${volumeId}.sets`} value={summary?.setsCompleted ?? 0} format={(n) => `${Math.round(n)}`} textStyle={{ color: '#fff', fontSize: 34, letterSpacing: -0.6, fontVariant: ['tabular-nums'], fontFamily: BG[800] }} />
+                <Text style={{ color: 'rgba(255,255,255,0.78)', fontSize: 13, fontFamily: BG[400] }}>{`of ${summary?.totalSetsPlanned ?? 0} sets`}</Text>
+              </>,
+              <Text style={{ color: '#fff', fontSize: 22, fontFamily: FONT_HAND }}>{nextCue}</Text>
+            )}
+            detailed={heroRow(
+              <>
+                <CountUp id={volumeId} value={byReps ? repsDone : volume} format={(n) => Math.round(n).toLocaleString('en-IN')} textStyle={{ color: '#fff', fontSize: 26, letterSpacing: -0.6, fontVariant: ['tabular-nums'], fontFamily: BG[800] }} />
+                <Text style={{ color: 'rgba(255,255,255,0.78)', fontSize: 13, fontFamily: BG[400] }}>{byReps ? 'reps done' : 'kg lifted'}</Text>
+                {delta ? <Text style={{ color: '#fff', fontSize: 13, marginTop: 2, fontVariant: ['tabular-nums'], fontFamily: BG[700] }}>{delta.text} vs last</Text> : null}
+              </>
+            )}
+          />
         </Hero>
 
         {best ? (

@@ -47,7 +47,7 @@ const Pill = ({ text }: { text: string }) => (
 
 export function SessionCard(p: SessionCardProps) {
   const c = PALETTE[p.state];
-  const kicker = p.state === 'training' ? `TODAY${p.timeLabel ? ` · ${p.timeLabel.toUpperCase()}` : ''}` : p.state === 'rest' ? 'REST DAY' : 'DONE';
+  const kicker = p.state === 'training' ? `Today${p.timeLabel ? ` · ${p.timeLabel}` : ''}` : p.state === 'rest' ? 'Rest day' : 'Done';
   const title = p.state === 'rest' ? 'Walk 20 minutes' : p.name;
 
   return (

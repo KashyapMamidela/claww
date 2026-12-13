@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cueIndexForSet, hasFormContent, toExerciseForm } from './exerciseForm';
+import { cueIndexForSet, hasFormContent, toExerciseForm, workedLine } from './exerciseForm';
 
 describe('toExerciseForm', () => {
   it('returns null without form steps, so the strip never renders empty', () => {
@@ -39,5 +39,19 @@ describe('cueIndexForSet', () => {
   it('is 0 with no steps or a negative set', () => {
     expect(cueIndexForSet(0, 2)).toBe(0);
     expect(cueIndexForSet(3, -1)).toBe(0);
+  });
+});
+
+describe('workedLine', () => {
+  const f = (primaryMuscle: string | null, secondaryMuscles: string[]) => ({ primaryMuscle, secondaryMuscles, formSteps: [], commonMistake: null });
+  it('names the main muscle and the helpers', () => {
+    expect(workedLine(f('chest', ['shoulders', 'triceps']))).toBe('Chest, a little shoulders and triceps');
+    expect(workedLine(f('quads', ['glutes']))).toBe('Quads, a little glutes');
+    expect(workedLine(f('back', ['biceps', 'shoulders', 'forearms']))).toBe('Back, a little biceps, shoulders and forearms');
+  });
+  it('is just the main muscle with no helpers, and null with none', () => {
+    expect(workedLine(f('chest', []))).toBe('Chest');
+    expect(workedLine(f(null, ['chest']))).toBeNull();
+    expect(workedLine(undefined)).toBeNull();
   });
 });

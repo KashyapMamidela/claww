@@ -21,8 +21,9 @@ import { isKnown } from './answers';
 import type { Profile } from './data';
 
 /** The workout setup's questions in order. In onboarding goal, place, style and days were asked just before, so they are not repeated. */
-export function workoutStepIds(inOnboarding: boolean, place?: string | null): string[] {
-  return [...(inOnboarding ? [] : ['goal', 'place']), ...(place === 'home' ? ['equipment'] : []), ...(inOnboarding ? [] : ['style', 'days']), 'experience', 'minutes', 'hard', 'hurts'].reduce<string[]>((a, id) => (a.includes(id) ? a : [...a, id]), ['basics']);
+/** With a chosen training mode the style question is gone: the mode decides the week, so the row did nothing. */
+export function workoutStepIds(inOnboarding: boolean, place?: string | null, hasMode = false): string[] {
+  return [...(inOnboarding ? [] : ['goal', 'place']), ...(place === 'home' ? ['equipment'] : []), ...(inOnboarding ? [] : [...(hasMode ? [] : ['style']), 'days']), 'experience', 'minutes', 'hard', 'hurts'].reduce<string[]>((a, id) => (a.includes(id) ? a : [...a, id]), ['basics']);
 }
 
 /** The workout setup questions the profile already answers: they open collapsed with a pencil, and nobody is asked them again. */

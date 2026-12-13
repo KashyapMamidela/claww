@@ -126,7 +126,19 @@ export function pickMainLifts(logs: TrainLog[], catalog: Catalog, count = 3): st
     .map(([name]) => name);
 }
 
-export function strengthSeries(logs: TrainLog[], lifts: string[], buckets: Bucket[]): LiftSeries[] {
+/** Simple mode's plain line: "Up 5 kg in 6 weeks", "Held for 2 weeks". Null with fewer than two weeks of data. */
+export function trendLine(s: LiftSeries, buckets: Bucket[]): string | null {
+  const at = s.values.map((v, i) => (v === null ? -1 : i)).filter((i) => i >= 0);
+  if (at.length < 2) return null;
+  const weeks = at[at.length - 1] - at[0];
+  const unit = weeks === 1 ? 'week' : 'weeks';
+  if (s.delta === null || weeks < 1 || buckets.length === 0) return null;
+  const d = Math.round(Math.abs(s.delta) * 10) / 10;
+  return d === 0 ? `Held for ${weeks} ${unit}` : `${s.delta > 0 ? 'Up' : 'Down'} ${d} kg in ${weeks} ${unit}`;
+}
+
+/** `metric` 'heaviest' (Simple) records the heaviest weight lifted in a bucket; 'e1rm' (Detailed) the best estimated 1-rep max. */
+export function strengthSeries(logs: TrainLog[], lifts: string[], buckets: Bucket[], metric: 'e1rm' | 'heaviest' = 'e1rm'): LiftSeries[] {
   return lifts.map((name) => {
     const key = catalogKey(name);
     const values: (number | null)[] = buckets.map(() => null);
@@ -134,7 +146,7 @@ export function strengthSeries(logs: TrainLog[], lifts: string[], buckets: Bucke
       if (catalogKey(l.exerciseName) !== key) continue;
       const i = bucketIndex(l.completedAt, buckets);
       if (i === -1) continue;
-      const e = epley1RM(l.weight, l.reps);
+      const e = metric === 'heaviest' ? (l.reps > 0 ? l.weight : 0) : epley1RM(l.weight, l.reps);
       if (e > 0 && (values[i] === null || e > (values[i] as number))) values[i] = e;
     }
     const known = values.filter((v): v is number => v !== null);

@@ -149,15 +149,15 @@ export function missedDayLabels<E extends DayEventLike>(dayLabels: string[], eve
  * "Day 1, Day 2" plan the old behaviour stays: the suggested day reads TODAY, others show their own label.
  */
 export function heroKicker(dayLabels: string[], selectedLabel: string, focus: string, selectedState: string, isSuggested: boolean, now: Date): string {
-  const focusUp = sessionName(focus).toUpperCase();
-  if (!isWeekdayPlan(dayLabels)) return `${isSuggested ? 'TODAY' : selectedLabel.toUpperCase()} · ${focusUp}`;
+  const focusUp = sessionName(focus).toLowerCase().replace(/^./, (c) => c.toUpperCase());
+  if (!isWeekdayPlan(dayLabels)) return `${isSuggested ? 'Today' : selectedLabel} · ${focusUp}`;
   const idx = weekdayIndex(selectedLabel) as number;
   const todayIdx = localWeekday(now);
-  const name = WEEKDAY_NAMES[idx].toUpperCase();
-  if (idx === todayIdx) return `TODAY · ${focusUp}`;
+  const name = WEEKDAY_NAMES[idx];
+  if (idx === todayIdx) return `Today · ${focusUp}`;
   if (idx < todayIdx) {
-    if (selectedState === 'completed') return `DONE ${name} · ${focusUp}`;
-    return `MISSED ${name} · DO IT TODAY`;
+    if (selectedState === 'completed') return `Done ${name} · ${focusUp}`;
+    return `Missed ${name} · do it today`;
   }
-  return `UPCOMING · ${name} · ${focusUp}`;
+  return `Upcoming · ${name} · ${focusUp}`;
 }

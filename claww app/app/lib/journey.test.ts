@@ -45,6 +45,11 @@ describe('workout setup journey', () => {
     const s = stepStates(ids, knownWorkoutSteps(prof()), null);
     expect(ids.every((i) => s[i] === 'done')).toBe(true);
   });
+  it('a chosen training mode drops the style question', () => {
+    expect(workoutStepIds(false, 'gym', true)).not.toContain('style');
+    expect(workoutStepIds(false, 'gym', false)).toContain('style');
+    expect(workoutStepIds(false, 'home', true)).toEqual(['basics', 'goal', 'place', 'equipment', 'days', 'experience', 'minutes', 'hard', 'hurts']);
+  });
   it('onboarding skips the questions it just asked', () => {
     expect(workoutStepIds(true)).toEqual(['basics', 'experience', 'minutes', 'hard', 'hurts']);
   });

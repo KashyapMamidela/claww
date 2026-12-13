@@ -8,6 +8,11 @@ import { useToast } from '../ui/Toast';
 
 // Premium B3: the × on a live workout never throws it away in one tap. With sets logged the main
 // action saves them; discarding is a separate, plainly red choice.
+// The sheet's own Modal stays up 420 ms after it closes (BottomSheet). Ending the session at once unmounts the player's
+// Modal around it mid-dismiss, which left a grey screen. So the session ends once the sheet is gone. Unconfirmed until
+// checked on the phone.
+const AFTER_SHEET_MS = 450;
+
 export function EndWorkoutSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
   const { plan, finishNow, closeSession } = useWorkoutSession();
   const toast = useToast();
@@ -23,7 +28,7 @@ export function EndWorkoutSheet({ visible, onClose }: { visible: boolean; onClos
             : 'Nothing is logged yet.'}
         </Text>
         {done > 0 ? (
-          <Button variant="primary" size="lg" fullWidth onPress={() => { onClose(); finishNow(); }}>
+          <Button variant="primary" size="lg" fullWidth onPress={() => { onClose(); setTimeout(finishNow, AFTER_SHEET_MS); }}>
             Finish and save
           </Button>
         ) : null}
@@ -32,8 +37,10 @@ export function EndWorkoutSheet({ visible, onClose }: { visible: boolean; onClos
         </Button>
         <Button variant="secondary" size="md" fullWidth accent={COLORS.danger} onPress={() => {
           onClose();
-          const restore = closeSession();
-          toast.show({ message: 'Workout closed', actionLabel: 'Undo', onAction: restore });
+          setTimeout(() => {
+            const restore = closeSession();
+            toast.show({ message: 'Workout closed', actionLabel: 'Undo', onAction: restore });
+          }, AFTER_SHEET_MS);
         }}>
           Close without finishing
         </Button>

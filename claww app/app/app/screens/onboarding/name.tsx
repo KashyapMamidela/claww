@@ -21,7 +21,7 @@ export default function OnboardingName() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.bg }}>
-      <OnboardingTopBar step={0} totalSteps={6} accent={A} />
+      <OnboardingTopBar step={0} totalSteps={7} accent={A} />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
         <View style={{ flex: 1, paddingHorizontal: 20, paddingTop: 32, paddingBottom: 20 }}>
           <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>Let's get started</Text>

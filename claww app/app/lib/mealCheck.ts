@@ -1,26 +1,20 @@
-// Opens the check screen (app/scan-check.tsx) for a meal that did not come from a photo: one found by search, one
+// Opens the meal editor (app/meal-editor.tsx) for a meal that did not come from a photo: one found by search, one
 // described in words that the food database does not know, or one already logged that is being edited.
 
-import { DEFAULT_CONTEXT, itemNutrients, type ScanContext, type ScanItem } from './engine';
+import { itemNutrients, type ScanItem } from './engine';
 import { searchFoodDb } from './foodDb';
 import type { MealLogRow } from './data';
-import { setScanSession } from './scanner';
-import { estimateItem, itemsExplain } from './mealCheckLogic';
+import { builtMealName, estimateItem, itemsExplain } from './mealCheckLogic';
+import { newDraft, scanItemToDraft } from './draftBuild';
+import { setEditorSession } from './mealEditorSession';
+import type { DraftMealType } from './mealDraft';
 
-export type CheckSource = 'text' | 'search' | 'edit';
+export type CheckSource = 'text' | 'search';
 
-export function startCheck(opts: { source: CheckSource; mealType: string; dish: string; items: ScanItem[]; editing?: MealLogRow; context?: ScanContext }): void {
-  setScanSession({
-    photoUri: '',
-    base64: '',
-    mimeType: '',
-    source: opts.source,
-    mealType: opts.mealType,
-    editing: opts.editing,
-    pending: Promise.resolve({ ok: true as const, result: { route: 'ok' as const, dish: opts.dish, confidence: 1, candidates: [], items: opts.items, oilFood: null, model: opts.source } }),
-    outcome: null,
-    context: opts.context ?? DEFAULT_CONTEXT,
-  });
+/** Opens the one meal editor for a meal found by search or described in words. The caller then pushes /meal-editor. */
+export function startCheck(opts: { source: CheckSource; mealType: string; dish: string; items: ScanItem[] }): void {
+  const name = opts.source === 'search' ? builtMealName(opts.items) : opts.dish;
+  setEditorSession({ draft: newDraft({ name, mealType: opts.mealType as DraftMealType, source: opts.source === 'text' ? 'describe' : 'search', items: opts.items.map(scanItemToDraft) }) });
 }
 
 /**
