@@ -41,6 +41,7 @@ import { DrumDial } from '../ui/DrumDial';
 import { BodyMap, viewsFor } from '../BodyMap';
 import { formMuscles } from '../ExerciseGuideSheet';
 import { workedLine } from '../../lib/exerciseForm';
+import { plainReason } from '../../lib/simpleText';
 import { useDisplayMode } from '../../lib/useDisplayMode';
 import { SessionIntro } from './SessionIntro';
 import { DEFAULT_REST_SECONDS, minutesFor } from '../../lib/planStory';
@@ -249,7 +250,8 @@ export function FullPlayer({ visible, onMinimize, reason, intro = false, onIntro
   const barKg = profile?.bar_weight_kg && profile.bar_weight_kg > 0 ? profile.bar_weight_kg : 20;
   const markShown = !!rx && targetDiffers(rx.planWeightKg, rx.todayWeightKg);
   // The pen mark carries the engine's reason; without a mark, the reason stays as a line under the meta.
-  const reasonLine = markShown ? null : reason || rx?.reason || (simple && !timed ? 'Same as last time' : null);
+  const rawReason = markShown ? null : reason || rx?.reason || (simple && !timed ? 'Same as last time' : null);
+  const reasonLine = rawReason && simple ? plainReason(rawReason) : rawReason;
   const workDoneAny = state.rows.some((r) => r.done);
   const firstWorkKg = state.rows[0]?.weight ?? 0;
   const warmups = rx?.role === 'main' && !workDoneAny && !state.skipped ? warmupSets(firstWorkKg, barbell ? barKg : 0) : [];

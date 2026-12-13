@@ -147,13 +147,14 @@ export default function ProfileScreen() {
     { l: 'Goal', v: goalLabel },
   ];
 
+  // Task 11, You: what the coach knows first, then settings. The Week review row moved to Progress.
   const menuItems: MenuRow[] = [
-    { icon: 'settings', label: 'Settings', value: profile?.notifications_enabled ? 'Reminders on' : 'Reminders off', onPress: () => router.push('/settings') },
-    { icon: 'pencil', label: 'Week review', onPress: () => router.push('/week-review') },
     { icon: 'pencil', label: 'What your coach knows', onPress: () => router.push('/pen-knows') },
-    { icon: 'camera', label: 'Progress photos', onPress: () => router.push('/progress-photos') },
-    { icon: 'salad', label: 'Meal plan', onPress: () => router.navigate({ pathname: '/(tabs)/nutrition', params: { planMenu: '1' } }) },
+    { icon: 'settings', label: 'Settings', value: profile?.notifications_enabled ? 'Reminders on' : 'Reminders off', onPress: () => router.push('/settings') },
+    { icon: 'activity', label: 'Numbers', value: displayMode === 'detailed' ? 'Detailed' : 'Simple', onPress: () => router.push('/settings') },
     { icon: 'utensils', label: 'Food preferences', value: (profile?.personalization_profile as any)?.foodProfile ? 'Set' : undefined, onPress: () => router.push({ pathname: '/screens/nutrition-setup/foodprofile', params: { edit: '1' } }) },
+    { icon: 'salad', label: 'Meal plan', onPress: () => router.navigate({ pathname: '/(tabs)/nutrition', params: { planMenu: '1' } }) },
+    { icon: 'camera', label: 'Progress photos', onPress: () => router.push('/progress-photos') },
     { icon: 'shield', label: 'Privacy and data', onPress: () => setPrivacyModalVisible(true) },
     { icon: 'help-circle', label: 'Help and support', onPress: () => openSupportEmail('CLAWW support request') },
     { icon: 'star', label: 'Rate CLAWW', onPress: openStoreListing },
@@ -188,7 +189,7 @@ export default function ProfileScreen() {
       <View style={{ paddingHorizontal: 16, paddingTop: insets.top + 8, paddingBottom: 32, gap: 14 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingTop: 2 }}>
           <BackTile onPress={() => router.back()} />
-          <Text style={{ color: "#fff", fontSize: 28, fontFamily: BG[800] }}>Profile</Text>
+          <Text style={{ color: "#fff", fontSize: 28, fontFamily: BG[800] }}>You</Text>
         </View>
 
         <Surface radius={20} padding={16}>

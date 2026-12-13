@@ -340,7 +340,7 @@ export function TrackerBody({ data, steps, stepsGoal, onOpen, now = new Date(), 
               <BarChart values={v.protein.map((p) => p ?? 0)} color={AREA_COLORS.nutrition} height={84} goal={data.proteinTargetG} labels={v.days7.map((b) => b.label)} />
             </>
           ) : (
-            <Empty>No meals logged in the last 7 days. Log a meal on the Food tab to see trends here.</Empty>
+            <Empty>No meals logged in the last 7 days. Log a meal on the Eat tab to see trends here.</Empty>
           )}
         </TrackerCard>
       </Rise>

@@ -59,7 +59,7 @@ export default function TabsLayout() {
   const headerTitle =
     routeName === 'index'
       ? ''
-      : ({ workouts: 'Train', nutrition: 'Food', tracker: 'Progress', more: 'More' } as Record<string, string>)[routeName] ?? '';
+      : ({ workouts: 'Train', nutrition: 'Eat', tracker: 'Progress', more: 'More' } as Record<string, string>)[routeName] ?? '';
 
   // Session hits 'completed' the instant the last set is finished (or the
   // last exercise skipped) — hand off to the real celebration screen, then

@@ -14,6 +14,7 @@ import { getLatestWorkout, getMealLogsBetween, getProfile, getWorkoutDayEvents }
 import { BLOCK_WEEKS, reviewCounts, type PenMark } from '../lib/engine';
 import { usePenMarks } from '../lib/usePenMarks';
 import { weekStrip } from '../lib/weekStrip';
+import { weekFactsFrom } from '../lib/fivePlaces';
 import { dateLine, headlineTone, isClimb, marksForReview, reviewLine, weekIsOver, weekSessionCount, weekStart, type WeekFacts } from '../lib/weekReview';
 import { Hero } from '../components/ui/Hero';
 import { LetterCard } from '../components/LetterCard';
@@ -30,11 +31,6 @@ import { StatusBarShield } from '../components/ui/StatusBarShield';
 // NG PHASE 11.5 (screen 03): "Your week, marked up". The week in one line with kept / undone counts, the workout and
 // nutrition marks each with a Keep / Undo control, a short footnote and "Start week n". Undo puts the old plan back for
 // that item; every mark comes from the user's own logs.
-
-const dayKey = (iso: string) => {
-  const d = new Date(iso);
-  return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-};
 
 function itemOf(m: PenMark, planDays: { day: string; focus: string }[]): string {
   if (m.target.exercise) return m.target.exercise;
@@ -102,18 +98,17 @@ export default function WeekReviewScreen() {
         ]);
         const events = workout ? await getWorkoutDayEvents(userId, workout.id) : [];
         if (cancelled) return;
-        const proteinTarget = profile?.personalization_profile?.nutritionDefaults?.protein_g ?? 0;
-        const perDay = new Map<string, number>();
-        for (const m of meals) if (m.plan_status !== 'skipped') perDay.set(dayKey(m.logged_at), (perDay.get(dayKey(m.logged_at)) ?? 0) + (m.protein_g ?? 0));
         setBlockWeek(workout?.block_week ?? null);
         setPlanDays(workout?.plan.days ?? []);
-        setFacts({
-          sessionsDone: weekSessionCount(events, workout?.plan.days.length ?? 0),
-          sessionsPlanned: workout?.plan.days.length ?? 0,
-          proteinDays: proteinTarget > 0 ? [...perDay.values()].filter((p) => p >= proteinTarget * 0.9).length : 0,
-          mealDays: perDay.size,
-          weekOver: weekIsOver(workout ? weekStrip(workout.plan.days, events, new Date()) : null),
-        });
+        setFacts(
+          weekFactsFrom({
+            plannedDays: workout?.plan.days.length ?? 0,
+            sessionsDone: weekSessionCount(events, workout?.plan.days.length ?? 0),
+            meals,
+            proteinTargetG: profile?.personalization_profile?.nutritionDefaults?.protein_g ?? 0,
+            weekOver: weekIsOver(workout ? weekStrip(workout.plan.days, events, new Date()) : null),
+          })
+        );
       })();
       return () => {
         cancelled = true;

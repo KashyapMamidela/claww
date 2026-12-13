@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLAWW · The five places (mockup)</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#050505;--card:#151517;--fg:#fff;--gray:#A1A1AA;--muted:#9A9AA3;--border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.14);
+    --blue:#3B82F6;--blueDim:rgba(59,130,246,.14);--blueBorder:rgba(59,130,246,.30);--green:#22C55E;--purple:#A855F7}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#000;color:var(--fg);font-family:Inter,system-ui,sans-serif;padding:32px 24px 64px;-webkit-font-smoothing:antialiased}
+  .intro{max-width:1180px;margin:0 auto 28px}
+  .intro h1{font-size:28px;font-weight:800;letter-spacing:-.02em}
+  .intro p{color:var(--gray);font-size:15px;line-height:1.55;max-width:76ch;margin-top:8px}
+  .intro p b{color:var(--fg)}
+  h3.pair{max-width:1180px;margin:36px auto 14px;font-size:18px;font-weight:800}
+  .row{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;max-width:1180px;margin:0 auto}
+  .col{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .tag{font-size:12px;font-weight:700;color:var(--muted)}
+  .cap{width:340px;color:var(--gray);font-size:13.5px;line-height:1.5}
+  .cap b{color:var(--fg)}
+  .phone{width:340px;height:640px;border-radius:42px;background:var(--bg);border:1px solid #222;position:relative;overflow:hidden}
+  .status{height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:12px;font-weight:700;color:#ddd}
+  .scroll{position:absolute;top:34px;left:0;right:0;bottom:0;padding:0 16px}
+  .pen{font-family:Caveat,cursive;font-size:20px;color:#ececf1;line-height:1.05}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:14px;margin-bottom:10px}
+  .lbl{font-size:11px;font-weight:700;color:var(--muted)}
+  .big{font-size:34px;font-weight:900;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .mid{font-size:20px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .sub{font-size:12.5px;color:var(--muted)}
+  .hdr{display:flex;justify-content:space-between;align-items:center;padding:6px 0 12px;font-size:12.5px;color:var(--muted)}
+  .hdr b{color:var(--fg);font-size:15px}
+  .seg{display:flex;gap:4px;margin-bottom:14px}.seg i{flex:1;height:4px;border-radius:2px;background:#26262b}.seg i.on{background:var(--blue)}
+  .ex{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .meta{font-size:12.5px;color:var(--muted);margin:3px 0 12px}
+  .set{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;border:1px solid var(--border);margin-bottom:6px;font-size:14px;font-variant-numeric:tabular-nums}
+  .set .n{width:44px;color:var(--muted);font-size:12.5px}.set .v{flex:1;font-weight:700}.set .h{font-size:11px;color:var(--muted)}
+  .set.now{background:var(--blueDim);border-color:var(--blueBorder)}
+  .tick{width:26px;height:26px;border-radius:13px;border:1.5px solid var(--border2);display:grid;place-items:center;font-size:13px}
+  .tick.d{background:var(--green);border-color:var(--green);color:#000;font-weight:900}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:#101012;border-top:1px solid var(--border2);border-radius:26px 26px 0 0;padding:14px 16px 18px}
+  .steps{display:flex;gap:10px;margin-bottom:10px}
+  .step{flex:1;background:#1a1a1e;border-radius:16px;padding:8px;display:flex;align-items:center;justify-content:space-between}
+  .step .pm{width:36px;height:36px;border-radius:18px;background:#26262b;display:grid;place-items:center;font-size:18px;font-weight:700}
+  .step .c{text-align:center}.step b{display:block;font-size:22px;font-weight:900;font-variant-numeric:tabular-nums}.step span{font-size:11px;color:var(--muted)}
+  .dial{flex:1;background:#1a1a1e;border-radius:16px;padding:8px 8px 9px;text-align:center;user-select:none;touch-action:none;cursor:ew-resize}
+  .du{font-size:11px;color:var(--muted)}
+  .dv{display:block;font-size:24px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1;transition:transform .08s}
+  .dv.tk{transform:translateY(-2px)}
+  .slot{position:relative;height:30px;margin-top:6px;border-radius:15px;background:#050506;box-shadow:inset 0 2px 5px rgba(0,0,0,.9),inset 0 -1px 0 rgba(255,255,255,.06);overflow:hidden;padding:3px 6px}
+  .drum{height:100%;border-radius:12px;background-image:linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.35) 18%,rgba(255,255,255,.10) 50%,rgba(0,0,0,.35) 82%,rgba(0,0,0,.92) 100%),repeating-linear-gradient(90deg,#3a3a42 0 2px,#17171b 2px 9px);background-size:100% 100%,9px 100%;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+  .notch{position:absolute;left:50%;top:3px;bottom:3px;width:2px;margin-left:-1px;background:var(--blue);border-radius:1px;box-shadow:0 0 8px var(--blue)}
+  .dial:active .slot{box-shadow:inset 0 2px 5px rgba(0,0,0,.9),0 0 0 1.5px var(--blueBorder)}
+  .exrow{display:flex;gap:12px;align-items:center}
+  .chips{display:flex;gap:6px;margin-bottom:10px;align-items:center;flex-wrap:wrap}
+  .chip{font-size:12px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--border2);color:#ddd}
+  .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn{background:var(--blue);border-radius:18px;padding:14px;text-align:center;font-weight:800;font-size:15px}
+  .new{outline:1.5px dashed rgba(168,85,247,.7);outline-offset:3px;border-radius:12px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .stat{background:#1a1a1e;border-radius:14px;padding:10px}.stat b{display:block;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+  .up{color:var(--green);font-weight:700}
+  .seg2{display:flex;background:#0c0c0e;border-radius:14px;padding:4px;gap:4px;margin-top:10px}
+  .seg2 div{flex:1;text-align:center;padding:9px;border-radius:11px;font-size:13px;font-weight:700;color:var(--muted)}
+  .seg2 .on{background:var(--blue);color:#fff}
+  svg{display:block}
+  .note{max-width:1180px;margin:40px auto 0;color:var(--gray);font-size:14.5px;line-height:1.6}
+  .note h3{color:var(--fg);font-size:18px;margin-bottom:8px}
+  .note li{margin:4px 0 4px 20px}
+  .note b{color:var(--fg)}
+
+  .tabbar{position:absolute;left:10px;right:10px;bottom:10px;height:62px;border-radius:31px;background:rgba(22,22,26,.92);border:1px solid var(--border2);display:flex;align-items:center;justify-content:space-around;font-size:10.5px;font-weight:700;color:var(--muted)}
+  .tabbar .t{text-align:center;width:52px}.tabbar .t i{display:block;font-style:normal;font-size:17px;margin-bottom:2px}
+  .tabbar .t.on{color:#fff}.tabbar .t.on i{color:var(--blue)}
+  .plus{width:46px;height:46px;border-radius:23px;background:#fff;color:#000;display:grid;place-items:center;font-size:26px;font-weight:600}
+  .top{display:flex;justify-content:space-between;align-items:center;padding:4px 0 12px}
+  .top h2{font-size:26px;font-weight:900;letter-spacing:-.03em}
+  .av{width:34px;height:34px;border-radius:17px;background:#26262b;display:grid;place-items:center;font-weight:800;font-size:14px}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+  .tile{background:#1a1a1e;border-radius:18px;padding:14px;height:92px;display:flex;flex-direction:column;justify-content:space-between}
+  .tile b{font-size:16px}.tile span{font-size:12px;color:var(--muted)}
+  .small{display:flex;gap:8px}.small div{flex:1;background:#141417;border:1px solid var(--border);border-radius:14px;padding:11px;font-size:13.5px;font-weight:700;text-align:center}
+  .row2{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;border-bottom:1px solid var(--border);font-size:14.5px;font-weight:600}
+  .row2 span{color:var(--muted);font-weight:500;font-size:13px}
+  .feel{display:flex;gap:6px;margin-top:10px}.feel div{flex:1;text-align:center;padding:9px 0;border-radius:12px;background:#1a1a1e;font-size:12px;font-weight:700}
+  .feel .on{background:var(--blue)}
+  .muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="intro">
+  <h1>The five places</h1>
+  <p>Everything in CLAWW lives in one of five places. <b>Today</b> is what to do now. <b>Train</b> is your plan and the player. <b>Eat</b> is your meals. <b>Progress</b> is how it is going. <b>You</b> (the round avatar, top right on every tab) is what the coach knows about you, plus settings. The <b>+</b> button logs anything from anywhere.</p>
+  <p>What moves: the Adaptive check-in leaves Progress and becomes an optional line at the top of Today. Progress opens with your week (the letter), the muscles you worked this week and a new Plan history. The + sheet gets Weight and "Something hurts". Dashed purple outlines mark what is new.</p>
+</div>
+
+<h3 class="pair">1 · Today and the + sheet</h3>
+<div class="row">
+  <div class="col"><div class="tag">TODAY · before you train</div>
+    <div class="phone"><div class="status"><span>7:40</span><span>100</span></div><div class="scroll">
+      <div class="top"><h2>Today</h2><div class="av">K</div></div>
+      <div class="card new"><div class="lbl">HOW DO YOU FEEL? · 10 SECONDS · OPTIONAL</div>
+        <div style="font-size:14px;font-weight:700;margin-top:6px">Chest and shoulders today</div>
+        <div class="feel"><div>Fresh</div><div class="on">A bit sore</div><div>Very sore</div></div>
+        <div class="sub" style="margin-top:8px">Skip any time. Push day adjusts to your answer.</div></div>
+      <div class="pen" style="margin:4px 2px 10px">Slept 6.2 h. Push is a little lighter today.</div>
+      <div class="card" style="background:linear-gradient(135deg,#1d4ed8,#1e3a8a);border:0"><div class="lbl" style="color:#cfe0ff">TODAY · 6 PM</div>
+        <div class="mid" style="margin:6px 0 12px">Push · 5 exercises · 47 min</div><div class="btn" style="background:#fff;color:#000">Start session</div></div>
+      <div class="card"><div class="lbl">DAILY PROGRESS</div><div class="sub" style="margin-top:6px">Workout 0 / 1 · Eat 410 / 2,150 kcal · Recovery 64</div></div>
+    </div><div class="tabbar"><div class="t on"><i>◎</i>Today</div><div class="t"><i>▲</i>Train</div><div class="plus">+</div><div class="t"><i>◐</i>Eat</div><div class="t"><i>∿</i>Progress</div></div></div>
+    <div class="cap"><b>The check-in is one card, not a screen.</b> It shows only today's muscles, one tap answers it, and it folds to one line once answered. Start session never waits for it. Labels change: Home → <b>Today</b>, Food → <b>Eat</b>.</div></div>
+
+  <div class="col"><div class="tag">+ SHEET</div>
+    <div class="phone"><div class="status"><span>7:41</span><span>100</span></div><div class="scroll" style="background:rgba(0,0,0,.55)"></div>
+      <div class="sheet" style="padding-bottom:90px"><div style="width:40px;height:4px;border-radius:2px;background:#3a3a40;margin:0 auto 14px"></div>
+        <div class="tiles"><div class="tile"><b>Food</b><span>Camera · Search · Barcode</span></div><div class="tile"><b>Water</b><span>+250 ml, tap again for more</span></div>
+          <div class="tile"><b>Sleep</b><span>Last night</span></div><div class="tile"><b>Activity</b><span>Cricket, walk, yoga…</span></div></div>
+        <div class="small new"><div>Weight</div><div>Something hurts</div></div></div>
+      <div class="tabbar"><div class="t on"><i>◎</i>Today</div><div class="t"><i>▲</i>Train</div><div class="plus">×</div><div class="t"><i>◐</i>Eat</div><div class="t"><i>∿</i>Progress</div></div></div>
+    <div class="cap"><b>Four big tiles stay</b> (the Apple-lens finding: one Food tile, camera first). The plan's seven options become 4 + 2: Weight and Something hurts are rarer, so they sit in a quieter row. Photo and Search live inside Food, so they are not separate tiles.</div></div>
+
+  <div class="col"><div class="tag">SOMETHING HURTS</div>
+    <div class="phone"><div class="status"><span>7:42</span><span>100</span></div><div class="scroll">
+      <div class="top"><h2 style="font-size:22px">Something hurts?</h2><div class="sub">Close</div></div>
+      <div class="chips"><div class="chip">Shoulder</div><div class="chip">Lower back</div><div class="chip on">Knee</div><div class="chip">Wrist</div><div class="chip">Elbow</div><div class="chip">Hip</div><div class="chip">Ankle</div><div class="chip">Neck</div></div>
+      <div class="lbl" style="margin:8px 0 6px">HOW BAD?</div>
+      <div class="seg2" style="margin-top:0"><div>Mild</div><div class="on">Moderate</div><div>Severe</div></div>
+      <div class="card" style="margin-top:14px"><div class="pen">Lunges swapped for leg press on Thursday.</div><div class="sub" style="margin-top:6px">Your plan avoids loading the knee until you clear it in You → What your coach knows.</div></div>
+      <div class="btn" style="margin-top:6px">Save</div>
+      <div class="sub" style="margin-top:12px">Sharp pain, swelling or numbness: see a doctor or physio.</div>
+    </div></div>
+    <div class="cap"><b>Three taps:</b> body part, how bad, Save. It uses the same injury rules as workout setup, so the plan changes at once and the change shows as a pen mark. It never diagnoses.</div></div>
+</div>
+
+<h3 class="pair">2 · Progress</h3>
+<div class="row">
+  <div class="col"><div class="tag">PROGRESS · top of the tab</div>
+    <div class="phone"><div class="status"><span>20:10</span><span>100</span></div><div class="scroll">
+      <div class="top"><h2>Progress</h2><div class="av">K</div></div>
+      <div class="card new"><div class="lbl">YOUR WEEK · WEDNESDAY</div>
+        <div class="pen" style="margin:6px 0">2 of 4 sessions so far, protein hit on 2 days.</div>
+        <div class="sub">Coach marks this week: 2 kept · 0 undone</div>
+        <div style="color:var(--blue);font-size:13px;font-weight:700;margin-top:8px">Read the full week</div></div>
+      <div class="card new"><div class="lbl">MUSCLES THIS WEEK</div>
+        <div style="display:flex;gap:14px;align-items:center;margin-top:8px">
+          <svg width="90" height="110" viewBox="0 0 90 110"><circle cx="45" cy="12" r="9" fill="#2a2a30"/><rect x="28" y="24" width="34" height="38" rx="10" fill="#2a2a30"/><rect x="31" y="26" width="28" height="14" rx="6" fill="#3B82F6"/><rect x="18" y="26" width="9" height="30" rx="4" fill="#3B82F6" opacity=".6"/><rect x="63" y="26" width="9" height="30" rx="4" fill="#3B82F6" opacity=".6"/><rect x="30" y="64" width="12" height="40" rx="5" fill="#2a2a30"/><rect x="48" y="64" width="12" height="40" rx="5" fill="#2a2a30"/></svg>
+          <div class="sub" style="line-height:1.7">Chest 8 sets<br>Shoulders 6<br>Triceps 5<br>Legs 0 · Friday</div></div></div>
+      <div class="card new"><div class="row2" style="border:0;padding:2px 0"><div>Plan history<br><span>Block 2 · started 1 Dec</span></div><div class="muted">›</div></div></div>
+      <div class="card"><div class="lbl">STRENGTH · BENCH PRESS</div><div class="mid" style="margin-top:6px">60 kg</div><div class="sub">Up 5 kg in 6 weeks</div></div>
+    </div><div class="tabbar"><div class="t"><i>◎</i>Today</div><div class="t"><i>▲</i>Train</div><div class="plus">+</div><div class="t"><i>◐</i>Eat</div><div class="t on"><i>∿</i>Progress</div></div></div>
+    <div class="cap"><b>The week comes first.</b> Mid-week it shows the sessions and marks so far (this fixes the empty-week finding), and the full letter opens from it. The muscle map shows <b>what you trained this week</b>, not recovery, so it answers "did I miss legs?". The rest of Progress stays as it is.</div></div>
+
+  <div class="col"><div class="tag">PLAN HISTORY</div>
+    <div class="phone"><div class="status"><span>20:11</span><span>100</span></div><div class="scroll">
+      <div class="top"><h2 style="font-size:22px">Plan history</h2><div class="sub">Back</div></div>
+      <div class="card" style="border-color:var(--blueBorder)"><div class="lbl" style="color:var(--blue)">NOW · BLOCK 2 · WEEK 2 OF 6</div><div style="font-size:15px;font-weight:800;margin:6px 0 4px">Push / Pull / Legs · 4 days</div><div class="sub">Since 1 Dec · Mon Tue Thu Sat · 47 min</div>
+        <div class="pen" style="margin-top:8px">New block: accessories refreshed.</div></div>
+      <div class="card"><div class="lbl">BLOCK 1 · 6 WEEKS</div><div style="font-size:15px;font-weight:800;margin:6px 0 4px">Push / Pull / Legs · 4 days</div><div class="sub">20 Oct – 30 Nov · 22 of 24 sessions</div><div class="sub" style="margin-top:4px">Bench 55 → 60 kg · Squat 70 → 80 kg</div></div>
+      <div class="card"><div class="lbl">EDIT · 14 NOV</div><div class="sub" style="margin-top:6px">You moved Friday to Saturday.</div></div>
+      <div class="card"><div class="lbl">STARTED · 20 OCT</div><div class="sub" style="margin-top:6px">Build muscle · gym · 6 months training</div></div>
+    </div></div>
+    <div class="cap"><b>One timeline, newest first:</b> each block with its result, every edit you made, and when you started. It is read-only. Changing the plan stays on Train (task 8). It reads the saved plans and edits; nothing new is stored.</div></div>
+
+  <div class="col"><div class="tag">YOU · the avatar</div>
+    <div class="phone"><div class="status"><span>20:12</span><span>100</span></div><div class="scroll">
+      <div class="top"><h2 style="font-size:22px">You</h2><div class="sub">Close</div></div>
+      <div class="card"><div style="font-size:17px;font-weight:800">Your name</div><div class="sub">Level 7 · 4-day streak</div></div>
+      <div class="row2">What your coach knows<span>›</span></div>
+      <div class="row2">Settings<span>Reminders on ›</span></div>
+      <div class="row2">Numbers<span>Detailed ›</span></div>
+      <div class="row2">Food preferences<span>›</span></div>
+      <div class="row2">Progress photos<span>›</span></div>
+      <div class="row2">Privacy and data<span>›</span></div>
+      <div class="row2">Help · Rate · About<span>›</span></div>
+    </div></div>
+    <div class="cap"><b>Week review moves to Progress</b>, so it leaves this list. <b>Units and language are not shown</b>: neither works yet, and a row that does nothing breaks our "no dead rows" rule. They appear when they are built.</div></div>
+</div>
+
+<div class="note">
+  <h3>Tap budgets</h3>
+  <ul><li>Log water: <b>2 taps</b> (+, Water). Log a meal: + → Food → shutter → check → log.</li>
+  <li>Check-in: <b>1 tap</b> on Today. Something hurts: <b>4 taps</b> (+, Something hurts, part, Save; Moderate preselected).</li>
+  <li>Plan history: <b>2 taps</b> (Progress, Plan history). Weekly letter: <b>2 taps</b>.</li></ul>
+  <h3 style="margin-top:20px">Apple lens</h3>
+  <ul><li><b>Remove:</b> the check-in's own card on Progress, the Week review row in You, any Units or Language rows.</li>
+  <li><b>Merge:</b> Photo and Search into Food; the week letter into Progress's first card.</li>
+  <li><b>Make direct:</b> the check-in is answered in place; water logs on one tap; Something hurts changes the plan at once and shows the pen mark.</li></ul>
+  <h3 style="margin-top:20px">Decisions for you</h3>
+  <ul><li>Is "You" the right name for the avatar place, or "Profile"?</li>
+  <li>Should Weight sit in the quiet row, or does it deserve a big tile if you weigh daily?</li></ul>
+</div>
+</body>
+</html>

@@ -52,6 +52,8 @@ import { dayKey } from '../../lib/widgetSnapshot';
 import { RingClosedPulse } from '../../components/home/RingClosedPulse';
 import { DEFAULT_STEPS_GOAL } from '../../lib/activityMath';
 import { AskCard } from '../../components/home/AskCard';
+import { CheckInCard } from '../../components/home/CheckInCard';
+import { isRestDay } from '../../lib/adaptiveSummary';
 import { coachLine, type CoachSegment } from '../../lib/coachLine';
 import { ActivityCard } from '../../components/workouts/ActivityCard';
 import { TodayLine } from '../../components/home/TodayLine';
@@ -682,6 +684,7 @@ function HomePopulated() {
         >
           {greeting}, {greetingName(userName)}
         </Text>
+        <CheckInCard workout={latestWorkout} dayIndex={todayIndex} restDay={isRestDay(planDays.map((d) => d.day), now)} sessionStarted={sessionStatus !== 'idle' || workoutToday.completed} />
         <TouchableOpacity activeOpacity={sleepHours === null ? 0.7 : 1} onPress={sleepHours === null ? () => setSleepOpen(true) : undefined} accessibilityRole={sleepHours === null ? 'button' : 'text'}>
           <Text style={{ color: COLORS.textMuted, fontSize: 17, lineHeight: 24, marginTop: 6, fontFamily: BG[400] }}>
             {coach.map((seg, i) => (

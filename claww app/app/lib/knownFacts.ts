@@ -89,7 +89,7 @@ export function knownFacts(profile: Profile | null, logs: KnownLogs, now: Date =
   add({ group: 'Food', label: 'Daily budget', value: r?.budgetInrDay ? `₹${r.budgetInrDay}` : null, source: 'user', editable: true, route: '/nutrition-setup', hint: 'Set it in food setup' });
   add({ group: 'Food', label: 'Protein target', value: pp?.nutritionDefaults?.protein_g ? `${pp.nutritionDefaults.protein_g} g a day` : null, source: 'estimate', editable: false, hint: 'Made when you set up food' });
 
-  add({ group: 'Sleep', label: "Last night's sleep", value: logs.lastSleep ? `${logs.lastSleep.hours} h` : null, source: 'logged', age: logs.lastSleep ? agoText(logs.lastSleep.at, now) : undefined, editable: true, hint: 'Log it from Home' });
+  add({ group: 'Sleep', label: "Last night's sleep", value: logs.lastSleep ? `${logs.lastSleep.hours} h` : null, source: 'logged', age: logs.lastSleep ? agoText(logs.lastSleep.at, now) : undefined, editable: true, hint: 'Log it from Today' });
   add({ group: 'Sleep', label: 'Nights logged (14 days)', value: `${new Set(logs.sleepNights).size}`, source: 'logged', age: 'last 14 days', editable: false });
   return out;
 }

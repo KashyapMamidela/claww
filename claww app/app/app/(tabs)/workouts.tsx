@@ -59,6 +59,8 @@ import { daySummary, newStateFor, type PrescribedExercise } from '../../lib/sess
 import { DEFAULT_REST_SECONDS, dayMinutes as planDayMinutes } from '../../lib/planStory';
 import { restSecondsFor } from '../../lib/engine';
 import { getLadderRows } from '../../lib/ladderData';
+import { simpleDose } from '../../lib/simpleText';
+import { useDisplayMode } from '../../lib/useDisplayMode';
 import { doseText, ladderFor, ladderNote, type LadderRow } from '../../lib/trainingModes';
 import { Hero } from '../../components/ui/Hero';
 import { WeekStripView } from '../../components/workouts/WeekStripView';
@@ -161,6 +163,7 @@ const prescriptionCache = new Map<string, PrescribedExercise[]>();
 export default function WorkoutsTab() {
   useRenderCount('WorkoutsTab');
   const { userId, bumpXp, planUnknown, reloadPlan } = useAppState();
+  const simpleNumbers = useDisplayMode().mode === 'simple';
   const toast = useToast();
   const insets = useSafeAreaInsets();
   const tabPad100 = useTabBottomPad(100);
@@ -759,7 +762,7 @@ export default function WorkoutsTab() {
                     index={i + 1}
                     name={ex.name}
                     sub={sub}
-                    setsText={ex.doseType === 'seconds' ? doseText(ex, sets, repMin, repMax) : `${sets} × ${repMin === repMax ? repMin : `${repMin}–${repMax}`}`}
+                    setsText={ex.doseType === 'seconds' ? doseText(ex, sets, repMin, repMax) : simpleNumbers ? simpleDose(sets, managed ? p!.prescription.reps : null) : `${sets} × ${repMin === repMax ? repMin : `${repMin}–${repMax}`}`}
                     weightText={weight !== null && weight > 0 ? `${Math.round(weight * 100) / 100} kg` : null}
                     muscle={entry?.primaryMuscle && MUSCLE_SET.has(entry.primaryMuscle) ? (entry.primaryMuscle as Muscle) : null}
                     lastText={(lastKg[catalogKey(ex.name)] ?? 0) > 0 ? `last: ${Math.round(lastKg[catalogKey(ex.name)] * 100) / 100} kg` : null}

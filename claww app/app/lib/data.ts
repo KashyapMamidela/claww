@@ -160,6 +160,13 @@ export async function addPainArea(userId: string, part: InjuryPart): Promise<voi
   invalidateProfile();
 }
 
+/** Task 11: saves the whole injury list in the shape workout setup writes (`{ part, severity }`). */
+export async function setInjuries(userId: string, injuries: Injury[]): Promise<void> {
+  const { error } = await supabase.from('profiles').update({ injuries }).eq('id', userId);
+  if (error) throw new Error(error.message);
+  invalidateProfile();
+}
+
 // SHIP PHASE 8.3 — records the one-time soft-ask (never re-shown) and
 // whether reminders are actually on, independently: shown-but-declined and
 // shown-then-later-enabled-from-Settings are both valid states.

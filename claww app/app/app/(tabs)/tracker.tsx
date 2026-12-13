@@ -20,7 +20,7 @@ import { ProgressRing } from '../../components/ui/ProgressRing';
 import { Display, LargeTitle, Title2 } from '../../components/ui/Typography';
 import { Skeleton } from '../../components/ui/Skeleton';
 import { TrackerBody, type ChartKind } from '../../components/tracker/TrackerBody';
-import { AdaptiveCard } from '../../components/tracker/AdaptiveCard';
+import { ProgressTop } from '../../components/tracker/ProgressTop';
 import { TrackerToday } from '../../components/tracker/TrackerToday';
 import { TrackerChartScreen } from '../../components/tracker/TrackerChartScreen';
 
@@ -176,7 +176,7 @@ export default function TrackerTab() {
             locked={locked}
           />
 
-          <AdaptiveCard />
+          <ProgressTop data={data} />
 
           <Title2 style={{ marginTop: 6 }}>This week</Title2>
           <Rise i={0}>

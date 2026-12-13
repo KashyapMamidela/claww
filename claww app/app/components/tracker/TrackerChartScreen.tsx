@@ -213,7 +213,7 @@ export function TrackerChartScreen({ kind, data, stepsGoal, onClose }: TrackerCh
       }
       case 'steps': {
         if (steps === undefined) return <Skeleton height={220} borderRadius={14} />;
-        if (steps === null) return <Text style={{ color: COLORS.textMuted, fontSize: 13, lineHeight: 19, fontFamily: BG[400] }}>Step counting isn't connected on this device. Open Steps on Home to connect it.</Text>;
+        if (steps === null) return <Text style={{ color: COLORS.textMuted, fontSize: 13, lineHeight: 19, fontFamily: BG[400] }}>Step counting isn't connected on this device. Open Steps on Today to connect it.</Text>;
         const days = range === 'week' ? 1 : range === 'month' ? 7 : 30;
         const goalForBucket = stepsGoal * days;
         return (
