@@ -59,13 +59,11 @@ export const Body = makeVariant({
   fontFamily: BG[500],
 });
 
-/** Small uppercase section label — "YOUR PLAN", "TODAY". 10-11px. Prefer SectionLabel when a leading dot is wanted. */
+/** Small sentence-case section label — "Your plan", "Today". 11px. Prefer SectionLabel when a leading dot is wanted. */
 export const Eyebrow = makeVariant({
   fontSize: 11,
-  letterSpacing: 0.6,
   color: COLORS.fgGray,
   fontFamily: BG[700],
-  textTransform: 'uppercase',
 });
 
 /** Smallest meta text — timestamps, sub-labels, disclaimers. 10-11px. */

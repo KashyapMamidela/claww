@@ -1,5 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { getMarks } from '../../lib/penData';
+import React, { useEffect, useRef } from 'react';
 import { View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { useReducedMotion, withSpring, withTiming } from 'react-native-reanimated';
@@ -15,17 +14,18 @@ import { LiveWorkoutPlayer } from '../../components/LiveWorkoutPlayer';
 import { ActivityMiniBar } from '../../components/activity/ActivityPlayer';
 import { useWorkoutSession } from '../../lib/workoutSession';
 import { useAppState } from '../../lib/appState';
-import { dayLabel } from '../../lib/format';
 import { setCurrentTab } from '../../lib/tabBarVisibility';
 import { TAB_ACCENTS, TAB_BAR_HEIGHT } from '../../lib/theme';
 import { useRenderCount } from '../../lib/perf';
 import { bannerOffset } from '../../lib/bannerOffset';
 import { useOfflineStatus } from '../../lib/writeQueueRuntime';
+import { useHeaderAction } from '../../lib/headerAction';
 import { useQuickLog } from '../../components/QuickLog';
 
 const TAB_NAMES = ['index', 'workouts', 'nutrition', 'tracker'];
 
 export default function TabsLayout() {
+  const headerAction = useHeaderAction();
   const { offline, pending } = useOfflineStatus();
   const bannerPad = bannerOffset({ offline, pending });
   useRenderCount('TabsLayout');
@@ -40,7 +40,7 @@ export default function TabsLayout() {
   const lastTab = useRef('index');
   if (TAB_NAMES.includes(pathTab)) lastTab.current = pathTab;
   const routeName = lastTab.current;
-  const { userName, userId } = useAppState();
+  const { userName } = useAppState();
   useEffect(() => { setCurrentTab(routeName); }, [routeName]);
   // Premium F2: the widgets open the Quick log sheet (?quicklog=1) or the activity sheet (?quicklog=activity) through a link.
   const { quicklog } = useGlobalSearchParams<{ quicklog?: string }>();
@@ -54,19 +54,12 @@ export default function TabsLayout() {
     }, 400);
     return () => clearTimeout(t);
   }, [quicklog, openQuickLog, openActivity, router]);
-  // Premium H8: an orange dot on the pen when a mark is waiting for a Keep or Use my old plan.
-  const [penDot, setPenDot] = useState(false);
-  useEffect(() => {
-    if (!userId) return;
-    getMarks(userId, 7).then((m) => setPenDot(m.some((x) => x.status === 'active'))).catch(() => {});
-  }, [userId, pathname]);
   // Home and Progress are white/grey by tab; the header's logo tile always carries a colour.
   const headerAccent = ({ index: '#3B82F6', workouts: '#3B82F6', nutrition: '#22C55E', tracker: '#2DD4BF', more: '#A1A1AA' } as Record<string, string>)[routeName] ?? '#3B82F6';
-  const now = new Date();
   const headerTitle =
     routeName === 'index'
-      ? 'Today'
-      : ({ workouts: 'Train', nutrition: 'Food', tracker: 'Progress', more: 'More' } as Record<string, string>)[routeName] ?? '';
+      ? ''
+      : ({ workouts: 'Train', nutrition: 'Eat', tracker: 'Progress', more: 'More' } as Record<string, string>)[routeName] ?? '';
 
   // Session hits 'completed' the instant the last set is finished (or the
   // last exercise skipped) — hand off to the real celebration screen, then
@@ -137,10 +130,8 @@ export default function TabsLayout() {
         topOffset={bannerPad}
         accent={headerAccent}
         title={headerTitle}
-        subtitle={routeName === 'index' ? dayLabel(now) : undefined}
-        penDot={penDot}
+        rightAction={headerAction}
         initial={(userName || 'M').charAt(0).toUpperCase()}
-        onPenPress={() => router.push('/week-review')}
         onAvatarPress={() => router.push('/profile')}
       />
       <LiveWorkoutPlayer bottomOffset={tabBarHeight + 8} />

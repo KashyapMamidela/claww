@@ -26,6 +26,8 @@ export interface ScanFood {
   b12Ug100g: number | null;
   sodiumMg100g: number | null;
   units: ScanUnit[];
+  /** veg, egg, nonveg, vegan; null when the food has not been classified. */
+  diet?: 'veg' | 'egg' | 'nonveg' | 'vegan' | null;
 }
 
 export type Place = 'home' | 'mess' | 'restaurant' | 'street';
@@ -55,6 +57,8 @@ export interface ModelItem {
   unit: string;
   /** The model's own estimate of what is visible, in grams. Used only where the food has no household unit to convert with. */
   grams?: number;
+  /** Up to 3 other foods it could be, when the model is unsure (plan 6, R26). */
+  candidates?: string[];
 }
 
 export interface ModelOutput {
@@ -84,11 +88,13 @@ export function parseModelOutput(raw: unknown): ModelOutput | null {
     const quantity = Number(o.quantity);
     if (!Number.isFinite(quantity) || quantity <= 0 || quantity > 50) continue;
     const g = Number(o.grams);
+    const cands = Array.isArray(o.candidates) ? o.candidates.filter((c): c is string => typeof c === 'string' && c.trim().length > 0).map((c) => c.trim().slice(0, 60)).slice(0, 3) : [];
     items.push({
       name: o.name.trim().slice(0, 60),
       quantity,
       unit: typeof o.unit === 'string' && o.unit.trim() ? o.unit.trim().toLowerCase().slice(0, 20) : 'piece',
       ...(Number.isFinite(g) && g > 0 && g <= 2000 ? { grams: Math.round(g) } : {}),
+      ...(cands.length ? { candidates: cands } : {}),
     });
   }
   const candidates = Array.isArray(r.candidates) ? r.candidates.filter((c): c is string => typeof c === 'string' && c.trim().length > 0).map((c) => c.trim().slice(0, 60)).slice(0, 4) : [];
@@ -112,6 +118,11 @@ function singular(word: string): string {
 
 const stem = (text: string) => normalise(text).split(' ').map(singular).join(' ');
 
+/** Words that make a name a cooked dish: "paneer butter masala" is a dish, not the paneer row (D4); "potato curry" is a curry (D8). */
+const DISH_WORDS = new Set(['curry', 'sabzi', 'sabji', 'subzi', 'gravy', 'masala', 'korma', 'kurma', 'biryani', 'pulao', 'fry', 'tikka', 'kofta', 'bhurji', 'manchurian', 'butter', 'makhani', 'kadai', 'dal', 'sambar']);
+const CURRY_WORDS = new Set(['curry', 'sabzi', 'sabji', 'subzi', 'gravy', 'masala', 'fry']);
+const HINDI: Record<string, string> = { potato: 'aloo', potatoes: 'aloo', cauliflower: 'gobi', peas: 'matar', spinach: 'palak', brinjal: 'baingan', eggplant: 'baingan', okra: 'bhindi', chickpeas: 'chole', chickpea: 'chole' };
+
 const RAW_FORM = /\b(raw|dry|dried|uncooked|flour)\b/i;
 
 /** How well a model name matches a food, 0 to 100. Exact name or alias beats all words, which beats some words. */
@@ -124,7 +135,12 @@ export function matchScore(name: string, food: Pick<ScanFood, 'name' | 'aliases'
     const c = stem(candidate);
     if (!c) continue;
     if (c === q) best = Math.max(best, 100);
-    else if (c.startsWith(q) || q.startsWith(c)) best = Math.max(best, 80 - Math.abs(c.length - q.length) * 0.5);
+    else if (c.startsWith(q) || q.startsWith(c)) {
+      // The name is a longer dish built on this food ("paneer butter masala" on "paneer"): not a match for the plain food.
+      const extra = q.startsWith(c) ? words.slice(c.split(' ').length) : [];
+      if (extra.some((w) => DISH_WORDS.has(w))) best = Math.max(best, MATCH_THRESHOLD - 5);
+      else best = Math.max(best, 80 - Math.abs(c.length - q.length) * 0.5);
+    }
     // every word found; a longer name with more words that were not asked for scores a little lower ("raw rice" is the rice row, not a dish that ends in rice)
     else if (words.every((w) => c.split(' ').includes(w))) best = Math.max(best, 70 - (c.split(' ').length - words.length));
     else if (words.some((w) => w.length > 3 && c.split(' ').includes(w))) best = Math.max(best, 45 * (words.filter((w) => c.split(' ').includes(w)).length / words.length));
@@ -187,7 +203,28 @@ function bestMatch(name: string, foods: ScanFood[]): { food: ScanFood; score: nu
  * when there is one); then with its synonym ("purple cabbage" is red cabbage), then without the words that only say how
  * it looks or is cut ("shredded purple cabbage" is cabbage).
  */
+/** "potato curry" -> the dish row whose name carries "aloo" and a curry word: a cooked dish beats the plain ingredient (D8). */
+function curryDishMatch(name: string, foods: ScanFood[]): { food: ScanFood; score: number } | null {
+  const words = normalise(name).split(' ');
+  if (!words.some((w) => CURRY_WORDS.has(w))) return null;
+  const core = words.filter((w) => !CURRY_WORDS.has(w)).map((w) => HINDI[w] ?? w);
+  if (core.length === 0) return null;
+  let best: { food: ScanFood; score: number } | null = null;
+  for (const f of foods) {
+    if (f.kind !== 'dish') continue;
+    for (const cand of [f.name, ...f.aliases]) {
+      const cw = normalise(cand).split(' ').filter((w) => !CURRY_WORDS.has(w)).map((w) => HINDI[w] ?? w);
+      if (cw.length === 0 || !core.every((w) => cw.includes(w))) continue;
+      const score = 75 - (cw.length - core.length);
+      if (!best || score > best.score) best = { food: f, score };
+    }
+  }
+  return best;
+}
+
 export function matchFood(name: string, foods: ScanFood[]): { food: ScanFood; score: number } | null {
+  const curry = curryDishMatch(name, foods);
+  if (curry) return curry;
   const tries: string[] = [name];
   const norm = normalise(name);
   for (const [from, to] of Object.entries(NAME_SYNONYMS)) if (norm.includes(from)) tries.push(norm.replace(from, to));
@@ -246,6 +283,10 @@ export interface ScanItem {
   grams: number;
   /** True for the oil line the scanner adds from "how oily?". */
   hidden?: boolean;
+  /** The model's guess was not allowed for this person's diet, so a look-alike stands in: the editor says "check this". */
+  check?: boolean;
+  /** Look-alike foods the person can switch to with one tap. */
+  choices?: string[];
 }
 
 export interface Nutrients {
@@ -327,31 +368,69 @@ export function switchUnit(item: ScanItem, unit: string): ScanItem {
 export const GRAMS_DISAGREE = 1.6;
 
 /** The model's items matched to foods, in household units. Oil the model mentions is dropped: oil comes from "how oily?". */
-export function resolveItems(items: ModelItem[], foods: ScanFood[]): ScanItem[] {
+export interface ScanRules {
+  /** The profile's dietary restrictions ("Vegetarian", "Eggetarian", "Vegan", "Jain", allergies...). */
+  dietaryRestrictions: string[];
+  /** Foods the person never wants (foodProfile.avoid). */
+  avoid: string[];
+}
+
+/** Whether this person may be given this food: their diet and their avoid list (R26). */
+export function allowedFood(f: ScanFood, rules: ScanRules): boolean {
+  const r = rules.dietaryRestrictions.map((x) => x.toLowerCase());
+  const diet = f.diet ?? null;
+  if (r.some((x) => x.includes('vegan')) && diet !== null && diet !== 'vegan') return false;
+  if (r.some((x) => x.includes('vegetarian') && !x.includes('non')) || r.some((x) => x.includes('jain'))) {
+    if (diet === 'nonveg' || diet === 'egg') return false;
+  }
+  if (r.some((x) => x.includes('eggetarian')) && diet === 'nonveg') return false;
+  const names = [f.name, ...f.aliases].map((n) => normalise(n));
+  for (const a of rules.avoid.map((x) => normalise(x)).filter(Boolean)) if (names.some((n) => n === a || n.split(' ').includes(a) || n.includes(a))) return false;
+  return true;
+}
+
+export function resolveItems(items: ModelItem[], foods: ScanFood[], rules?: ScanRules): ScanItem[] {
   const out: ScanItem[] = [];
-  items.forEach((it, i) => {
-    if (/\b(oil|ghee|butter)\b/i.test(it.name) && it.quantity <= 6 && ['tsp', 'teaspoon', 'tbsp', 'tablespoon'].includes(it.unit)) return;
-    const m = matchFood(it.name, foods);
-    if (!m) {
-      out.push({ key: `i${i}`, heard: it.name, food: null, qty: it.quantity, unit: it.unit, grams: 0 });
-      return;
-    }
+  const allowed = (f: ScanFood) => !rules || allowedFood(f, rules);
+  /** The item in household units for a chosen food. */
+  const build = (it: ModelItem, i: number, food: ScanFood): ScanItem => {
     // A food measured in grams only has no household unit to read "1 handful" with: take the model's own gram estimate.
     const u = (UNIT_SYNONYMS[it.unit] ?? it.unit).toLowerCase();
-    if (it.grams && u !== 'g' && defaultUnit(m.food).grams === 1 && !m.food.units.some((x) => x.unit.toLowerCase() === u)) {
-      out.push({ key: `i${i}`, heard: it.name, food: m.food, qty: it.grams, unit: 'g', grams: it.grams });
-      return;
+    if (it.grams && u !== 'g' && defaultUnit(food).grams === 1 && !food.units.some((x) => x.unit.toLowerCase() === u)) {
+      return { key: `i${i}`, heard: it.name, food, qty: it.grams, unit: 'g', grams: it.grams };
     }
-    const g = gramsFor(m.food, it.quantity, it.unit);
+    const g = gramsFor(food, it.quantity, it.unit);
     // The household conversion and the model's own gram estimate should roughly agree. When they are far apart ("1 piece"
     // of avocado is 136 g but only a few slices are on the plate) the model's estimate of what it SEES wins; a countable
     // food where they agree (2 roti = 80 g, model says 90 g) keeps its household unit.
     if (it.grams && g.grams > 0 && (g.grams > it.grams * GRAMS_DISAGREE || g.grams < it.grams / GRAMS_DISAGREE)) {
-      out.push({ key: `i${i}`, heard: it.name, food: m.food, qty: it.grams, unit: 'g', grams: it.grams });
-      return;
+      return { key: `i${i}`, heard: it.name, food, qty: it.grams, unit: 'g', grams: it.grams };
     }
     const qty = g.unit === 'g' ? Math.round(g.grams) : it.quantity;
-    out.push({ key: `i${i}`, heard: it.name, food: m.food, qty, unit: g.unit, grams: Math.round(g.grams) });
+    return { key: `i${i}`, heard: it.name, food, qty, unit: g.unit, grams: Math.round(g.grams) };
+  };
+  items.forEach((it, i) => {
+    if (/\b(oil|ghee|butter)\b/i.test(it.name) && it.quantity <= 6 && ['tsp', 'teaspoon', 'tbsp', 'tablespoon'].includes(it.unit)) return;
+    // The look-alikes the person may switch to: candidate names that match a food they are allowed to eat.
+    const alts: ScanFood[] = [];
+    for (const c of it.candidates ?? []) {
+      const cm = matchFood(c, foods);
+      if (cm && allowed(cm.food) && !alts.some((x) => x.id === cm.food.id)) alts.push(cm.food);
+    }
+    const m = matchFood(it.name, foods);
+    if (m && allowed(m.food)) {
+      const item = build(it, i, m.food);
+      const choices = alts.filter((x) => x.id !== m.food.id).map((x) => x.name);
+      out.push(choices.length ? { ...item, choices: [m.food.name, ...choices] } : item);
+      return;
+    }
+    // Not allowed for this diet (R26) or not found: a look-alike they can eat stands in and is marked "check this";
+    // with none, the item is left for the person to pick. Never the food they must not eat.
+    if (m && alts.length > 0) {
+      out.push({ ...build(it, i, alts[0]), check: true, choices: alts.map((x) => x.name) });
+      return;
+    }
+    out.push({ key: `i${i}`, heard: it.name, food: null, qty: it.quantity, unit: it.unit, grams: 0, ...(alts.length ? { choices: alts.map((x) => x.name) } : {}) });
   });
   return out;
 }

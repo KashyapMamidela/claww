@@ -17,11 +17,14 @@ const RequestSchema = z.object({
   image: z.string().startsWith('data:image/', 'image must be a data URI'),
   /** Scanner lab only (secret SCANNER_LAB=on): run this one model, report its time, skip the daily cap. */
   only: z.string().optional(),
+  /** R26: the person's diet and avoid list, so the match never returns food they do not eat. */
+  dietaryRestrictions: z.array(z.string().max(40)).max(12).optional(),
+  avoid: z.array(z.string().max(60)).max(30).optional(),
 });
 
 const SYSTEM_PROMPT = `You look at a photo of a meal, mostly Indian food, and list what is on the plate. You do NOT estimate calories.
 Respond with ONLY a JSON object of this exact shape:
-{"isFood": boolean, "isAppropriate": boolean, "dish": string, "confidence": number, "candidates": string[], "items": [{"name": string, "quantity": number, "unit": string, "grams": number}]}
+{"isFood": boolean, "isAppropriate": boolean, "dish": string, "confidence": number, "candidates": string[], "items": [{"name": string, "quantity": number, "unit": string, "grams": number, "candidates": string[]}]}
 
 Rules:
 - isFood is true only if the photo clearly shows food or a drink for people. isAppropriate is false for nudity, violence, weapons, illegal activity, hate symbols or anything unsafe.
@@ -31,6 +34,7 @@ Rules:
 - quantity and unit: a HOUSEHOLD guess of that visible amount. grams: your best estimate of that item's weight in grams as it appears on the plate (a number). Units: katori (a small bowl, 150 ml), roti, idli, dosa, piece, egg, tsp, tbsp, glass, cup, plate, handful, slice, g. Rice or curry in a bowl is katori; bread and idli are counted; use g only if nothing else fits.
 - Small scattered things (chickpeas, peas, nuts, seeds, sprouts, chopped vegetables, salad leaves) are a handful or tsp, never a count of pieces. Pieces are for whole items you can count (an egg, a whole fruit, a cutlet).
 - Name each ingredient on its own with its plain name ("red bell pepper", "avocado", "chickpeas"), not the whole salad as one item.
+- candidates (inside each item): up to 3 other foods it could be when the item is not clearly one thing (soya chunks or paneer for chicken-looking pieces, tofu for paneer). Leave empty when sure.
 - confidence: 0 to 1, how sure you are of the dish and items. Be honest: a blurry or unusual plate is below 0.5.
 - candidates: up to 4 other dishes it could be.
 If isFood is false or isAppropriate is false, return empty items, confidence 0 and dish "".`;
@@ -50,6 +54,7 @@ interface FoodRow {
   vitc_mg_100g: number | null;
   b12_ug_100g: number | null;
   sodium_mg_100g: number | null;
+  diet: 'veg' | 'egg' | 'nonveg' | 'vegan' | null;
   food_units: { unit: string; grams: number; is_default: boolean | null }[] | null;
 }
 
@@ -71,6 +76,7 @@ function toScanFood(r: FoodRow): ScanFood {
     vitcMg100g: n(r.vitc_mg_100g),
     b12Ug100g: n(r.b12_ug_100g),
     sodiumMg100g: n(r.sodium_mg_100g),
+    diet: r.diet,
     units: (r.food_units ?? []).map((u) => ({ unit: u.unit, grams: Number(u.grams), isDefault: !!u.is_default })),
   };
 }
@@ -161,7 +167,7 @@ Deno.serve(async (req: Request) => {
 
     const { data: rows, error: foodsError } = await supabase
       .from('foods')
-      .select('id, name, aliases, kind, kcal_100g, protein_100g, carbs_100g, fat_100g, fibre_100g, iron_mg_100g, calcium_mg_100g, vitc_mg_100g, b12_ug_100g, sodium_mg_100g, food_units(unit, grams, is_default)')
+      .select('id, name, aliases, kind, diet, kcal_100g, protein_100g, carbs_100g, fat_100g, fibre_100g, iron_mg_100g, calcium_mg_100g, vitc_mg_100g, b12_ug_100g, sodium_mg_100g, food_units(unit, grams, is_default)')
       .limit(2000);
     if (foodsError) throw new Error(`Failed to load foods: ${foodsError.message}`);
     const foods = (rows as unknown as FoodRow[]).map(toScanFood);
@@ -194,7 +200,7 @@ Deno.serve(async (req: Request) => {
     const out = result.value;
     console.log(`[scan-plate] answered by ${result.provider} in ${result.attempts.map((a) => `${a.provider}:${a.ok ? 'ok' : a.error}:${a.ms}ms`).join(', ')}`);
 
-    const items = out.isFood && out.isAppropriate ? resolveItems(out.items, foods) : [];
+    const items = out.isFood && out.isAppropriate ? resolveItems(out.items, foods, { dietaryRestrictions: body.dietaryRestrictions ?? [], avoid: body.avoid ?? [] }) : [];
     const route = routeScan(out, items.filter((i) => i.food !== null).length);
 
     if (route === 'blocked_not_food') {

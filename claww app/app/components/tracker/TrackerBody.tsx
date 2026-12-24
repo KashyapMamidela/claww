@@ -18,6 +18,7 @@ import {
   setsPerMuscle,
   sleepByBucket,
   strengthSeries,
+  trendLine,
   summarizeSleep,
 } from '../../lib/trackerMath';
 import { estimateCaloriesFromSteps } from '../../lib/steps';
@@ -25,10 +26,12 @@ import { BarChart } from '../charts/BarChart';
 import { LineChart } from '../charts/LineChart';
 import { HeatGrid } from '../charts/HeatGrid';
 import { BodyMap, type Muscle } from '../BodyMap';
+import { fatigueIntensity } from '../../lib/fatigueIntensity';
 import { CountUp } from '../ui/CountUp';
 import { Icon } from '../ui/Icon';
 import { Rise } from '../ui/Rise';
 import { Empty, TrackerCard } from './TrackerCard';
+import { PeekCard } from '../ui/PeekCard';
 
 export type ChartKind = 'strength' | 'recovery' | 'sets' | 'consistency' | 'records' | 'steps' | 'nutrition' | 'sleep';
 
@@ -87,6 +90,7 @@ export function TrackerBody({ data, steps, stepsGoal, onOpen, now = new Date(), 
     const weeks8 = makeBuckets('week', 8, now);
     const lifts = pickMainLifts(data.logs, data.catalog);
     const strength = strengthSeries(data.logs, lifts, weeks8);
+    const heaviest = strengthSeries(data.logs, lifts, weeks8, 'heaviest');
 
     const thisMonday = weeks8[7];
     const lastMonday = weeks8[6];
@@ -116,10 +120,49 @@ export function TrackerBody({ data, steps, stepsGoal, onOpen, now = new Date(), 
       sleep,
       sessionsLast4Weeks: fourWeeks.sessions,
     });
-    return { weeks8, lifts, strength, thisWeekSets, grid, records, days7, nutrition, protein, hits, nights, sleep, insight, low };
+    return { weeks8, lifts, strength, heaviest, thisWeekSets, grid, records, days7, nutrition, protein, hits, nights, sleep, insight, low };
   }, [data, now]);
 
   const top = v.strength[0];
+  const strengthBody = (series: typeof v.strength, detailed: boolean) => {
+    const t = series[0];
+    return (
+      <View style={{ gap: 12 }}>
+              <View>
+                <Text numberOfLines={1} style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[600] }}>{`${t.name} · ${detailed ? 'estimated best' : 'heaviest set'}`}</Text>
+                <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 10, marginTop: 2 }}>
+                  <Text style={{ color: '#fff', fontSize: 44, lineHeight: 48, letterSpacing: -1, fontVariant: ['tabular-nums'], fontFamily: BG[800] }}>
+                    <CountUp id={detailed ? "progress.strength.top" : "progress.strength.heaviest"} value={t.last ?? 0} format={(n) => (Math.round(n * 10) / 10).toString()} textStyle={{ color: '#fff', fontSize: 44, lineHeight: 48, letterSpacing: -1, fontVariant: ['tabular-nums'], fontFamily: BG[800] }} />
+                    <Text style={{ color: COLORS.textMuted, fontSize: 20, letterSpacing: 0, fontFamily: BG[600] }}> kg</Text>
+                  </Text>
+                  {detailed && t.delta !== null && t.delta !== 0 ? (
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, height: 28, borderRadius: 14, backgroundColor: tint(t.delta > 0 ? COLORS.green : COLORS.textMuted, 0.16) }}>
+                      <Icon name={t.delta > 0 ? 'arrow-up-right' : 'trending-down'} size={14} color={t.delta > 0 ? COLORS.green : COLORS.textMuted} strokeWidth={2.6} />
+                      <Text style={{ color: t.delta > 0 ? COLORS.green : COLORS.textMuted, fontSize: 15, fontVariant: ['tabular-nums'], fontFamily: BG[800] }}>{`${t.delta > 0 ? '+' : ''}${t.delta} kg`}</Text>
+                    </View>
+                  ) : null}
+                </View>
+              </View>
+              {!detailed && trendLine(t, v.weeks8) ? <Text style={{ color: COLORS.fg, fontSize: 15, fontFamily: BG[700] }}>{trendLine(t, v.weeks8)}</Text> : null}
+              {/* A trend needs two points. With one, a lone dot in an empty grid looks broken, so say what's next instead. */}
+              {series.some((s) => s.values.filter((x) => x !== null).length >= 2) ? (
+                <LineChart series={series.map((s, i) => ({ values: s.values, color: lineTints[i] ?? BLUE }))} labels={[v.weeks8[0].label, v.weeks8[7].label]} connectGaps />
+              ) : (
+                <Text style={{ color: COLORS.pen, fontSize: 22, lineHeight: 26, fontFamily: FONT_HAND, fontWeight: '700' }}>log this lift again next week and your trend line starts here</Text>
+              )}
+              {series.length > 1 ? (
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
+                  {series.map((s, i) => (
+                    <View key={s.name} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                      <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: lineTints[i] ?? BLUE }} />
+                      <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[500] }}>{`${s.name}${s.last !== null ? ` ${s.last}` : ''}`}</Text>
+                    </View>
+                  ))}
+                </View>
+              ) : null}
+                  </View>
+    );
+  };
   const lineTints = [BLUE, tint(BLUE, 0.65), tint(BLUE, 0.4)];
   const recoveryMuscles = MAJOR_MUSCLES.filter((m) => data.recovery[m]?.score !== null && data.recovery[m]?.score !== undefined);
 
@@ -172,39 +215,7 @@ export function TrackerBody({ data, steps, stepsGoal, onOpen, now = new Date(), 
       <Rise i={1}>
         <TrackerCard label="STRENGTH" color={BLUE} stamp="trending-up" right="8 weeks" onPress={() => onOpen('strength')}>
           {top && top.last !== null ? (
-            <>
-              <View>
-                <Text numberOfLines={1} style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[600] }}>{`${top.name} · estimated best`}</Text>
-                <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 10, marginTop: 2 }}>
-                  <Text style={{ color: '#fff', fontSize: 44, lineHeight: 48, letterSpacing: -1, fontVariant: ['tabular-nums'], fontFamily: BG[800] }}>
-                    <CountUp id="progress.strength.top" value={top.last} format={(n) => (Math.round(n * 10) / 10).toString()} textStyle={{ color: '#fff', fontSize: 44, lineHeight: 48, letterSpacing: -1, fontVariant: ['tabular-nums'], fontFamily: BG[800] }} />
-                    <Text style={{ color: COLORS.textMuted, fontSize: 20, letterSpacing: 0, fontFamily: BG[600] }}> kg</Text>
-                  </Text>
-                  {top.delta !== null && top.delta !== 0 ? (
-                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, height: 28, borderRadius: 14, backgroundColor: tint(top.delta > 0 ? COLORS.green : COLORS.amber, 0.16) }}>
-                      <Icon name={top.delta > 0 ? 'arrow-up-right' : 'trending-up'} size={14} color={top.delta > 0 ? COLORS.green : COLORS.amber} strokeWidth={2.6} />
-                      <Text style={{ color: top.delta > 0 ? COLORS.green : COLORS.amber, fontSize: 15, fontVariant: ['tabular-nums'], fontFamily: BG[800] }}>{`${top.delta > 0 ? '+' : ''}${top.delta} kg`}</Text>
-                    </View>
-                  ) : null}
-                </View>
-              </View>
-              {/* A trend needs two points. With one, a lone dot in an empty grid looks broken, so say what's next instead. */}
-              {v.strength.some((s) => s.values.filter((x) => x !== null).length >= 2) ? (
-                <LineChart series={v.strength.map((s, i) => ({ values: s.values, color: lineTints[i] ?? BLUE }))} labels={[v.weeks8[0].label, v.weeks8[7].label]} connectGaps />
-              ) : (
-                <Text style={{ color: COLORS.pen, fontSize: 22, lineHeight: 26, fontFamily: FONT_HAND, fontWeight: '700' }}>log this lift again next week and your trend line starts here</Text>
-              )}
-              {v.strength.length > 1 ? (
-                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-                  {v.strength.map((s, i) => (
-                    <View key={s.name} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                      <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: lineTints[i] ?? BLUE }} />
-                      <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[500] }}>{`${s.name}${s.last !== null ? ` ${s.last}` : ''}`}</Text>
-                    </View>
-                  ))}
-                </View>
-              ) : null}
-            </>
+            <PeekCard simple={strengthBody(v.heaviest, false)} detailed={strengthBody(v.strength, true)} />
           ) : (
             <Empty>Log sets with a weight on your main lifts and their estimated best shows up here.</Empty>
           )}
@@ -219,7 +230,7 @@ export function TrackerBody({ data, steps, stepsGoal, onOpen, now = new Date(), 
                 <Text style={{ color: COLORS.pen, fontSize: 22, lineHeight: 26, fontFamily: FONT_HAND, fontWeight: '700' }}>{`${cap(v.low.muscle)} is the one to go easy on, ${v.low.score} %`}</Text>
               ) : null}
               <View style={{ alignItems: 'center' }}>
-                <BodyMap height={150} color={TEAL} muscles={recoveryMuscles.map((m) => ({ muscle: m as Muscle, intensity: (data.recovery[m].score as number) / 100 }))} />
+                <BodyMap height={150} color={TEAL} muscles={recoveryMuscles.map((m) => ({ muscle: m as Muscle, intensity: fatigueIntensity(data.recovery[m].score as number) }))} />
               </View>
               <View>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
@@ -329,7 +340,7 @@ export function TrackerBody({ data, steps, stepsGoal, onOpen, now = new Date(), 
               <BarChart values={v.protein.map((p) => p ?? 0)} color={AREA_COLORS.nutrition} height={84} goal={data.proteinTargetG} labels={v.days7.map((b) => b.label)} />
             </>
           ) : (
-            <Empty>No meals logged in the last 7 days. Log a meal on the Food tab to see trends here.</Empty>
+            <Empty>No meals logged in the last 7 days. Log a meal on the Eat tab to see trends here.</Empty>
           )}
         </TrackerCard>
       </Rise>

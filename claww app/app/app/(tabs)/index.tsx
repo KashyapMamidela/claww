@@ -14,7 +14,7 @@ import { SessionCard } from '../../components/home/SessionCard';
 import { useWorkoutSession } from '../../lib/workoutSession';
 import { beginSession } from '../../lib/sessionStart';
 import { dayMinutes } from '../../lib/planStory';
-import { timeLabel, sessionName, num } from '../../lib/format';
+import { timeLabel, sessionName, num, dayLabel } from '../../lib/format';
 import { getSleepNights7, logActivity } from '../../lib/data';
 import { learningLine } from '../../lib/engine';
 import { penLine } from '../../lib/penLine';
@@ -52,6 +52,8 @@ import { dayKey } from '../../lib/widgetSnapshot';
 import { RingClosedPulse } from '../../components/home/RingClosedPulse';
 import { DEFAULT_STEPS_GOAL } from '../../lib/activityMath';
 import { AskCard } from '../../components/home/AskCard';
+import { CheckInCard } from '../../components/home/CheckInCard';
+import { isRestDay } from '../../lib/adaptiveSummary';
 import { coachLine, type CoachSegment } from '../../lib/coachLine';
 import { ActivityCard } from '../../components/workouts/ActivityCard';
 import { TodayLine } from '../../components/home/TodayLine';
@@ -63,6 +65,9 @@ import { slotViews, type MealSlot } from '../../lib/mealPlanView';
 import { ensureMealPlans, replanToday, type StoredPlan } from '../../lib/mealPlanData';
 import { plannedToMeal } from '../../lib/mealPlanMeal';
 import { SKIPPED } from '../../lib/catchUp';
+import { plannedPortionsOk, openPlannedInEditor } from '../../lib/plannedGate';
+import { plannedTime } from '../../lib/plannedPortion';
+
 import type { MealType } from '../../lib/data';
 import { useBurnedToday } from '../../lib/useBurnedToday';
 import { BURN_GOAL_FLOOR, BURN_GOAL_MAX, burnedPct, stepBurnedGoal } from '../../lib/burnGoal';
@@ -632,6 +637,8 @@ function HomePopulated() {
   const ateAsPlanned = async (slot: MealSlot) => {
     const planned = plan?.meals.find((m) => m.meal === slot);
     if (!planned || logging) return;
+    // R58: a portion the person has not seen is never logged in one tap.
+    if (!(await plannedPortionsOk(planned))) return openPlannedInEditor(planned, router.push);
     setLogging(true);
     const row = await saveMeal(typeOf(slot), plannedToMeal(planned));
     setLogging(false);
@@ -641,7 +648,7 @@ function HomePopulated() {
   const skipMeal = async (slot: MealSlot) => {
     if (logging) return;
     setLogging(true);
-    const row = await saveMeal(typeOf(slot), SKIPPED);
+    const row = await saveMeal(typeOf(slot), { ...SKIPPED, loggedAt: plannedTime(slot).toISOString() });
     setLogging(false);
     await replanAfter(row);
   };
@@ -668,6 +675,7 @@ function HomePopulated() {
       }}
     >
       <View style={{ gap: 2 }}>
+        <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[600] }}>{dayLabel(now)}</Text>
         <Text
           numberOfLines={1}
           adjustsFontSizeToFit
@@ -676,6 +684,7 @@ function HomePopulated() {
         >
           {greeting}, {greetingName(userName)}
         </Text>
+        <CheckInCard workout={latestWorkout} dayIndex={todayIndex} restDay={isRestDay(planDays.map((d) => d.day), now)} sessionStarted={sessionStatus !== 'idle' || workoutToday.completed} />
         <TouchableOpacity activeOpacity={sleepHours === null ? 0.7 : 1} onPress={sleepHours === null ? () => setSleepOpen(true) : undefined} accessibilityRole={sleepHours === null ? 'button' : 'text'}>
           <Text style={{ color: COLORS.textMuted, fontSize: 17, lineHeight: 24, marginTop: 6, fontFamily: BG[400] }}>
             {coach.map((seg, i) => (
@@ -721,7 +730,7 @@ function HomePopulated() {
             }
             trackColor="rgba(255,255,255,0.055)"
           >
-            <CountUp id="home.dailyGoal" value={dailyGoalPct} format={(n) => `${Math.round(n)}%`} textStyle={{ color: '#fff', fontSize: 28, fontVariant: ['tabular-nums'], fontFamily: BG[800] }} />
+            <CountUp id="home.dailyGoal" value={dailyGoalPct} format={(n) => (n < 1 ? '—' : `${Math.round(n)}%`)} textStyle={{ color: '#fff', fontSize: 28, fontVariant: ['tabular-nums'], fontFamily: BG[800] }} />
             <Text style={{ color: '#A1A1AA', fontSize: 11, marginTop: 3, fontFamily: BG[400] }}>Daily goal</Text>
           </ProgressRing>
           </View>
@@ -746,6 +755,7 @@ function HomePopulated() {
                     sub: burn.goal !== null ? `/ ${burn.goal.toLocaleString('en-IN')} kcal` : 'kcal',
                     pct: burnedPctValue,
                     color: AREA_COLORS.burned,
+                    fills: burn.burned.kcal ? null : 'Fills as you walk and train',
                     note: (burn.burned.kcal === null ? 'not tracked yet' : burn.burned.source === 'health-connect' ? 'active, from your watch or phone' : 'estimated from steps and training') as string | null,
                   },
                   {
@@ -754,6 +764,7 @@ function HomePopulated() {
                     sub: targetKcal === null ? 'no target set' : consumedKcal > targetKcal ? `· ${Math.round(consumedKcal - targetKcal).toLocaleString('en-IN')} over` : `/ ${targetKcal.toLocaleString('en-IN')} kcal`,
                     pct: nutritionPct,
                     color: targetKcal !== null && consumedKcal > targetKcal ? COLORS.amber : AREA_COLORS.nutrition,
+                    fills: consumedKcal > 0 ? null : `Fills when you log ${slotViews(plan, meals, now.getHours()).find((v) => v.state === 'up_next' || v.state === 'later')?.slot ?? 'a meal'}`,
                     note: nutritionNote(meals.map((m) => m.meal_type ?? '').filter(Boolean)) as string | null,
                   },
                   {
@@ -762,6 +773,7 @@ function HomePopulated() {
                     sub: '/ 100',
                     pct: recoveryPct,
                     color: AREA_COLORS.recovery,
+                    fills: recovery ? null : 'Fills when you log sleep',
                     note: (!recovery ? learningLine(sleepNights) : sleepHours !== null ? `sleep ${Math.round(sleepHours * 10) / 10} h counts in this` : 'log sleep to sharpen this') as string | null,
                   },
                 ]
@@ -775,14 +787,17 @@ function HomePopulated() {
                   {(s.label === 'Nutrition' || s.label === 'Eaten') && kcalPending ? (
                     <Skeleton width={90} height={12} borderRadius={4} />
                   ) : (
+                    ('fills' in s && s.fills) ? null : (
                     <Text style={{ fontFamily: BG[400], flexShrink: 1 }} numberOfLines={1}>
                       <Text style={{ color: '#fff', fontSize: 13, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{s.value} </Text>
                       <Text style={{ color: COLORS.textMuted, fontSize: 11 }}>{s.sub}</Text>
                     </Text>
+                    )
                   )}
                 </View>
                 <ProgressBar pct={s.pct} color={s.color} />
-                {s.note && s.label === 'Recovery' ? <Text style={{ color: COLORS.textMuted, fontSize: 11, marginTop: 4, fontFamily: BG[400] }} numberOfLines={1}>{s.note}</Text> : null}
+                {'fills' in s && s.fills ? <Text style={{ color: COLORS.textMuted, fontSize: 11, marginTop: 4, fontFamily: BG[400] }}>{s.fills}</Text> : null}
+                {s.note && s.label === 'Recovery' && !('fills' in s && s.fills) ? <Text style={{ color: COLORS.textMuted, fontSize: 11, marginTop: 4, fontFamily: BG[400] }} numberOfLines={1}>{s.note}</Text> : null}
               </TouchableOpacity>
             ))}
           </View>

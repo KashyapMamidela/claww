@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
+import { Platform, StyleProp, StyleSheet, View, ViewStyle } from 'react-native';
 import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 
@@ -24,9 +24,11 @@ export interface GlassProps {
   children?: React.ReactNode;
   /** Round only the top corners (sheets). */
   topOnly?: boolean;
+  /** Plain tint, no live blur on Android. For panes inside a Modal: its separate window can leave a stale blur capture on screen. */
+  noBlurOnAndroid?: boolean;
 }
 
-export function Glass({ radius = 24, blur = 22, tint = 'rgba(16,17,21,0.72)', style, children, topOnly = false }: GlassProps) {
+export function Glass({ radius = 24, blur = 22, tint = 'rgba(16,17,21,0.72)', style, children, topOnly = false, noBlurOnAndroid = false }: GlassProps) {
   const corners: ViewStyle = topOnly ? { borderTopLeftRadius: radius, borderTopRightRadius: radius } : { borderRadius: radius };
   return (
     <View
@@ -38,7 +40,9 @@ export function Glass({ radius = 24, blur = 22, tint = 'rgba(16,17,21,0.72)', st
       ]}
     >
       <View style={[{ flexGrow: 1, overflow: 'hidden' }, corners]}>
+        {!(noBlurOnAndroid && Platform.OS === 'android') && (
         <BlurView intensity={blur} tint="dark" experimentalBlurMethod="dimezisBlurView" blurReductionFactor={3} style={StyleSheet.absoluteFill} />
+        )}
         <View style={[StyleSheet.absoluteFill, { backgroundColor: tint }]} />
         {/* Thickness: the pane gets a little darker toward its bottom edge. */}
         <LinearGradient pointerEvents="none" colors={['rgba(255,255,255,0.035)', 'rgba(0,0,0,0)', 'rgba(0,0,0,0.18)']} locations={[0, 0.5, 1]} style={StyleSheet.absoluteFill} />

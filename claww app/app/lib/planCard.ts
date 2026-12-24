@@ -1,7 +1,7 @@
 // NG PHASE 5.5: the "Your plan" card on the setup screen. It runs the same pickBlueprint as generate-plan
 // on the same inputs, so the card and the plan that gets generated always agree.
 
-import { BLOCK_WEEKS, BLUEPRINTS, applyIntensity, blueprintDayMinutes, distributeStyleDays, needsStyledPlan, pickBlueprint, type Intensity, type PickResult, type PlanProfile, type Split, type TrainStyle } from './engine';
+import { BLOCK_WEEKS, BLUEPRINTS, applyIntensity, blueprintDayMinutes, distributeStyleDays, mixedCounts, needsStyledPlan, pickBlueprint, type Intensity, type TrainMode, type PickResult, type PlanProfile, type Split, type TrainStyle } from './engine';
 
 export interface PlanCardInput {
   goal: string | null;
@@ -16,6 +16,8 @@ export interface PlanCardInput {
   split?: Split | null;
   /** Easy, standard or hard; sessions get shorter or longer with it. */
   intensity?: Intensity | null;
+  /** Task 9: the answer to "How do you train?". The card follows it; the older `styles` are ignored when it is set. */
+  mode?: TrainMode | null;
 }
 
 export interface PlanCard {
@@ -60,8 +62,20 @@ export function styledWeekTitle(styles: TrainStyle[], days: number): string {
     .join(' + ');
 }
 
+/** Task 9: the card for a yoga or mixed week, which has no strength blueprint of its own to describe. */
+function modeCard(input: PlanCardInput, mode: 'yoga' | 'mixed'): PlanCard {
+  const minutes = Math.round((input.sessionMinutes ?? 45) / 5) * 5;
+  if (mode === 'yoga') {
+    return { blueprintId: 'flow-yoga', title: 'Yoga and mobility · timed holds', days: input.daysPerWeek, weeks: BLOCK_WEEKS, minutes, repStyle: 'holds in seconds, growing 5 s a week', nearest: null, reviewed: false };
+  }
+  const { strength, mobility } = mixedCounts(input.daysPerWeek);
+  return { blueprintId: 'mixed', title: `Strength + mobility · ${strength} + ${mobility} days`, days: strength + mobility, weeks: BLOCK_WEEKS, minutes, repStyle: 'strength days and mobility days', nearest: null, reviewed: false };
+}
+
 export function planCard(input: PlanCardInput): PlanCard {
-  const { styles, ...rest } = input;
+  const { styles: legacyStyles, mode, ...rest } = input;
+  if (mode === 'yoga' || mode === 'mixed') return modeCard(input, mode);
+  const styles = mode ? undefined : legacyStyles;
   const profile: PlanProfile = { ...rest };
   const pick: PickResult = pickBlueprint(profile, BLUEPRINTS);
   const bp = applyIntensity(pick.blueprint, input.intensity);
@@ -84,7 +98,7 @@ export function planCard(input: PlanCardInput): PlanCard {
   }
   return {
     blueprintId: pick.blueprint.id,
-    title: `${SPLIT_TITLES[bp.split] ?? bp.title} · ${PLACE_TITLES[bp.place] ?? bp.place}`,
+    title: `${SPLIT_TITLES[bp.split] ?? bp.title} · ${mode === 'calisthenics' ? 'calisthenics' : PLACE_TITLES[bp.place] ?? bp.place}`,
     days: bp.daysPerWeek,
     weeks: BLOCK_WEEKS,
     minutes: Math.round(minutes / 5) * 5,
@@ -96,5 +110,7 @@ export function planCard(input: PlanCardInput): PlanCard {
 
 /** The one line on the setup's bottom bar: "Upper / Lower · gym · 6 days · 55 / 60 min", always one line. */
 export function planBarLine(c: { title: string; days: number; minutes: number }, sessionMinutes: number): string {
-  return `${c.title} · ${c.days} ${c.days === 1 ? 'day' : 'days'} · ${c.minutes} / ${sessionMinutes} min`;
+  // A title that already counts the days (mixed: "3 + 3 days") is not followed by the same count again.
+  const days = /\bdays?$/.test(c.title) ? '' : ` · ${c.days} ${c.days === 1 ? 'day' : 'days'}`;
+  return `${c.title}${days} · ${c.minutes} / ${sessionMinutes} min`;
 }

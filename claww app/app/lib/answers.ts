@@ -2,6 +2,7 @@
 // Every screen that asks checks `isKnown` first, so nothing is asked twice. Pure.
 
 import type { Profile } from './data';
+import { DIET_OPTIONS, dietFromRestrictions } from './resourceDefaults';
 import type { UserResources } from './userResources';
 
 export type AnswerId =
@@ -70,7 +71,11 @@ export function valueLabel(id: AnswerId, s: AnswerState): string | null {
     case 'hurts': return p && Array.isArray(p.injuries) && p.injuries.length > 0 ? p.injuries.map((i) => i.part).join(', ') : p && has(p.training_months) ? 'None' : null;
     case 'food_source': return r?.sources?.length ? r.sources.join(', ') : null;
     case 'cook_with': return r?.cookWith?.length ? r.cookWith.join(', ') : null;
-    case 'diet': return r?.diet ?? null;
+    case 'diet': {
+      // Setup's own answer wins; else what onboarding saved (Non-veg has no restriction, so the choice is kept too).
+      const d = r?.diet ?? p?.personalization_profile?.dietChoice ?? dietFromRestrictions(p?.personalization_profile?.dietaryRestrictions ?? []);
+      return d ? (DIET_OPTIONS.find((o) => o.value === d)?.label ?? d) : null;
+    }
     case 'food_availability': return r && r.availability && Object.keys(r.availability).length ? `${Object.keys(r.availability).length} foods` : null;
     case 'budget': return r?.budgetInrDay ? `₹${r.budgetInrDay}` : null;
     // Answers that only live in personalization_profile.asks: the ask queue's own `answered` list covers them.

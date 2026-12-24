@@ -224,15 +224,19 @@ export function cookLabel(cook: Cook[]): string {
  * vegan becomes "vegan", non-veg clears both. Allergy and religious restrictions the user already had are kept.
  */
 export function restrictionsForDiet(diet: Diet, existing: DietaryRestriction[]): DietaryRestriction[] {
-  const kept = existing.filter((r) => r !== 'vegetarian' && r !== 'vegan');
+  const kept = existing.filter((r) => r !== 'vegetarian' && r !== 'vegan' && r !== 'eggetarian' && r !== 'jain');
   if (diet === 'vegan') return ['vegan', ...kept];
   if (diet === 'nonveg') return kept;
+  if (diet === 'egg') return ['eggetarian', ...kept];
+  if (diet === 'jain') return ['jain', ...kept];
   return ['vegetarian', ...kept];
 }
 
 /** The diet to start from when the user has set up before: from the saved restrictions. */
 export function dietFromRestrictions(restrictions: DietaryRestriction[]): Diet | null {
   if (restrictions.includes('vegan')) return 'vegan';
+  if (restrictions.includes('jain')) return 'jain';
+  if (restrictions.includes('eggetarian')) return 'egg';
   if (restrictions.includes('vegetarian')) return 'veg';
   return null;
 }

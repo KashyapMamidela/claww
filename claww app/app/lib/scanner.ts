@@ -3,7 +3,7 @@
 
 import NetInfo from '@react-native-community/netinfo';
 import { supabase } from './supabase';
-import { extractInvokeErrorMessage, type MealLogRow } from './data';
+import { extractInvokeErrorMessage, getProfile, type MealLogRow } from './data';
 import type { ScanContext, ScanFood, ScanItem } from './engine';
 import type { PastScan } from './scanHabit';
 import { PLATE_TIMEOUT_MS, scanMessage } from './scanOutcome';
@@ -21,6 +21,19 @@ export interface ScanResult {
 export type ScanOutcome = { ok: true; result: ScanResult } | { ok: false; reason: string };
 
 /** Sends the photo to the scan-plate function. The function only names items; the numbers come from the food database. */
+/** R26: what this person eats, sent with the photo so a vegetarian is never given chicken. Never blocks the scan. */
+async function scanRules(): Promise<{ dietaryRestrictions: string[]; avoid: string[] }> {
+  try {
+    const { data } = await supabase.auth.getUser();
+    const profile = data.user ? await getProfile(data.user.id) : null;
+    const p = profile?.personalization_profile;
+    const avoid = (p?.foodProfile?.avoid ?? '').split(/[,;\n]/).map((x: string) => x.trim()).filter(Boolean);
+    return { dietaryRestrictions: (p?.dietaryRestrictions ?? []) as string[], avoid };
+  } catch {
+    return { dietaryRestrictions: [], avoid: [] };
+  }
+}
+
 export async function scanPlate(imageDataUri: string): Promise<ScanOutcome> {
   // Offline: say so at once instead of waiting for a timeout, and point at the way that works without a connection.
   const net = await NetInfo.fetch().catch(() => null);
@@ -32,7 +45,7 @@ export async function scanPlate(imageDataUri: string): Promise<ScanOutcome> {
   const timeout = new Promise<'timeout'>((resolve) => {
     timer = setTimeout(() => resolve('timeout'), PLATE_TIMEOUT_MS);
   });
-  const raced = await Promise.race([supabase.functions.invoke('scan-plate', { body: { image: imageDataUri } }), timeout]);
+  const raced = await Promise.race([(async () => supabase.functions.invoke('scan-plate', { body: { image: imageDataUri, ...(await scanRules()) } }))(), timeout]);
   clearTimeout(timer);
   if (raced === 'timeout') return { ok: false, reason: scanMessage('too_slow') };
   const { data, error } = raced;

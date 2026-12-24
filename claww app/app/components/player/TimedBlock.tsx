@@ -23,10 +23,12 @@ export interface TimedBlockProps {
   targetMinutes: number;
   /** Show the optional distance stepper (running, cycling, walking and machines). */
   withDistance: boolean;
+  /** Task 9: a held pose reads "2 × 45 s" instead of minutes. */
+  doseLabel?: string;
   onDone: (input: { minutes: number; distanceKm: number | null }) => void;
 }
 
-export function TimedBlock({ exerciseName, targetMinutes, withDistance, onDone }: TimedBlockProps) {
+export function TimedBlock({ exerciseName, targetMinutes, withDistance, doseLabel, onDone }: TimedBlockProps) {
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const [carried, setCarried] = useState(0); // ms from earlier run segments (before a pause)
   const [km, setKm] = useState(0);
@@ -64,7 +66,7 @@ export function TimedBlock({ exerciseName, targetMinutes, withDistance, onDone }
       <View style={{ alignItems: 'center', gap: 18 }}>
         <ProgressRing size={RING} rings={[{ r: (RING - STROKE) / 2, strokeWidth: STROKE, color: display.over ? COLORS.green : COLORS.blue, pct: display.fraction * 100 }]} trackColor="rgba(255,255,255,0.07)">
           <Text style={{ color: COLORS.textMuted, fontSize: 13, letterSpacing: 1, fontFamily: BG[800] }}>
-            {display.over ? 'TARGET REACHED' : running ? 'GO' : everStarted ? 'PAUSED' : `${targetMinutes} MIN`}
+            {display.over ? 'TARGET REACHED' : running ? 'GO' : everStarted ? 'PAUSED' : doseLabel ? doseLabel.toUpperCase() : `${targetMinutes} MIN`}
           </Text>
           <Text
             accessibilityLiveRegion="polite"
@@ -98,7 +100,7 @@ export function TimedBlock({ exerciseName, targetMinutes, withDistance, onDone }
 
         <View style={{ alignSelf: 'stretch', gap: 8 }}>
           <Button variant={everStarted ? 'primary' : 'secondary'} size="lg" fullWidth accent={COLORS.green} accentDeep={COLORS.greenDeep} onPress={done} icon={<Icon name="check" size={18} color={everStarted ? '#fff' : COLORS.green} strokeWidth={3} />}>
-            {everStarted ? `Done · ${exerciseName}` : `Done as planned · ${targetMinutes} min`}
+            {everStarted ? `Done · ${exerciseName}` : `Done as planned · ${doseLabel ?? `${targetMinutes} min`}`}
           </Button>
         </View>
       </View>

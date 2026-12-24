@@ -24,11 +24,13 @@ import { BarChart } from '../charts/BarChart';
 import { LineChart } from '../charts/LineChart';
 import { HeatGrid } from '../charts/HeatGrid';
 import { BodyMap, type Muscle } from '../BodyMap';
+import { fatigueIntensity } from '../../lib/fatigueIntensity';
 import { Icon } from '../ui/Icon';
 import { Surface } from '../ui/Surface';
 import { PressScale } from '../ui/PressScale';
 import { Skeleton } from '../ui/Skeleton';
 import type { ChartKind } from './TrackerBody';
+import { useDisplayMode } from '../../lib/useDisplayMode';
 
 const BLUE = AREA_COLORS.workouts;
 const TEAL = AREA_COLORS.recovery;
@@ -76,6 +78,7 @@ export interface TrackerChartScreenProps {
  * already loaded; only steps ask the phone for the range's counts.
  */
 export function TrackerChartScreen({ kind, data, stepsGoal, onClose }: TrackerChartScreenProps) {
+  const { mode } = useDisplayMode();
   // Steps open on the week, matching the card they came from; the other charts open on the month.
   const [range, setRange] = useState<Range>(kind === 'steps' ? 'week' : 'month');
   const [steps, setSteps] = useState<number[] | null | undefined>(undefined);
@@ -171,7 +174,7 @@ export function TrackerChartScreen({ kind, data, stepsGoal, onClose }: TrackerCh
                 <Text style={{ color: BLUE, fontSize: 15, fontFamily: BG[700] }}>
                   {r.weight > 0 ? `${r.weight} kg × ${r.reps}` : `Bodyweight × ${r.reps}`}
                   <Text style={{ color: COLORS.textMuted, fontWeight: '500' }}>
-                    {r.weight > 0 ? `  ·  est. 1RM ${r.score} kg` : ''}  ·  {new Date(r.achievedAt).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' })}
+                    {r.weight > 0 && mode === 'detailed' ? `  ·  est. 1RM ${r.score} kg` : ''}  ·  {new Date(r.achievedAt).toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' })}
                   </Text>
                 </Text>
               </View>
@@ -185,7 +188,7 @@ export function TrackerChartScreen({ kind, data, stepsGoal, onClose }: TrackerCh
         return (
           <>
             <View style={{ alignItems: 'center', paddingVertical: 12, borderRadius: 16, backgroundColor: '#0B0B0D' }}>
-              <BodyMap height={260} color={TEAL} muscles={rows.map((r) => ({ muscle: r.muscle as Muscle, intensity: (r.score as number) / 100 }))} />
+              <BodyMap height={260} color={TEAL} muscles={rows.map((r) => ({ muscle: r.muscle as Muscle, intensity: fatigueIntensity(r.score as number) }))} />
             </View>
             <View style={{ gap: 10 }}>
               {rows.map((r) => (
@@ -210,7 +213,7 @@ export function TrackerChartScreen({ kind, data, stepsGoal, onClose }: TrackerCh
       }
       case 'steps': {
         if (steps === undefined) return <Skeleton height={220} borderRadius={14} />;
-        if (steps === null) return <Text style={{ color: COLORS.textMuted, fontSize: 13, lineHeight: 19, fontFamily: BG[400] }}>Step counting isn't connected on this device. Open Steps on Home to connect it.</Text>;
+        if (steps === null) return <Text style={{ color: COLORS.textMuted, fontSize: 13, lineHeight: 19, fontFamily: BG[400] }}>Step counting isn't connected on this device. Open Steps on Today to connect it.</Text>;
         const days = range === 'week' ? 1 : range === 'month' ? 7 : 30;
         const goalForBucket = stepsGoal * days;
         return (
@@ -266,7 +269,7 @@ export function TrackerChartScreen({ kind, data, stepsGoal, onClose }: TrackerCh
               </View>
             </Surface>
           </PressScale>
-          <Text style={{ flex: 1, color, fontSize: 13, letterSpacing: 0.7, fontFamily: BG[800] }}>{title.toUpperCase()}</Text>
+          <Text style={{ flex: 1, color, fontSize: 15, fontFamily: BG[800] }}>{title}</Text>
         </View>
         <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32, gap: 16 }} showsVerticalScrollIndicator={false}>
           {ranged ? (

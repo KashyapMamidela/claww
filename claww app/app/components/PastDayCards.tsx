@@ -1,3 +1,4 @@
+import { PeekCard } from './ui/PeekCard';
 import React, { useEffect, useState } from 'react';
 import { localDateKey } from '../lib/sessionPrescription';
 import { sessionNumbers, type FinishedSession } from '../lib/finishedSessionMath';
@@ -107,8 +108,8 @@ export function CompletedDayCard({ userId, day, event, plannedSets: plannedOverr
         </View>
       ) : (
         <>
-          <View style={{ flexDirection: 'row', gap: 8 }}>
-            {[
+          {(() => {
+            const tiles = [
               { label: 'SETS', value: `${nums!.setsDone}`, sub: `of ${nums!.setsPlanned} planned` },
               { label: 'VOLUME', value: formatVolume(summary.totalVolumeKg), sub: 'kg' },
               {
@@ -116,14 +117,21 @@ export function CompletedDayCard({ userId, day, event, plannedSets: plannedOverr
                 value: nums!.minutes !== null ? `${nums!.minutes}` : '—',
                 sub: nums!.minutes === null ? 'not enough sets' : finished ? 'min' : 'min, first to last set',
               },
-            ].map((s) => (
-              <View key={s.label} style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.04)', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 9 }}>
-                <Text style={{ color: COLORS.textMuted, fontSize: 11, letterSpacing: 0.6, fontFamily: BG[700] }}>{s.label}</Text>
-                <Text style={{ color: '#fff', fontSize: 17, fontVariant: ['tabular-nums'], marginTop: 2, fontFamily: BG[800] }}>{s.value}</Text>
-                <Text style={{ color: COLORS.textFaint, fontSize: 11, marginTop: 1, fontFamily: BG[400] }}>{s.sub}</Text>
+            ];
+            const row = (list: typeof tiles) => (
+              <View style={{ flexDirection: 'row', gap: 8 }}>
+                {list.map((s) => (
+                  <View key={s.label} style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.04)', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 9 }}>
+                    <Text style={{ color: COLORS.textMuted, fontSize: 11, letterSpacing: 0.6, fontFamily: BG[700] }}>{s.label}</Text>
+                    <Text style={{ color: '#fff', fontSize: 17, fontVariant: ['tabular-nums'], marginTop: 2, fontFamily: BG[800] }}>{s.value}</Text>
+                    <Text style={{ color: COLORS.textFaint, fontSize: 11, marginTop: 1, fontFamily: BG[400] }}>{s.sub}</Text>
+                  </View>
+                ))}
               </View>
-            ))}
-          </View>
+            );
+            // Simple hides the VOLUME tile; hold the stats to peek at it.
+            return <PeekCard simple={row(tiles.filter((t) => t.label !== 'VOLUME'))} detailed={row(tiles)} />;
+          })()}
 
           {summary.exercises.length === 0 ? (
             <Text style={{ color: COLORS.textMuted, fontSize: 13, lineHeight: 18, fontFamily: BG[400] }}>

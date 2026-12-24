@@ -1,25 +1,25 @@
 import React, { useCallback, useMemo, useState } from 'react';
+import { sentenceCase } from '../ui/SectionLabel';
 import { sessionName } from '../../lib/format';
 import { ActivitySheet } from '../workouts/ActivityCard';
-import { LineChart } from '../charts/LineChart';
+import { WeightSheet } from '../WeightSheet';
 import { TintTile } from '../ui/TintTile';
-import { Pressable, Text, TextInput, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useRouter } from 'expo-router';
 import Svg, { Polyline } from 'react-native-svg';
 import { AREA_COLORS, COLORS, FONT, tint, BG, bg } from '../../lib/theme';
 import { useAppState } from '../../lib/appState';
 import {
-  getLatestWorkout, getProfile, getRecentActivities, getSuggestedDayIndex, getTodayWorkoutStats, getTodaysWaterMl, getWeightLogs, getWorkoutDayEvents, logWeight,
+  getLatestWorkout, getProfile, getRecentActivities, getSuggestedDayIndex, getTodayWorkoutStats, getTodaysWaterMl, getWeightLogs, getWorkoutDayEvents,
   type LoggedActivity, type WeightLog,
 } from '../../lib/data';
 import { getRecentLoggedSets, getRecoveryInputs } from '../../lib/adaptiveData';
 import { getTodaySteps, type StepsResult } from '../../lib/steps';
 import { burnedKcal, stepsProgress, stepsSourceLine } from '../../lib/dayStats';
 import { DEFAULT_STEPS_GOAL } from '../../lib/activityMath';
-import { bedtimeFor, parseWeight, recoveryFactors, todayAction, smoothedWeights, weightDeltaText, weightTrend } from '../../lib/trackerToday';
+import { bedtimeFor, recoveryFactors, todayAction, weightDeltaText, weightTrend } from '../../lib/trackerToday';
 import { BarChart } from '../charts/BarChart';
-import { BottomSheet } from '../ui/BottomSheet';
 import { Button } from '../ui/Button';
 import { Icon } from '../ui/Icon';
 import { PressScale } from '../ui/PressScale';
@@ -57,7 +57,7 @@ function Card({ color, label, right, onPress, children, glow }: { color: string;
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: color }} />
-          <Text style={{ color, fontSize: 13, letterSpacing: 0.9, fontFamily: BG[800] }}>{label}</Text>
+          <Text style={{ color, fontSize: 14, fontFamily: BG[800] }}>{sentenceCase(label)}</Text>
         </View>
         {right}
       </View>
@@ -125,8 +125,6 @@ export function TrackerToday({ weekSteps, weekLabels, stepsGoal, onOpen }: Track
   const [sessionFocus, setSessionFocus] = useState<string | null>(cached?.sessionFocus ?? null);
   const [weightOpen, setWeightOpen] = useState(false);
   const [activityOpen, setActivityOpen] = useState(false);
-  const [weightText, setWeightText] = useState('');
-  const [savingWeight, setSavingWeight] = useState(false);
   const [syncedAt, setSyncedAt] = useState<Date | null>(null);
   // Calories of sessions and activities logged today: the same input Home's Burned tile uses, so the two agree.
   const [loggedKcal, setLoggedKcal] = useState(cached?.loggedKcal ?? 0);
@@ -136,6 +134,7 @@ export function TrackerToday({ weekSteps, weekLabels, stepsGoal, onOpen }: Track
       if (!userId) return;
       let cancelled = false;
       (async () => {
+        try {
         const profile = await getProfile(userId);
         const [steps, water, logs, acts, sets, inputs, workout, todayStats] = await Promise.all([
           getTodaySteps(),
@@ -177,6 +176,10 @@ export function TrackerToday({ weekSteps, weekLabels, stepsGoal, onOpen }: Track
           proteinPct: inputs.proteinPct === null ? null : inputs.proteinPct * 100,
           sessionFocus: focus,
         };
+        } catch {
+          // A failed load shows the empty cards instead of a skeleton that never ends.
+          if (!cancelled) setReady(true);
+        }
       })();
       return () => {
         cancelled = true;
@@ -199,25 +202,10 @@ export function TrackerToday({ weekSteps, weekLabels, stepsGoal, onOpen }: Track
     wakeHHMM: todaySleep?.wake_time ? `${String(new Date(todaySleep.wake_time).getHours()).padStart(2, '0')}:${String(new Date(todaySleep.wake_time).getMinutes()).padStart(2, '0')}` : null,
   });
   const trend = weightTrend(weights);
-  const smoothed = smoothedWeights(weights.map((w) => ({ weightKg: w.weightKg, loggedAt: w.loggedAt })));
   const latestWeight = trend?.latest ?? weightKg;
   const sleepHours = todaySleep?.hours ?? null;
   const waterL = Math.round((waterMl / 1000) * 10) / 10;
   const levelColor = (l: 'good' | 'ok' | 'low') => (l === 'good' ? COLORS.green : l === 'low' ? COLORS.amber : COLORS.textMuted);
-
-  const saveWeight = async () => {
-    const v = parseWeight(weightText);
-    if (!userId || v === null || savingWeight) return;
-    setSavingWeight(true);
-    const ok = await logWeight(userId, v);
-    setSavingWeight(false);
-    if (ok) {
-      setWeightOpen(false);
-      setWeightText('');
-      setWeights(await getWeightLogs(userId));
-      setWeightKg(v);
-    }
-  };
 
   const spark = useMemo(() => {
     const pts = trend?.points ?? [];
@@ -272,7 +260,7 @@ export function TrackerToday({ weekSteps, weekLabels, stepsGoal, onOpen }: Track
             <BarChart values={weekSteps} color={C_STEPS} height={84} goal={goal} labels={weekLabels} />
           </>
         ) : (
-          <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[400] }}>Step counting is not connected on this device. Open Steps on Home to connect it.</Text>
+          <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[400] }}>Step counting is not connected on this device. Open Steps on Today to connect it.</Text>
         )}
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, borderTopWidth: 1, borderTopColor: COLORS.border, paddingTop: 10 }}>
           <Icon name="shield-check" size={16} color={COLORS.textMuted} />
@@ -329,7 +317,7 @@ export function TrackerToday({ weekSteps, weekLabels, stepsGoal, onOpen }: Track
             <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>Connect a watch to see sleep stages.</Text>
           </>
         ) : (
-          <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[400] }}>Not logged yet. A bedtime of {bedtimeFor(null)} gives you 8 hours; log last night on Home.</Text>
+          <Text style={{ color: COLORS.textMuted, fontSize: 15, fontFamily: BG[400] }}>Not logged yet. A bedtime of {bedtimeFor(null)} gives you 8 hours; log last night on Today.</Text>
         )}
       </Card>
 
@@ -391,39 +379,16 @@ export function TrackerToday({ weekSteps, weekLabels, stepsGoal, onOpen }: Track
 
       <ActivitySheet visible={activityOpen} userId={userId} onClose={() => setActivityOpen(false)} onLogged={() => {}} />
 
-      <BottomSheet visible={weightOpen} onClose={() => setWeightOpen(false)}>
-        <View style={{ padding: 20, gap: 14 }}>
-          <Text style={{ color: COLORS.fg, fontSize: 20, fontFamily: BG[800] }}>Log your weight</Text>
-          {/* Premium F8: the 7-day average (solid) over each day's weight (faint), so one salty day does not look like a change. */}
-          {smoothed.length >= 2 ? (
-            <View style={{ gap: 6 }}>
-              <LineChart
-                height={110}
-                series={[
-                  { values: smoothed.map((p) => p.raw), color: 'rgba(255,255,255,0.28)' },
-                  { values: smoothed.map((p) => p.avg), color: COLORS.fg },
-                ]}
-                labels={[smoothed[0].day.slice(5).replace('-', '/'), smoothed[smoothed.length - 1].day.slice(5).replace('-', '/')]}
-              />
-              <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>7-day average {smoothed[smoothed.length - 1].avg} kg</Text>
-            </View>
-          ) : null}
-          <TextInput
-            value={weightText}
-            onChangeText={setWeightText}
-            placeholder={latestWeight ? String(latestWeight) : 'e.g. 68.4'}
-            placeholderTextColor={COLORS.textFaint}
-            keyboardType="decimal-pad"
-            autoFocus
-            accessibilityLabel="Weight in kilograms"
-            style={{ height: 48, borderRadius: 12, borderWidth: 1, borderColor: weightText ? COLORS.borderStrong : COLORS.border, backgroundColor: COLORS.card, color: COLORS.fg, fontSize: 22, paddingHorizontal: 16, fontFamily: BG[800] }}
-          />
-          <Text style={{ color: COLORS.textMuted, fontSize: 13, fontFamily: BG[400] }}>Weigh yourself at the same time each week for a clean trend.</Text>
-          <Button variant="primary" size="lg" fullWidth saving={savingWeight} disabled={parseWeight(weightText) === null} onPress={saveWeight}>
-            Save weight
-          </Button>
-        </View>
-      </BottomSheet>
+      <WeightSheet
+        visible={weightOpen}
+        userId={userId}
+        latestKg={latestWeight}
+        onClose={() => setWeightOpen(false)}
+        onSaved={async (kg) => {
+          setWeightKg(kg);
+          if (userId) setWeights(await getWeightLogs(userId));
+        }}
+      />
     </View>
   );
 }

@@ -28,6 +28,7 @@ import { refreshReminders } from '../lib/reminderSync';
 import { isLockAction, runLockAction } from '../lib/lockActionRunner';
 import { SplashIntro } from '../components/SplashIntro';
 import { initSentry } from '../lib/sentry';
+import { preloadFoods } from '../lib/foodDb';
 import { initAnalytics, identify, resetAnalytics } from '../lib/analytics';
 import { ensureSkiaWebLoaded } from '../lib/skiaWeb';
 
@@ -95,6 +96,7 @@ function RootLayout() {
     // Put reminders back on every start (V2 PHASE 3.1) — fire-and-forget,
     // never blocks getting into the app.
     refreshReminders(session.user.id).catch(() => {});
+    preloadFoods().catch(() => {}); // plan 6: the food list is ready before the first search
     // v2 plan 3 (R79): the server decides when it answers; offline, the last known answer does. Never onboarding by mistake.
     const fetched = await isOnboardingComplete(session.user.id);
     const saved = await AsyncStorage.getItem(onboardedKey(session.user.id)).catch(() => null);

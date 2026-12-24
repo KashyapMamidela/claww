@@ -38,3 +38,14 @@ export function cueIndexForSet(stepCount: number, setIndex: number): number {
   if (stepCount <= 0) return 0;
   return ((Math.max(0, setIndex) % stepCount) + stepCount) % stepCount;
 }
+
+/** "Chest, a little shoulders and triceps": the worked muscles in one plain line, from the form data. Null with no main muscle. */
+export function workedLine(form: ExerciseForm | undefined): string | null {
+  const main = form?.primaryMuscle?.trim();
+  if (!main) return null;
+  const head = main.charAt(0).toUpperCase() + main.slice(1);
+  const rest = (form?.secondaryMuscles ?? []).filter((m) => m && m !== main);
+  if (rest.length === 0) return head;
+  const list = rest.length === 1 ? rest[0] : `${rest.slice(0, -1).join(', ')} and ${rest[rest.length - 1]}`;
+  return `${head}, a little ${list}`;
+}

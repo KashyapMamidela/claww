@@ -19,9 +19,9 @@ import { useQuickLog } from '../QuickLog';
 
 const SLOTS = ['index', 'workouts', '__plus', 'nutrition', 'tracker'] as const;
 const META: Record<string, { label: string; icon: string }> = {
-  index: { label: 'Home', icon: 'home' },
+  index: { label: 'Today', icon: 'home' },
   workouts: { label: 'Train', icon: 'dumbbell' },
-  nutrition: { label: 'Food', icon: 'apple' },
+  nutrition: { label: 'Eat', icon: 'apple' },
   tracker: { label: 'Progress', icon: 'activity' },
 };
 const SIDE = 14;

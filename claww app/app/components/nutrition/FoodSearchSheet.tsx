@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ScrollView, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, ScrollView, Text, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { COLORS, FONT, BG, bg } from '../../lib/theme';
 import { useAppState, type MealLogRow, type MealType } from '../../lib/appState';
-import { searchFoodDb, recordFoodUse, breakDownFood } from '../../lib/foodDb';
+import { searchFoodDb, recordFoodUse, breakDownFood, foodsStatus } from '../../lib/foodDb';
 import { defaultUnit, gramsFor, nutrientsFor, parseQuery, quickQuantities, unitLabel, unitsFor, type Food } from '../../lib/foodLookup';
 import { BottomSheet } from '../ui/BottomSheet';
 import { Skeleton } from '../ui/Skeleton';
@@ -14,7 +14,8 @@ import { ErrorCard } from '../ui/ErrorCard';
 import { Icon } from '../ui/Icon';
 import { PressScale } from '../ui/PressScale';
 import { platesFor, type SavedPlate } from '../../lib/plates';
-import { rememberUnit, rememberedUnit } from '../../lib/unitMemory';
+import { rememberUnit, rememberedQuantity } from '../../lib/unitMemory';
+import { startAmount } from '../../lib/draftBuild';
 import { recordPlateUse, usePlates } from '../../lib/platesData';
 import { Stepper } from '../ui/Stepper';
 import { startCheck } from '../../lib/mealCheck';
@@ -55,6 +56,15 @@ export function tidyName(raw: string): string {
 }
 
 // A wait under 300 ms shows nothing (no flash); longer, three rows shaped like results, which the real rows replace.
+function LoadingFoods() {
+  return (
+    <View style={{ paddingVertical: 28, alignItems: 'center', gap: 10 }}>
+      <ActivityIndicator color="#9A9AA3" />
+      <Text style={{ color: '#9A9AA3', fontSize: 14 }}>Loading foods…</Text>
+    </View>
+  );
+}
+
 function SearchSkeleton() {
   const [show, setShow] = useState(false);
   useEffect(() => {
@@ -145,6 +155,15 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
     onClose();
   };
 
+  // Every way of logging ends on the same editor: the breakdown, the rating, more foods to add, then log.
+  const openEditor = (food: Food, q: number, u: string) => {
+    const g = scanGramsFor(food, q, u);
+    startCheck({ source: 'search', mealType, dish: food.name, items: [{ key: 's0', heard: food.name, food, qty: q, unit: g.unit, grams: Math.round(g.grams) }] });
+    reset();
+    onClose();
+    router.push('/meal-editor');
+  };
+
   const choose = (food: Food) => {
     const def = defaultUnit(food);
     if (pickImmediately && onPickFood) {
@@ -154,23 +173,28 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
     // What was typed comes first: "2 roti" starts at 2 roti, "1 katori dal" at 1 katori, "200g paneer" at 200 g.
     const typed = parseQuery(query);
     const typedUnit = typed.unitWord === 'g' || typed.unitWord === 'gram' ? 'g' : unitsFor(food).find((x) => x.unit.toLowerCase() === typed.unitWord)?.unit;
-    setPicked(food);
-    setError(null);
     // "2 paneer" for a food counted in grams is not 2 g: then the usual starting amount is used.
     if (typed.qty !== null && typed.qty > 0 && (typedUnit || def.unit !== 'g')) {
       const u = typedUnit ?? def.unit;
+      // Plan 6 (tap budget: search is 3 taps): a typed amount is already the answer, so the result goes straight to the editor, where the unit and amount can still be changed.
+      if (!onPickFood) return openEditor(food, typed.qty, u);
+      setPicked(food);
+      setError(null);
       setUnit(u);
       setQty(typed.qty);
       return;
     }
-    setUnit(def.unit);
-    setQty(def.unit === 'g' ? 100 : 1);
-    // Polish step 6b: start in the unit this food was last measured in.
-    rememberedUnit(food.name).then((u) => {
-      if (u && unitsFor(food).some((x) => x.unit === u)) {
-        setUnit(u);
-        setQty(u === 'g' ? 100 : 1);
-      }
+    setPicked(food);
+    setError(null);
+    const first = startAmount(food, null);
+    setUnit(first.unit);
+    setQty(first.qty);
+    // Start where this food was last logged (3 roti if they always log 3).
+    rememberedQuantity(food.name).then((last) => {
+      if (!last) return;
+      const a = startAmount(food, last);
+      setUnit(a.unit);
+      setQty(a.qty);
     });
   };
 
@@ -210,12 +234,7 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
       reset();
       return;
     }
-    // Every way of logging ends on the same check screen: the breakdown, the rating, more foods to add, then log.
-    const g = scanGramsFor(picked, qty, unit);
-    startCheck({ source: 'search', mealType, dish: picked.name, items: [{ key: 's0', heard: picked.name, food: picked, qty, unit: g.unit, grams: Math.round(g.grams) }] });
-    reset();
-    onClose();
-    router.push('/scan-check');
+    openEditor(picked, qty, unit);
   };
 
   return (
@@ -272,7 +291,7 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
             {!picked.reviewed ? <Text style={{ color: COLORS.textFaint, fontSize: 13, fontFamily: BG[400] }}>Values are from the food database and are still being reviewed.</Text> : null}
             {error ? <ErrorCard message={error} onRetry={log} retrying={saving} /> : null}
             <Button variant="primary" accent={G} accentDeep={COLORS.greenDeep} size="lg" fullWidth saving={saving} onPress={log}>
-              {onPickFood ? 'Add to the plate' : 'Check and log'}
+              {onPickFood ? 'Add to the plate' : 'Log it'}
             </Button>
           </>
         ) : (
@@ -291,7 +310,7 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
             <ScrollView style={{ maxHeight: 360 }} keyboardShouldPersistTaps="handled">
               {query.trim().length < 2 && !onPickFood && myPlates.length > 0 ? (
                 <View style={{ gap: 4, paddingBottom: 8 }}>
-                  <Text style={{ color: G, fontSize: 13, letterSpacing: 0.9, fontFamily: BG[700] }}>MY PLATES</Text>
+                  <Text style={{ color: G, fontSize: 14, fontFamily: BG[700] }}>My plates</Text>
                   {myPlates.map((p) => (
                     <PressScale key={p.id} onPress={() => logPlate(p)} disabled={saving} accessibilityRole="button" accessibilityLabel={`Log my plate: ${p.name}, ${p.kcal} kilocalories`}>
                       <View style={{ minHeight: 56, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: COLORS.border, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
@@ -305,7 +324,7 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
                   ))}
                 </View>
               ) : null}
-              {searching && results.length === 0 ? <SearchSkeleton /> : null}
+              {searching && results.length === 0 ? (foodsStatus() === 'loading' ? <LoadingFoods /> : <SearchSkeleton />) : null}
               {results.map((f) => (
                 <PressScale key={f.id} onPress={() => choose(f)} accessibilityRole="button" accessibilityLabel={`${f.name}, ${Math.round(f.kcal100g)} kilocalories per 100 grams`}>
                   <View style={{ minHeight: 56, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: COLORS.border, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
@@ -350,7 +369,7 @@ export function FoodSearchSheet({ visible, mealType, recent, planned = false, in
               ) : null}
               {query.trim().length < 2 && recent.length > 0 ? (
                 <View style={{ gap: 8, paddingTop: 4 }}>
-                  <Text style={{ color: COLORS.textMuted, fontSize: 13, letterSpacing: 0.9, fontFamily: BG[700] }}>RECENT</Text>
+                  <Text style={{ color: COLORS.textMuted, fontSize: 14, fontFamily: BG[700] }}>Recent</Text>
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
                     {recent.slice(0, 6).map((r) => (
                       <Chip key={r} accent={G} onPress={() => setQuery(r.replace(/^[\d.½\s]+(g|ml|tsp|tbsp|katori|glass|cup|roti|piece)?\s*/i, ''))}>

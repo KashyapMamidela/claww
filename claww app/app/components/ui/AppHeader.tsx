@@ -5,9 +5,7 @@ import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { headerProgress } from '../../lib/tabBarVisibility';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { COLORS, FONT, HEADER_CONTENT_HEIGHT, BG, bg } from '../../lib/theme';
-import { Icon } from './Icon';
 import { PressScale } from './PressScale';
-import { Surface } from './Surface';
 
 export interface AppHeaderProps {
   /** Pixels to sit below the top of the screen (the offline banner floats there). */
@@ -19,19 +17,17 @@ export interface AppHeaderProps {
   subtitle?: string;
   /** Tabs with a large title in the page: the bar's own title fades in once that title has scrolled away. */
   collapsing?: boolean;
-  /** Orange dot on the pen when the week review has something new. */
-  penDot?: boolean;
   initial: string;
-  onPenPress: () => void;
+  /** One small tab action, left of the avatar (Train's More options). */
+  rightAction?: React.ReactNode;
   onAvatarPress: () => void;
 }
 
 /**
- * Premium S1/S2/H1: the title bar. A logo tile in the tab's colour, the screen's name (the date on Home), the pen
- * (opens "Your week") and the avatar (opens Profile). No CLAWW word bar, no bell. It floats over the scene so the
+ * Premium S1/S2/H1: the title bar. A logo tile in the tab's colour, the screen's name (the date on Home), the avatar (opens Profile). No CLAWW word bar, no bell. It floats over the scene so the
  * blur has content behind it; screens pad their own top by HEADER_CONTENT_HEIGHT + insets.top.
  */
-export function AppHeader({ accent, title, subtitle, collapsing, penDot, initial, onPenPress, onAvatarPress, topOffset = 0 }: AppHeaderProps) {
+export function AppHeader({ accent, title, subtitle, collapsing, initial, rightAction, onAvatarPress, topOffset = 0 }: AppHeaderProps) {
   const insets = useSafeAreaInsets();
   const titleStyle = useAnimatedStyle(() => ({ opacity: collapsing ? headerProgress.value : 1, transform: [{ translateY: collapsing ? (1 - headerProgress.value) * 6 : 0 }] }));
   return (
@@ -55,14 +51,7 @@ export function AppHeader({ accent, title, subtitle, collapsing, penDot, initial
             {subtitle ? <Text style={{ color: COLORS.textMuted, fontSize: 13, marginTop: -1, fontFamily: BG[600] }} numberOfLines={1}>{subtitle}</Text> : null}
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <PressScale onPress={onPenPress} accessibilityRole="button" accessibilityLabel="Week review" hitSlop={4}>
-              <Surface radius={12} padding={0} grain={0.06} shadow={false} style={{ width: 40, height: 40 }}>
-                <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-                  <Icon name="pencil" size={17} color="#D4D4D8" />
-                  {penDot ? <View style={{ position: 'absolute', top: 8, right: 8, width: 8, height: 8, borderRadius: 4, backgroundColor: '#FB923C' }} /> : null}
-                </View>
-              </Surface>
-            </PressScale>
+            {rightAction}
             <PressScale onPress={onAvatarPress} accessibilityRole="button" accessibilityLabel="Profile" hitSlop={4}>
               {/* A calm round avatar: the orange gradient square was the loudest thing on every screen. */}
               <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.10)', alignItems: 'center', justifyContent: 'center', borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.22)' }}>

@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { cleanStyles, cleanWeekdays, equipmentFromStyles, goalOption } from '../../../lib/onboardingChoices';
-import { WEEKDAY_NAMES } from '../../../lib/trainingWeek';
+import { buildOnboardingProfile } from '../../../lib/onboardingProfile';
 import { Animated, Image, Text, View } from 'react-native';
 import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -21,7 +20,7 @@ import { invalidateProfile } from '../../../lib/profileStore';
 
 export default function OnboardingReveal() {
   const router = useRouter();
-  const { name, age, gender, goalChoice, styles, days } = useLocalSearchParams<{ name: string; age: string; gender: string; goalChoice: string; styles: string; days?: string }>();
+  const { name, age, gender, goalChoice, styles, days, diet } = useLocalSearchParams<{ name: string; age: string; gender: string; goalChoice: string; styles: string; days?: string; diet?: string }>();
   const { setUserName } = useAppState();
   const [saving, setSaving] = useState(false);
   const [disclaimerAcked, setDisclaimerAcked] = useState(false);
@@ -38,11 +37,6 @@ export default function OnboardingReveal() {
     setSaving(true);
 
     setUserName((name ?? '').trim());
-    const trainStyles = cleanStyles((styles ?? '').split(',').filter(Boolean));
-    // The weekdays picked on the train screen (Monday 0), saved so the setup after this does not ask for days again.
-    const dayIdx = cleanWeekdays((days ?? '').split(',').filter(Boolean).map(Number));
-    const trainingDays = dayIdx.map((i) => WEEKDAY_NAMES[i]);
-
     // Persist to Supabase when a session exists; onboarding currently runs
     // before sign-up, so skip silently otherwise.
     try {
@@ -50,27 +44,8 @@ export default function OnboardingReveal() {
         data: { user },
       } = await supabase.auth.getUser();
       if (user) {
-        const personalizationProfile = {
-          name: name ?? '',
-          age: age ? Number(age) : null,
-          gender: gender ?? null,
-          // Polish step 2: the goal and how the user trains were asked first; setup then asks days, time and injuries.
-          goalChoice: goalOption(goalChoice)?.id ?? 'muscle',
-          workoutDefaults: {
-            modalities: ['strength' as const],
-            activityLevel: 'moderate' as const,
-            styles: trainStyles,
-            ...(trainingDays.length >= 2 ? { daysPerWeek: trainingDays.length, trainingDays } : {}),
-          },
-          nutritionDefaults: null,
-        };
         const row = {
-            name: name ?? '',
-            age: age ? Number(age) : null,
-            gender: gender ?? null,
-            goal: goalOption(goalChoice)?.goal ?? 'muscle_gain',
-            equipment: equipmentFromStyles(trainStyles),
-            personalization_profile: personalizationProfile,
+            ...buildOnboardingProfile({ name, age, gender, goalChoice, styles, days, diet }),
             medical_disclaimer_acknowledged_at: new Date().toISOString(),
             health_data_consent_at: new Date().toISOString(),
         };
@@ -99,7 +74,7 @@ export default function OnboardingReveal() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.bg }}>
-      <OnboardingTopBar step={5} totalSteps={6} accent={COLORS.blue} />
+      <OnboardingTopBar step={6} totalSteps={7} accent={COLORS.blue} />
       <View style={{ flex: 1, paddingHorizontal: 20, paddingBottom: 20, alignItems: 'center', justifyContent: 'center' }}>
         <Animated.View style={{ width: 180, height: 180, alignItems: 'center', justifyContent: 'center', marginBottom: 14, transform: [{ scale: tileScale }] }}>
           <Svg width={180} height={180} viewBox="0 0 200 200" style={{ position: 'absolute' }}>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  chooseFoodList, defaultUnit, gramsFor, matchScore, normalise, nutrientsFor, parseQuery, pickCacheSet, resolveFood, searchFoods, unitsFor,
+  chooseFoodList, defaultUnit, gramsFor, matchScore, normalise, nutrientsFor, parseQuery, pickCacheSet, resolveFood, searchFoods, unitLabel, unitName, unitsFor,
   type Food,
 } from './foodLookup';
 
@@ -132,5 +132,19 @@ describe('chooseFoodList (v2 plan 3, R55)', () => {
   it('is empty with neither, and an empty online table is a real answer', () => {
     expect(chooseFoodList({ online: null, cached: null })).toEqual([]);
     expect(chooseFoodList({ online: [], cached: many(200) })).toEqual([]);
+  });
+});
+
+describe('unit names', () => {
+  it('shows short names: units only, no amounts, no brackets', () => {
+    expect(unitName('small bowl (katori)')).toBe('bowl');
+    expect(unitName('medium bowl')).toBe('bowl');
+    expect(unitName('roti')).toBe('roti');
+    expect(unitName('glass (250 ml)')).toBe('glass');
+    expect(unitLabel({ unit: 'small bowl (katori)', grams: 150, isDefault: false })).toBe('bowl');
+    expect(unitLabel({ unit: 'g', grams: 1, isDefault: false })).toBe('grams');
+  });
+  it('katori still finds the food (search alias, not a rename)', () => {
+    expect(parseQuery('1 katori dal').unitWord).toBe('katori');
   });
 });

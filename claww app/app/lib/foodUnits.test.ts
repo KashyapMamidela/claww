@@ -67,8 +67,8 @@ describe('household units', () => {
 
 import { quickQuantities, unitLabel } from './foodLookup';
 describe('unit picker labels', () => {
-  it('shows grams next to every unit', () => {
-    expect(unitLabel({ unit: 'small bowl (katori)', grams: 150, isDefault: true })).toBe('1 small bowl (katori) · 150 g');
+  it('lists units only, short names, no amounts', () => {
+    expect(unitLabel({ unit: 'small bowl (katori)', grams: 150, isDefault: true })).toBe('bowl');
     expect(unitLabel({ unit: 'g', grams: 1, isDefault: false })).toBe('grams');
   });
   it('offers ½ / 1 / 1½ / 2, or fixed grams', () => {

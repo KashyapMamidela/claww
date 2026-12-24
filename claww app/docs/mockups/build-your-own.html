@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLAWW · Build your own (mockup)</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Urbanist:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050505; --surface:#0F0F10; --card:#151517; --card2:#1A1A1D;
+    --fg:#fff; --gray:#A1A1AA; --dim:#71717A; --dimmer:#52525B;
+    --border:rgba(255,255,255,.08); --border2:rgba(255,255,255,.14);
+    --blue:#3B82F6; --blueMid:#2563EB; --blueDim:rgba(59,130,246,.14); --blueBorder:rgba(59,130,246,.30);
+    --green:#22C55E; --amber:#F59E0B; --amberDim:rgba(245,158,11,.12); --amberBorder:rgba(245,158,11,.28);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#000;color:var(--fg);font-family:Urbanist,system-ui,sans-serif;padding:32px 24px 64px}
+  .intro{max-width:1180px;margin:0 auto 28px}
+  .intro h1{font-size:28px;font-weight:800;letter-spacing:-.01em}
+  .intro p{color:var(--gray);font-size:15px;line-height:1.5;max-width:70ch;margin-top:6px}
+  .row{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;max-width:1600px;margin:0 auto}
+  .col{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .cap{width:340px;color:var(--gray);font-size:13.5px;line-height:1.45}
+  .cap b{color:var(--fg);font-weight:700}
+
+  .phone{width:340px;height:720px;border-radius:42px;background:var(--bg);border:1px solid #222;position:relative;overflow:hidden;box-shadow:0 30px 80px rgba(37,99,235,.08)}
+  .status{height:34px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:12px;font-weight:700;color:#ddd}
+  .scroll{position:absolute;top:34px;left:0;right:0;bottom:0;overflow:hidden;padding:0 16px}
+  .top{display:flex;align-items:center;gap:12px;padding:8px 0 14px}
+  .back{width:40px;height:40px;border-radius:13px;background:var(--card);border:1px solid var(--border);display:grid;place-items:center;color:#ddd;font-size:18px}
+  .top h2{font-size:21px;font-weight:800}
+  .top small{display:block;color:var(--gray);font-size:12.5px;font-weight:500;margin-top:1px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:14px}
+  .pen{font-family:Caveat,cursive;font-size:19px;color:#e9e9ee}
+  .btn{display:block;width:100%;border:0;border-radius:999px;padding:14px;font:700 16px Urbanist,sans-serif;color:#fff;background:linear-gradient(90deg,var(--blueMid),var(--blue));text-align:center}
+  .ghost{background:var(--card2);border:1px solid var(--border2);color:#eee}
+
+  /* start */
+  .choice{border-radius:22px;padding:16px;border:1px solid var(--border);background:var(--card);margin-bottom:12px}
+  .choice.on{border-color:var(--blueBorder);background:linear-gradient(160deg,#10203f,#0d1630 60%,#132a5c)}
+  .choice h3{font-size:17px;font-weight:800}
+  .choice p{color:var(--gray);font-size:13px;margin-top:4px;line-height:1.4}
+  .radio{float:right;width:22px;height:22px;border-radius:50%;border:2px solid var(--dimmer)}
+  .on .radio{border-color:var(--blue);background:radial-gradient(var(--blue) 45%,transparent 50%)}
+  .lock{font-size:12px;color:var(--dim);margin-top:8px}
+
+  /* week strip */
+  .days{display:flex;gap:6px;margin-bottom:12px}
+  .day{flex:1;text-align:center;border-radius:16px;padding:8px 0 7px;background:var(--card);border:1px solid var(--border)}
+  .day b{display:block;font-size:13px}
+  .day span{font-size:10.5px;color:var(--gray)}
+  .day.on{background:var(--blueDim);border-color:var(--blueBorder)}
+  .day.rest{opacity:.45}
+  .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--amber);margin-left:2px;vertical-align:middle}
+
+  .ex{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--border)}
+  .ex:first-of-type{border-top:0}
+  .num{width:30px;height:30px;border-radius:10px;border:1px solid var(--blueBorder);background:var(--blueDim);color:var(--blue);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+  .ex .nm{flex:1;font-weight:700;font-size:14.5px;line-height:1.2}
+  .ex .nm small{display:block;color:var(--gray);font-weight:500;font-size:12px;margin-top:2px}
+  .step{display:flex;align-items:center;border:1px solid var(--border2);border-radius:999px;overflow:hidden;flex:none}
+  .step i{font-style:normal;width:26px;text-align:center;color:var(--gray);font-size:15px}
+  .step b{font-size:13px;padding:5px 2px;min-width:38px;text-align:center}
+  .add{margin-top:10px;border:1px dashed var(--border2);border-radius:16px;padding:11px;text-align:center;color:var(--blue);font-weight:700;font-size:14px}
+  .muscles{display:flex;gap:10px;align-items:center;margin-top:12px}
+  .muscles .txt{font-size:12.5px;color:var(--gray);line-height:1.45}
+  .muscles .txt b{color:#fff}
+
+  /* sticky score bar */
+  .bar{position:absolute;left:12px;right:12px;bottom:14px;border-radius:24px;background:rgba(21,21,23,.92);backdrop-filter:blur(14px);border:1px solid var(--border2);padding:10px 10px 10px 12px;display:flex;align-items:center;gap:10px}
+  .ring{width:46px;height:46px;flex:none}
+  .bar .t{flex:1}
+  .bar .t b{font-size:15px;font-weight:800;display:block}
+  .bar .t span{font-size:12.5px;color:var(--amber);font-weight:600}
+  .save{border:0;border-radius:999px;padding:11px 16px;font:700 14px Urbanist;color:#fff;background:linear-gradient(90deg,var(--blueMid),var(--blue))}
+
+  /* sheet */
+  .dim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border2);border-radius:28px 28px 0 0;padding:10px 16px 18px}
+  .grab{width:44px;height:5px;border-radius:9px;background:#333;margin:0 auto 12px}
+  .sheet h3{font-size:18px;font-weight:800}
+  .sheet .sub{color:var(--gray);font-size:12.5px;margin-top:2px}
+  .search{margin:12px 0 10px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px 12px;color:var(--dim);font-size:14px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .chip{font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:#ddd}
+  .chip.on{background:var(--blueDim);border-color:var(--blueBorder);color:#fff}
+  .pick{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--border)}
+  .pick .nm{flex:1;font-weight:700;font-size:14px}
+  .pick .nm small{display:block;color:var(--gray);font-weight:500;font-size:11.5px;margin-top:1px}
+  .plus{width:30px;height:30px;border-radius:50%;background:var(--blueDim);border:1px solid var(--blueBorder);color:var(--blue);display:grid;place-items:center;font-weight:800}
+  .hidden-note{font-size:11.5px;color:var(--dim);margin-top:8px}
+
+  /* score parts */
+  .big{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+  .big .n{font-size:46px;font-weight:800;line-height:1}
+  .big .n small{font-size:16px;color:var(--gray);font-weight:600}
+  .part{padding:9px 0;border-top:1px solid var(--border)}
+  .part .h{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700}
+  .part .h span{color:var(--gray);font-weight:600}
+  .track{height:5px;border-radius:9px;background:#222;margin-top:6px;overflow:hidden}
+  .track i{display:block;height:100%;border-radius:9px;background:var(--blue)}
+  .prob{margin-top:8px;background:var(--amberDim);border:1px solid var(--amberBorder);border-radius:14px;padding:9px 10px;display:flex;align-items:center;gap:8px}
+  .prob p{flex:1;font-size:12.5px;line-height:1.35;color:#f3e3c4}
+  .prob p b{color:#fff}
+  .fix{border:0;border-radius:999px;padding:8px 12px;font:700 12.5px Urbanist;background:#fff;color:#111;white-space:nowrap}
+  .toast{position:absolute;left:16px;right:16px;bottom:16px;background:#1d1d20;border:1px solid var(--border2);border-radius:16px;padding:11px 14px;display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+  .toast a{color:var(--blue);font-weight:800;text-decoration:none}
+
+  .notes{max-width:1180px;margin:44px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px}
+  .notes h4{font-size:17px;font-weight:800;margin-bottom:8px}
+  .notes li{color:var(--gray);font-size:14px;line-height:1.5;margin:0 0 7px 18px}
+  .notes li b{color:#fff}
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>Build your own plan</h1>
+  <p>Plan 6, task 8. Train tab, the pencil or ⋯ menu, "Build your own". Four screens: where you start, the builder with the live score, adding an exercise by muscle, and the score with one-tap fixes. Nothing here is built yet.</p>
+</div>
+
+<div class="row">
+
+  <!-- 1 START -->
+  <div class="col">
+    <div class="phone">
+      <div class="status"><span>21:15</span><span>89%</span></div>
+      <div class="scroll">
+        <div class="top"><div class="back">‹</div><div><h2>Build your own</h2><small>Change anything. The score keeps you honest.</small></div></div>
+        <div class="choice on"><div class="radio"></div><h3>Start from my plan</h3><p>Push / Pull / Legs · 6 days · score 91. Swap, add or remove what you like.</p></div>
+        <div class="choice"><div class="radio"></div><h3>Start empty</h3><p>Pick your days, then add exercises one by one.</p></div>
+        <p class="lock">Under 6 months of training? You start from your plan, so nothing important is missed. You can still change every exercise.</p>
+        <div class="card" style="margin-top:18px">
+          <p class="pen">Every change gets a score out of 100. If something's missing, I'll show you the fix.</p>
+        </div>
+        <div style="position:absolute;left:16px;right:16px;bottom:22px"><div class="btn">Start building</div></div>
+      </div>
+    </div>
+    <p class="cap"><b>1 · Where you start.</b> Beginners get only the first option (the other is greyed with the reason). Experienced users can start empty. One tap plus Start.</p>
+  </div>
+
+  <!-- 2 BUILDER -->
+  <div class="col">
+    <div class="phone">
+      <div class="status"><span>21:16</span><span>89%</span></div>
+      <div class="scroll">
+        <div class="top"><div class="back">‹</div><div><h2>Your plan</h2><small>5 days · about 55 min each</small></div></div>
+        <div class="days">
+          <div class="day"><b>M</b><span>Push</span></div>
+          <div class="day"><b>T</b><span>Pull</span></div>
+          <div class="day on"><b>W</b><span>Legs<i class="dot"></i></span></div>
+          <div class="day rest"><b>T</b><span>Rest</span></div>
+          <div class="day"><b>F</b><span>Upper</span></div>
+          <div class="day"><b>S</b><span>Arms</span></div>
+          <div class="day rest"><b>S</b><span>Rest</span></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px"><b style="font-size:17px">Wednesday · Legs</b><span style="color:var(--gray);font-size:12px">rename ✎</span></div>
+          <div class="ex"><div class="num">1</div><div class="nm">Leg Press<small>8–12 reps</small></div><div class="step"><i>−</i><b>3 sets</b><i>+</i></div></div>
+          <div class="ex"><div class="num">2</div><div class="nm">Romanian Deadlift<small>8–10 reps</small></div><div class="step"><i>−</i><b>3 sets</b><i>+</i></div></div>
+          <div class="ex"><div class="num">3</div><div class="nm">Leg Curl<small>10–15 reps</small></div><div class="step"><i>−</i><b>3 sets</b><i>+</i></div></div>
+          <div class="ex"><div class="num">4</div><div class="nm">Calf Raise<small>12–15 reps</small></div><div class="step"><i>−</i><b>3 sets</b><i>+</i></div></div>
+          <div class="add">+ Add exercise</div>
+        </div>
+        <div class="muscles">
+          <svg width="58" height="74" viewBox="0 0 58 74">
+            <circle cx="15" cy="7" r="5" fill="#2a2a2e"/><circle cx="43" cy="7" r="5" fill="#2a2a2e"/>
+            <rect x="9" y="14" width="12" height="22" rx="5" fill="rgba(59,130,246,.75)"/><rect x="37" y="14" width="12" height="22" rx="5" fill="rgba(59,130,246,.6)"/>
+            <rect x="9" y="38" width="5" height="22" rx="2.5" fill="rgba(59,130,246,.2)"/><rect x="16" y="38" width="5" height="22" rx="2.5" fill="rgba(59,130,246,.2)"/>
+            <rect x="37" y="38" width="5" height="22" rx="2.5" fill="rgba(59,130,246,.7)"/><rect x="44" y="38" width="5" height="22" rx="2.5" fill="rgba(59,130,246,.7)"/>
+            <rect x="9" y="62" width="5" height="10" rx="2.5" fill="rgba(59,130,246,.5)"/><rect x="16" y="62" width="5" height="10" rx="2.5" fill="rgba(59,130,246,.5)"/>
+            <rect x="37" y="62" width="5" height="10" rx="2.5" fill="rgba(59,130,246,.5)"/><rect x="44" y="62" width="5" height="10" rx="2.5" fill="rgba(59,130,246,.5)"/>
+          </svg>
+          <p class="txt">This week: <b>chest 14</b>, <b>back 16</b>, <b>hamstrings 9</b> sets.<br>Quads only <b style="color:var(--amber)">3 sets</b>. Aim for 10+.</p>
+        </div>
+      </div>
+      <div class="bar">
+        <svg class="ring" viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" stroke="#2a2a2e" stroke-width="5" fill="none"/><circle cx="23" cy="23" r="19" stroke="#3B82F6" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="93 120" transform="rotate(-90 23 23)"/><text x="23" y="28" text-anchor="middle" fill="#fff" font-family="Urbanist" font-weight="800" font-size="14">78</text></svg>
+        <div class="t"><b>Score 78</b><span>2 things to fix ›</span></div>
+        <button class="save">Save plan</button>
+      </div>
+    </div>
+    <p class="cap"><b>2 · The builder.</b> The same week strip as Train. Tap a day, change sets with the app's one stepper, swipe a row to remove it (with Undo). The mini body map shows the week's sets per muscle. The score bar sits at the bottom and updates on every change.</p>
+  </div>
+
+  <!-- 3 ADD BY MUSCLE -->
+  <div class="col">
+    <div class="phone">
+      <div class="status"><span>21:16</span><span>89%</span></div>
+      <div class="scroll" style="opacity:.5">
+        <div class="top"><div class="back">‹</div><div><h2>Your plan</h2><small>5 days · about 55 min each</small></div></div>
+      </div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <div class="grab"></div>
+        <h3>Add to Wednesday</h3>
+        <p class="sub">Tap a muscle, or search by name</p>
+        <div style="display:flex;justify-content:center;gap:34px;margin:12px 0 4px">
+          <svg width="88" height="150" viewBox="0 0 88 150">
+            <circle cx="44" cy="12" r="10" fill="#26262a"/>
+            <ellipse cx="22" cy="32" rx="9" ry="7" fill="#26262a"/><ellipse cx="66" cy="32" rx="9" ry="7" fill="#26262a"/>
+            <rect x="29" y="27" width="30" height="20" rx="7" fill="#26262a"/>
+            <rect x="12" y="40" width="9" height="26" rx="4.5" fill="#26262a"/><rect x="67" y="40" width="9" height="26" rx="4.5" fill="#26262a"/>
+            <rect x="33" y="50" width="22" height="26" rx="6" fill="#26262a"/>
+            <rect x="29" y="80" width="13" height="38" rx="6" fill="#3B82F6" stroke="#93c5fd" stroke-width="1.5"/><rect x="46" y="80" width="13" height="38" rx="6" fill="#3B82F6" stroke="#93c5fd" stroke-width="1.5"/>
+            <rect x="31" y="122" width="9" height="24" rx="4.5" fill="#26262a"/><rect x="48" y="122" width="9" height="24" rx="4.5" fill="#26262a"/>
+            <text x="44" y="148" text-anchor="middle" fill="#71717A" font-size="0">front</text>
+          </svg>
+          <svg width="88" height="150" viewBox="0 0 88 150">
+            <circle cx="44" cy="12" r="10" fill="#26262a"/>
+            <ellipse cx="22" cy="32" rx="9" ry="7" fill="#26262a"/><ellipse cx="66" cy="32" rx="9" ry="7" fill="#26262a"/>
+            <rect x="29" y="27" width="30" height="34" rx="8" fill="#26262a"/>
+            <rect x="12" y="40" width="9" height="26" rx="4.5" fill="#26262a"/><rect x="67" y="40" width="9" height="26" rx="4.5" fill="#26262a"/>
+            <rect x="30" y="64" width="28" height="16" rx="7" fill="#26262a"/>
+            <rect x="29" y="84" width="13" height="34" rx="6" fill="#26262a"/><rect x="46" y="84" width="13" height="34" rx="6" fill="#26262a"/>
+            <rect x="31" y="122" width="9" height="24" rx="4.5" fill="#26262a"/><rect x="48" y="122" width="9" height="24" rx="4.5" fill="#26262a"/>
+          </svg>
+        </div>
+        <div class="chips"><span class="chip on">Quads · 3 sets/wk</span><span class="chip">Glutes</span><span class="chip">Hamstrings</span><span class="chip">Calves</span><span class="chip">Core</span></div>
+        <div class="pick"><div class="nm">Barbell Back Squat<small>Big lift · goes first · barbell</small></div><div class="plus">+</div></div>
+        <div class="pick"><div class="nm">Bulgarian Split Squat<small>Dumbbells · one leg at a time</small></div><div class="plus">+</div></div>
+        <div class="pick"><div class="nm">Leg Extension<small>Machine</small></div><div class="plus">+</div></div>
+        <p class="hidden-note">2 hidden: need equipment you don't have, or not safe for your knee.  Show why</p>
+      </div>
+    </div>
+    <p class="cap"><b>3 · Add by muscle.</b> Tap the muscle on the body map (or a chip, for small screens and accessibility). The list is already filtered to your equipment and injuries, and says how many it hid and why. Add exercise → muscle → + is <b>3 taps</b>.</p>
+  </div>
+
+  <!-- 4 SCORE -->
+  <div class="col">
+    <div class="phone">
+      <div class="status"><span>21:17</span><span>89%</span></div>
+      <div class="scroll" style="opacity:.5">
+        <div class="top"><div class="back">‹</div><div><h2>Your plan</h2><small>5 days</small></div></div>
+      </div>
+      <div class="dim"></div>
+      <div class="sheet" style="top:70px">
+        <div class="grab"></div>
+        <div class="big">
+          <svg width="64" height="64" viewBox="0 0 46 46"><circle cx="23" cy="23" r="19" stroke="#2a2a2e" stroke-width="5" fill="none"/><circle cx="23" cy="23" r="19" stroke="#3B82F6" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="93 120" transform="rotate(-90 23 23)"/></svg>
+          <div><div class="n">78<small> / 100</small></div><p class="pen" style="font-size:17px;margin-top:2px">Good plan. Two fixes make it great.</p></div>
+        </div>
+        <div class="part"><div class="h">Sets per muscle<span>16 / 25</span></div><div class="track"><i style="width:64%"></i></div>
+          <div class="prob"><p><b>Quads get 3 sets a week.</b> Most people grow on 10 or more.</p><button class="fix">Add Back Squat</button></div></div>
+        <div class="part"><div class="h">Twice a week<span>10 / 15</span></div><div class="track"><i style="width:66%"></i></div>
+          <div class="prob"><p><b>Legs are trained once.</b> Twice a week builds more.</p><button class="fix">Add legs to Fri</button></div></div>
+        <div class="part"><div class="h">Balance<span>15 / 15</span></div><div class="track"><i style="width:100%;background:var(--green)"></i></div></div>
+        <div class="part"><div class="h">Big lifts first<span>10 / 10</span></div><div class="track"><i style="width:100%;background:var(--green)"></i></div></div>
+        <div class="part"><div class="h">Rest, length, equipment, injuries<span>27 / 35</span></div><div class="track"><i style="width:77%"></i></div></div>
+      </div>
+      <div class="toast"><span>Added Back Squat to Wednesday · 78 → 86</span><a href="#">Undo</a></div>
+    </div>
+    <p class="cap"><b>4 · Score and fixes.</b> Tap the score bar. Each problem says what is wrong in plain words and has one fix button. A fix applies at once, the score rises, and Undo is in the toast (no confirm dialog). Never red: problems are amber.</p>
+  </div>
+</div>
+
+<div class="notes">
+  <div>
+    <h4>What the research showed</h4>
+    <ul>
+      <li><b>Hevy and Strong:</b> a routine is a list plus a "+ Add exercise" button with muscle and equipment filters. Fast, but the app never says whether the plan is any good.</li>
+      <li><b>Fitbod:</b> has a colour-coded body map, but it shows recovery, not how you pick exercises. You can't pick by tapping a muscle.</li>
+      <li><b>MacroFactor Workouts:</b> recently added set counts per muscle inside its program editor. This is the closest to our idea, but it gives numbers only, with no verdict and no fix.</li>
+      <li><b>What nobody does:</b> a live 0–100 score with a plain-words reason and a one-tap fix. That is CLAWW's edge, so the score bar is the one bold element here.</li>
+    </ul>
+  </div>
+  <div>
+    <h4>Decisions for you</h4>
+    <ul>
+      <li><b>Days as a week strip, not the JourneyList</b> the plan named. A list of answered steps suits questions, but a week is something you jump around in. The strip also matches Train.</li>
+      <li><b>Beginners can't start empty.</b> They can still change every exercise.</li>
+      <li><b>Save replaces the current plan</b> (the old one goes to Plan history, with Undo). Or should custom plans live next to it?</li>
+      <li><b>Low score is allowed.</b> You can save a 40 plan. We warn once and never block.</li>
+    </ul>
+  </div>
+  <div>
+    <h4>Risks nobody asked about</h4>
+    <ul>
+      <li>A gym regular may game the score (piling on sets). The score caps points per muscle, so too much volume costs points under "session length".</li>
+      <li>The body map art is still simple shapes. Real front and back art (spec 9) would make screen 3 work much better.</li>
+      <li>Mess-hall students on budget phones: the sheet must open in under 300 ms. Keep the exercise list local, not fetched.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
