@@ -3,7 +3,7 @@
 // The key is public by design: it is served at https://claww.me/<key>.txt to prove we own the site.
 
 const KEY = '97abadbcb9870e688c4b60f23ef5ffd9';
-const URLS = ['https://claww.me/', 'https://claww.me/privacy', 'https://claww.me/terms', 'https://claww.me/llms.txt'];
+const URLS = ['https://claww.me/', 'https://claww.me/about', 'https://claww.me/privacy', 'https://claww.me/terms', 'https://claww.me/llms.txt'];
 const ENDPOINTS = ['https://api.indexnow.org/indexnow', 'https://www.bing.com/indexnow', 'https://yandex.com/indexnow'];
 
 const body = JSON.stringify({ host: 'claww.me', key: KEY, keyLocation: `https://claww.me/${KEY}.txt`, urlList: URLS });

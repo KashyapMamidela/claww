@@ -1,22 +1,25 @@
 # CLAWW
 
-> CLAWW is a fitness app made in India that plans your workouts, food, steps and sleep in one place, and adapts your plan after every session. It is coming to Android first, then iOS. Website: https://claww.me
+> CLAWW is a fitness app that plans your workouts and meals, and changes the plan as you get stronger. It writes the reason beside every change and lets you undo it. Made in India, coming to Android first, then iOS. Website: https://claww.me
+
+The name is spelled CLAWW, with two w's, and said like "claw". People also search for "claww app", "claww fitness" and "claw app".
 
 ## What CLAWW does
 
-- Adaptive workout plans: strength, cardio, mobility and yoga. After every session CLAWW decides the next one: it adds weight or reps when you have earned it, holds steady when you struggle, and goes easier on sore muscles.
-- Recovery check: before a session it asks how each muscle feels and adjusts today's numbers.
-- Fast logging: weights and reps are prefilled; one tap logs a set and starts the rest timer.
-- Food: calories, protein, carbs and fat estimated from a photo of your meal or a typed description, editable before saving. Daily calorie and macro targets for fat loss, muscle gain or eating better.
-- Indian meal suggestions (for example dal, paneer, eggs, dosa) that fit the protein and calories you still need today.
-- Daily activity: step counting on the phone (Health Connect on Android), plus sleep and water logging.
-- Form guides: step-by-step cues and target muscles for over 180 exercises.
-- The CLAWW Tracker: estimated 1-rep max trends, personal records, a 12-week consistency grid, weekly sets per muscle, and steps, sleep and protein trends.
-- Works with a full gym, home equipment or bodyweight only, for beginners to advanced.
+- Workout plans for a gym, home, calisthenics, yoga and mobility, or a mix, built around the days and time you have. Weight goes up after you hit the top of your reps two sessions in a row. With no plates to add, two strong sessions move you to a harder version of the exercise.
+- Easier days: one bad night does not change the workout. A bad night and sore muscles together do.
+- Every change is marked on the plan with its reason. Keep it, or undo it with one tap. A weekly review lists them all.
+- Something hurts: say where and how much, and CLAWW plans around that area. It does not diagnose.
+- Fast logging: numbers are prefilled; one tap logs a set and starts the rest timer, also on the lock screen.
+- Food: breakfast, lunch and dinner planned to hit your calorie and protein target, with Indian food such as dal, roti, paneer and dosa. Eat something else and the rest of the day adjusts.
+- Meal photos: calories, protein, carbs and fat estimated item by item, with a question about how oily the food was. Everything can be edited before saving. It is an estimate.
+- Steps (Health Connect on Android), sleep and water in the same app.
+- Form guides with clear steps, the common mistake and the muscles worked, for over 400 exercises.
+- Progress: strength, muscles, a 12-week consistency grid and records. Simple mode for beginners, Detailed mode for every number.
 
 ## How it is different
 
-Most fitness apps record what you did. CLAWW decides what you should do next and keeps workouts, food, steps, sleep and water in one app. Plans are built with deterministic training rules (rep ranges, progression, recovery scores), not guesses.
+Most fitness apps hand you a plan. CLAWW keeps rewriting it, and tells you why. Plans and weights come from fixed training rules (rep ranges, progression, recovery), not guesses.
 
 ## Status
 
@@ -27,6 +30,7 @@ Most fitness apps record what you did. CLAWW decides what you should do next and
 ## Links
 
 - Website and waitlist: https://claww.me
+- About: https://claww.me/about
 - Instagram: https://www.instagram.com/clawwcrew
 - Support: support@claww.me
 - Privacy: privacy@claww.me

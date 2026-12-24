@@ -1,5 +1,5 @@
 /* CLAWW site. Tokens from DESIGN.md. One family (Archivo) used at different widths;
-   Inter only inside the app fragments, because that is the app's own font. */
+   Caveat only for the coach's pen; Inter only inside the app's own screens. */
 
 :root {
   --chalk: #e6e9ed;
@@ -49,6 +49,82 @@ body {
   position: fixed;
   inset: 0;
   z-index: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+}
+
+.bar-in .stage {
+  opacity: 1;
+}
+
+/* The opening, first visit only. The words wait for the bar, but never longer than 1.2 s. */
+.opening .hero > * {
+  opacity: 0;
+  animation: words 0.4s 1.2s ease-out forwards;
+}
+
+.opening-bar .stage {
+  transition: none;
+}
+
+.opening-bar .hero > * {
+  opacity: 0;
+}
+
+.opening .load {
+  opacity: 0;
+}
+
+@keyframes words {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Room for the tails of g and y inside each headline line's mask. */
+.ln-mask,
+.ch-mask {
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+
+/* The coach's handwriting, and the ink it draws with. */
+.pn {
+  display: inline-block;
+  font: 700 27px/1.05 'Caveat', cursive;
+  color: var(--iron);
+  transform: rotate(-3deg);
+}
+
+.world .pn {
+  color: #fff;
+}
+
+.ink {
+  fill: none;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.live .ink {
+  stroke-dashoffset: 1;
+}
+
+.live .ph .pn {
+  clip-path: inset(-20% 100% -20% 0);
+}
+
+.live .seen .ink {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s;
+}
+
+.live .seen .pn {
+  clip-path: inset(-20% -10% -20% 0);
+  transition: clip-path 0.7s linear 0.9s;
 }
 
 .top {
@@ -188,13 +264,14 @@ body.is-dark .insta:hover {
 /* The running load: the page's one persistent number. */
 .load {
   position: fixed;
-  right: var(--gutter);
+  left: 57%;
   bottom: 28px;
   z-index: 3;
   display: flex;
   align-items: baseline;
   gap: 10px;
   pointer-events: none;
+  translate: -50%;
 }
 
 .load-num {
@@ -238,7 +315,7 @@ h2 {
   font-weight: 900;
   font-stretch: 125%;
   letter-spacing: -0.035em;
-  line-height: 0.92;
+  line-height: 0.96;
   text-wrap: balance;
 }
 
@@ -248,15 +325,15 @@ h1 {
 }
 
 h2 {
-  font-size: clamp(40px, 5vw, 80px);
-  max-width: 11ch;
+  font-size: clamp(38px, 4.1vw, 68px);
+  max-width: 12ch;
 }
 
 .lede,
 .body {
   max-width: 34ch;
   margin: 26px 0 0;
-  font-size: clamp(17px, 1.25vw, 20px);
+  font-size: clamp(17px, 1.4vw, 23px);
   font-stretch: 100%;
   color: #3d434c;
 }
@@ -269,21 +346,391 @@ h2 {
   line-height: 1.15;
 }
 
-.hint {
-  margin: 56px 0 0;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--steel);
-  display: flex;
-  align-items: center;
-  gap: 12px;
+/* The plan: a printed sheet that slides over the bar. */
+main > section.plan-scene {
+  max-width: none;
+  min-height: 0;
+  padding-top: clamp(110px, 17vh, 180px);
+  padding-bottom: clamp(90px, 15vh, 160px);
+  background: #f3f5f7;
+  box-shadow: 0 -30px 60px -40px rgba(26, 29, 35, 0.35), 0 30px 60px -40px rgba(26, 29, 35, 0.35);
 }
 
-.hint::before {
+.plan-scene h2 {
+  font-size: clamp(38px, 5.6vw, 96px);
+  max-width: 17ch;
+}
+
+.plan-scene .body {
+  max-width: 58ch;
+}
+
+.plan {
+  list-style: none;
+  margin: clamp(48px, 9vh, 96px) 0 0;
+  padding: 0;
+  border-bottom: 2px solid var(--iron);
+}
+
+.plan-row {
+  display: grid;
+  grid-template-columns: 26% 1fr 27%;
+  align-items: baseline;
+  gap: 4px 24px;
+  padding: clamp(18px, 3.4vh, 34px) 0;
+  border-top: 2px solid var(--iron);
+  font-weight: 850;
+  font-stretch: 112%;
+  font-size: clamp(24px, 3.1vw, 50px);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+
+.plan-row .pn {
+  font-size: clamp(25px, 2.2vw, 36px);
+  letter-spacing: 0;
+}
+
+.plan-row del,
+.plan-row ins {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.plan-row del {
+  margin-right: 0.35em;
+  color: #6b737e;
+}
+
+.plan-row del::after,
+.plan-row ins::after {
   content: '';
-  width: 36px;
-  height: 2px;
-  background: var(--steel);
+  position: absolute;
+  left: -3%;
+  width: 106%;
+  height: 0.1em;
+  border-radius: 9px;
+}
+
+.plan-row del::after {
+  top: 53%;
+  background: var(--iron);
+  rotate: -1.5deg;
+}
+
+.plan-row ins::after {
+  bottom: -0.04em;
+  background: var(--blue);
+  rotate: -0.7deg;
+}
+
+.live .plan-row:not(.seen) {
+  & del {
+    color: var(--iron);
+  }
+
+  & ins {
+    opacity: 0;
+  }
+
+  & del::after,
+  & ins::after {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  & .pn {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+}
+
+.live .plan-row.seen {
+  & del {
+    transition: color 0.3s 0.2s;
+  }
+
+  & del::after {
+    clip-path: inset(0);
+    transition: clip-path 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s;
+  }
+
+  & ins {
+    transition: opacity 0.25s 0.5s;
+  }
+
+  & ins::after {
+    clip-path: inset(0);
+    transition: clip-path 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s;
+  }
+
+  & .pn {
+    clip-path: inset(-20% -10% -20% 0);
+    transition: clip-path 0.7s linear 0.95s;
+  }
+}
+
+body:has(.plan-scene.over) .load,
+body:is(.is-dark, .is-end) .load {
+  opacity: 0 !important;
+}
+
+/* A chapter: the words hold on the left while the phone stands beside the bar. */
+main > section.chapter {
+  display: grid;
+  grid-template-columns: var(--col) auto;
+  justify-content: space-between;
+  align-items: start;
+  max-width: none;
+  min-height: 170vh;
+  padding-bottom: 20vh;
+}
+
+.chapter .copy {
+  position: sticky;
+  top: max(110px, 17vh);
+  padding-bottom: 24px;
+}
+
+.ph {
+  --w: min(23vw, 36vh, 330px);
+  position: relative;
+  width: var(--w);
+  margin: 0;
+}
+
+.chapter .ph {
+  position: sticky;
+  top: 13vh;
+}
+
+.ph-body {
+  position: relative;
+  padding: calc(var(--w) * 0.018);
+  border-radius: calc(var(--w) * 0.145);
+  background: #0c0d10;
+  box-shadow: 0 0 0 1px #6b727c, 0 30px 60px -18px rgba(26, 29, 35, 0.5);
+}
+
+.ph-scr {
+  overflow: hidden;
+  border-radius: calc(var(--w) * 0.127);
+  background: #050506;
+}
+
+.ph-scr img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ph svg:has(.ink) {
+  position: absolute;
+  inset: calc(var(--w) * 0.018);
+  width: auto;
+  height: auto;
+  overflow: visible;
+}
+
+.ph figcaption {
+  margin-top: 18px;
+}
+
+@media (min-width: 821px) {
+  .chapter .ph figcaption {
+    position: absolute;
+    top: 5%;
+    right: calc(100% + 18px);
+    width: min(12vw, 170px);
+    margin: 0;
+  }
+
+  /* All four chapters share one spot, so it reads as one phone changing screens. */
+  .live .chapter .ph {
+    position: fixed;
+    top: 13vh;
+    right: var(--gutter);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.35s, visibility 0s 0.35s;
+  }
+
+  .live .chapter.on .ph {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.25s;
+    animation: knock 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .live .chapter:not(.on) .ink {
+    stroke-dashoffset: 1;
+  }
+
+  .live .chapter:not(.on) .pn {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+}
+
+@keyframes knock {
+  30% {
+    transform: translateY(12px) rotate(0.6deg);
+  }
+}
+
+/* The rest timer takes over the screen after the pen taps Done. */
+.rest {
+  position: absolute;
+  inset: calc(var(--w) * 0.018);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--w) * 0.05);
+  border-radius: calc(var(--w) * 0.127);
+  background: #050506;
+  color: #fff;
+  font: 700 calc(var(--w) * 0.05) / 1.3 'Inter', system-ui, sans-serif;
+  text-align: center;
+}
+
+.rest p {
+  margin: 0;
+}
+
+.rest-next {
+  color: #a5a6ae;
+}
+
+.rest-ring {
+  position: relative;
+  width: 66%;
+}
+
+.rest-ring svg {
+  display: block;
+  rotate: -90deg;
+}
+
+.rest-ring circle {
+  fill: none;
+  stroke: rgba(59, 130, 246, 0.18);
+  stroke-width: 6;
+}
+
+.rest-ring circle + circle {
+  stroke: var(--workouts);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear;
+}
+
+.rest-ring strong {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--w) * 0.17);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.rest-btns {
+  display: flex;
+  gap: calc(var(--w) * 0.05);
+}
+
+.rest-btns span,
+.rest-skip {
+  padding: calc(var(--w) * 0.03) calc(var(--w) * 0.07);
+  border-radius: 99px;
+  background: #1c1c20;
+}
+
+.rest-skip {
+  background: var(--workouts);
+  color: #050506;
+}
+
+.live .rest {
+  display: flex;
+  opacity: 0;
+}
+
+.live :is(.chapter.on, .seen) .rest {
+  opacity: 1;
+  transition: opacity 0.3s 2.4s;
+}
+
+/* Try it: today's workout answers back. */
+.try {
+  margin-top: 28px;
+  padding: 18px;
+  border-radius: 20px;
+  background: #101013;
+  color: #fff;
+}
+
+.try-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.try-pair + .try-pair {
+  margin-top: 12px;
+}
+
+.try-pair > span {
+  grid-column: span 2;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.try-pair button {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 99px;
+  background: #26262b;
+  color: #fff;
+  font: 700 15px/1.2 'Archivo', sans-serif;
+  cursor: pointer;
+  transition: background-color 0.15s ease-out;
+}
+
+.try-pair button[aria-pressed='true'] {
+  background: var(--blue);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.try button:focus-visible,
+.world button:focus-visible {
+  outline-color: #93c5fd;
+}
+
+.try-out {
+  margin-top: 18px;
+}
+
+.try-out strong {
+  display: block;
+  font-size: 21px;
+  font-weight: 850;
+  font-stretch: 105%;
+  line-height: 1.2;
+}
+
+.try .pn {
+  margin-top: 6px;
+  color: #fff;
+}
+
+.try-hint {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: #a5a6ae;
 }
 
 /* Chapter marker: the plate that goes on, in its color. A real sequence, so it earns a marker. */
@@ -306,148 +753,9 @@ h2 {
   box-shadow: inset 0 0 0 6px color-mix(in srgb, var(--plate) 70%, #000 30%), inset 0 0 0 9px #cfd5dc;
 }
 
-/* App fragments: the app as it looks, dark and in Inter. */
-.fragment {
-  margin: 40px 0 0;
-  width: min(25rem, 100%);
-  padding: 18px 20px;
-  border-radius: 22px;
-  background: var(--app-bg);
-  color: #fff;
-  font-family: 'Inter', system-ui, sans-serif;
-  font-size: 15px;
-  line-height: 1.4;
-  box-shadow: 0 30px 60px -20px rgba(26, 29, 35, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
-}
-
-.frag-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.frag-title {
-  font-weight: 800;
-}
-
-.frag-big {
-  margin-top: 8px;
-  font-size: 18px;
-  font-weight: 800;
-}
-
-.frag-why {
-  margin-top: 10px;
-  color: #c4a5fa;
-  font-size: 14px;
-}
-
 .frag-dim {
   color: var(--app-dim);
   font-weight: 500;
-}
-
-.frag-score {
-  color: var(--recovery);
-  font-weight: 800;
-}
-
-.pill {
-  flex: none;
-  padding: 4px 11px;
-  border-radius: 99px;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.pill-green {
-  color: var(--nutrition);
-  background: rgba(34, 197, 94, 0.16);
-}
-
-.frag-meter + .frag-meter {
-  margin-top: 12px;
-}
-
-.meter {
-  margin-top: 6px;
-  height: 6px;
-  border-radius: 3px;
-  background: rgba(45, 212, 191, 0.14);
-}
-
-.meter-fill {
-  height: 100%;
-  border-radius: 3px;
-  background: var(--recovery);
-}
-
-.set-head,
-.set-row {
-  display: grid;
-  grid-template-columns: 34px 1fr 1fr 1fr 36px;
-  align-items: center;
-}
-
-.set-head {
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--app-dim);
-  letter-spacing: 0.04em;
-  padding: 0 8px;
-}
-
-.set-row {
-  margin-top: 8px;
-  padding: 10px 8px;
-  border-radius: 12px;
-  font-weight: 800;
-  font-size: 17px;
-}
-
-.set-row.now {
-  background: rgba(59, 130, 246, 0.1);
-  box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.35);
-}
-
-.tick {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--nutrition);
-  color: #050505;
-  font-size: 15px;
-}
-
-.tick.empty {
-  background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--workouts);
-}
-
-.done-btn {
-  margin-top: 14px;
-  height: 52px;
-  border-radius: 16px;
-  display: grid;
-  place-items: center;
-  background: var(--workouts);
-  font-weight: 900;
-  font-size: 16px;
-}
-
-.macros {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 10px;
-  font-weight: 700;
-}
-
-.macros .green {
-  color: var(--nutrition);
 }
 
 .finale {
@@ -537,7 +845,7 @@ a:focus-visible {
   font-weight: 700;
 }
 
-/* Phones: the bar sits behind the copy, so the copy gets a chalk panel to stay readable. */
+/* Phones: the bar lives in the top of the screen; words, then the app screen, scroll below it. */
 @media (max-width: 820px) {
   :root {
     --col: 100%;
@@ -552,33 +860,67 @@ a:focus-visible {
 
   main > section.hero {
     justify-content: flex-end;
-    padding-bottom: 14vh;
+    min-height: 100svh;
+    padding-bottom: 6vh;
   }
 
-  main > section > * {
+  h1 {
+    font-size: min(12.8vw, 6.2svh, 52px); /* small phones: the bar stays clear above it */
+  }
+
+  main > section.chapter {
+    display: block;
+    min-height: 0;
+    padding-top: 62vh;
+    padding-bottom: 0;
+  }
+
+  .chapter .copy,
+  .chapter .ph {
     position: relative;
+    top: auto;
   }
 
-  /* The bar lives in the top of the screen; the copy gets a frosted chalk panel so the plates
-     stay visible between and through the panels. */
+  .chapter .ph {
+    margin: 30px auto 0;
+  }
+
+  .ph {
+    --w: min(64vw, 270px);
+  }
+
+  .ph figcaption {
+    text-align: center;
+  }
+
+  /* A frosted chalk panel keeps the words readable over the plates. */
   .copy {
     margin: 0 -14px;
-    padding: 16px 14px 20px;
+    padding: 18px 14px 22px;
     border-radius: 20px;
-    background: rgba(230, 233, 237, 0.82);
+    background: rgba(230, 233, 237, 0.86);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
+  }
+
+  .plan-row {
+    grid-template-columns: 1fr;
   }
 
   .soon {
     display: none;
   }
 
-  /* the running load moves up beside the logo, clear of the copy */
+  /* the running load moves up under the logo, clear of the copy */
   .load {
-    top: 20px;
+    left: auto;
+    right: var(--gutter);
     bottom: auto;
     gap: 6px;
+    padding: 7px 12px 6px;
+    border-radius: 99px;
+    background: var(--chalk); /* the words scroll under it */
+    translate: none;
   }
 
   .load-num {

@@ -27,17 +27,27 @@ export function startScroll(chapters: HTMLElement[]): () => void {
   }
 
   const parts = chapters.slice(1).map(() => 0);
-  const triggers = chapters.slice(1).map((el, i) =>
-    ScrollTrigger.create({
+  const triggers = chapters.slice(1).map((el, i) => {
+    const update = (self: ScrollTrigger) => {
+      parts[i] = self.progress;
+      store.pos = parts.reduce((a, b) => a + b, 0);
+    };
+    return ScrollTrigger.create({
       trigger: el,
       start: 'top 92%',
       end: 'top 25%',
-      onUpdate: (self) => {
-        parts[i] = self.progress;
-        store.pos = parts.reduce((a, b) => a + b, 0);
-      },
-    })
-  );
+      onUpdate: update,
+      onRefresh: update, // a reload halfway down starts with the right plates on
+    });
+  });
+
+  // Opening a question or picking another training type changes the page's height: measure again.
+  let settle = 0;
+  const heights = new ResizeObserver(() => {
+    clearTimeout(settle);
+    settle = window.setTimeout(() => ScrollTrigger.refresh(), 200);
+  });
+  heights.observe(document.body);
 
   const onPointer = (e: PointerEvent) => {
     store.pointerX = (e.clientX / window.innerWidth) * 2 - 1;
@@ -46,6 +56,8 @@ export function startScroll(chapters: HTMLElement[]): () => void {
   window.addEventListener('pointermove', onPointer, { passive: true });
 
   return () => {
+    heights.disconnect();
+    clearTimeout(settle);
     triggers.forEach((t) => t.kill());
     window.removeEventListener('pointermove', onPointer);
     if (tick) gsap.ticker.remove(tick);
