@@ -26,13 +26,16 @@ export function SiteFooter({ instagram, onJoin }: { instagram: string; onJoin: (
                 <a href="#day">Food, steps and sleep</a>
               </li>
               <li>
-                <a href="#tracker">The CLAWW Tracker</a>
+                <a href="#progress">Progress</a>
               </li>
               <li>
                 <a href="#why">Why CLAWW</a>
               </li>
               <li>
                 <a href="#faq">FAQ</a>
+              </li>
+              <li>
+                <a href="/about">About CLAWW</a>
               </li>
             </ul>
           </div>

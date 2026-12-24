@@ -18,6 +18,7 @@ export function Waitlist({ open, onClose, instagram }: { open: boolean; onClose:
   const panel = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [email, setEmail] = useState('');
+  const [shared, setShared] = useState('');
 
   useEffect(() => {
     const d = dialog.current!;
@@ -70,6 +71,18 @@ export function Waitlist({ open, onClose, instagram }: { open: boolean; onClose:
     }
   }
 
+  // The phone's own share menu; without one, the link is copied.
+  async function tellPartner() {
+    const url = 'https://claww.me';
+    try {
+      if (navigator.share) return await navigator.share({ title: 'CLAWW', text: 'A workout and meal plan that keeps rewriting itself. I just joined the waitlist.', url });
+      await navigator.clipboard.writeText(url);
+      setShared('Link copied. Send it to them.');
+    } catch (e) {
+      if ((e as Error).name !== 'AbortError') setShared('Couldn’t copy the link. It’s claww.me.');
+    }
+  }
+
   const err = status.kind === 'error' ? status : null;
 
   return (
@@ -109,13 +122,14 @@ export function Waitlist({ open, onClose, instagram }: { open: boolean; onClose:
               )}
             </p>
             <div className="actions">
-              <a className="cta" href={instagram} target="_blank" rel="noopener noreferrer">
+              <button type="button" className="cta" onClick={tellPartner}>
+                Tell your gym partner
+              </button>
+              <a className="cta-ghost" href={instagram} target="_blank" rel="noopener noreferrer">
                 Follow @clawwcrew
               </a>
-              <button type="button" className="cta-ghost" onClick={onClose}>
-                Back to the site
-              </button>
             </div>
+            {shared && <p className="wl-text">{shared}</p>}
           </div>
         ) : (
           <form onSubmit={submit} noValidate={false}>

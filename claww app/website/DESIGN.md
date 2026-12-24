@@ -6,7 +6,7 @@ CLAWW's whole promise is progressive overload done for you: the bar only gets
 heavier when you have earned it. So the page is one barbell, in 3D, and the
 story is told by loading it. It starts empty (20 kg). Each chapter of the story
 slides one plate on, in the color of the part of the app that earned it, and a
-running load counter in the corner climbs with it. The page ends at 62.5 kg,
+running load counter under the bar climbs with it. The page ends at 62.5 kg,
 the same number the app prescribes in the bench-press story.
 
 One memorable thing (the barbell), everything around it quiet.
@@ -40,6 +40,19 @@ really are a sequence: the order the bar is loaded.
  │ body, 34ch         │
  └────────────────────┘                                 20 kg  <- load
 ```
+
+## Redesign, December 2026
+
+- **The opening:** on a first visit the empty bar slides in and the headline rises. It never repeats in the
+  same visit, never plays with reduced motion, and any tap or scroll skips it. The words wait 1.2 s at most.
+- **The Coach's Pen:** handwriting (Caveat) is only ever the coach's voice: a plan crossed out and rewritten, a ring
+  round one thing on a screen, a short note. Never decoration, never a headline.
+- **Real screens:** every phone shows a real app screen from `public/screens`. No
+  name, initial, height or weight may show in them (`npm run check:release` guards this).
+- **The rack:** in the dark half the screens stand like plates in a rack and turn to face you.
+- **The ending:** the loaded bar comes back, in the dark, beside the waitlist button.
+- `html.live` switches on everything that waits for scroll. Without it (reduced motion, no JavaScript) the page shows
+  its finished state, and every word is already in the HTML (`scripts/prerender.mjs`).
 
 ## Principles
 

@@ -31,6 +31,10 @@ export const store = {
   pointerX: 0,
   pointerY: 0,
   reducedMotion: false,
+  /** Opening: how far the empty bar has slid out of its middle, 0..1. */
+  intro: 1,
+  /** 1 while the try-it card has talked CLAWW into an easy day: the teal plate comes off. */
+  easy: 0,
 };
 
 export const smoothstep = (a: number, b: number, x: number) => {
@@ -41,9 +45,12 @@ export const smoothstep = (a: number, b: number, x: number) => {
 /** How far plate i has travelled onto the sleeve (0 = off-screen, 1 = seated). It goes on as its chapter scrolls in. */
 export const attachOf = (i: number, pos: number) => smoothstep(i + 0.25, i + 0.9, pos);
 
-/** Total load on the bar at a story position. */
-export function loadAt(pos: number): number {
-  return BAR_KG + 2 * PLATES.reduce((sum, p, i) => sum + p.kg * attachOf(i, pos), 0);
+/** The plate the try-it card lifts off (the teal, recovery one). */
+export const EASY_PLATE = 1;
+
+/** Total load on the bar at a story position; `easy` 0..1 is how far the recovery plate has come off. */
+export function loadAt(pos: number, easy = 0): number {
+  return BAR_KG + 2 * PLATES.reduce((sum, p, i) => sum + p.kg * attachOf(i, pos) * (i === EASY_PLATE ? 1 - easy : 1), 0);
 }
 
 export function formatKg(kg: number): string {
