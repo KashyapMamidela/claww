@@ -7,16 +7,20 @@ import { loadAt } from '../src/story.ts';
 import { todaysTarget } from '../src/target.ts';
 
 const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
-const decode = (s) => s.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+const between = (s, start, end) => {
+  const from = s.indexOf(start) + start.length;
+  return s.slice(from, s.indexOf(end, from));
+};
+const ldJson = (page) => JSON.parse(between(page, '<script type="application/ld+json">', '</script>'));
+const decode = (s) => s.replaceAll('&#x27;', "'").replaceAll('&quot;', '"').replaceAll('&amp;', '&');
+// The words a reader sees: every tag is dropped, and a tag that is not inline leaves a space.
 const text = decode(
-  html
-    .slice(html.indexOf('<body'))
-    .replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ')
-    .replace(/<!--.*?-->/g, '')
-    .replace(/<\/?(a|strong|span)\b[^>]*>/g, '')
-    .replace(/<[^>]+>/g, ' ')
+  between(html, '<body', '</body>')
+    .split('<')
+    .map((part) => (/^(\/?(a|strong|span)\b|!--)/.test(part) ? '' : ' ') + part.slice(part.indexOf('>') + 1))
+    .join('')
 ).replace(/\s+/g, ' ');
-const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+const ld = ldJson(html)['@graph'];
 const node = (type) => ld.find((n) => n['@type'] === type);
 
 test('the bar reads 20, 50, 55, 60, 62.5 and an easy day takes 5 off', () => {
@@ -30,7 +34,7 @@ test('only short sleep and soreness together make an easy day', () => {
 });
 
 test('the opening plays on a first visit from the top only', () => {
-  const src = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const src = between(html, '<script>', '</script>');
   const plays = ({ seen = false, reduce = false, hash = '', blocked = false } = {}) => {
     let on = false;
     const sessionStorage = { getItem: () => { if (blocked) throw new Error('blocked'); return seen ? '1' : null; }, setItem() {} };
@@ -65,5 +69,5 @@ test('the brand is spelled for search, and old or untrue claims are gone', () =>
   const llms = readFileSync(new URL('../dist/llms.txt', import.meta.url), 'utf8');
   const about = readFileSync(new URL('../dist/about.html', import.meta.url), 'utf8');
   for (const page of [html, llms, about]) assert.doesNotMatch(page, /180 exercises|CLAWW Tracker|Claw Fitness|\bAI\b|trainer reviewed/);
-  JSON.parse(about.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(ldJson(about)['@type'], 'AboutPage');
 });
