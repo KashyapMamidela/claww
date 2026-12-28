@@ -1,5 +1,5 @@
 // Plan 5, task 8: the L3 data report and the review sheets.
-//   npm run data-report   (from the app folder)
+//   npm run data-report   (from the app folder; --no-write prints the summary only, for tests)
 // Writes docs/data/coverage.md and docs/data/review/{exercises,foods,recipes}.csv. Read-only on the data.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -11,7 +11,9 @@ import { fold, searchFoods } from '../app/lib/foodLookup.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'docs', 'data');
-mkdirSync(join(out, 'review'), { recursive: true });
+const write = !process.argv.includes('--no-write');
+const save = (path, text) => write && writeFileSync(path, text);
+if (write) mkdirSync(join(out, 'review'), { recursive: true });
 const csv = (rows) => rows.map((r) => r.map((v) => (/[",\n]/.test(String(v ?? '')) ? `"${String(v ?? '').replace(/"/g, '""')}"` : String(v ?? ''))).join(',')).join('\n') + '\n';
 
 const lib = loadLibrary();
@@ -81,16 +83,16 @@ ${unresolved.length ? '\nNot found:\n' + unresolved.map((q) => `- ${q}`).join('\
 ## Flagged for review (\`needs_review_note\`)
 ${flagged.map((r) => `- **${r.name}**: ${r.needs_review_note}`).join('\n') || 'None.'}
 `;
-writeFileSync(join(out, 'coverage.md'), md);
+save(join(out, 'coverage.md'), md);
 
 // Review sheets: one row per item, the fields a reviewer checks, empty reviewed_by / ok / fix columns.
-writeFileSync(join(out, 'review', 'exercises.csv'), csv([
+save(join(out, 'review', 'exercises.csv'), csv([
   ['slug', 'name', 'modes', 'level', 'equipment', 'primary_muscle', 'secondary_muscles', 'pattern', 'role', 'dose', 'steps', 'common_mistake', 'contraindications', 'reviewed_by', 'ok', 'fix'],
   ...lib.map((e) => [e.slug, e.name, e.modes.join('|'), e.level, e.equipment_list.join('|'), e.primary_muscle, e.secondary_muscles.join('|'), e.pattern_class, e.role, JSON.stringify(e.default_dose), e.form_steps.join(' / '), e.common_mistake, e.contraindications.join('|'), '', '', '']),
 ]));
 const byIng = new Map(ingredients.map((i) => [i.name, i]));
 const unitOf = new Map(data.units.filter((u) => u.is_default === 'true').map((u) => [u.food, u]));
-writeFileSync(join(out, 'review', 'foods.csv'), csv([
+save(join(out, 'review', 'foods.csv'), csv([
   ['name', 'kind', 'cuisine', 'diet', 'state', 'default_unit', 'unit_grams', 'kcal_100g', 'protein_100g', 'carbs_100g', 'fat_100g', 'source', 'confidence', 'needs_review_note', 'reviewed_by', 'ok', 'fix'],
   ...[...ingredients.map((r) => ({ r, kind: 'ingredient', n: r })), ...dishes.map((r) => ({ r, kind: 'dish', n: dishPer100g(data.items.filter((i) => i.dish === r.name), byIng).per100g }))].map(({ r, kind, n }) => {
     const u = unitOf.get(r.name);
@@ -98,8 +100,8 @@ writeFileSync(join(out, 'review', 'foods.csv'), csv([
     return [r.name, kind, r.cuisine, r.diet, r.state, u?.unit ?? '', u?.grams ?? '', num(n.kcal_100g), num(n.protein_100g), num(n.carbs_100g), num(n.fat_100g), r.source, r.confidence, r.needs_review_note ?? '', '', '', ''];
   }),
 ]));
-writeFileSync(join(out, 'review', 'recipes.csv'), csv([
+save(join(out, 'review', 'recipes.csv'), csv([
   ['dish', 'ingredient', 'grams', 'reviewed_by', 'ok', 'fix'],
   ...data.items.map((i) => [i.dish, i.item, i.grams, '', '', '']),
 ]));
-console.log(`data report: ${lib.length} exercises, ${ingredients.length + dishes.length} foods, top200 ${top.length - unresolved.length}/${top.length}, ${gaps.length} coverage gaps -> docs/data/`);
+console.log(`data report: ${lib.length} exercises, ${ingredients.length + dishes.length} foods, top200 ${top.length - unresolved.length}/${top.length}, ${gaps.length} coverage gaps${write ? ' -> docs/data/' : ''}`);
